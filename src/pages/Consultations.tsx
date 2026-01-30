@@ -389,21 +389,21 @@ const Consultations = () => {
                     onClick={() => setSelectedDoctor(doctor)}
                   >
                     <div className="flex gap-4">
-                      <div className="relative">
-                        <Avatar className="w-14 h-14 rounded-xl">
-                          <AvatarImage src={doctorPhoto} alt={doctor.name} className="object-cover" />
-                          <AvatarFallback className="rounded-xl bg-secondary">
-                            <User className="w-6 h-6 text-muted-foreground" />
-                          </AvatarFallback>
-                        </Avatar>
-                        {doctor.is_online && (
-                          <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-health-activity rounded-full border-2 border-card" />
-                        )}
-                      </div>
+                      <Avatar className="w-14 h-14 rounded-xl">
+                        <AvatarImage src={doctorPhoto} alt={doctor.name} className="object-cover" />
+                        <AvatarFallback className="rounded-xl bg-secondary">
+                          <User className="w-6 h-6 text-muted-foreground" />
+                        </AvatarFallback>
+                      </Avatar>
                       
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between mb-1">
-                          <h4 className="font-medium text-foreground">{doctor.name}</h4>
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-medium text-foreground">{doctor.name}</h4>
+                            {doctor.is_online && (
+                              <div className="w-2.5 h-2.5 bg-health-activity rounded-full" />
+                            )}
+                          </div>
                           <div className="flex items-center gap-1">
                             <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
                             <span className="text-sm font-medium">{doctor.rating}</span>
@@ -501,30 +501,30 @@ const Consultations = () => {
                   className="p-4 cursor-pointer hover:border-primary/50 transition-colors"
                   onClick={() => setSelectedDoctor(doctor)}
                 >
-                  <div className="flex gap-4">
-                    <div className="relative">
+                    <div className="flex gap-4">
                       <Avatar className="w-14 h-14 rounded-xl">
                         <AvatarImage src={doctorPhoto} alt={doctor.name} className="object-cover" />
                         <AvatarFallback className="rounded-xl bg-secondary">
                           <User className="w-6 h-6 text-muted-foreground" />
                         </AvatarFallback>
                       </Avatar>
-                      {doctor.is_online && (
-                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-health-activity rounded-full border-2 border-card" />
-                      )}
-                    </div>
                     
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between mb-1">
-                        <div>
-                          <h4 className="font-medium text-foreground">{doctor.name}</h4>
-                          <p className="text-sm text-muted-foreground">{getSpecName(doctor.specialization_id)}</p>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between mb-1">
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <h4 className="font-medium text-foreground">{doctor.name}</h4>
+                              {doctor.is_online && (
+                                <div className="w-2.5 h-2.5 bg-health-activity rounded-full" />
+                              )}
+                            </div>
+                            <p className="text-sm text-muted-foreground">{getSpecName(doctor.specialization_id)}</p>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
+                            <span className="text-sm font-medium">{doctor.rating}</span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
-                          <span className="text-sm font-medium">{doctor.rating}</span>
-                        </div>
-                      </div>
                       
                       <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
                         <span>Стаж {doctor.experience_years} лет</span>
