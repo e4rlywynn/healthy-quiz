@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,9 @@ import {
   Zap,
   Target,
   TrendingUp,
-  Heart
+  Heart,
+  Crown,
+  Lock
 } from "lucide-react";
 
 interface Category {
@@ -74,6 +77,7 @@ const exerciseIllustrations: Record<string, string> = {
 const Exercises = () => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [categories, setCategories] = useState<Category[]>([]);
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [loading, setLoading] = useState(true);
@@ -82,6 +86,7 @@ const Exercises = () => {
   const [isExerciseRunning, setIsExerciseRunning] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
   const [stepAnimation, setStepAnimation] = useState(false);
+  const [hasSubscription, setHasSubscription] = useState(false);
 
   const fetchData = async () => {
     const [catsRes, exsRes] = await Promise.all([
@@ -100,9 +105,44 @@ const Exercises = () => {
     setLoading(false);
   };
 
+  const checkSubscription = async () => {
+    if (!user) {
+      setHasSubscription(false);
+      return;
+    }
+    
+    const { data } = await supabase
+      .from('subscriptions')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('status', 'active')
+      .gt('expires_at', new Date().toISOString())
+      .maybeSingle();
+    
+    setHasSubscription(!!data);
+  };
+
   useEffect(() => {
     fetchData();
   }, []);
+
+  useEffect(() => {
+    checkSubscription();
+  }, [user]);
+
+  const handleStartExercise = () => {
+    if (!user) {
+      toast({ title: 'Ошибка', description: 'Войдите в систему для начала тренировки', variant: 'destructive' });
+      return;
+    }
+
+    if (!hasSubscription) {
+      navigate('/paywall');
+      return;
+    }
+
+    setIsExerciseRunning(true);
+  };
 
   const handleStepChange = (direction: 'next' | 'prev') => {
     setStepAnimation(true);
@@ -382,14 +422,32 @@ const Exercises = () => {
               </div>
             )}
 
-            <Button 
-              className="w-full bg-gradient-to-r from-health-exercise to-health-exercise/80 hover:from-health-exercise/90 hover:to-health-exercise/70 h-14 text-lg" 
-              size="lg"
-              onClick={() => setIsExerciseRunning(true)}
-            >
-              <Play className="w-5 h-5 mr-2" />
-              Начать тренировку
-            </Button>
+            {/* Premium CTA Button */}
+            {hasSubscription ? (
+              <Button 
+                className="w-full bg-gradient-to-r from-health-exercise to-health-exercise/80 hover:from-health-exercise/90 hover:to-health-exercise/70 h-14 text-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-lg" 
+                size="lg"
+                onClick={handleStartExercise}
+              >
+                <Play className="w-5 h-5 mr-2" />
+                Начать тренировку
+              </Button>
+            ) : (
+              <div className="space-y-3">
+                <Button 
+                  className="w-full bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 hover:from-yellow-600 hover:via-orange-600 hover:to-red-600 h-14 text-lg text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-lg shadow-orange-500/30" 
+                  size="lg"
+                  onClick={handleStartExercise}
+                >
+                  <Crown className="w-5 h-5 mr-2" />
+                  Получить Премиум доступ
+                </Button>
+                <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+                  <Lock className="w-3 h-3" />
+                  <span>Тренировки доступны с подпиской Премиум</span>
+                </div>
+              </div>
+            )}
           </Card>
         </div>
       </PageLayout>
