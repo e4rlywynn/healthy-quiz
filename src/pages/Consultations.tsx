@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -13,12 +13,11 @@ import {
   MessageCircle, 
   Phone,
   Star,
-  Clock,
   Calendar,
   Search,
-  ChevronRight,
   User,
-  ArrowLeft
+  ArrowLeft,
+  ThumbsUp
 } from "lucide-react";
 
 interface Specialization {
@@ -38,7 +37,83 @@ interface Doctor {
   price: number | null;
   bio: string | null;
   is_online: boolean | null;
+  avatar_url: string | null;
 }
+
+interface Review {
+  id: string;
+  author: string;
+  avatar: string;
+  rating: number;
+  date: string;
+  text: string;
+  helpful: number;
+}
+
+// Doctor photos from Unsplash (professional headshots)
+const doctorPhotos: Record<number, string> = {
+  0: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face',
+  1: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face',
+  2: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face',
+  3: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face',
+  4: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&h=200&fit=crop&crop=face',
+  5: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=200&h=200&fit=crop&crop=face',
+  6: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=200&h=200&fit=crop&crop=face',
+  7: 'https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=200&h=200&fit=crop&crop=face',
+};
+
+// Mock reviews data
+const mockReviews: Review[] = [
+  {
+    id: '1',
+    author: 'Анна М.',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face',
+    rating: 5,
+    date: '2 дня назад',
+    text: 'Прекрасный специалист! Очень внимательно выслушала все жалобы, назначила необходимые анализы. Рекомендую!',
+    helpful: 12
+  },
+  {
+    id: '2',
+    author: 'Дмитрий К.',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face',
+    rating: 5,
+    date: '1 неделю назад',
+    text: 'Обратился с болями в спине. Врач провёл осмотр, объяснил причину проблемы и назначил эффективное лечение. Уже через неделю почувствовал улучшение.',
+    helpful: 8
+  },
+  {
+    id: '3',
+    author: 'Елена С.',
+    avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face',
+    rating: 4,
+    date: '2 недели назад',
+    text: 'Хороший врач, но пришлось немного подождать. В целом консультацией довольна, все понятно объяснил.',
+    helpful: 5
+  },
+  {
+    id: '4',
+    author: 'Михаил В.',
+    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face',
+    rating: 5,
+    date: '3 недели назад',
+    text: 'Отличный специалист! Помог разобраться с хронической проблемой, которую не могли решить другие врачи. Очень благодарен!',
+    helpful: 15
+  },
+  {
+    id: '5',
+    author: 'Ольга П.',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face',
+    rating: 5,
+    date: '1 месяц назад',
+    text: 'Записалась на онлайн-консультацию. Очень удобно! Врач подробно ответил на все вопросы, дал рекомендации по питанию и образу жизни.',
+    helpful: 9
+  }
+];
+
+const getDoctorPhoto = (index: number): string => {
+  return doctorPhotos[index % Object.keys(doctorPhotos).length];
+};
 
 const Consultations = () => {
   const { user } = useAuth();
@@ -112,8 +187,16 @@ const Consultations = () => {
     );
   }
 
+  // Get doctor index for photo
+  const getDoctorIndex = (doctorId: string): number => {
+    return doctors.findIndex(d => d.id === doctorId);
+  };
+
   // Doctor detail view
   if (selectedDoctor) {
+    const doctorIndex = getDoctorIndex(selectedDoctor.id);
+    const doctorPhoto = selectedDoctor.avatar_url || getDoctorPhoto(doctorIndex);
+    
     return (
       <PageLayout title="Врач">
         <div className="space-y-6">
@@ -124,9 +207,12 @@ const Consultations = () => {
 
           <Card className="p-6">
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-20 h-20 rounded-2xl bg-secondary flex items-center justify-center">
-                <User className="w-10 h-10 text-muted-foreground" />
-              </div>
+              <Avatar className="w-20 h-20 rounded-2xl">
+                <AvatarImage src={doctorPhoto} alt={selectedDoctor.name} className="object-cover" />
+                <AvatarFallback className="rounded-2xl bg-secondary">
+                  <User className="w-10 h-10 text-muted-foreground" />
+                </AvatarFallback>
+              </Avatar>
               <div>
                 <h2 className="text-xl font-bold text-foreground">{selectedDoctor.name}</h2>
                 <p className="text-muted-foreground">{getSpecName(selectedDoctor.specialization_id)}</p>
@@ -170,6 +256,48 @@ const Consultations = () => {
               Записаться на приём
             </Button>
           </Card>
+
+          {/* Reviews Section */}
+          <div>
+            <div className="flex items-center justify-between mb-4 px-1">
+              <h3 className="font-display font-semibold text-foreground">Отзывы пациентов</h3>
+              <span className="text-sm text-muted-foreground">{selectedDoctor.reviews_count} отзывов</span>
+            </div>
+            
+            <div className="space-y-3">
+              {mockReviews.map((review) => (
+                <Card key={review.id} className="p-4">
+                  <div className="flex items-start gap-3 mb-3">
+                    <Avatar className="w-10 h-10">
+                      <AvatarImage src={review.avatar} alt={review.author} />
+                      <AvatarFallback>{review.author[0]}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium text-foreground">{review.author}</span>
+                        <span className="text-xs text-muted-foreground">{review.date}</span>
+                      </div>
+                      <div className="flex items-center gap-0.5 mt-0.5">
+                        {[...Array(5)].map((_, i) => (
+                          <Star 
+                            key={i} 
+                            className={`w-3 h-3 ${i < review.rating ? 'fill-health-mood text-health-mood' : 'text-muted'}`} 
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-3">{review.text}</p>
+                  <div className="flex items-center gap-2">
+                    <Button variant="ghost" size="sm" className="h-7 text-xs">
+                      <ThumbsUp className="w-3 h-3 mr-1" />
+                      Полезно ({review.helpful})
+                    </Button>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
         </div>
       </PageLayout>
     );
@@ -199,45 +327,51 @@ const Consultations = () => {
                 <p className="text-muted-foreground">Нет врачей в этой специальности</p>
               </Card>
             ) : (
-              filteredDoctors.map((doctor) => (
-                <Card 
-                  key={doctor.id} 
-                  className="p-4 cursor-pointer hover:border-primary/50 transition-colors"
-                  onClick={() => setSelectedDoctor(doctor)}
-                >
-                  <div className="flex gap-4">
-                    <div className="relative">
-                      <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center">
-                        <User className="w-6 h-6 text-muted-foreground" />
+              filteredDoctors.map((doctor, idx) => {
+                const doctorPhoto = doctor.avatar_url || getDoctorPhoto(doctors.indexOf(doctor));
+                return (
+                  <Card 
+                    key={doctor.id} 
+                    className="p-4 cursor-pointer hover:border-primary/50 transition-colors"
+                    onClick={() => setSelectedDoctor(doctor)}
+                  >
+                    <div className="flex gap-4">
+                      <div className="relative">
+                        <Avatar className="w-14 h-14 rounded-xl">
+                          <AvatarImage src={doctorPhoto} alt={doctor.name} className="object-cover" />
+                          <AvatarFallback className="rounded-xl bg-secondary">
+                            <User className="w-6 h-6 text-muted-foreground" />
+                          </AvatarFallback>
+                        </Avatar>
+                        {doctor.is_online && (
+                          <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-health-activity rounded-full border-2 border-card" />
+                        )}
                       </div>
-                      {doctor.is_online && (
-                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-health-activity rounded-full border-2 border-card" />
-                      )}
-                    </div>
-                    
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between mb-1">
-                        <h4 className="font-medium text-foreground">{doctor.name}</h4>
-                        <div className="flex items-center gap-1">
-                          <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
-                          <span className="text-sm font-medium">{doctor.rating}</span>
+                      
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between mb-1">
+                          <h4 className="font-medium text-foreground">{doctor.name}</h4>
+                          <div className="flex items-center gap-1">
+                            <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
+                            <span className="text-sm font-medium">{doctor.rating}</span>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                          <span>Стаж {doctor.experience_years} лет</span>
+                          <span>·</span>
+                          <span>{doctor.reviews_count} отзывов</span>
+                        </div>
+                        
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
+                          <Button size="sm">Записаться</Button>
                         </div>
                       </div>
-                      
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-                        <span>Стаж {doctor.experience_years} лет</span>
-                        <span>·</span>
-                        <span>{doctor.reviews_count} отзывов</span>
-                      </div>
-                      
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
-                        <Button size="sm">Записаться</Button>
-                      </div>
                     </div>
-                  </div>
-                </Card>
-              ))
+                  </Card>
+                );
+              })
             )}
           </div>
         </div>
@@ -303,48 +437,54 @@ const Consultations = () => {
           </div>
           
           <div className="space-y-3">
-            {doctors.slice(0, 5).map((doctor) => (
-              <Card 
-                key={doctor.id} 
-                className="p-4 cursor-pointer hover:border-primary/50 transition-colors"
-                onClick={() => setSelectedDoctor(doctor)}
-              >
-                <div className="flex gap-4">
-                  <div className="relative">
-                    <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center">
-                      <User className="w-6 h-6 text-muted-foreground" />
-                    </div>
-                    {doctor.is_online && (
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-health-activity rounded-full border-2 border-card" />
-                    )}
-                  </div>
-                  
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between mb-1">
-                      <div>
-                        <h4 className="font-medium text-foreground">{doctor.name}</h4>
-                        <p className="text-sm text-muted-foreground">{getSpecName(doctor.specialization_id)}</p>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
-                        <span className="text-sm font-medium">{doctor.rating}</span>
-                      </div>
+            {doctors.slice(0, 5).map((doctor, idx) => {
+              const doctorPhoto = doctor.avatar_url || getDoctorPhoto(idx);
+              return (
+                <Card 
+                  key={doctor.id} 
+                  className="p-4 cursor-pointer hover:border-primary/50 transition-colors"
+                  onClick={() => setSelectedDoctor(doctor)}
+                >
+                  <div className="flex gap-4">
+                    <div className="relative">
+                      <Avatar className="w-14 h-14 rounded-xl">
+                        <AvatarImage src={doctorPhoto} alt={doctor.name} className="object-cover" />
+                        <AvatarFallback className="rounded-xl bg-secondary">
+                          <User className="w-6 h-6 text-muted-foreground" />
+                        </AvatarFallback>
+                      </Avatar>
+                      {doctor.is_online && (
+                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-health-activity rounded-full border-2 border-card" />
+                      )}
                     </div>
                     
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                      <span>Стаж {doctor.experience_years} лет</span>
-                      <span>·</span>
-                      <span>{doctor.reviews_count} отзывов</span>
-                    </div>
-                    
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
-                      <Button size="sm">Записаться</Button>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between mb-1">
+                        <div>
+                          <h4 className="font-medium text-foreground">{doctor.name}</h4>
+                          <p className="text-sm text-muted-foreground">{getSpecName(doctor.specialization_id)}</p>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
+                          <span className="text-sm font-medium">{doctor.rating}</span>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
+                        <span>Стаж {doctor.experience_years} лет</span>
+                        <span>·</span>
+                        <span>{doctor.reviews_count} отзывов</span>
+                      </div>
+                      
+                        <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
+                        <Button size="sm">Записаться</Button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </Card>
-            ))}
+                </Card>
+              );
+            })}
           </div>
         </div>
       </div>
