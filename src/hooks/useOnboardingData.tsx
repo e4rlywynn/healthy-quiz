@@ -7,9 +7,19 @@ export interface OnboardingData {
   age: number | null;
   heightCm: number | null;
   weightKg: number | null;
+  gender: string | null;
+  activityLevel: string | null;
+  sleepQuality: string | null;
+  waterIntake: string | null;
   symptoms: string[];
+  medicalConditions: string[];
   goals: string[];
+  targetWeight: number | null;
+  dietPreferences: string[];
+  motivation: string | null;
   timeline: string | null;
+  email: string | null;
+  phone: string | null;
 }
 
 export const useOnboardingData = () => {
@@ -38,9 +48,19 @@ export const useOnboardingData = () => {
             age: onboardingData.age,
             heightCm: onboardingData.height_cm,
             weightKg: onboardingData.weight_kg,
+            gender: onboardingData.gender,
+            activityLevel: onboardingData.activity_level,
+            sleepQuality: onboardingData.sleep_quality,
+            waterIntake: onboardingData.water_intake,
             symptoms: (onboardingData.symptoms as string[]) || [],
+            medicalConditions: (onboardingData.medical_conditions as string[]) || [],
             goals: (onboardingData.goals as string[]) || [],
+            targetWeight: onboardingData.target_weight,
+            dietPreferences: (onboardingData.diet_preferences as string[]) || [],
+            motivation: onboardingData.motivation,
             timeline: onboardingData.timeline,
+            email: onboardingData.email,
+            phone: onboardingData.phone,
           });
         }
       } catch (error) {
