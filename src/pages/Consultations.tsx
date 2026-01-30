@@ -50,16 +50,35 @@ interface Review {
   helpful: number;
 }
 
-// Doctor photos from Unsplash (professional headshots)
-const doctorPhotos: Record<number, string> = {
-  0: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face',
-  1: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face',
-  2: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face',
-  3: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face',
-  4: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&h=200&fit=crop&crop=face',
-  5: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=200&h=200&fit=crop&crop=face',
-  6: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=200&h=200&fit=crop&crop=face',
-  7: 'https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=200&h=200&fit=crop&crop=face',
+// Male doctor photos from Unsplash
+const malePhotos = [
+  'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&h=200&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=200&h=200&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=200&h=200&fit=crop&crop=face',
+];
+
+// Female doctor photos from Unsplash
+const femalePhotos = [
+  'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=200&h=200&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=200&h=200&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face',
+];
+
+// Russian female names typically end with 'а' or 'я'
+const isFemale = (name: string): boolean => {
+  const firstName = name.split(' ')[0];
+  return firstName.endsWith('а') || firstName.endsWith('я');
+};
+
+const getDoctorPhoto = (name: string, index: number): string => {
+  if (isFemale(name)) {
+    return femalePhotos[index % femalePhotos.length];
+  }
+  return malePhotos[index % malePhotos.length];
 };
 
 // Mock reviews data
@@ -111,9 +130,6 @@ const mockReviews: Review[] = [
   }
 ];
 
-const getDoctorPhoto = (index: number): string => {
-  return doctorPhotos[index % Object.keys(doctorPhotos).length];
-};
 
 const Consultations = () => {
   const { user } = useAuth();
@@ -195,7 +211,7 @@ const Consultations = () => {
   // Doctor detail view
   if (selectedDoctor) {
     const doctorIndex = getDoctorIndex(selectedDoctor.id);
-    const doctorPhoto = selectedDoctor.avatar_url || getDoctorPhoto(doctorIndex);
+    const doctorPhoto = selectedDoctor.avatar_url || getDoctorPhoto(selectedDoctor.name, doctorIndex);
     
     return (
       <PageLayout title="Врач">
@@ -328,7 +344,7 @@ const Consultations = () => {
               </Card>
             ) : (
               filteredDoctors.map((doctor, idx) => {
-                const doctorPhoto = doctor.avatar_url || getDoctorPhoto(doctors.indexOf(doctor));
+                const doctorPhoto = doctor.avatar_url || getDoctorPhoto(doctor.name, doctors.indexOf(doctor));
                 return (
                   <Card 
                     key={doctor.id} 
@@ -438,7 +454,7 @@ const Consultations = () => {
           
           <div className="space-y-3">
             {doctors.slice(0, 5).map((doctor, idx) => {
-              const doctorPhoto = doctor.avatar_url || getDoctorPhoto(idx);
+              const doctorPhoto = doctor.avatar_url || getDoctorPhoto(doctor.name, idx);
               return (
                 <Card 
                   key={doctor.id} 
