@@ -12,27 +12,39 @@ interface HealthCardProps {
 const variantStyles = {
   medicine: {
     card: "health-card-medicine",
-    iconColor: "text-health-medicine",
+    iconBg: "bg-health-medicine",
+    iconColor: "text-white",
+    accentColor: "text-health-medicine",
   },
   doctor: {
     card: "health-card-doctor",
-    iconColor: "text-health-doctor",
+    iconBg: "bg-health-doctor",
+    iconColor: "text-white",
+    accentColor: "text-health-doctor",
   },
   activity: {
     card: "health-card-activity",
-    iconColor: "text-health-activity",
+    iconBg: "bg-health-activity",
+    iconColor: "text-white",
+    accentColor: "text-health-activity",
   },
   mood: {
     card: "health-card-mood",
-    iconColor: "text-health-mood",
+    iconBg: "bg-health-mood",
+    iconColor: "text-white",
+    accentColor: "text-health-mood",
   },
   exercise: {
     card: "health-card-exercise",
-    iconColor: "text-health-exercise",
+    iconBg: "bg-health-exercise",
+    iconColor: "text-white",
+    accentColor: "text-health-exercise",
   },
   community: {
     card: "health-card-community",
-    iconColor: "text-health-community",
+    iconBg: "bg-health-community",
+    iconColor: "text-white",
+    accentColor: "text-health-community",
   },
 };
 
@@ -49,20 +61,21 @@ export function HealthCard({
   return (
     <button
       onClick={onClick}
-      className={`health-card ${styles.card} text-left w-full opacity-0 animate-fade-in relative overflow-hidden`}
+      className={`${styles.card} text-left w-full opacity-0 animate-fade-in relative overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98] border border-white/20 dark:border-white/10 backdrop-blur-sm`}
       style={{ animationDelay: `${delay}ms` }}
     >
-      {/* Full-width background icon */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <Icon className={`w-32 h-32 ${styles.iconColor} opacity-15`} strokeWidth={1} />
+      {/* Icon container - positioned top right */}
+      <div className={`absolute -top-3 -right-3 w-24 h-24 ${styles.iconBg} rounded-full opacity-20 blur-xl`} />
+      <div className={`absolute top-3 right-3 w-12 h-12 ${styles.iconBg} rounded-xl flex items-center justify-center shadow-lg`}>
+        <Icon className={`w-6 h-6 ${styles.iconColor}`} strokeWidth={2} />
       </div>
       
       {/* Content */}
-      <div className="relative z-10">
-        <h3 className="font-display font-bold text-lg text-foreground mb-1">
+      <div className="relative z-10 pr-14">
+        <h3 className={`font-display font-bold text-base ${styles.accentColor} mb-1.5`}>
           {title}
         </h3>
-        <p className="text-sm text-muted-foreground leading-relaxed">
+        <p className="text-sm text-foreground/70 dark:text-foreground/60 leading-snug">
           {description}
         </p>
       </div>
