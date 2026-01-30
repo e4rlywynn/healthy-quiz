@@ -469,7 +469,7 @@ const Consultations = () => {
         {/* Specializations - Outlined Cards Style */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {specializations.map((spec, index) => {
               const colors = [
                 { border: 'border-health-medicine', icon: 'text-health-medicine', bg: 'hover:bg-health-medicine/5' },
