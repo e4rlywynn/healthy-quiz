@@ -4,21 +4,71 @@ import { Switch } from "@/components/ui/switch";
 import { 
   Bell, 
   Moon, 
+  Sun,
+  Monitor,
   Globe, 
   Lock, 
   Smartphone,
   ChevronRight 
 } from "lucide-react";
 import { useState } from "react";
+import { useTheme } from "@/hooks/useTheme";
 
 const Settings = () => {
   const [notifications, setNotifications] = useState(true);
   const [medicineReminders, setMedicineReminders] = useState(true);
   const [activityReminders, setActivityReminders] = useState(false);
+  const { theme, setTheme } = useTheme();
 
   return (
     <PageLayout title="Настройки">
       <div className="space-y-6">
+        {/* Theme */}
+        <div>
+          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Тема оформления</h3>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setTheme("light")}
+              className={`flex-1 flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-colors ${
+                theme === "light" 
+                  ? "border-primary bg-primary/5" 
+                  : "border-border bg-card hover:border-muted-foreground/30"
+              }`}
+            >
+              <Sun className={`w-6 h-6 ${theme === "light" ? "text-primary" : "text-muted-foreground"}`} />
+              <span className={`text-sm font-medium ${theme === "light" ? "text-primary" : "text-muted-foreground"}`}>
+                Светлая
+              </span>
+            </button>
+            <button
+              onClick={() => setTheme("dark")}
+              className={`flex-1 flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-colors ${
+                theme === "dark" 
+                  ? "border-primary bg-primary/5" 
+                  : "border-border bg-card hover:border-muted-foreground/30"
+              }`}
+            >
+              <Moon className={`w-6 h-6 ${theme === "dark" ? "text-primary" : "text-muted-foreground"}`} />
+              <span className={`text-sm font-medium ${theme === "dark" ? "text-primary" : "text-muted-foreground"}`}>
+                Тёмная
+              </span>
+            </button>
+            <button
+              onClick={() => setTheme("system")}
+              className={`flex-1 flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-colors ${
+                theme === "system" 
+                  ? "border-primary bg-primary/5" 
+                  : "border-border bg-card hover:border-muted-foreground/30"
+              }`}
+            >
+              <Monitor className={`w-6 h-6 ${theme === "system" ? "text-primary" : "text-muted-foreground"}`} />
+              <span className={`text-sm font-medium ${theme === "system" ? "text-primary" : "text-muted-foreground"}`}>
+                Система
+              </span>
+            </button>
+          </div>
+        </div>
+
         {/* Notifications */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Уведомления</h3>
@@ -47,20 +97,10 @@ const Settings = () => {
           </Card>
         </div>
 
-        {/* Appearance */}
+        {/* Other settings */}
         <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Внешний вид</h3>
+          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Дополнительно</h3>
           <Card className="divide-y divide-border">
-            <button className="w-full p-4 flex items-center justify-between text-left">
-              <div className="flex items-center gap-3">
-                <Moon className="w-5 h-5 text-muted-foreground" />
-                <span className="text-foreground">Тема оформления</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <span className="text-sm">Системная</span>
-                <ChevronRight className="w-4 h-4" />
-              </div>
-            </button>
             <button className="w-full p-4 flex items-center justify-between text-left">
               <div className="flex items-center gap-3">
                 <Globe className="w-5 h-5 text-muted-foreground" />
