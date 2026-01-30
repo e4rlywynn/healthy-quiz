@@ -11,52 +11,34 @@ interface HealthCardProps {
 
 const variantStyles = {
   medicine: {
-    gradient: "from-health-medicine/20 to-health-medicine/5",
-    iconBg: "bg-health-medicine/80",
-    iconColor: "text-white",
-    accentColor: "text-health-medicine",
-    borderColor: "border-health-medicine/30",
-    glowColor: "shadow-health-medicine/20",
+    borderColor: "border-health-medicine",
+    iconColor: "text-health-medicine",
+    hoverBg: "hover:bg-health-medicine/5",
   },
   doctor: {
-    gradient: "from-health-doctor/20 to-health-doctor/5",
-    iconBg: "bg-health-doctor/80",
-    iconColor: "text-white",
-    accentColor: "text-health-doctor",
-    borderColor: "border-health-doctor/30",
-    glowColor: "shadow-health-doctor/20",
+    borderColor: "border-health-doctor",
+    iconColor: "text-health-doctor",
+    hoverBg: "hover:bg-health-doctor/5",
   },
   activity: {
-    gradient: "from-health-activity/20 to-health-activity/5",
-    iconBg: "bg-health-activity/80",
-    iconColor: "text-white",
-    accentColor: "text-health-activity",
-    borderColor: "border-health-activity/30",
-    glowColor: "shadow-health-activity/20",
+    borderColor: "border-health-activity",
+    iconColor: "text-health-activity",
+    hoverBg: "hover:bg-health-activity/5",
   },
   mood: {
-    gradient: "from-health-mood/20 to-health-mood/5",
-    iconBg: "bg-health-mood/80",
-    iconColor: "text-white",
-    accentColor: "text-health-mood",
-    borderColor: "border-health-mood/30",
-    glowColor: "shadow-health-mood/20",
+    borderColor: "border-health-mood",
+    iconColor: "text-health-mood",
+    hoverBg: "hover:bg-health-mood/5",
   },
   exercise: {
-    gradient: "from-health-exercise/20 to-health-exercise/5",
-    iconBg: "bg-health-exercise/80",
-    iconColor: "text-white",
-    accentColor: "text-health-exercise",
-    borderColor: "border-health-exercise/30",
-    glowColor: "shadow-health-exercise/20",
+    borderColor: "border-health-exercise",
+    iconColor: "text-health-exercise",
+    hoverBg: "hover:bg-health-exercise/5",
   },
   community: {
-    gradient: "from-health-community/20 to-health-community/5",
-    iconBg: "bg-health-community/80",
-    iconColor: "text-white",
-    accentColor: "text-health-community",
-    borderColor: "border-health-community/30",
-    glowColor: "shadow-health-community/20",
+    borderColor: "border-health-community",
+    iconColor: "text-health-community",
+    hoverBg: "hover:bg-health-community/5",
   },
 };
 
@@ -74,41 +56,27 @@ export function HealthCard({
     <button
       onClick={onClick}
       className={`
-        text-left w-full opacity-0 animate-fade-in relative overflow-hidden
+        text-left w-full opacity-0 animate-fade-in
         rounded-2xl p-5 
-        bg-gradient-to-br ${styles.gradient}
-        backdrop-blur-xl
-        border ${styles.borderColor}
-        shadow-lg ${styles.glowColor}
+        bg-transparent
+        border-2 ${styles.borderColor}
+        ${styles.hoverBg}
         transition-all duration-300 
-        hover:scale-[1.03] hover:shadow-2xl hover:backdrop-blur-2xl
+        hover:scale-[1.02] hover:shadow-lg
         active:scale-[0.98]
-        dark:bg-white/5 dark:border-white/10
+        dark:bg-card/30
       `}
       style={{ animationDelay: `${delay}ms` }}
     >
-      {/* Glass highlight effect */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-white/10 to-transparent dark:from-white/10 dark:via-white/5 pointer-events-none" />
-      
-      {/* Floating glow orb */}
-      <div className={`absolute -top-6 -right-6 w-20 h-20 ${styles.iconBg} rounded-full opacity-30 blur-2xl`} />
-      
-      {/* Icon container - glass effect */}
-      <div className={`
-        absolute top-4 right-4 w-11 h-11 
-        ${styles.iconBg} backdrop-blur-sm
-        rounded-xl flex items-center justify-center 
-        shadow-lg border border-white/20
-      `}>
-        <Icon className={`w-5 h-5 ${styles.iconColor}`} strokeWidth={2} />
-      </div>
-      
-      {/* Content */}
-      <div className="relative z-10 pr-14 pt-1">
-        <h3 className={`font-display font-bold text-base ${styles.accentColor} mb-1.5`}>
+      {/* Large centered icon */}
+      <div className="flex flex-col items-center text-center mb-3">
+        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-3 ${styles.iconColor} bg-current/10`}>
+          <Icon className={`w-7 h-7 ${styles.iconColor}`} strokeWidth={1.5} />
+        </div>
+        <h3 className={`font-display font-semibold text-base text-foreground mb-1`}>
           {title}
         </h3>
-        <p className="text-sm text-foreground/70 dark:text-foreground/60 leading-snug">
+        <p className="text-xs text-muted-foreground leading-snug">
           {description}
         </p>
       </div>
