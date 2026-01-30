@@ -7,6 +7,7 @@ import {
   Users 
 } from "lucide-react";
 import { HealthCard } from "@/components/HealthCard";
+import { Header } from "@/components/Header";
 
 const healthFeatures = [
   {
@@ -50,15 +51,17 @@ const healthFeatures = [
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="px-6 pt-12 pb-8">
+      <Header />
+      
+      {/* Welcome section */}
+      <div className="px-6 pt-8 pb-6">
         <div className="max-w-lg mx-auto">
           <p className="text-muted-foreground text-sm mb-1">Добро пожаловать 👋</p>
           <h1 className="font-display text-3xl font-bold text-foreground">
             Ваше здоровье
           </h1>
         </div>
-      </header>
+      </div>
 
       {/* Cards Grid */}
       <main className="px-6 pb-12">
