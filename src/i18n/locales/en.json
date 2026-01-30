@@ -1,0 +1,116 @@
+{
+  "common": {
+    "appName": "Health",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "start": "Start",
+    "finish": "Finish",
+    "version": "App version"
+  },
+  "nav": {
+    "profile": "Profile",
+    "settings": "Settings",
+    "subscription": "Subscription",
+    "help": "Help & Support",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "signIn": "Sign In / Sign Up",
+    "signOut": "Sign Out",
+    "admin": "Admin Panel",
+    "notifications": "Notifications"
+  },
+  "home": {
+    "treatmentCourse": "Treatment Course",
+    "daysLeft": "{{remaining}} days until completion",
+    "daysOf": "{{current}} of {{total}} days",
+    "activityDuringCourse": "Activity During Course",
+    "averageActivity": "Average activity: {{steps}} steps/day"
+  },
+  "features": {
+    "medicine": {
+      "title": "Medications",
+      "description": "Track medication and nutrition schedule"
+    },
+    "consultations": {
+      "title": "Consultations",
+      "description": "Online specialist doctor assistance"
+    },
+    "activity": {
+      "title": "Activity Tracker",
+      "description": "Movement and physical activity analytics"
+    },
+    "wellbeing": {
+      "title": "Wellbeing",
+      "description": "Surveys and health status tracking"
+    },
+    "exercises": {
+      "title": "Exercises",
+      "description": "Personalized exercise selection"
+    },
+    "community": {
+      "title": "Community",
+      "description": "Communication and peer support"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "notifications": "Notifications",
+    "pushNotifications": "Push notifications",
+    "medicineReminders": "Medicine reminders",
+    "activityReminders": "Activity reminders",
+    "additional": "Additional",
+    "language": "Language",
+    "privacy": "Privacy",
+    "security": "Security",
+    "appPermissions": "App permissions"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications",
+    "medicineReminder": "Medicine reminder",
+    "activityGoal": "Activity goal",
+    "appUpdate": "App update",
+    "timeAgo": {
+      "minutes": "{{count}} min ago",
+      "hours": "{{count}} hour ago",
+      "hours_plural": "{{count}} hours ago",
+      "yesterday": "Yesterday"
+    }
+  },
+  "exercises": {
+    "title": "Exercises",
+    "categories": "Categories",
+    "allExercises": "All exercises",
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium", 
+      "hard": "Hard"
+    },
+    "step": "Step {{current}} of {{total}}",
+    "complete": "Complete",
+    "completed": "Exercise completed!",
+    "caloriesBurned": "Calories burned",
+    "equivalent": "Equivalent to",
+    "equivalents": {
+      "apple": "an apple",
+      "chocolate": "a piece of chocolate",
+      "cookie": "a cookie"
+    },
+    "duration": "{{minutes}} min",
+    "calories": "{{calories}} kcal"
+  },
+  "languages": {
+    "en": "English",
+    "ru": "Russian"
+  }
+}
