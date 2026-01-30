@@ -14,6 +14,7 @@ import { Header } from "@/components/Header";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { DailyTasks } from "@/components/DailyTasks";
+import { PersonalizedRecommendations } from "@/components/PersonalizedRecommendations";
 import { useDailyProgress } from "@/hooks/useDailyProgress";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -95,6 +96,9 @@ const Index = () => {
       {/* Course Progress Section */}
       <div className="px-6 pt-6 pb-4">
         <div className="max-w-lg mx-auto space-y-4">
+          {/* Personalized Recommendations */}
+          <PersonalizedRecommendations />
+
           {/* Daily Tasks */}
           <DailyTasks />
 
