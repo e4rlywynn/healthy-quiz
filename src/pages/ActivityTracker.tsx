@@ -1,240 +1,392 @@
+import { useState, useEffect } from 'react';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 import { 
-  Activity, 
   Footprints, 
   Flame, 
-  Timer,
-  TrendingUp,
-  TrendingDown,
+  Clock, 
+  Droplets,
   Target,
-  Award,
-  ChevronRight,
-  MapPin
+  Settings,
+  Plus,
+  Minus
 } from "lucide-react";
+import { format } from "date-fns";
 
-const todayStats = {
-  steps: 7842,
-  stepsGoal: 10000,
-  calories: 324,
-  caloriesGoal: 500,
-  activeMinutes: 45,
-  activeMinutesGoal: 60,
-  distance: 5.2,
+interface ActivityGoals {
+  id?: string;
+  daily_steps: number;
+  daily_calories: number;
+  daily_active_minutes: number;
+  daily_water_ml: number;
+}
+
+interface ActivityLog {
+  id?: string;
+  steps: number;
+  calories: number;
+  active_minutes: number;
+  water_ml: number;
+}
+
+const defaultGoals: ActivityGoals = {
+  daily_steps: 10000,
+  daily_calories: 500,
+  daily_active_minutes: 30,
+  daily_water_ml: 2000
 };
 
-const weeklyData = [
-  { day: "Пн", steps: 8500, goal: 10000 },
-  { day: "Вт", steps: 12300, goal: 10000 },
-  { day: "Ср", steps: 6800, goal: 10000 },
-  { day: "Чт", steps: 9200, goal: 10000 },
-  { day: "Пт", steps: 11000, goal: 10000 },
-  { day: "Сб", steps: 4500, goal: 10000 },
-  { day: "Вс", steps: 7842, goal: 10000 },
-];
-
-const achievements = [
-  { title: "Первые 10К", icon: "🏆", unlocked: true, date: "15 янв" },
-  { title: "7 дней подряд", icon: "🔥", unlocked: true, date: "20 янв" },
-  { title: "Марафонец", icon: "🏃", unlocked: false, progress: 42 },
-];
-
-const recentActivities = [
-  { type: "Прогулка", duration: "32 мин", distance: "2.8 км", time: "Сегодня, 08:30" },
-  { type: "Бег", duration: "25 мин", distance: "3.5 км", time: "Вчера, 07:00" },
-  { type: "Прогулка", duration: "45 мин", distance: "4.1 км", time: "24 янв, 18:00" },
-];
-
 const ActivityTracker = () => {
-  const stepsPercent = (todayStats.steps / todayStats.stepsGoal) * 100;
-  const caloriesPercent = (todayStats.calories / todayStats.caloriesGoal) * 100;
-  const activePercent = (todayStats.activeMinutes / todayStats.activeMinutesGoal) * 100;
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [goals, setGoals] = useState<ActivityGoals>(defaultGoals);
+  const [todayLog, setTodayLog] = useState<ActivityLog>({ steps: 0, calories: 0, active_minutes: 0, water_ml: 0 });
+  const [loading, setLoading] = useState(true);
+  const [isGoalsDialogOpen, setIsGoalsDialogOpen] = useState(false);
+  const [tempGoals, setTempGoals] = useState<ActivityGoals>(defaultGoals);
 
-  const weeklyAverage = Math.round(weeklyData.reduce((sum, d) => sum + d.steps, 0) / 7);
-  const weeklyTrend = weeklyAverage > 8000 ? "up" : "down";
+  const fetchData = async () => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
+    const today = format(new Date(), 'yyyy-MM-dd');
+
+    const [goalsRes, logRes] = await Promise.all([
+      supabase.from('activity_goals').select('*').eq('user_id', user.id).maybeSingle(),
+      supabase.from('activity_logs').select('*').eq('user_id', user.id).eq('date', today).maybeSingle()
+    ]);
+
+    if (goalsRes.data) {
+      setGoals(goalsRes.data);
+      setTempGoals(goalsRes.data);
+    }
+    if (logRes.data) {
+      setTodayLog(logRes.data);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [user]);
+
+  const handleSaveGoals = async () => {
+    if (!user) return;
+
+    const { error } = await supabase.from('activity_goals').upsert({
+      user_id: user.id,
+      ...tempGoals
+    }, { onConflict: 'user_id' });
+
+    if (error) {
+      toast({ title: 'Ошибка', description: error.message, variant: 'destructive' });
+    } else {
+      setGoals(tempGoals);
+      toast({ title: 'Сохранено', description: 'Цели обновлены' });
+      setIsGoalsDialogOpen(false);
+    }
+  };
+
+  const updateTodayLog = async (field: 'steps' | 'calories' | 'active_minutes' | 'water_ml', delta: number) => {
+    if (!user) return;
+
+    const today = format(new Date(), 'yyyy-MM-dd');
+    const currentValue = todayLog[field] || 0;
+    const newValue = Math.max(0, currentValue + delta);
+    const newLog = { ...todayLog, [field]: newValue };
+    setTodayLog(newLog);
+
+    const { error } = await supabase.from('activity_logs').upsert({
+      user_id: user.id,
+      date: today,
+      ...newLog
+    }, { onConflict: 'user_id,date' });
+
+    if (error) {
+      toast({ title: 'Ошибка', description: error.message, variant: 'destructive' });
+    }
+  };
+
+  const getProgress = (current: number, goal: number) => Math.min((current / goal) * 100, 100);
+
+  const CircleProgress = ({ 
+    value, 
+    max, 
+    color, 
+    size = 140, 
+    strokeWidth = 10 
+  }: { 
+    value: number; 
+    max: number; 
+    color: string; 
+    size?: number; 
+    strokeWidth?: number;
+  }) => {
+    const radius = (size - strokeWidth) / 2;
+    const circumference = radius * 2 * Math.PI;
+    const progress = Math.min(value / max, 1);
+    const strokeDashoffset = circumference - progress * circumference;
+
+    return (
+      <svg width={size} height={size} className="transform -rotate-90">
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="transparent"
+          stroke="currentColor"
+          strokeWidth={strokeWidth}
+          className="text-secondary"
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="transparent"
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeDasharray={circumference}
+          strokeDashoffset={strokeDashoffset}
+          strokeLinecap="round"
+          className="transition-all duration-500"
+        />
+      </svg>
+    );
+  };
+
+  if (loading) {
+    return (
+      <PageLayout title="Активность">
+        <div className="flex items-center justify-center h-64">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        </div>
+      </PageLayout>
+    );
+  }
 
   return (
     <PageLayout title="Трекер активности">
       <div className="space-y-6">
-        {/* Main Steps Card */}
-        <Card className="p-6 text-center">
-          <div className="relative w-40 h-40 mx-auto mb-4">
-            <svg className="w-full h-full -rotate-90">
-              <circle
-                cx="80"
-                cy="80"
-                r="70"
-                fill="none"
-                stroke="hsl(var(--secondary))"
-                strokeWidth="12"
-              />
-              <circle
-                cx="80"
-                cy="80"
-                r="70"
-                fill="none"
-                stroke="hsl(var(--health-activity))"
-                strokeWidth="12"
-                strokeLinecap="round"
-                strokeDasharray={`${stepsPercent * 4.4} 440`}
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <Footprints className="w-6 h-6 text-health-activity mb-1" />
-              <span className="text-3xl font-bold text-foreground">{todayStats.steps.toLocaleString()}</span>
-              <span className="text-sm text-muted-foreground">из {todayStats.stepsGoal.toLocaleString()}</span>
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-3 gap-4">
-            <div>
-              <div className="flex items-center justify-center gap-1 text-health-medicine mb-1">
-                <Flame className="w-4 h-4" />
-                <span className="font-semibold">{todayStats.calories}</span>
+        {/* Goals Settings Button */}
+        <div className="flex justify-end">
+          <Dialog open={isGoalsDialogOpen} onOpenChange={setIsGoalsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm">
+                <Settings className="w-4 h-4 mr-2" />
+                Настроить цели
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Дневные цели</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-6 py-4">
+                <div>
+                  <Label className="flex items-center gap-2 mb-3">
+                    <Footprints className="w-4 h-4" />
+                    Шаги: {tempGoals.daily_steps.toLocaleString()}
+                  </Label>
+                  <Slider
+                    value={[tempGoals.daily_steps]}
+                    onValueChange={([val]) => setTempGoals({ ...tempGoals, daily_steps: val })}
+                    min={1000}
+                    max={30000}
+                    step={1000}
+                  />
+                </div>
+                <div>
+                  <Label className="flex items-center gap-2 mb-3">
+                    <Flame className="w-4 h-4" />
+                    Калории: {tempGoals.daily_calories} ккал
+                  </Label>
+                  <Slider
+                    value={[tempGoals.daily_calories]}
+                    onValueChange={([val]) => setTempGoals({ ...tempGoals, daily_calories: val })}
+                    min={100}
+                    max={2000}
+                    step={50}
+                  />
+                </div>
+                <div>
+                  <Label className="flex items-center gap-2 mb-3">
+                    <Clock className="w-4 h-4" />
+                    Активность: {tempGoals.daily_active_minutes} мин
+                  </Label>
+                  <Slider
+                    value={[tempGoals.daily_active_minutes]}
+                    onValueChange={([val]) => setTempGoals({ ...tempGoals, daily_active_minutes: val })}
+                    min={10}
+                    max={120}
+                    step={5}
+                  />
+                </div>
+                <div>
+                  <Label className="flex items-center gap-2 mb-3">
+                    <Droplets className="w-4 h-4" />
+                    Вода: {tempGoals.daily_water_ml} мл
+                  </Label>
+                  <Slider
+                    value={[tempGoals.daily_water_ml]}
+                    onValueChange={([val]) => setTempGoals({ ...tempGoals, daily_water_ml: val })}
+                    min={500}
+                    max={5000}
+                    step={250}
+                  />
+                </div>
+                <Button onClick={handleSaveGoals} className="w-full">
+                  Сохранить цели
+                </Button>
               </div>
-              <p className="text-xs text-muted-foreground">ккал</p>
-            </div>
-            <div>
-              <div className="flex items-center justify-center gap-1 text-health-doctor mb-1">
-                <Timer className="w-4 h-4" />
-                <span className="font-semibold">{todayStats.activeMinutes}</span>
-              </div>
-              <p className="text-xs text-muted-foreground">мин</p>
-            </div>
-            <div>
-              <div className="flex items-center justify-center gap-1 text-health-community mb-1">
-                <MapPin className="w-4 h-4" />
-                <span className="font-semibold">{todayStats.distance}</span>
-              </div>
-              <p className="text-xs text-muted-foreground">км</p>
-            </div>
-          </div>
-        </Card>
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-2 gap-3">
-          <Card className="p-4">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-muted-foreground">Калории</span>
-              <Flame className="w-4 h-4 text-health-medicine" />
-            </div>
-            <Progress value={caloriesPercent} className="h-2 mb-1 [&>div]:bg-health-medicine" />
-            <p className="text-xs text-muted-foreground">{todayStats.calories} / {todayStats.caloriesGoal}</p>
-          </Card>
-          
-          <Card className="p-4">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-muted-foreground">Активность</span>
-              <Timer className="w-4 h-4 text-health-doctor" />
-            </div>
-            <Progress value={activePercent} className="h-2 mb-1 [&>div]:bg-health-doctor" />
-            <p className="text-xs text-muted-foreground">{todayStats.activeMinutes} / {todayStats.activeMinutesGoal} мин</p>
-          </Card>
+            </DialogContent>
+          </Dialog>
         </div>
 
-        {/* Weekly Chart */}
-        <Card className="p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display font-semibold text-foreground">За неделю</h3>
-            <div className={`flex items-center gap-1 text-sm ${weeklyTrend === "up" ? "text-health-activity" : "text-health-medicine"}`}>
-              {weeklyTrend === "up" ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
-              <span>Ср. {weeklyAverage.toLocaleString()}</span>
+        {/* Main Steps Card */}
+        <Card className="p-6">
+          <div className="flex justify-center mb-4">
+            <div className="relative">
+              <CircleProgress 
+                value={todayLog.steps} 
+                max={goals.daily_steps} 
+                color="hsl(var(--health-activity))" 
+                size={160}
+                strokeWidth={12}
+              />
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <Footprints className="w-6 h-6 text-health-activity mb-1" />
+                <span className="text-3xl font-bold text-foreground">{todayLog.steps.toLocaleString()}</span>
+                <span className="text-sm text-muted-foreground">из {goals.daily_steps.toLocaleString()}</span>
+              </div>
             </div>
           </div>
           
-          <div className="flex items-end justify-between gap-2 h-32">
-            {weeklyData.map((day, idx) => {
-              const height = (day.steps / 15000) * 100;
-              const isToday = idx === weeklyData.length - 1;
-              const reachedGoal = day.steps >= day.goal;
-              return (
-                <div key={idx} className="flex-1 flex flex-col items-center gap-2">
-                  <div className="w-full flex flex-col justify-end h-24">
-                    <div 
-                      className={`w-full rounded-t-lg transition-all ${
-                        reachedGoal ? "bg-health-activity" : "bg-health-activity/40"
-                      } ${isToday ? "ring-2 ring-health-activity ring-offset-2 ring-offset-card" : ""}`}
-                      style={{ height: `${height}%` }}
-                    />
-                  </div>
-                  <span className={`text-xs ${isToday ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
-                    {day.day}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </Card>
-
-        {/* Achievements */}
-        <div>
-          <div className="flex items-center justify-between mb-3 px-1">
-            <h3 className="font-display font-semibold text-foreground">Достижения</h3>
-            <Button variant="ghost" size="sm" className="text-primary">
-              Все
+          <div className="flex justify-center gap-2">
+            <Button size="sm" variant="outline" onClick={() => updateTodayLog('steps', 500)}>
+              <Plus className="w-4 h-4 mr-1" />500
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => updateTodayLog('steps', 1000)}>
+              <Plus className="w-4 h-4 mr-1" />1000
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => updateTodayLog('steps', 5000)}>
+              <Plus className="w-4 h-4 mr-1" />5000
             </Button>
           </div>
-          
-          <div className="flex gap-3 overflow-x-auto pb-2">
-            {achievements.map((ach, idx) => (
-              <Card 
-                key={idx} 
-                className={`p-4 min-w-[120px] text-center ${
-                  ach.unlocked ? "" : "opacity-50"
-                }`}
-              >
-                <span className="text-3xl mb-2 block">{ach.icon}</span>
-                <p className="text-xs font-medium text-foreground mb-1">{ach.title}</p>
-                {ach.unlocked ? (
-                  <p className="text-xs text-muted-foreground">{ach.date}</p>
-                ) : (
-                  <Progress value={ach.progress} className="h-1" />
-                )}
-              </Card>
-            ))}
-          </div>
-        </div>
+        </Card>
 
-        {/* Recent Activities */}
-        <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Последние активности</h3>
-          <Card className="divide-y divide-border">
-            {recentActivities.map((act, idx) => (
-              <button key={idx} className="w-full p-4 flex items-center justify-between text-left">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-health-activity/10 flex items-center justify-center">
-                    <Activity className="w-5 h-5 text-health-activity" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">{act.type}</p>
-                    <p className="text-sm text-muted-foreground">{act.time}</p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-medium text-foreground">{act.distance}</p>
-                  <p className="text-xs text-muted-foreground">{act.duration}</p>
-                </div>
-              </button>
-            ))}
+        {/* Other Metrics */}
+        <div className="grid grid-cols-3 gap-3">
+          {/* Calories */}
+          <Card className="p-4 text-center">
+            <Flame className="w-5 h-5 text-health-mood mx-auto mb-2" />
+            <p className="text-xl font-bold text-foreground">{todayLog.calories}</p>
+            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_calories} ккал</p>
+            <div className="flex justify-center gap-1">
+              <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('calories', -50)}>
+                <Minus className="w-3 h-3" />
+              </Button>
+              <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('calories', 50)}>
+                <Plus className="w-3 h-3" />
+              </Button>
+            </div>
+          </Card>
+
+          {/* Active Minutes */}
+          <Card className="p-4 text-center">
+            <Clock className="w-5 h-5 text-health-exercise mx-auto mb-2" />
+            <p className="text-xl font-bold text-foreground">{todayLog.active_minutes}</p>
+            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_active_minutes} мин</p>
+            <div className="flex justify-center gap-1">
+              <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('active_minutes', -5)}>
+                <Minus className="w-3 h-3" />
+              </Button>
+              <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('active_minutes', 10)}>
+                <Plus className="w-3 h-3" />
+              </Button>
+            </div>
+          </Card>
+
+          {/* Water */}
+          <Card className="p-4 text-center">
+            <Droplets className="w-5 h-5 text-health-doctor mx-auto mb-2" />
+            <p className="text-xl font-bold text-foreground">{todayLog.water_ml}</p>
+            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_water_ml} мл</p>
+            <div className="flex justify-center gap-1">
+              <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('water_ml', -250)}>
+                <Minus className="w-3 h-3" />
+              </Button>
+              <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('water_ml', 250)}>
+                <Plus className="w-3 h-3" />
+              </Button>
+            </div>
           </Card>
         </div>
 
-        {/* Goals Settings */}
+        {/* Progress Summary */}
         <Card className="p-4">
-          <button className="w-full flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Target className="w-5 h-5 text-primary" />
+          <div className="flex items-center gap-2 mb-4">
+            <Target className="w-4 h-4 text-primary" />
+            <h4 className="font-medium text-foreground">Прогресс к целям</h4>
+          </div>
+          <div className="space-y-3">
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-muted-foreground">Шаги</span>
+                <span className="text-foreground font-medium">{Math.round(getProgress(todayLog.steps, goals.daily_steps))}%</span>
               </div>
-              <div className="text-left">
-                <p className="font-medium text-foreground">Цели</p>
-                <p className="text-sm text-muted-foreground">Настроить дневные цели</p>
+              <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-health-activity rounded-full transition-all"
+                  style={{ width: `${getProgress(todayLog.steps, goals.daily_steps)}%` }}
+                />
               </div>
             </div>
-            <ChevronRight className="w-5 h-5 text-muted-foreground" />
-          </button>
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-muted-foreground">Калории</span>
+                <span className="text-foreground font-medium">{Math.round(getProgress(todayLog.calories, goals.daily_calories))}%</span>
+              </div>
+              <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-health-mood rounded-full transition-all"
+                  style={{ width: `${getProgress(todayLog.calories, goals.daily_calories)}%` }}
+                />
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-muted-foreground">Активность</span>
+                <span className="text-foreground font-medium">{Math.round(getProgress(todayLog.active_minutes, goals.daily_active_minutes))}%</span>
+              </div>
+              <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-health-exercise rounded-full transition-all"
+                  style={{ width: `${getProgress(todayLog.active_minutes, goals.daily_active_minutes)}%` }}
+                />
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-muted-foreground">Вода</span>
+                <span className="text-foreground font-medium">{Math.round(getProgress(todayLog.water_ml, goals.daily_water_ml))}%</span>
+              </div>
+              <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-health-doctor rounded-full transition-all"
+                  style={{ width: `${getProgress(todayLog.water_ml, goals.daily_water_ml)}%` }}
+                />
+              </div>
+            </div>
+          </div>
         </Card>
       </div>
     </PageLayout>
