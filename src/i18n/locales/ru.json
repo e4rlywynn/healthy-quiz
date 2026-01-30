@@ -1,0 +1,116 @@
+{
+  "common": {
+    "appName": "Здоровье",
+    "loading": "Загрузка...",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "back": "Назад",
+    "next": "Далее",
+    "done": "Готово",
+    "start": "Начать",
+    "finish": "Завершить",
+    "version": "Версия приложения"
+  },
+  "nav": {
+    "profile": "Профиль",
+    "settings": "Настройки",
+    "subscription": "Подписка",
+    "help": "Помощь и поддержка",
+    "terms": "Пользовательское соглашение",
+    "privacy": "Политика конфиденциальности",
+    "signIn": "Войти / Регистрация",
+    "signOut": "Выйти",
+    "admin": "Админ-панель",
+    "notifications": "Уведомления"
+  },
+  "home": {
+    "treatmentCourse": "Курс лечения",
+    "daysLeft": "Осталось {{remaining}} дней до завершения курса",
+    "daysOf": "{{current}} из {{total}} дней",
+    "activityDuringCourse": "Активность за курс",
+    "averageActivity": "Средняя активность: {{steps}} шагов/день"
+  },
+  "features": {
+    "medicine": {
+      "title": "Приём лекарств",
+      "description": "Контроль расписания приёма лекарств и питания"
+    },
+    "consultations": {
+      "title": "Консультации",
+      "description": "Онлайн-помощь врачей-специалистов"
+    },
+    "activity": {
+      "title": "Трекер активности",
+      "description": "Аналитика подвижности и физической активности"
+    },
+    "wellbeing": {
+      "title": "Самочувствие",
+      "description": "Опросы и трекинг изменений состояния"
+    },
+    "exercises": {
+      "title": "Упражнения",
+      "description": "Подбор персональных упражнений для вас"
+    },
+    "community": {
+      "title": "Комьюнити",
+      "description": "Общение и поддержка единомышленников"
+    }
+  },
+  "settings": {
+    "title": "Настройки",
+    "theme": "Тема оформления",
+    "themeLight": "Светлая",
+    "themeDark": "Тёмная",
+    "themeSystem": "Система",
+    "notifications": "Уведомления",
+    "pushNotifications": "Push-уведомления",
+    "medicineReminders": "Напоминания о лекарствах",
+    "activityReminders": "Напоминания об активности",
+    "additional": "Дополнительно",
+    "language": "Язык",
+    "privacy": "Конфиденциальность",
+    "security": "Безопасность",
+    "appPermissions": "Разрешения приложения"
+  },
+  "notifications": {
+    "title": "Уведомления",
+    "empty": "Нет уведомлений",
+    "medicineReminder": "Напоминание о лекарстве",
+    "activityGoal": "Цель активности",
+    "appUpdate": "Обновление приложения",
+    "timeAgo": {
+      "minutes": "{{count}} мин назад",
+      "hours": "{{count}} час назад",
+      "hours_plural": "{{count}} часов назад",
+      "yesterday": "Вчера"
+    }
+  },
+  "exercises": {
+    "title": "Упражнения",
+    "categories": "Категории",
+    "allExercises": "Все упражнения",
+    "difficulty": {
+      "easy": "Лёгкий",
+      "medium": "Средний",
+      "hard": "Сложный"
+    },
+    "step": "Шаг {{current}} из {{total}}",
+    "complete": "Завершить",
+    "completed": "Упражнение выполнено!",
+    "caloriesBurned": "Сожжено калорий",
+    "equivalent": "Эквивалент",
+    "equivalents": {
+      "apple": "яблоку",
+      "chocolate": "кусочку шоколада",
+      "cookie": "печенью"
+    },
+    "duration": "{{minutes}} мин",
+    "calories": "{{calories}} ккал"
+  },
+  "languages": {
+    "en": "Английский",
+    "ru": "Русский"
+  }
+}

@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { 
   Menu, 
   Settings, 
@@ -25,6 +26,7 @@ import { useAuth } from "@/hooks/useAuth";
 export function Header() {
   const navigate = useNavigate();
   const { user, isAdmin, signOut } = useAuth();
+  const { t } = useTranslation();
 
   const handleSignOut = async () => {
     await signOut();
@@ -37,9 +39,9 @@ export function Header() {
         {/* Logo */}
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-sm">ЗД</span>
+            <span className="text-primary-foreground font-bold text-sm">H</span>
           </div>
-          <span className="font-display font-bold text-foreground">Здоровье</span>
+          <span className="font-display font-bold text-foreground">{t("common.appName")}</span>
         </div>
 
         {/* Right side actions */}
@@ -66,29 +68,29 @@ export function Header() {
                 <>
                   <DropdownMenuItem onClick={() => navigate("/profile")} className="cursor-pointer">
                     <User className="mr-3 h-4 w-4" />
-                    <span>Профиль</span>
+                    <span>{t("nav.profile")}</span>
                   </DropdownMenuItem>
                   
                   {isAdmin && (
                     <DropdownMenuItem onClick={() => navigate("/admin")} className="cursor-pointer text-primary">
                       <ShieldCheck className="mr-3 h-4 w-4" />
-                      <span>Админ-панель</span>
+                      <span>{t("nav.admin")}</span>
                     </DropdownMenuItem>
                   )}
                   
                   <DropdownMenuItem onClick={() => navigate("/settings")} className="cursor-pointer">
                     <Settings className="mr-3 h-4 w-4" />
-                    <span>Настройки</span>
+                    <span>{t("nav.settings")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/subscription")} className="cursor-pointer">
                     <CreditCard className="mr-3 h-4 w-4" />
-                    <span>Подписка</span>
+                    <span>{t("nav.subscription")}</span>
                   </DropdownMenuItem>
                 </>
               ) : (
                 <DropdownMenuItem onClick={() => navigate("/auth")} className="cursor-pointer text-primary">
                   <LogIn className="mr-3 h-4 w-4" />
-                  <span>Войти / Регистрация</span>
+                  <span>{t("nav.signIn")}</span>
                 </DropdownMenuItem>
               )}
               
@@ -96,18 +98,18 @@ export function Header() {
               
               <DropdownMenuItem onClick={() => navigate("/help")} className="cursor-pointer">
                 <HelpCircle className="mr-3 h-4 w-4" />
-                <span>Помощь и поддержка</span>
+                <span>{t("nav.help")}</span>
               </DropdownMenuItem>
               
               <DropdownMenuSeparator />
               
               <DropdownMenuItem onClick={() => navigate("/terms")} className="cursor-pointer">
                 <FileText className="mr-3 h-4 w-4" />
-                <span>Пользовательское соглашение</span>
+                <span>{t("nav.terms")}</span>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/privacy")} className="cursor-pointer">
                 <Shield className="mr-3 h-4 w-4" />
-                <span>Политика конфиденциальности</span>
+                <span>{t("nav.privacy")}</span>
               </DropdownMenuItem>
               
               {user && (
@@ -118,7 +120,7 @@ export function Header() {
                     className="cursor-pointer text-destructive focus:text-destructive"
                   >
                     <LogOut className="mr-3 h-4 w-4" />
-                    <span>Выйти</span>
+                    <span>{t("nav.signOut")}</span>
                   </DropdownMenuItem>
                 </>
               )}

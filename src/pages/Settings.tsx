@@ -9,23 +9,44 @@ import {
   Globe, 
   Lock, 
   Smartphone,
-  ChevronRight 
+  ChevronRight,
+  Check
 } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "@/hooks/useTheme";
+import { useTranslation } from "react-i18next";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const languages = [
+  { code: 'en', name: 'English', nativeName: 'English' },
+  { code: 'ru', name: 'Russian', nativeName: 'Русский' }
+];
 
 const Settings = () => {
   const [notifications, setNotifications] = useState(true);
   const [medicineReminders, setMedicineReminders] = useState(true);
   const [activityReminders, setActivityReminders] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { t, i18n } = useTranslation();
+
+  const currentLanguage = languages.find(l => l.code === i18n.language) || languages[0];
+
+  const changeLanguage = (langCode: string) => {
+    i18n.changeLanguage(langCode);
+    localStorage.setItem('language', langCode);
+  };
 
   return (
-    <PageLayout title="Настройки">
+    <PageLayout title={t("settings.title")}>
       <div className="space-y-6">
         {/* Theme */}
         <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Тема оформления</h3>
+          <h3 className="font-display font-semibold text-foreground mb-3 px-1">{t("settings.theme")}</h3>
           <div className="flex gap-2">
             <button
               onClick={() => setTheme("light")}
@@ -37,7 +58,7 @@ const Settings = () => {
             >
               <Sun className={`w-6 h-6 ${theme === "light" ? "text-primary" : "text-muted-foreground"}`} />
               <span className={`text-sm font-medium ${theme === "light" ? "text-primary" : "text-muted-foreground"}`}>
-                Светлая
+                {t("settings.themeLight")}
               </span>
             </button>
             <button
@@ -50,7 +71,7 @@ const Settings = () => {
             >
               <Moon className={`w-6 h-6 ${theme === "dark" ? "text-primary" : "text-muted-foreground"}`} />
               <span className={`text-sm font-medium ${theme === "dark" ? "text-primary" : "text-muted-foreground"}`}>
-                Тёмная
+                {t("settings.themeDark")}
               </span>
             </button>
             <button
@@ -63,7 +84,7 @@ const Settings = () => {
             >
               <Monitor className={`w-6 h-6 ${theme === "system" ? "text-primary" : "text-muted-foreground"}`} />
               <span className={`text-sm font-medium ${theme === "system" ? "text-primary" : "text-muted-foreground"}`}>
-                Система
+                {t("settings.themeSystem")}
               </span>
             </button>
           </div>
@@ -71,26 +92,26 @@ const Settings = () => {
 
         {/* Notifications */}
         <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Уведомления</h3>
+          <h3 className="font-display font-semibold text-foreground mb-3 px-1">{t("settings.notifications")}</h3>
           <Card className="divide-y divide-border">
             <div className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Bell className="w-5 h-5 text-muted-foreground" />
-                <span className="text-foreground">Push-уведомления</span>
+                <span className="text-foreground">{t("settings.pushNotifications")}</span>
               </div>
               <Switch checked={notifications} onCheckedChange={setNotifications} />
             </div>
             <div className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-5 h-5" />
-                <span className="text-foreground">Напоминания о лекарствах</span>
+                <span className="text-foreground">{t("settings.medicineReminders")}</span>
               </div>
               <Switch checked={medicineReminders} onCheckedChange={setMedicineReminders} />
             </div>
             <div className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-5 h-5" />
-                <span className="text-foreground">Напоминания об активности</span>
+                <span className="text-foreground">{t("settings.activityReminders")}</span>
               </div>
               <Switch checked={activityReminders} onCheckedChange={setActivityReminders} />
             </div>
@@ -99,36 +120,54 @@ const Settings = () => {
 
         {/* Other settings */}
         <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Дополнительно</h3>
+          <h3 className="font-display font-semibold text-foreground mb-3 px-1">{t("settings.additional")}</h3>
           <Card className="divide-y divide-border">
-            <button className="w-full p-4 flex items-center justify-between text-left">
-              <div className="flex items-center gap-3">
-                <Globe className="w-5 h-5 text-muted-foreground" />
-                <span className="text-foreground">Язык</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <span className="text-sm">Русский</span>
-                <ChevronRight className="w-4 h-4" />
-              </div>
-            </button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="w-full p-4 flex items-center justify-between text-left">
+                  <div className="flex items-center gap-3">
+                    <Globe className="w-5 h-5 text-muted-foreground" />
+                    <span className="text-foreground">{t("settings.language")}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-muted-foreground">
+                    <span className="text-sm">{currentLanguage.nativeName}</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </div>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                {languages.map((lang) => (
+                  <DropdownMenuItem
+                    key={lang.code}
+                    onClick={() => changeLanguage(lang.code)}
+                    className="cursor-pointer flex items-center justify-between"
+                  >
+                    <span>{lang.nativeName}</span>
+                    {i18n.language === lang.code && (
+                      <Check className="w-4 h-4 text-primary" />
+                    )}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </Card>
         </div>
 
         {/* Privacy */}
         <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Конфиденциальность</h3>
+          <h3 className="font-display font-semibold text-foreground mb-3 px-1">{t("settings.privacy")}</h3>
           <Card className="divide-y divide-border">
             <button className="w-full p-4 flex items-center justify-between text-left">
               <div className="flex items-center gap-3">
                 <Lock className="w-5 h-5 text-muted-foreground" />
-                <span className="text-foreground">Безопасность</span>
+                <span className="text-foreground">{t("settings.security")}</span>
               </div>
               <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </button>
             <button className="w-full p-4 flex items-center justify-between text-left">
               <div className="flex items-center gap-3">
                 <Smartphone className="w-5 h-5 text-muted-foreground" />
-                <span className="text-foreground">Разрешения приложения</span>
+                <span className="text-foreground">{t("settings.appPermissions")}</span>
               </div>
               <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </button>
@@ -137,7 +176,7 @@ const Settings = () => {
 
         {/* App version */}
         <div className="text-center pt-4">
-          <p className="text-sm text-muted-foreground">Версия приложения: 1.0.0</p>
+          <p className="text-sm text-muted-foreground">{t("common.version")}: 1.0.0</p>
         </div>
       </div>
     </PageLayout>
