@@ -497,25 +497,25 @@ const Consultations = () => {
           </Button>
         </div>
 
-        {/* Specializations - Pastel Cards with Large Illustrations */}
+        {/* Specializations - Horizontal Cards with Gradient */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="flex flex-col gap-3">
             {specializations.map((spec, index) => {
               // Pastel background colors for each specialization
-              const pastelColors = [
-                'bg-rose-100 dark:bg-rose-950/40',
-                'bg-purple-100 dark:bg-purple-950/40',
-                'bg-amber-100 dark:bg-amber-950/40',
-                'bg-sky-100 dark:bg-sky-950/40',
-                'bg-emerald-100 dark:bg-emerald-950/40',
-                'bg-pink-100 dark:bg-pink-950/40',
-                'bg-lime-100 dark:bg-lime-950/40',
-                'bg-fuchsia-100 dark:bg-fuchsia-950/40',
-                'bg-cyan-100 dark:bg-cyan-950/40',
-                'bg-teal-100 dark:bg-teal-950/40',
+              const pastelConfigs = [
+                { bg: 'bg-rose-100 dark:bg-rose-950/40', gradient: 'from-rose-100 dark:from-rose-950/40' },
+                { bg: 'bg-purple-100 dark:bg-purple-950/40', gradient: 'from-purple-100 dark:from-purple-950/40' },
+                { bg: 'bg-amber-100 dark:bg-amber-950/40', gradient: 'from-amber-100 dark:from-amber-950/40' },
+                { bg: 'bg-sky-100 dark:bg-sky-950/40', gradient: 'from-sky-100 dark:from-sky-950/40' },
+                { bg: 'bg-emerald-100 dark:bg-emerald-950/40', gradient: 'from-emerald-100 dark:from-emerald-950/40' },
+                { bg: 'bg-pink-100 dark:bg-pink-950/40', gradient: 'from-pink-100 dark:from-pink-950/40' },
+                { bg: 'bg-lime-100 dark:bg-lime-950/40', gradient: 'from-lime-100 dark:from-lime-950/40' },
+                { bg: 'bg-fuchsia-100 dark:bg-fuchsia-950/40', gradient: 'from-fuchsia-100 dark:from-fuchsia-950/40' },
+                { bg: 'bg-cyan-100 dark:bg-cyan-950/40', gradient: 'from-cyan-100 dark:from-cyan-950/40' },
+                { bg: 'bg-teal-100 dark:bg-teal-950/40', gradient: 'from-teal-100 dark:from-teal-950/40' },
               ];
-              const pastelBg = pastelColors[index % pastelColors.length];
+              const config = pastelConfigs[index % pastelConfigs.length];
               const doctorCount = doctors.filter(d => d.specialization_id === spec.id).length;
               const specImage = getSpecializationImage(spec.name);
               
@@ -524,34 +524,37 @@ const Consultations = () => {
                   key={spec.id}
                   onClick={() => setSelectedSpec(spec)}
                   className={`
-                    relative flex flex-col items-center justify-end text-center 
-                    p-4 pt-20 rounded-2xl overflow-hidden
-                    ${pastelBg}
+                    relative flex items-center justify-between
+                    h-20 rounded-2xl overflow-hidden
+                    ${config.bg}
                     transition-all duration-300
-                    hover:scale-[1.02] hover:shadow-lg
-                    active:scale-[0.98]
+                    hover:scale-[1.01] hover:shadow-lg
+                    active:scale-[0.99]
                   `}
                 >
-                  {/* Large illustration centered at top */}
-                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-16">
+                  {/* Left side - Text */}
+                  <div className="flex flex-col items-start text-left pl-5 z-10">
+                    <span className="text-sm font-semibold text-foreground">{spec.name}</span>
+                    {doctorCount > 0 && (
+                      <span className="text-xs text-muted-foreground mt-0.5">{doctorCount} врачей</span>
+                    )}
+                  </div>
+                  
+                  {/* Gradient overlay from left to right */}
+                  <div className={`absolute inset-0 bg-gradient-to-r ${config.gradient} via-transparent to-transparent w-2/3`} />
+                  
+                  {/* Right side - Illustration */}
+                  <div className="relative w-20 h-full flex items-center justify-center pr-3">
                     {specImage ? (
                       <img 
                         src={specImage} 
                         alt={spec.name} 
-                        className="w-full h-full object-contain drop-shadow-sm"
+                        className="w-14 h-14 object-contain drop-shadow-sm"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-3xl">
-                        {spec.icon}
-                      </div>
+                      <span className="text-3xl">{spec.icon}</span>
                     )}
                   </div>
-                  
-                  {/* Text at bottom */}
-                  <span className="text-xs font-semibold text-foreground leading-tight">{spec.name}</span>
-                  {doctorCount > 0 && (
-                    <span className="text-[10px] text-muted-foreground mt-0.5">{doctorCount} врачей</span>
-                  )}
                 </button>
               );
             })}
