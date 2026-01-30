@@ -448,6 +448,48 @@ export type Database = {
         }
         Relationships: []
       }
+      onboarding_data: {
+        Row: {
+          age: number | null
+          created_at: string
+          goals: Json | null
+          height_cm: number | null
+          id: string
+          name: string | null
+          symptoms: Json | null
+          timeline: string | null
+          updated_at: string
+          user_id: string
+          weight_kg: number | null
+        }
+        Insert: {
+          age?: number | null
+          created_at?: string
+          goals?: Json | null
+          height_cm?: number | null
+          id?: string
+          name?: string | null
+          symptoms?: Json | null
+          timeline?: string | null
+          updated_at?: string
+          user_id: string
+          weight_kg?: number | null
+        }
+        Update: {
+          age?: number | null
+          created_at?: string
+          goals?: Json | null
+          height_cm?: number | null
+          id?: string
+          name?: string | null
+          symptoms?: Json | null
+          timeline?: string | null
+          updated_at?: string
+          user_id?: string
+          weight_kg?: number | null
+        }
+        Relationships: []
+      }
       post_likes: {
         Row: {
           created_at: string
