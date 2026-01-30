@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Montserrat', 'sans-serif'],
-        display: ['Montserrat', 'sans-serif'],
+        sans: ['Jost', 'sans-serif'],
+        display: ['Jost', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
