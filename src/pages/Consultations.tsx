@@ -466,24 +466,20 @@ const Consultations = () => {
           </Button>
         </div>
 
-        {/* Specializations - Gradient Chips */}
+        {/* Specializations - Outlined Cards Style */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-3 gap-3">
             {specializations.map((spec, index) => {
-              const gradients = [
-                'from-rose-500/20 to-pink-500/20 border-rose-500/30 hover:border-rose-500/50',
-                'from-violet-500/20 to-purple-500/20 border-violet-500/30 hover:border-violet-500/50',
-                'from-blue-500/20 to-cyan-500/20 border-blue-500/30 hover:border-blue-500/50',
-                'from-emerald-500/20 to-teal-500/20 border-emerald-500/30 hover:border-emerald-500/50',
-                'from-amber-500/20 to-orange-500/20 border-amber-500/30 hover:border-amber-500/50',
-                'from-red-500/20 to-rose-500/20 border-red-500/30 hover:border-red-500/50',
-                'from-indigo-500/20 to-blue-500/20 border-indigo-500/30 hover:border-indigo-500/50',
-                'from-green-500/20 to-emerald-500/20 border-green-500/30 hover:border-green-500/50',
-                'from-fuchsia-500/20 to-pink-500/20 border-fuchsia-500/30 hover:border-fuchsia-500/50',
-                'from-sky-500/20 to-blue-500/20 border-sky-500/30 hover:border-sky-500/50',
+              const colors = [
+                { border: 'border-health-medicine', icon: 'text-health-medicine', bg: 'hover:bg-health-medicine/5' },
+                { border: 'border-health-doctor', icon: 'text-health-doctor', bg: 'hover:bg-health-doctor/5' },
+                { border: 'border-health-activity', icon: 'text-health-activity', bg: 'hover:bg-health-activity/5' },
+                { border: 'border-health-mood', icon: 'text-health-mood', bg: 'hover:bg-health-mood/5' },
+                { border: 'border-health-exercise', icon: 'text-health-exercise', bg: 'hover:bg-health-exercise/5' },
+                { border: 'border-health-community', icon: 'text-health-community', bg: 'hover:bg-health-community/5' },
               ];
-              const gradient = gradients[index % gradients.length];
+              const color = colors[index % colors.length];
               const doctorCount = doctors.filter(d => d.specialization_id === spec.id).length;
               
               return (
@@ -491,17 +487,20 @@ const Consultations = () => {
                   key={spec.id}
                   onClick={() => setSelectedSpec(spec)}
                   className={`
-                    flex items-center gap-2 px-4 py-2.5 rounded-full border
-                    bg-gradient-to-r ${gradient}
-                    transition-all duration-200 hover:scale-105 active:scale-95
+                    flex flex-col items-center text-center p-4 rounded-2xl
+                    bg-transparent dark:bg-card/30
+                    border-2 ${color.border} ${color.bg}
+                    transition-all duration-300
+                    hover:scale-[1.02] hover:shadow-lg
+                    active:scale-[0.98]
                   `}
                 >
-                  <span className="text-lg">{spec.icon}</span>
-                  <span className="text-sm font-medium text-foreground">{spec.name}</span>
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-2 ${color.icon} bg-current/10`}>
+                    <span className="text-2xl">{spec.icon}</span>
+                  </div>
+                  <span className="text-xs font-semibold text-foreground leading-tight">{spec.name}</span>
                   {doctorCount > 0 && (
-                    <span className="text-xs bg-background/50 px-1.5 py-0.5 rounded-full text-muted-foreground">
-                      {doctorCount}
-                    </span>
+                    <span className="text-[10px] text-muted-foreground mt-1">{doctorCount} врачей</span>
                   )}
                 </button>
               );
