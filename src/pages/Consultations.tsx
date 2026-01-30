@@ -83,54 +83,54 @@ const getDoctorPhoto = (name: string, index: number): string => {
   return malePhotos[index % malePhotos.length];
 };
 
-// Mock reviews data
-const mockReviews: Review[] = [
-  {
-    id: '1',
-    author: 'Анна М.',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face',
-    rating: 5,
-    date: '2 дня назад',
-    text: 'Прекрасный специалист! Очень внимательно выслушала все жалобы, назначила необходимые анализы. Рекомендую!',
-    helpful: 12
-  },
-  {
-    id: '2',
-    author: 'Дмитрий К.',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face',
-    rating: 5,
-    date: '1 неделю назад',
-    text: 'Обратился с болями в спине. Врач провёл осмотр, объяснил причину проблемы и назначил эффективное лечение. Уже через неделю почувствовал улучшение.',
-    helpful: 8
-  },
-  {
-    id: '3',
-    author: 'Елена С.',
-    avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face',
-    rating: 4,
-    date: '2 недели назад',
-    text: 'Хороший врач, но пришлось немного подождать. В целом консультацией довольна, все понятно объяснил.',
-    helpful: 5
-  },
-  {
-    id: '4',
-    author: 'Михаил В.',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face',
-    rating: 5,
-    date: '3 недели назад',
-    text: 'Отличный специалист! Помог разобраться с хронической проблемой, которую не могли решить другие врачи. Очень благодарен!',
-    helpful: 15
-  },
-  {
-    id: '5',
-    author: 'Ольга П.',
-    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face',
-    rating: 5,
-    date: '1 месяц назад',
-    text: 'Записалась на онлайн-консультацию. Очень удобно! Врач подробно ответил на все вопросы, дал рекомендации по питанию и образу жизни.',
-    helpful: 9
-  }
-];
+// Unique reviews pools by specialization type
+const reviewsPool: Record<string, Review[]> = {
+  cardiology: [
+    { id: '1', author: 'Сергей Н.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: '3 дня назад', text: 'После обследования выявили проблему с давлением, которую не замечали другие врачи. Назначенное лечение помогло уже через неделю.', helpful: 18 },
+    { id: '2', author: 'Людмила В.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 неделю назад', text: 'Очень внимательный кардиолог. Прошла полное обследование сердца, все объяснили понятным языком.', helpful: 14 },
+    { id: '3', author: 'Павел К.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face', rating: 4, date: '2 недели назад', text: 'Хороший специалист, помог разобраться с аритмией. Единственное — долго ждал результаты ЭКГ.', helpful: 7 },
+    { id: '4', author: 'Марина Д.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face', rating: 5, date: '3 недели назад', text: 'Благодаря этому врачу вовремя обнаружили проблему с клапаном. Очень благодарна за профессионализм!', helpful: 22 },
+    { id: '5', author: 'Олег Т.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 месяц назад', text: 'Отличный кардиолог! Помог подобрать препараты для контроля давления без побочных эффектов.', helpful: 11 }
+  ],
+  neurology: [
+    { id: '1', author: 'Ирина С.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face', rating: 5, date: '2 дня назад', text: 'Мучилась мигренями годами, этот невролог наконец-то поставил правильный диагноз и подобрал лечение!', helpful: 25 },
+    { id: '2', author: 'Андрей М.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: '5 дней назад', text: 'Обратился с болями в шее. Врач нашёл защемление нерва и назначил эффективную терапию.', helpful: 16 },
+    { id: '3', author: 'Татьяна Л.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 4, date: '1 неделю назад', text: 'Грамотный специалист, хорошо разбирается в своей области. Рекомендую для сложных случаев.', helpful: 9 },
+    { id: '4', author: 'Виктор П.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face', rating: 5, date: '2 недели назад', text: 'Помог справиться с бессонницей, которая мучила меня полгода. Очень благодарен!', helpful: 13 },
+    { id: '5', author: 'Елена К.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 месяц назад', text: 'Прекрасный невролог! Внимательно выслушал, провёл детальное обследование, все объяснил.', helpful: 19 }
+  ],
+  gastro: [
+    { id: '1', author: 'Алексей Р.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face', rating: 5, date: '4 дня назад', text: 'Наконец-то нашёл причину болей в животе! Врач назначил гастроскопию и подобрал диету.', helpful: 21 },
+    { id: '2', author: 'Наталья Ф.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 неделю назад', text: 'Долго страдала от гастрита. Этот гастроэнтеролог вылечил меня за 3 недели!', helpful: 17 },
+    { id: '3', author: 'Денис В.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 4, date: '2 недели назад', text: 'Хороший врач, помог с проблемами пищеварения. Диета немного строгая, но результат есть.', helpful: 8 },
+    { id: '4', author: 'Оксана М.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: '3 недели назад', text: 'Профессионал своего дела! Выявил хеликобактер и назначил правильное лечение.', helpful: 15 },
+    { id: '5', author: 'Игорь Б.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 месяц назад', text: 'Обратился с изжогой, врач провёл обследование и подобрал эффективное лечение.', helpful: 12 }
+  ],
+  orthopedics: [
+    { id: '1', author: 'Владимир С.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face', rating: 5, date: '2 дня назад', text: 'Травмировал колено на тренировке. Ортопед быстро поставил диагноз и назначил реабилитацию.', helpful: 19 },
+    { id: '2', author: 'Анна П.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 неделю назад', text: 'Мучилась с болями в спине. Врач назначил МРТ, нашёл грыжу и подобрал лечение без операции!', helpful: 24 },
+    { id: '3', author: 'Кирилл Н.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 4, date: '10 дней назад', text: 'Хороший травматолог-ортопед. Помог восстановиться после перелома руки.', helpful: 10 },
+    { id: '4', author: 'Светлана Г.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face', rating: 5, date: '3 недели назад', text: 'У ребёнка было плоскостопие, врач подобрал стельки и упражнения. Очень благодарна!', helpful: 16 },
+    { id: '5', author: 'Роман Д.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 месяц назад', text: 'Профессиональный ортопед! Вылечил артроз тазобедренного сустава консервативными методами.', helpful: 21 }
+  ],
+  general: [
+    { id: '1', author: 'Мария И.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 день назад', text: 'Замечательный врач! Очень внимательно выслушала, назначила все необходимые анализы.', helpful: 14 },
+    { id: '2', author: 'Николай К.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: '4 дня назад', text: 'Обратился с простудой, врач назначил эффективное лечение. Уже через 3 дня чувствовал себя отлично!', helpful: 11 },
+    { id: '3', author: 'Юлия Б.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 4, date: '1 неделю назад', text: 'Хороший терапевт, помог разобраться с общим недомоганием и направил к нужным специалистам.', helpful: 8 },
+    { id: '4', author: 'Артём Ш.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face', rating: 5, date: '2 недели назад', text: 'Прошёл профилактический осмотр. Врач очень тщательный, нашёл начальную стадию диабета.', helpful: 20 },
+    { id: '5', author: 'Валентина С.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 месяц назад', text: 'Прекрасный специалист! Веду у этого врача всю семью, всегда довольны.', helpful: 17 }
+  ]
+};
+
+// Get reviews based on doctor's specialization
+const getReviewsForDoctor = (specId: string | null, specName: string): Review[] => {
+  const name = specName.toLowerCase();
+  if (name.includes('кардио')) return reviewsPool.cardiology;
+  if (name.includes('невро')) return reviewsPool.neurology;
+  if (name.includes('гастро')) return reviewsPool.gastro;
+  if (name.includes('ортопед') || name.includes('травм')) return reviewsPool.orthopedics;
+  return reviewsPool.general;
+};
 
 
 const Consultations = () => {
@@ -318,7 +318,7 @@ const Consultations = () => {
             </div>
             
             <div className="space-y-3">
-              {mockReviews.map((review) => (
+              {getReviewsForDoctor(selectedDoctor.specialization_id, getSpecName(selectedDoctor.specialization_id)).map((review) => (
                 <Card key={review.id} className="p-4">
                   <div className="flex items-start gap-3 mb-3">
                     <Avatar className="w-10 h-10">
@@ -466,23 +466,46 @@ const Consultations = () => {
           </Button>
         </div>
 
-        {/* Specializations */}
+        {/* Specializations - Gradient Chips */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
-          <div className="grid grid-cols-3 gap-2">
-            {specializations.map((spec) => (
-              <Card 
-                key={spec.id} 
-                className="p-3 text-center hover:border-primary/50 cursor-pointer transition-colors"
-                onClick={() => setSelectedSpec(spec)}
-              >
-                <span className="text-2xl mb-1 block">{spec.icon}</span>
-                <p className="text-xs font-medium text-foreground">{spec.name}</p>
-                <p className="text-xs text-muted-foreground">
-                  {doctors.filter(d => d.specialization_id === spec.id).length} врачей
-                </p>
-              </Card>
-            ))}
+          <div className="flex flex-wrap gap-2">
+            {specializations.map((spec, index) => {
+              const gradients = [
+                'from-rose-500/20 to-pink-500/20 border-rose-500/30 hover:border-rose-500/50',
+                'from-violet-500/20 to-purple-500/20 border-violet-500/30 hover:border-violet-500/50',
+                'from-blue-500/20 to-cyan-500/20 border-blue-500/30 hover:border-blue-500/50',
+                'from-emerald-500/20 to-teal-500/20 border-emerald-500/30 hover:border-emerald-500/50',
+                'from-amber-500/20 to-orange-500/20 border-amber-500/30 hover:border-amber-500/50',
+                'from-red-500/20 to-rose-500/20 border-red-500/30 hover:border-red-500/50',
+                'from-indigo-500/20 to-blue-500/20 border-indigo-500/30 hover:border-indigo-500/50',
+                'from-green-500/20 to-emerald-500/20 border-green-500/30 hover:border-green-500/50',
+                'from-fuchsia-500/20 to-pink-500/20 border-fuchsia-500/30 hover:border-fuchsia-500/50',
+                'from-sky-500/20 to-blue-500/20 border-sky-500/30 hover:border-sky-500/50',
+              ];
+              const gradient = gradients[index % gradients.length];
+              const doctorCount = doctors.filter(d => d.specialization_id === spec.id).length;
+              
+              return (
+                <button
+                  key={spec.id}
+                  onClick={() => setSelectedSpec(spec)}
+                  className={`
+                    flex items-center gap-2 px-4 py-2.5 rounded-full border
+                    bg-gradient-to-r ${gradient}
+                    transition-all duration-200 hover:scale-105 active:scale-95
+                  `}
+                >
+                  <span className="text-lg">{spec.icon}</span>
+                  <span className="text-sm font-medium text-foreground">{spec.name}</span>
+                  {doctorCount > 0 && (
+                    <span className="text-xs bg-background/50 px-1.5 py-0.5 rounded-full text-muted-foreground">
+                      {doctorCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
