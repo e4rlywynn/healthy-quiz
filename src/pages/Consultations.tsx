@@ -19,38 +19,35 @@ import {
   User,
   ArrowLeft,
   ThumbsUp,
-  Crown
+  Crown,
+  Heart,
+  Brain,
+  Bone,
+  Stethoscope,
+  Eye,
+  Apple,
+  Sparkles,
+  Smile,
+  type LucideIcon
 } from "lucide-react";
 
-// Specialization illustrations
-import cardiologyImg from '@/assets/specializations/cardiology.png';
-import neurologyImg from '@/assets/specializations/neurology.png';
-import gastroImg from '@/assets/specializations/gastro.png';
-import orthopedicsImg from '@/assets/specializations/orthopedics.png';
-import therapistImg from '@/assets/specializations/therapist.png';
-import dermatologyImg from '@/assets/specializations/dermatology.png';
-import dietitianImg from '@/assets/specializations/dietitian.png';
-import endocrinologyImg from '@/assets/specializations/endocrinology.png';
-import ophthalmologyImg from '@/assets/specializations/ophthalmology.png';
-import psychologyImg from '@/assets/specializations/psychology.png';
-
-// Map specialization names to images
-const specializationImages: Record<string, string> = {
-  'кардиолог': cardiologyImg,
-  'невролог': neurologyImg,
-  'гастроэнтеролог': gastroImg,
-  'ортопед': orthopedicsImg,
-  'терапевт': therapistImg,
-  'дерматолог': dermatologyImg,
-  'диетолог': dietitianImg,
-  'эндокринолог': endocrinologyImg,
-  'офтальмолог': ophthalmologyImg,
-  'психолог': psychologyImg,
+// Icon mapping for specializations
+const specializationIcons: Record<string, { icon: LucideIcon; color: string }> = {
+  'кардиолог': { icon: Heart, color: 'text-rose-500' },
+  'невролог': { icon: Brain, color: 'text-purple-500' },
+  'гастроэнтеролог': { icon: Sparkles, color: 'text-orange-500' },
+  'ортопед': { icon: Bone, color: 'text-teal-500' },
+  'терапевт': { icon: Stethoscope, color: 'text-green-500' },
+  'дерматолог': { icon: Sparkles, color: 'text-pink-500' },
+  'диетолог': { icon: Apple, color: 'text-lime-500' },
+  'эндокринолог': { icon: Sparkles, color: 'text-violet-500' },
+  'офтальмолог': { icon: Eye, color: 'text-blue-500' },
+  'психолог': { icon: Smile, color: 'text-cyan-500' },
 };
 
-const getSpecializationImage = (name: string): string | null => {
+const getSpecializationIcon = (name: string): { icon: LucideIcon; color: string } | null => {
   const lowerName = name.toLowerCase();
-  return specializationImages[lowerName] || null;
+  return specializationIcons[lowerName] || null;
 };
 
 interface Specialization {
@@ -503,7 +500,8 @@ const Consultations = () => {
           <div className="flex flex-col gap-2">
             {specializations.map((spec) => {
               const doctorCount = doctors.filter(d => d.specialization_id === spec.id).length;
-              const specImage = getSpecializationImage(spec.name);
+              const specIconData = getSpecializationIcon(spec.name);
+              const IconComponent = specIconData?.icon;
               
               return (
                 <Button
@@ -522,12 +520,8 @@ const Consultations = () => {
                   
                   {/* Right side - Icon */}
                   <div className="flex items-center justify-center w-10 h-10">
-                    {specImage ? (
-                      <img 
-                        src={specImage} 
-                        alt={spec.name} 
-                        className="w-8 h-8 object-contain"
-                      />
+                    {IconComponent ? (
+                      <IconComponent className={`w-6 h-6 ${specIconData.color}`} />
                     ) : (
                       <span className="text-2xl">{spec.icon}</span>
                     )}
