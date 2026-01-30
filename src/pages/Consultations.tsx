@@ -497,25 +497,25 @@ const Consultations = () => {
           </Button>
         </div>
 
-        {/* Specializations - Horizontal Cards with Gradient */}
+        {/* Specializations - Neon Dark Cards */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
           <div className="flex flex-col gap-3">
             {specializations.map((spec, index) => {
-              // Pastel background colors for each specialization
-              const pastelConfigs = [
-                { bg: 'bg-rose-100 dark:bg-rose-950/40', gradient: 'from-rose-100 dark:from-rose-950/40' },
-                { bg: 'bg-purple-100 dark:bg-purple-950/40', gradient: 'from-purple-100 dark:from-purple-950/40' },
-                { bg: 'bg-amber-100 dark:bg-amber-950/40', gradient: 'from-amber-100 dark:from-amber-950/40' },
-                { bg: 'bg-sky-100 dark:bg-sky-950/40', gradient: 'from-sky-100 dark:from-sky-950/40' },
-                { bg: 'bg-emerald-100 dark:bg-emerald-950/40', gradient: 'from-emerald-100 dark:from-emerald-950/40' },
-                { bg: 'bg-pink-100 dark:bg-pink-950/40', gradient: 'from-pink-100 dark:from-pink-950/40' },
-                { bg: 'bg-lime-100 dark:bg-lime-950/40', gradient: 'from-lime-100 dark:from-lime-950/40' },
-                { bg: 'bg-fuchsia-100 dark:bg-fuchsia-950/40', gradient: 'from-fuchsia-100 dark:from-fuchsia-950/40' },
-                { bg: 'bg-cyan-100 dark:bg-cyan-950/40', gradient: 'from-cyan-100 dark:from-cyan-950/40' },
-                { bg: 'bg-teal-100 dark:bg-teal-950/40', gradient: 'from-teal-100 dark:from-teal-950/40' },
+              // Neon glow colors for each specialization
+              const neonConfigs = [
+                { glow: 'shadow-[0_0_15px_rgba(59,130,246,0.5)]', border: 'border-blue-500/50', accent: 'text-blue-400' },
+                { glow: 'shadow-[0_0_15px_rgba(236,72,153,0.5)]', border: 'border-pink-500/50', accent: 'text-pink-400' },
+                { glow: 'shadow-[0_0_15px_rgba(249,115,22,0.5)]', border: 'border-orange-500/50', accent: 'text-orange-400' },
+                { glow: 'shadow-[0_0_15px_rgba(20,184,166,0.5)]', border: 'border-teal-500/50', accent: 'text-teal-400' },
+                { glow: 'shadow-[0_0_15px_rgba(34,197,94,0.5)]', border: 'border-green-500/50', accent: 'text-green-400' },
+                { glow: 'shadow-[0_0_15px_rgba(244,114,182,0.5)]', border: 'border-pink-400/50', accent: 'text-pink-300' },
+                { glow: 'shadow-[0_0_15px_rgba(163,230,53,0.5)]', border: 'border-lime-500/50', accent: 'text-lime-400' },
+                { glow: 'shadow-[0_0_15px_rgba(192,132,252,0.5)]', border: 'border-purple-500/50', accent: 'text-purple-400' },
+                { glow: 'shadow-[0_0_15px_rgba(34,211,238,0.5)]', border: 'border-cyan-500/50', accent: 'text-cyan-400' },
+                { glow: 'shadow-[0_0_15px_rgba(45,212,191,0.5)]', border: 'border-teal-400/50', accent: 'text-teal-300' },
               ];
-              const config = pastelConfigs[index % pastelConfigs.length];
+              const config = neonConfigs[index % neonConfigs.length];
               const doctorCount = doctors.filter(d => d.specialization_id === spec.id).length;
               const specImage = getSpecializationImage(spec.name);
               
@@ -526,30 +526,29 @@ const Consultations = () => {
                   className={`
                     relative flex items-center justify-between
                     h-20 rounded-2xl overflow-hidden
-                    ${config.bg}
+                    bg-slate-900/80 dark:bg-slate-950/90
+                    border ${config.border}
+                    ${config.glow}
                     transition-all duration-300
-                    hover:scale-[1.01] hover:shadow-lg
+                    hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(59,130,246,0.6)]
                     active:scale-[0.99]
                   `}
                 >
                   {/* Left side - Text */}
                   <div className="flex flex-col items-start text-left pl-5 z-10">
-                    <span className="text-sm font-semibold text-foreground">{spec.name}</span>
+                    <span className={`text-sm font-semibold ${config.accent}`}>{spec.name}</span>
                     {doctorCount > 0 && (
-                      <span className="text-xs text-muted-foreground mt-0.5">{doctorCount} врачей</span>
+                      <span className="text-xs text-slate-400 mt-0.5">{doctorCount} врачей</span>
                     )}
                   </div>
                   
-                  {/* Gradient overlay from left to right */}
-                  <div className={`absolute inset-0 bg-gradient-to-r ${config.gradient} via-transparent to-transparent w-2/3`} />
-                  
-                  {/* Right side - Illustration */}
-                  <div className="relative w-20 h-full flex items-center justify-center pr-3">
+                  {/* Right side - Neon Illustration */}
+                  <div className="relative w-24 h-full flex items-center justify-center">
                     {specImage ? (
                       <img 
                         src={specImage} 
                         alt={spec.name} 
-                        className="w-14 h-14 object-contain drop-shadow-sm"
+                        className="w-16 h-16 object-contain"
                       />
                     ) : (
                       <span className="text-3xl">{spec.icon}</span>
