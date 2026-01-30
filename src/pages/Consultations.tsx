@@ -497,64 +497,42 @@ const Consultations = () => {
           </Button>
         </div>
 
-        {/* Specializations - Neon Dark Cards */}
+        {/* Specializations - Outline Button Style */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
-          <div className="flex flex-col gap-3">
-            {specializations.map((spec, index) => {
-              // Neon glow colors for each specialization
-              const neonConfigs = [
-                { glow: 'shadow-[0_0_15px_rgba(59,130,246,0.5)]', border: 'border-blue-500/50', accent: 'text-blue-400' },
-                { glow: 'shadow-[0_0_15px_rgba(236,72,153,0.5)]', border: 'border-pink-500/50', accent: 'text-pink-400' },
-                { glow: 'shadow-[0_0_15px_rgba(249,115,22,0.5)]', border: 'border-orange-500/50', accent: 'text-orange-400' },
-                { glow: 'shadow-[0_0_15px_rgba(20,184,166,0.5)]', border: 'border-teal-500/50', accent: 'text-teal-400' },
-                { glow: 'shadow-[0_0_15px_rgba(34,197,94,0.5)]', border: 'border-green-500/50', accent: 'text-green-400' },
-                { glow: 'shadow-[0_0_15px_rgba(244,114,182,0.5)]', border: 'border-pink-400/50', accent: 'text-pink-300' },
-                { glow: 'shadow-[0_0_15px_rgba(163,230,53,0.5)]', border: 'border-lime-500/50', accent: 'text-lime-400' },
-                { glow: 'shadow-[0_0_15px_rgba(192,132,252,0.5)]', border: 'border-purple-500/50', accent: 'text-purple-400' },
-                { glow: 'shadow-[0_0_15px_rgba(34,211,238,0.5)]', border: 'border-cyan-500/50', accent: 'text-cyan-400' },
-                { glow: 'shadow-[0_0_15px_rgba(45,212,191,0.5)]', border: 'border-teal-400/50', accent: 'text-teal-300' },
-              ];
-              const config = neonConfigs[index % neonConfigs.length];
+          <div className="flex flex-col gap-2">
+            {specializations.map((spec) => {
               const doctorCount = doctors.filter(d => d.specialization_id === spec.id).length;
               const specImage = getSpecializationImage(spec.name);
               
               return (
-                <button
+                <Button
                   key={spec.id}
+                  variant="outline"
                   onClick={() => setSelectedSpec(spec)}
-                  className={`
-                    relative flex items-center justify-between
-                    h-20 rounded-2xl overflow-hidden
-                    bg-slate-900/80 dark:bg-slate-950/90
-                    border ${config.border}
-                    ${config.glow}
-                    transition-all duration-300
-                    hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(59,130,246,0.6)]
-                    active:scale-[0.99]
-                  `}
+                  className="flex items-center justify-between h-14 px-4 gap-3"
                 >
                   {/* Left side - Text */}
-                  <div className="flex flex-col items-start text-left pl-5 z-10">
-                    <span className={`text-sm font-semibold ${config.accent}`}>{spec.name}</span>
+                  <div className="flex flex-col items-start text-left">
+                    <span className="text-sm font-medium">{spec.name}</span>
                     {doctorCount > 0 && (
-                      <span className="text-xs text-slate-400 mt-0.5">{doctorCount} врачей</span>
+                      <span className="text-xs text-muted-foreground">{doctorCount} врачей</span>
                     )}
                   </div>
                   
-                  {/* Right side - Neon Illustration */}
-                  <div className="relative w-24 h-full flex items-center justify-center">
+                  {/* Right side - Icon */}
+                  <div className="flex items-center justify-center w-10 h-10">
                     {specImage ? (
                       <img 
                         src={specImage} 
                         alt={spec.name} 
-                        className="w-16 h-16 object-contain"
+                        className="w-8 h-8 object-contain"
                       />
                     ) : (
-                      <span className="text-3xl">{spec.icon}</span>
+                      <span className="text-2xl">{spec.icon}</span>
                     )}
                   </div>
-                </button>
+                </Button>
               );
             })}
           </div>
