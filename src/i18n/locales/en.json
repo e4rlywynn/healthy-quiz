@@ -112,5 +112,66 @@
   "languages": {
     "en": "English",
     "ru": "Russian"
+  },
+  "paywall": {
+    "title": "Premium",
+    "hero": {
+      "title": "Unlock Your Health Journey",
+      "subtitle": "Get access to all features, personalized insights, and expert consultations"
+    },
+    "featuresTitle": "What's included",
+    "features": {
+      "medications": {
+        "title": "Smart Medication Tracking",
+        "description": "Never miss a dose with intelligent reminders",
+        "stats": "days completed"
+      },
+      "activity": {
+        "title": "Advanced Activity Analytics",
+        "description": "Track steps, calories, and daily goals",
+        "stats": "steps today"
+      },
+      "consultations": {
+        "title": "Expert Consultations",
+        "description": "Connect with specialists anytime",
+        "specialty": "General Practitioner"
+      },
+      "wellbeing": {
+        "title": "Wellbeing Insights",
+        "description": "Track mood and energy patterns"
+      },
+      "exercises": {
+        "title": "Personalized Workouts",
+        "description": "Custom exercise plans for you"
+      },
+      "community": {
+        "title": "Supportive Community",
+        "description": "Connect with like-minded people"
+      }
+    },
+    "online": "Online",
+    "dayStreak": "day streak",
+    "members": "members",
+    "benefits": {
+      "privacy": "Your data is secure",
+      "reminders": "Smart reminders",
+      "analytics": "Detailed analytics",
+      "personalized": "AI-powered insights"
+    },
+    "choosePlan": "Choose your plan",
+    "plans": {
+      "monthly": {
+        "period": "Monthly"
+      },
+      "yearly": {
+        "period": "Yearly",
+        "savings": "Save 50%"
+      }
+    },
+    "month": "mo",
+    "year": "yr",
+    "cta": "Start Free Trial",
+    "skipTrial": "Continue with limited features",
+    "terms": "Cancel anytime. By subscribing you agree to our Terms & Privacy Policy"
   }
 }
