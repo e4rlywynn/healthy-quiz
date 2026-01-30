@@ -450,42 +450,78 @@ export type Database = {
       }
       onboarding_data: {
         Row: {
+          activity_level: string | null
           age: number | null
+          allergies: Json | null
           created_at: string
+          current_medications: string | null
+          diet_preferences: Json | null
+          email: string | null
+          gender: string | null
           goals: Json | null
           height_cm: number | null
           id: string
+          medical_conditions: Json | null
+          motivation: string | null
           name: string | null
+          phone: string | null
+          sleep_quality: string | null
           symptoms: Json | null
+          target_weight: number | null
           timeline: string | null
           updated_at: string
           user_id: string
+          water_intake: string | null
           weight_kg: number | null
         }
         Insert: {
+          activity_level?: string | null
           age?: number | null
+          allergies?: Json | null
           created_at?: string
+          current_medications?: string | null
+          diet_preferences?: Json | null
+          email?: string | null
+          gender?: string | null
           goals?: Json | null
           height_cm?: number | null
           id?: string
+          medical_conditions?: Json | null
+          motivation?: string | null
           name?: string | null
+          phone?: string | null
+          sleep_quality?: string | null
           symptoms?: Json | null
+          target_weight?: number | null
           timeline?: string | null
           updated_at?: string
           user_id: string
+          water_intake?: string | null
           weight_kg?: number | null
         }
         Update: {
+          activity_level?: string | null
           age?: number | null
+          allergies?: Json | null
           created_at?: string
+          current_medications?: string | null
+          diet_preferences?: Json | null
+          email?: string | null
+          gender?: string | null
           goals?: Json | null
           height_cm?: number | null
           id?: string
+          medical_conditions?: Json | null
+          motivation?: string | null
           name?: string | null
+          phone?: string | null
+          sleep_quality?: string | null
           symptoms?: Json | null
+          target_weight?: number | null
           timeline?: string | null
           updated_at?: string
           user_id?: string
+          water_intake?: string | null
           weight_kg?: number | null
         }
         Relationships: []

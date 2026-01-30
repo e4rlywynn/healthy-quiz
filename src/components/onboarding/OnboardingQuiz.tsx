@@ -4,21 +4,41 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import StepWelcome from './steps/StepWelcome';
+import StepGender from './steps/StepGender';
 import StepName from './steps/StepName';
 import StepBodyMetrics from './steps/StepBodyMetrics';
+import StepActivityLevel from './steps/StepActivityLevel';
+import StepSleepQuality from './steps/StepSleepQuality';
+import StepWaterIntake from './steps/StepWaterIntake';
 import StepSymptoms from './steps/StepSymptoms';
+import StepMedicalConditions from './steps/StepMedicalConditions';
 import StepGoals from './steps/StepGoals';
+import StepTargetWeight from './steps/StepTargetWeight';
+import StepDiet from './steps/StepDiet';
+import StepMotivation from './steps/StepMotivation';
 import StepTimeline from './steps/StepTimeline';
-import StepWelcome from './steps/StepWelcome';
+import StepEmail from './steps/StepEmail';
+import StepPhone from './steps/StepPhone';
 
 export interface OnboardingData {
   name: string;
   age: number | null;
   heightCm: number | null;
   weightKg: number | null;
+  gender: string;
+  activityLevel: string;
+  sleepQuality: string;
+  waterIntake: string;
   symptoms: string[];
+  medicalConditions: string[];
   goals: string[];
+  targetWeight: number | null;
+  dietPreferences: string[];
+  motivation: string;
   timeline: string;
+  email: string;
+  phone: string;
 }
 
 const initialData: OnboardingData = {
@@ -26,12 +46,41 @@ const initialData: OnboardingData = {
   age: null,
   heightCm: null,
   weightKg: null,
+  gender: '',
+  activityLevel: '',
+  sleepQuality: '',
+  waterIntake: '',
   symptoms: [],
+  medicalConditions: [],
   goals: [],
+  targetWeight: null,
+  dietPreferences: [],
+  motivation: '',
   timeline: '',
+  email: '',
+  phone: '',
 };
 
-const TOTAL_STEPS = 6;
+const STEPS = [
+  'welcome',
+  'gender',
+  'name',
+  'body',
+  'activity',
+  'sleep',
+  'water',
+  'symptoms',
+  'medical',
+  'goals',
+  'targetWeight',
+  'diet',
+  'motivation',
+  'timeline',
+  'email',
+  'phone',
+] as const;
+
+const TOTAL_STEPS = STEPS.length;
 
 const OnboardingQuiz = () => {
   const navigate = useNavigate();
@@ -44,20 +93,45 @@ const OnboardingQuiz = () => {
     setData((prev) => ({ ...prev, ...updates }));
   };
 
+  const isValidEmail = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
+
   const canProceed = () => {
-    switch (currentStep) {
-      case 0: // Welcome
+    const step = STEPS[currentStep];
+    switch (step) {
+      case 'welcome':
         return true;
-      case 1: // Name
+      case 'gender':
+        return data.gender !== '';
+      case 'name':
         return data.name.trim().length >= 2;
-      case 2: // Body metrics
+      case 'body':
         return data.age !== null && data.heightCm !== null && data.weightKg !== null;
-      case 3: // Symptoms
+      case 'activity':
+        return data.activityLevel !== '';
+      case 'sleep':
+        return data.sleepQuality !== '';
+      case 'water':
+        return data.waterIntake !== '';
+      case 'symptoms':
         return data.symptoms.length > 0;
-      case 4: // Goals
+      case 'medical':
+        return data.medicalConditions.length > 0;
+      case 'goals':
         return data.goals.length > 0;
-      case 5: // Timeline
+      case 'targetWeight':
+        return data.targetWeight !== null;
+      case 'diet':
+        return true; // Optional
+      case 'motivation':
+        return data.motivation !== '';
+      case 'timeline':
         return data.timeline !== '';
+      case 'email':
+        return isValidEmail(data.email);
+      case 'phone':
+        return true; // Optional but encouraged
       default:
         return false;
     }
@@ -80,22 +154,50 @@ const OnboardingQuiz = () => {
   };
 
   const renderStep = () => {
-    switch (currentStep) {
-      case 0:
+    const step = STEPS[currentStep];
+    switch (step) {
+      case 'welcome':
         return <StepWelcome />;
-      case 1:
+      case 'gender':
+        return <StepGender data={data} updateData={updateData} />;
+      case 'name':
         return <StepName data={data} updateData={updateData} />;
-      case 2:
+      case 'body':
         return <StepBodyMetrics data={data} updateData={updateData} />;
-      case 3:
+      case 'activity':
+        return <StepActivityLevel data={data} updateData={updateData} />;
+      case 'sleep':
+        return <StepSleepQuality data={data} updateData={updateData} />;
+      case 'water':
+        return <StepWaterIntake data={data} updateData={updateData} />;
+      case 'symptoms':
         return <StepSymptoms data={data} updateData={updateData} />;
-      case 4:
+      case 'medical':
+        return <StepMedicalConditions data={data} updateData={updateData} />;
+      case 'goals':
         return <StepGoals data={data} updateData={updateData} />;
-      case 5:
+      case 'targetWeight':
+        return <StepTargetWeight data={data} updateData={updateData} />;
+      case 'diet':
+        return <StepDiet data={data} updateData={updateData} />;
+      case 'motivation':
+        return <StepMotivation data={data} updateData={updateData} />;
+      case 'timeline':
         return <StepTimeline data={data} updateData={updateData} />;
+      case 'email':
+        return <StepEmail data={data} updateData={updateData} />;
+      case 'phone':
+        return <StepPhone data={data} updateData={updateData} />;
       default:
         return null;
     }
+  };
+
+  const getButtonText = () => {
+    const step = STEPS[currentStep];
+    if (currentStep === TOTAL_STEPS - 1) return 'Создать аккаунт';
+    if (step === 'diet' && data.dietPreferences.length === 0) return 'Пропустить';
+    return 'Далее';
   };
 
   return (
@@ -140,7 +242,7 @@ const OnboardingQuiz = () => {
             disabled={!canProceed()}
             className="flex-1"
           >
-            {currentStep === TOTAL_STEPS - 1 ? 'Создать аккаунт' : 'Далее'}
+            {getButtonText()}
             {currentStep < TOTAL_STEPS - 1 && <ArrowRight className="w-4 h-4 ml-2" />}
           </Button>
         </div>

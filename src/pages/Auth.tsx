@@ -25,13 +25,17 @@ const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Check for onboarding data
+  // Check for onboarding data and prefill email
   useEffect(() => {
     const onboardingData = localStorage.getItem('onboardingData');
     if (onboardingData) {
       const parsed = JSON.parse(onboardingData);
       if (parsed.name) {
         setDisplayName(parsed.name);
+      }
+      if (parsed.email) {
+        setEmail(parsed.email);
+        setIsLogin(false); // Switch to registration mode
       }
     }
   }, []);
@@ -50,9 +54,19 @@ const Auth = () => {
               age: parsed.age,
               height_cm: parsed.heightCm,
               weight_kg: parsed.weightKg,
+              gender: parsed.gender,
+              activity_level: parsed.activityLevel,
+              sleep_quality: parsed.sleepQuality,
+              water_intake: parsed.waterIntake,
               symptoms: parsed.symptoms,
+              medical_conditions: parsed.medicalConditions,
               goals: parsed.goals,
+              target_weight: parsed.targetWeight,
+              diet_preferences: parsed.dietPreferences,
+              motivation: parsed.motivation,
               timeline: parsed.timeline,
+              email: parsed.email,
+              phone: parsed.phone,
             });
             localStorage.removeItem('onboardingData');
           } catch (error) {
