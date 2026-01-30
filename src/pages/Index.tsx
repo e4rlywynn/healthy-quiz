@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { HealthCard } from "@/components/HealthCard";
 import { Header } from "@/components/Header";
+import { Progress } from "@/components/ui/progress";
 
 const healthFeatures = [
   {
@@ -53,13 +54,38 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      {/* Welcome section */}
-      <div className="px-6 pt-8 pb-6">
-        <div className="max-w-lg mx-auto">
-          <p className="text-muted-foreground text-sm mb-1">Добро пожаловать 👋</p>
-          <h1 className="font-display text-3xl font-bold text-foreground">
-            Ваше здоровье
-          </h1>
+      {/* Course Progress Section */}
+      <div className="px-6 pt-6 pb-4">
+        <div className="max-w-lg mx-auto space-y-4">
+          {/* Medication Course Progress */}
+          <div className="bg-card rounded-2xl p-4 border border-border">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-health-medicine-light flex items-center justify-center">
+                  <Pill className="w-4 h-4 text-health-medicine" />
+                </div>
+                <span className="font-medium text-foreground text-sm">Курс лечения</span>
+              </div>
+              <span className="text-xs text-muted-foreground">12 из 30 дней</span>
+            </div>
+            <Progress value={40} className="h-2 mb-1" />
+            <p className="text-xs text-muted-foreground">Осталось 18 дней до завершения курса</p>
+          </div>
+
+          {/* Activity During Course */}
+          <div className="bg-card rounded-2xl p-4 border border-border">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-health-activity-light flex items-center justify-center">
+                  <Activity className="w-4 h-4 text-health-activity" />
+                </div>
+                <span className="font-medium text-foreground text-sm">Активность за курс</span>
+              </div>
+              <span className="text-xs font-semibold text-health-activity">+15%</span>
+            </div>
+            <Progress value={65} className="h-2 mb-1 [&>div]:bg-health-activity" />
+            <p className="text-xs text-muted-foreground">Средняя активность: 6 500 шагов/день</p>
+          </div>
         </div>
       </div>
 
