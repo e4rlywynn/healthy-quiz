@@ -11,40 +11,52 @@ interface HealthCardProps {
 
 const variantStyles = {
   medicine: {
-    card: "health-card-medicine",
-    iconBg: "bg-health-medicine",
+    gradient: "from-health-medicine/20 to-health-medicine/5",
+    iconBg: "bg-health-medicine/80",
     iconColor: "text-white",
     accentColor: "text-health-medicine",
+    borderColor: "border-health-medicine/30",
+    glowColor: "shadow-health-medicine/20",
   },
   doctor: {
-    card: "health-card-doctor",
-    iconBg: "bg-health-doctor",
+    gradient: "from-health-doctor/20 to-health-doctor/5",
+    iconBg: "bg-health-doctor/80",
     iconColor: "text-white",
     accentColor: "text-health-doctor",
+    borderColor: "border-health-doctor/30",
+    glowColor: "shadow-health-doctor/20",
   },
   activity: {
-    card: "health-card-activity",
-    iconBg: "bg-health-activity",
+    gradient: "from-health-activity/20 to-health-activity/5",
+    iconBg: "bg-health-activity/80",
     iconColor: "text-white",
     accentColor: "text-health-activity",
+    borderColor: "border-health-activity/30",
+    glowColor: "shadow-health-activity/20",
   },
   mood: {
-    card: "health-card-mood",
-    iconBg: "bg-health-mood",
+    gradient: "from-health-mood/20 to-health-mood/5",
+    iconBg: "bg-health-mood/80",
     iconColor: "text-white",
     accentColor: "text-health-mood",
+    borderColor: "border-health-mood/30",
+    glowColor: "shadow-health-mood/20",
   },
   exercise: {
-    card: "health-card-exercise",
-    iconBg: "bg-health-exercise",
+    gradient: "from-health-exercise/20 to-health-exercise/5",
+    iconBg: "bg-health-exercise/80",
     iconColor: "text-white",
     accentColor: "text-health-exercise",
+    borderColor: "border-health-exercise/30",
+    glowColor: "shadow-health-exercise/20",
   },
   community: {
-    card: "health-card-community",
-    iconBg: "bg-health-community",
+    gradient: "from-health-community/20 to-health-community/5",
+    iconBg: "bg-health-community/80",
     iconColor: "text-white",
     accentColor: "text-health-community",
+    borderColor: "border-health-community/30",
+    glowColor: "shadow-health-community/20",
   },
 };
 
@@ -61,17 +73,38 @@ export function HealthCard({
   return (
     <button
       onClick={onClick}
-      className={`${styles.card} text-left w-full opacity-0 animate-fade-in relative overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98] border border-white/20 dark:border-white/10 backdrop-blur-sm`}
+      className={`
+        text-left w-full opacity-0 animate-fade-in relative overflow-hidden
+        rounded-2xl p-5 
+        bg-gradient-to-br ${styles.gradient}
+        backdrop-blur-xl
+        border ${styles.borderColor}
+        shadow-lg ${styles.glowColor}
+        transition-all duration-300 
+        hover:scale-[1.03] hover:shadow-2xl hover:backdrop-blur-2xl
+        active:scale-[0.98]
+        dark:bg-white/5 dark:border-white/10
+      `}
       style={{ animationDelay: `${delay}ms` }}
     >
-      {/* Icon container - positioned top right */}
-      <div className={`absolute -top-3 -right-3 w-24 h-24 ${styles.iconBg} rounded-full opacity-20 blur-xl`} />
-      <div className={`absolute top-3 right-3 w-12 h-12 ${styles.iconBg} rounded-xl flex items-center justify-center shadow-lg`}>
-        <Icon className={`w-6 h-6 ${styles.iconColor}`} strokeWidth={2} />
+      {/* Glass highlight effect */}
+      <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-white/10 to-transparent dark:from-white/10 dark:via-white/5 pointer-events-none" />
+      
+      {/* Floating glow orb */}
+      <div className={`absolute -top-6 -right-6 w-20 h-20 ${styles.iconBg} rounded-full opacity-30 blur-2xl`} />
+      
+      {/* Icon container - glass effect */}
+      <div className={`
+        absolute top-4 right-4 w-11 h-11 
+        ${styles.iconBg} backdrop-blur-sm
+        rounded-xl flex items-center justify-center 
+        shadow-lg border border-white/20
+      `}>
+        <Icon className={`w-5 h-5 ${styles.iconColor}`} strokeWidth={2} />
       </div>
       
       {/* Content */}
-      <div className="relative z-10 pr-14">
+      <div className="relative z-10 pr-14 pt-1">
         <h3 className={`font-display font-bold text-base ${styles.accentColor} mb-1.5`}>
           {title}
         </h3>
