@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,8 @@ import {
   Search,
   User,
   ArrowLeft,
-  ThumbsUp
+  ThumbsUp,
+  Crown
 } from "lucide-react";
 
 interface Specialization {
@@ -134,12 +136,14 @@ const mockReviews: Review[] = [
 const Consultations = () => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [specializations, setSpecializations] = useState<Specialization[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedSpec, setSelectedSpec] = useState<Specialization | null>(null);
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [hasSubscription, setHasSubscription] = useState(false);
 
   const fetchData = async () => {
     const [specsRes, docsRes] = await Promise.all([
@@ -152,13 +156,39 @@ const Consultations = () => {
     setLoading(false);
   };
 
+  const checkSubscription = async () => {
+    if (!user) {
+      setHasSubscription(false);
+      return;
+    }
+    
+    const { data } = await supabase
+      .from('subscriptions')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('status', 'active')
+      .gt('expires_at', new Date().toISOString())
+      .maybeSingle();
+    
+    setHasSubscription(!!data);
+  };
+
   useEffect(() => {
     fetchData();
   }, []);
 
+  useEffect(() => {
+    checkSubscription();
+  }, [user]);
+
   const handleBookAppointment = async (doctorId: string) => {
     if (!user) {
       toast({ title: 'Ошибка', description: 'Войдите в систему для записи', variant: 'destructive' });
+      return;
+    }
+
+    if (!hasSubscription) {
+      navigate('/paywall');
       return;
     }
 
@@ -248,8 +278,15 @@ const Consultations = () => {
                 <span className="font-medium">{selectedDoctor.experience_years} лет</span>
               </div>
               <div className="flex justify-between py-2 border-b border-border">
-                <span className="text-muted-foreground">Стоимость</span>
-                <span className="font-medium">{selectedDoctor.price} ₽</span>
+                <span className="text-muted-foreground">Доступ</span>
+                {hasSubscription ? (
+                  <Badge variant="default" className="bg-health-activity">Премиум</Badge>
+                ) : (
+                  <Badge variant="secondary" className="gap-1">
+                    <Crown className="w-3 h-3" />
+                    Требуется подписка
+                  </Badge>
+                )}
               </div>
               <div className="flex justify-between py-2 border-b border-border">
                 <span className="text-muted-foreground">Статус</span>
@@ -380,7 +417,10 @@ const Consultations = () => {
                         </div>
                         
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
+                          <Badge variant="secondary" className="gap-1 text-xs">
+                            <Crown className="w-3 h-3" />
+                            Премиум
+                          </Badge>
                           <Button size="sm">Записаться</Button>
                         </div>
                       </div>
@@ -493,7 +533,10 @@ const Consultations = () => {
                       </div>
                       
                         <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
+                        <Badge variant="secondary" className="gap-1 text-xs">
+                          <Crown className="w-3 h-3" />
+                          Премиум
+                        </Badge>
                         <Button size="sm">Записаться</Button>
                       </div>
                     </div>
