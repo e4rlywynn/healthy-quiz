@@ -12,6 +12,12 @@ import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Help from "./pages/Help";
 import Notifications from "./pages/Notifications";
+import Medicine from "./pages/Medicine";
+import Consultations from "./pages/Consultations";
+import ActivityTracker from "./pages/ActivityTracker";
+import Wellbeing from "./pages/Wellbeing";
+import Exercises from "./pages/Exercises";
+import Community from "./pages/Community";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +38,12 @@ const App = () => (
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/help" element={<Help />} />
             <Route path="/notifications" element={<Notifications />} />
+            <Route path="/medicine" element={<Medicine />} />
+            <Route path="/consultations" element={<Consultations />} />
+            <Route path="/activity" element={<ActivityTracker />} />
+            <Route path="/wellbeing" element={<Wellbeing />} />
+            <Route path="/exercises" element={<Exercises />} />
+            <Route path="/community" element={<Community />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
