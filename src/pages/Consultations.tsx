@@ -22,6 +22,37 @@ import {
   Crown
 } from "lucide-react";
 
+// Specialization illustrations
+import cardiologyImg from '@/assets/specializations/cardiology.png';
+import neurologyImg from '@/assets/specializations/neurology.png';
+import gastroImg from '@/assets/specializations/gastro.png';
+import orthopedicsImg from '@/assets/specializations/orthopedics.png';
+import therapistImg from '@/assets/specializations/therapist.png';
+import dermatologyImg from '@/assets/specializations/dermatology.png';
+import dietitianImg from '@/assets/specializations/dietitian.png';
+import endocrinologyImg from '@/assets/specializations/endocrinology.png';
+import ophthalmologyImg from '@/assets/specializations/ophthalmology.png';
+import psychologyImg from '@/assets/specializations/psychology.png';
+
+// Map specialization names to images
+const specializationImages: Record<string, string> = {
+  'кардиолог': cardiologyImg,
+  'невролог': neurologyImg,
+  'гастроэнтеролог': gastroImg,
+  'ортопед': orthopedicsImg,
+  'терапевт': therapistImg,
+  'дерматолог': dermatologyImg,
+  'диетолог': dietitianImg,
+  'эндокринолог': endocrinologyImg,
+  'офтальмолог': ophthalmologyImg,
+  'психолог': psychologyImg,
+};
+
+const getSpecializationImage = (name: string): string | null => {
+  const lowerName = name.toLowerCase();
+  return specializationImages[lowerName] || null;
+};
+
 interface Specialization {
   id: string;
   name: string;
@@ -466,21 +497,22 @@ const Consultations = () => {
           </Button>
         </div>
 
-        {/* Specializations - Outlined Cards Style */}
+        {/* Specializations - With Medical Illustrations */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
           <div className="grid grid-cols-2 gap-3">
             {specializations.map((spec, index) => {
               const colors = [
-                { border: 'border-health-medicine', icon: 'text-health-medicine', bg: 'hover:bg-health-medicine/5' },
-                { border: 'border-health-doctor', icon: 'text-health-doctor', bg: 'hover:bg-health-doctor/5' },
-                { border: 'border-health-activity', icon: 'text-health-activity', bg: 'hover:bg-health-activity/5' },
-                { border: 'border-health-mood', icon: 'text-health-mood', bg: 'hover:bg-health-mood/5' },
-                { border: 'border-health-exercise', icon: 'text-health-exercise', bg: 'hover:bg-health-exercise/5' },
-                { border: 'border-health-community', icon: 'text-health-community', bg: 'hover:bg-health-community/5' },
+                { border: 'border-health-medicine', bg: 'hover:bg-health-medicine/5' },
+                { border: 'border-health-doctor', bg: 'hover:bg-health-doctor/5' },
+                { border: 'border-health-activity', bg: 'hover:bg-health-activity/5' },
+                { border: 'border-health-mood', bg: 'hover:bg-health-mood/5' },
+                { border: 'border-health-exercise', bg: 'hover:bg-health-exercise/5' },
+                { border: 'border-health-community', bg: 'hover:bg-health-community/5' },
               ];
               const color = colors[index % colors.length];
               const doctorCount = doctors.filter(d => d.specialization_id === spec.id).length;
+              const specImage = getSpecializationImage(spec.name);
               
               return (
                 <button
@@ -495,8 +527,18 @@ const Consultations = () => {
                     active:scale-[0.98]
                   `}
                 >
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-2 ${color.icon} bg-current/10`}>
-                    <span className="text-2xl">{spec.icon}</span>
+                  <div className="w-14 h-14 rounded-xl overflow-hidden mb-2 bg-white dark:bg-card">
+                    {specImage ? (
+                      <img 
+                        src={specImage} 
+                        alt={spec.name} 
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-2xl">
+                        {spec.icon}
+                      </div>
+                    )}
                   </div>
                   <span className="text-xs font-semibold text-foreground leading-tight">{spec.name}</span>
                   {doctorCount > 0 && (
