@@ -1,10 +1,14 @@
+import { useState, useEffect } from 'react';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 import { 
-  Stethoscope, 
   Video, 
   MessageCircle, 
   Phone,
@@ -13,79 +17,235 @@ import {
   Calendar,
   Search,
   ChevronRight,
-  User
+  User,
+  ArrowLeft
 } from "lucide-react";
 
-const specializations = [
-  { name: "Терапевт", icon: "🩺", available: 5 },
-  { name: "Кардиолог", icon: "❤️", available: 3 },
-  { name: "Невролог", icon: "🧠", available: 2 },
-  { name: "Эндокринолог", icon: "🦋", available: 4 },
-  { name: "Психолог", icon: "🧘", available: 8 },
-  { name: "Диетолог", icon: "🥗", available: 6 },
-];
+interface Specialization {
+  id: string;
+  name: string;
+  icon: string | null;
+  description: string | null;
+}
 
-const doctors = [
-  {
-    id: 1,
-    name: "Елена Петрова",
-    specialty: "Терапевт",
-    experience: "15 лет",
-    rating: 4.9,
-    reviews: 234,
-    price: 1500,
-    nextSlot: "Сегодня, 14:00",
-    avatar: null,
-    online: true,
-  },
-  {
-    id: 2,
-    name: "Андрей Козлов",
-    specialty: "Кардиолог",
-    experience: "20 лет",
-    rating: 4.8,
-    reviews: 189,
-    price: 2500,
-    nextSlot: "Сегодня, 16:30",
-    avatar: null,
-    online: true,
-  },
-  {
-    id: 3,
-    name: "Мария Иванова",
-    specialty: "Психолог",
-    experience: "8 лет",
-    rating: 5.0,
-    reviews: 312,
-    price: 2000,
-    nextSlot: "Завтра, 10:00",
-    avatar: null,
-    online: false,
-  },
-];
-
-const upcomingAppointments = [
-  {
-    id: 1,
-    doctor: "Елена Петрова",
-    specialty: "Терапевт",
-    date: "25 января",
-    time: "14:00",
-    type: "video",
-  },
-];
-
-const pastConsultations = [
-  {
-    id: 1,
-    doctor: "Андрей Козлов",
-    specialty: "Кардиолог",
-    date: "20 января",
-    summary: "Рекомендовано: контроль давления, ЭКГ через месяц",
-  },
-];
+interface Doctor {
+  id: string;
+  name: string;
+  specialization_id: string | null;
+  experience_years: number | null;
+  rating: number | null;
+  reviews_count: number | null;
+  price: number | null;
+  bio: string | null;
+  is_online: boolean | null;
+}
 
 const Consultations = () => {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [specializations, setSpecializations] = useState<Specialization[]>([]);
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedSpec, setSelectedSpec] = useState<Specialization | null>(null);
+  const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const fetchData = async () => {
+    const [specsRes, docsRes] = await Promise.all([
+      supabase.from('specializations').select('*').order('name'),
+      supabase.from('doctors').select('*').order('name')
+    ]);
+
+    if (specsRes.data) setSpecializations(specsRes.data);
+    if (docsRes.data) setDoctors(docsRes.data);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const handleBookAppointment = async (doctorId: string) => {
+    if (!user) {
+      toast({ title: 'Ошибка', description: 'Войдите в систему для записи', variant: 'destructive' });
+      return;
+    }
+
+    const scheduledAt = new Date();
+    scheduledAt.setDate(scheduledAt.getDate() + 1);
+    scheduledAt.setHours(10, 0, 0, 0);
+
+    const { error } = await supabase.from('appointments').insert([{
+      user_id: user.id,
+      doctor_id: doctorId,
+      scheduled_at: scheduledAt.toISOString(),
+      type: 'video',
+      status: 'scheduled'
+    }]);
+
+    if (error) {
+      toast({ title: 'Ошибка', description: error.message, variant: 'destructive' });
+    } else {
+      toast({ title: 'Записано!', description: 'Вы записаны на консультацию' });
+      setSelectedDoctor(null);
+    }
+  };
+
+  const filteredDoctors = selectedSpec
+    ? doctors.filter(d => d.specialization_id === selectedSpec.id)
+    : doctors.filter(d => 
+        d.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+  const getSpecName = (specId: string | null) => {
+    const spec = specializations.find(s => s.id === specId);
+    return spec?.name || '';
+  };
+
+  if (loading) {
+    return (
+      <PageLayout title="Консультации">
+        <div className="flex items-center justify-center h-64">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        </div>
+      </PageLayout>
+    );
+  }
+
+  // Doctor detail view
+  if (selectedDoctor) {
+    return (
+      <PageLayout title="Врач">
+        <div className="space-y-6">
+          <Button variant="ghost" onClick={() => setSelectedDoctor(null)} className="mb-2">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Назад
+          </Button>
+
+          <Card className="p-6">
+            <div className="flex items-center gap-4 mb-4">
+              <div className="w-20 h-20 rounded-2xl bg-secondary flex items-center justify-center">
+                <User className="w-10 h-10 text-muted-foreground" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-foreground">{selectedDoctor.name}</h2>
+                <p className="text-muted-foreground">{getSpecName(selectedDoctor.specialization_id)}</p>
+                <div className="flex items-center gap-2 mt-1">
+                  <Star className="w-4 h-4 fill-health-mood text-health-mood" />
+                  <span className="font-medium">{selectedDoctor.rating}</span>
+                  <span className="text-muted-foreground text-sm">
+                    ({selectedDoctor.reviews_count} отзывов)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3 mb-6">
+              <div className="flex justify-between py-2 border-b border-border">
+                <span className="text-muted-foreground">Стаж</span>
+                <span className="font-medium">{selectedDoctor.experience_years} лет</span>
+              </div>
+              <div className="flex justify-between py-2 border-b border-border">
+                <span className="text-muted-foreground">Стоимость</span>
+                <span className="font-medium">{selectedDoctor.price} ₽</span>
+              </div>
+              <div className="flex justify-between py-2 border-b border-border">
+                <span className="text-muted-foreground">Статус</span>
+                <Badge variant={selectedDoctor.is_online ? "default" : "secondary"}>
+                  {selectedDoctor.is_online ? "Онлайн" : "Оффлайн"}
+                </Badge>
+              </div>
+            </div>
+
+            {selectedDoctor.bio && (
+              <p className="text-sm text-muted-foreground mb-6">{selectedDoctor.bio}</p>
+            )}
+
+            <Button 
+              className="w-full" 
+              size="lg"
+              onClick={() => handleBookAppointment(selectedDoctor.id)}
+            >
+              <Calendar className="w-4 h-4 mr-2" />
+              Записаться на приём
+            </Button>
+          </Card>
+        </div>
+      </PageLayout>
+    );
+  }
+
+  // Specialization doctors list
+  if (selectedSpec) {
+    return (
+      <PageLayout title={selectedSpec.name}>
+        <div className="space-y-6">
+          <Button variant="ghost" onClick={() => setSelectedSpec(null)} className="mb-2">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Назад
+          </Button>
+
+          <div className="flex items-center gap-3 mb-4">
+            <span className="text-3xl">{selectedSpec.icon}</span>
+            <div>
+              <h2 className="text-xl font-bold text-foreground">{selectedSpec.name}</h2>
+              <p className="text-sm text-muted-foreground">{selectedSpec.description}</p>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {filteredDoctors.length === 0 ? (
+              <Card className="p-6 text-center">
+                <p className="text-muted-foreground">Нет врачей в этой специальности</p>
+              </Card>
+            ) : (
+              filteredDoctors.map((doctor) => (
+                <Card 
+                  key={doctor.id} 
+                  className="p-4 cursor-pointer hover:border-primary/50 transition-colors"
+                  onClick={() => setSelectedDoctor(doctor)}
+                >
+                  <div className="flex gap-4">
+                    <div className="relative">
+                      <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center">
+                        <User className="w-6 h-6 text-muted-foreground" />
+                      </div>
+                      {doctor.is_online && (
+                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-health-activity rounded-full border-2 border-card" />
+                      )}
+                    </div>
+                    
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between mb-1">
+                        <h4 className="font-medium text-foreground">{doctor.name}</h4>
+                        <div className="flex items-center gap-1">
+                          <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
+                          <span className="text-sm font-medium">{doctor.rating}</span>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                        <span>Стаж {doctor.experience_years} лет</span>
+                        <span>·</span>
+                        <span>{doctor.reviews_count} отзывов</span>
+                      </div>
+                      
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
+                        <Button size="sm">Записаться</Button>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              ))
+            )}
+          </div>
+        </div>
+      </PageLayout>
+    );
+  }
+
+  // Main view
   return (
     <PageLayout title="Консультации">
       <div className="space-y-6">
@@ -95,32 +255,10 @@ const Consultations = () => {
           <Input 
             placeholder="Найти врача или специальность" 
             className="pl-10"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
-
-        {/* Upcoming Appointment */}
-        {upcomingAppointments.length > 0 && (
-          <Card className="p-4 border-health-doctor/30 bg-health-doctor/5">
-            <div className="flex items-center gap-2 mb-3">
-              <Calendar className="w-4 h-4 text-health-doctor" />
-              <span className="text-sm font-medium text-foreground">Ближайшая запись</span>
-            </div>
-            {upcomingAppointments.map((apt) => (
-              <div key={apt.id} className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium text-foreground">{apt.doctor}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {apt.specialty} · {apt.date}, {apt.time}
-                  </p>
-                </div>
-                <Button size="sm" className="bg-health-doctor hover:bg-health-doctor/90">
-                  <Video className="w-4 h-4 mr-1" />
-                  Войти
-                </Button>
-              </div>
-            ))}
-          </Card>
-        )}
 
         {/* Quick Actions */}
         <div className="grid grid-cols-3 gap-3">
@@ -143,10 +281,16 @@ const Consultations = () => {
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
           <div className="grid grid-cols-3 gap-2">
             {specializations.map((spec) => (
-              <Card key={spec.name} className="p-3 text-center hover:border-primary/50 cursor-pointer transition-colors">
+              <Card 
+                key={spec.id} 
+                className="p-3 text-center hover:border-primary/50 cursor-pointer transition-colors"
+                onClick={() => setSelectedSpec(spec)}
+              >
                 <span className="text-2xl mb-1 block">{spec.icon}</span>
                 <p className="text-xs font-medium text-foreground">{spec.name}</p>
-                <p className="text-xs text-muted-foreground">{spec.available} врачей</p>
+                <p className="text-xs text-muted-foreground">
+                  {doctors.filter(d => d.specialization_id === spec.id).length} врачей
+                </p>
               </Card>
             ))}
           </div>
@@ -156,20 +300,21 @@ const Consultations = () => {
         <div>
           <div className="flex items-center justify-between mb-3 px-1">
             <h3 className="font-display font-semibold text-foreground">Рекомендуемые врачи</h3>
-            <Button variant="ghost" size="sm" className="text-primary">
-              Все
-            </Button>
           </div>
           
           <div className="space-y-3">
-            {doctors.map((doctor) => (
-              <Card key={doctor.id} className="p-4">
+            {doctors.slice(0, 5).map((doctor) => (
+              <Card 
+                key={doctor.id} 
+                className="p-4 cursor-pointer hover:border-primary/50 transition-colors"
+                onClick={() => setSelectedDoctor(doctor)}
+              >
                 <div className="flex gap-4">
                   <div className="relative">
                     <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center">
                       <User className="w-6 h-6 text-muted-foreground" />
                     </div>
-                    {doctor.online && (
+                    {doctor.is_online && (
                       <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-health-activity rounded-full border-2 border-card" />
                     )}
                   </div>
@@ -178,7 +323,7 @@ const Consultations = () => {
                     <div className="flex items-start justify-between mb-1">
                       <div>
                         <h4 className="font-medium text-foreground">{doctor.name}</h4>
-                        <p className="text-sm text-muted-foreground">{doctor.specialty}</p>
+                        <p className="text-sm text-muted-foreground">{getSpecName(doctor.specialization_id)}</p>
                       </div>
                       <div className="flex items-center gap-1">
                         <Star className="w-3.5 h-3.5 fill-health-mood text-health-mood" />
@@ -187,43 +332,20 @@ const Consultations = () => {
                     </div>
                     
                     <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                      <span>Стаж {doctor.experience}</span>
+                      <span>Стаж {doctor.experience_years} лет</span>
                       <span>·</span>
-                      <span>{doctor.reviews} отзывов</span>
+                      <span>{doctor.reviews_count} отзывов</span>
                     </div>
                     
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1 text-xs text-health-activity">
-                        <Clock className="w-3 h-3" />
-                        {doctor.nextSlot}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
-                        <Button size="sm">Записаться</Button>
-                      </div>
+                      <span className="text-sm font-medium text-foreground">{doctor.price} ₽</span>
+                      <Button size="sm">Записаться</Button>
                     </div>
                   </div>
                 </div>
               </Card>
             ))}
           </div>
-        </div>
-
-        {/* Past Consultations */}
-        <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">История</h3>
-          <Card className="divide-y divide-border">
-            {pastConsultations.map((cons) => (
-              <button key={cons.id} className="w-full p-4 flex items-center justify-between text-left">
-                <div>
-                  <p className="font-medium text-foreground">{cons.doctor}</p>
-                  <p className="text-sm text-muted-foreground">{cons.specialty} · {cons.date}</p>
-                  <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{cons.summary}</p>
-                </div>
-                <ChevronRight className="w-5 h-5 text-muted-foreground flex-shrink-0" />
-              </button>
-            ))}
-          </Card>
         </div>
       </div>
     </PageLayout>
