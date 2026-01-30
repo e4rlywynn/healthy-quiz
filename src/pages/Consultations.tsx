@@ -497,20 +497,25 @@ const Consultations = () => {
           </Button>
         </div>
 
-        {/* Specializations - With Medical Illustrations */}
+        {/* Specializations - Pastel Cards with Large Illustrations */}
         <div>
           <h3 className="font-display font-semibold text-foreground mb-3 px-1">Специальности</h3>
           <div className="grid grid-cols-2 gap-3">
             {specializations.map((spec, index) => {
-              const colors = [
-                { border: 'border-health-medicine', bg: 'hover:bg-health-medicine/5' },
-                { border: 'border-health-doctor', bg: 'hover:bg-health-doctor/5' },
-                { border: 'border-health-activity', bg: 'hover:bg-health-activity/5' },
-                { border: 'border-health-mood', bg: 'hover:bg-health-mood/5' },
-                { border: 'border-health-exercise', bg: 'hover:bg-health-exercise/5' },
-                { border: 'border-health-community', bg: 'hover:bg-health-community/5' },
+              // Pastel background colors for each specialization
+              const pastelColors = [
+                'bg-rose-100 dark:bg-rose-950/40',
+                'bg-purple-100 dark:bg-purple-950/40',
+                'bg-amber-100 dark:bg-amber-950/40',
+                'bg-sky-100 dark:bg-sky-950/40',
+                'bg-emerald-100 dark:bg-emerald-950/40',
+                'bg-pink-100 dark:bg-pink-950/40',
+                'bg-lime-100 dark:bg-lime-950/40',
+                'bg-fuchsia-100 dark:bg-fuchsia-950/40',
+                'bg-cyan-100 dark:bg-cyan-950/40',
+                'bg-teal-100 dark:bg-teal-950/40',
               ];
-              const color = colors[index % colors.length];
+              const pastelBg = pastelColors[index % pastelColors.length];
               const doctorCount = doctors.filter(d => d.specialization_id === spec.id).length;
               const specImage = getSpecializationImage(spec.name);
               
@@ -519,30 +524,33 @@ const Consultations = () => {
                   key={spec.id}
                   onClick={() => setSelectedSpec(spec)}
                   className={`
-                    flex flex-col items-center text-center p-4 rounded-2xl
-                    bg-transparent dark:bg-card/30
-                    border-2 ${color.border} ${color.bg}
+                    relative flex flex-col items-center justify-end text-center 
+                    p-4 pt-20 rounded-2xl overflow-hidden
+                    ${pastelBg}
                     transition-all duration-300
                     hover:scale-[1.02] hover:shadow-lg
                     active:scale-[0.98]
                   `}
                 >
-                  <div className="w-14 h-14 rounded-xl overflow-hidden mb-2 bg-white dark:bg-card">
+                  {/* Large illustration centered at top */}
+                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-16">
                     {specImage ? (
                       <img 
                         src={specImage} 
                         alt={spec.name} 
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain drop-shadow-sm"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-2xl">
+                      <div className="w-full h-full flex items-center justify-center text-3xl">
                         {spec.icon}
                       </div>
                     )}
                   </div>
+                  
+                  {/* Text at bottom */}
                   <span className="text-xs font-semibold text-foreground leading-tight">{spec.name}</span>
                   {doctorCount > 0 && (
-                    <span className="text-[10px] text-muted-foreground mt-1">{doctorCount} врачей</span>
+                    <span className="text-[10px] text-muted-foreground mt-0.5">{doctorCount} врачей</span>
                   )}
                 </button>
               );
