@@ -21,6 +21,7 @@ import Exercises from "./pages/Exercises";
 import Community from "./pages/Community";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
+import Paywall from "./pages/Paywall";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -50,6 +51,7 @@ const App = () => (
               <Route path="/wellbeing" element={<Wellbeing />} />
               <Route path="/exercises" element={<Exercises />} />
               <Route path="/community" element={<Community />} />
+              <Route path="/paywall" element={<Paywall />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
