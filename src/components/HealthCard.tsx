@@ -12,27 +12,27 @@ interface HealthCardProps {
 const variantStyles = {
   medicine: {
     card: "health-card-medicine",
-    icon: "bg-health-medicine text-white",
+    iconColor: "text-health-medicine",
   },
   doctor: {
     card: "health-card-doctor",
-    icon: "bg-health-doctor text-white",
+    iconColor: "text-health-doctor",
   },
   activity: {
     card: "health-card-activity",
-    icon: "bg-health-activity text-white",
+    iconColor: "text-health-activity",
   },
   mood: {
     card: "health-card-mood",
-    icon: "bg-health-mood text-white",
+    iconColor: "text-health-mood",
   },
   exercise: {
     card: "health-card-exercise",
-    icon: "bg-health-exercise text-white",
+    iconColor: "text-health-exercise",
   },
   community: {
     card: "health-card-community",
-    icon: "bg-health-community text-white",
+    iconColor: "text-health-community",
   },
 };
 
@@ -49,18 +49,24 @@ export function HealthCard({
   return (
     <button
       onClick={onClick}
-      className={`health-card ${styles.card} text-left w-full opacity-0 animate-fade-in`}
+      className={`health-card ${styles.card} text-left w-full opacity-0 animate-fade-in relative overflow-hidden`}
       style={{ animationDelay: `${delay}ms` }}
     >
-      <div className={`${styles.icon} w-12 h-12 rounded-xl flex items-center justify-center mb-4 shadow-md`}>
-        <Icon className="w-6 h-6" />
+      {/* Full-width background icon */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <Icon className={`w-32 h-32 ${styles.iconColor} opacity-15`} strokeWidth={1} />
       </div>
-      <h3 className="font-display font-bold text-lg text-foreground mb-1">
-        {title}
-      </h3>
-      <p className="text-sm text-muted-foreground leading-relaxed">
-        {description}
-      </p>
+      
+      {/* Content */}
+      <div className="relative z-10">
+        <h3 className="font-display font-bold text-lg text-foreground mb-1">
+          {title}
+        </h3>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          {description}
+        </p>
+      </div>
     </button>
   );
 }
+
