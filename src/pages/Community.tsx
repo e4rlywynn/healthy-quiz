@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,9 @@ import {
   Search,
   Plus,
   User,
-  Send
+  Send,
+  Crown,
+  Lock
 } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
@@ -46,6 +49,7 @@ interface Membership {
 const Community = () => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [groups, setGroups] = useState<Group[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
   const [myMemberships, setMyMemberships] = useState<string[]>([]);
@@ -53,6 +57,7 @@ const Community = () => {
   const [isPostDialogOpen, setIsPostDialogOpen] = useState(false);
   const [newPostContent, setNewPostContent] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [hasSubscription, setHasSubscription] = useState(false);
   const [likedPosts, setLikedPosts] = useState<string[]>([]);
 
   const fetchData = async () => {
@@ -76,9 +81,41 @@ const Community = () => {
     setLoading(false);
   };
 
+  const checkSubscription = async () => {
+    if (!user) {
+      setHasSubscription(false);
+      return;
+    }
+    
+    const { data } = await supabase
+      .from('subscriptions')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('status', 'active')
+      .gt('expires_at', new Date().toISOString())
+      .maybeSingle();
+    
+    setHasSubscription(!!data);
+  };
+
   useEffect(() => {
     fetchData();
+    checkSubscription();
   }, [user]);
+
+  const handleOpenPostDialog = () => {
+    if (!user) {
+      toast({ title: 'Войдите в систему', variant: 'destructive' });
+      return;
+    }
+
+    if (!hasSubscription) {
+      navigate('/paywall');
+      return;
+    }
+
+    setIsPostDialogOpen(true);
+  };
 
   const handleJoinGroup = async (groupId: string) => {
     if (!user) {
@@ -227,14 +264,25 @@ const Community = () => {
           <div className="flex items-center justify-between mb-3 px-1">
             <h3 className="font-display font-semibold text-foreground">Лента</h3>
             <Dialog open={isPostDialogOpen} onOpenChange={setIsPostDialogOpen}>
-              <Button 
-                size="sm" 
-                className="bg-health-community hover:bg-health-community/90"
-                onClick={() => setIsPostDialogOpen(true)}
-              >
-                <Plus className="w-4 h-4 mr-1" />
+              {hasSubscription ? (
+                <Button 
+                  size="sm" 
+                  className="bg-health-community hover:bg-health-community/90"
+                  onClick={handleOpenPostDialog}
+                >
+                  <Plus className="w-4 h-4 mr-1" />
+                  Написать
+                </Button>
+              ) : (
+                <Button 
+                  size="sm" 
+                  className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 hover:from-yellow-600 hover:via-orange-600 hover:to-red-600 text-white"
+                  onClick={handleOpenPostDialog}
+                >
+                  <Crown className="w-4 h-4 mr-1" />
                 Написать
-              </Button>
+                </Button>
+              )}
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Новый пост</DialogTitle>
