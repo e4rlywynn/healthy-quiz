@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
 import { Heart, Mail, Lock, User, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
@@ -24,8 +25,42 @@ const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
+  // Check for onboarding data
+  useEffect(() => {
+    const onboardingData = localStorage.getItem('onboardingData');
+    if (onboardingData) {
+      const parsed = JSON.parse(onboardingData);
+      if (parsed.name) {
+        setDisplayName(parsed.name);
+      }
+    }
+  }, []);
+
   useEffect(() => {
     if (user) {
+      // Save onboarding data to database if exists
+      const saveOnboardingData = async () => {
+        const onboardingData = localStorage.getItem('onboardingData');
+        if (onboardingData) {
+          const parsed = JSON.parse(onboardingData);
+          try {
+            await supabase.from('onboarding_data').upsert({
+              user_id: user.id,
+              name: parsed.name,
+              age: parsed.age,
+              height_cm: parsed.heightCm,
+              weight_kg: parsed.weightKg,
+              symptoms: parsed.symptoms,
+              goals: parsed.goals,
+              timeline: parsed.timeline,
+            });
+            localStorage.removeItem('onboardingData');
+          } catch (error) {
+            console.error('Failed to save onboarding data:', error);
+          }
+        }
+      };
+      saveOnboardingData();
       navigate('/');
     }
   }, [user, navigate]);

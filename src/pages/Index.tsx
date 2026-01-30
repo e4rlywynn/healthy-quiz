@@ -4,20 +4,24 @@ import {
   Activity, 
   Heart, 
   Dumbbell, 
-  Users 
+  Users,
+  ArrowRight
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { HealthCard } from "@/components/HealthCard";
 import { Header } from "@/components/Header";
 import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
 import { DailyTasks } from "@/components/DailyTasks";
 import { useDailyProgress } from "@/hooks/useDailyProgress";
+import { useAuth } from "@/hooks/useAuth";
 
 const Index = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const progress = useDailyProgress();
+  const { user, loading } = useAuth();
 
   const healthFeatures = [
     {
@@ -68,6 +72,26 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
+      {/* Onboarding CTA for non-authenticated users */}
+      {!loading && !user && (
+        <div className="px-6 pt-6">
+          <div className="max-w-lg mx-auto">
+            <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 rounded-2xl p-6 border border-primary/20">
+              <h2 className="text-xl font-bold text-foreground mb-2">
+                Начните свой путь к здоровью
+              </h2>
+              <p className="text-sm text-muted-foreground mb-4">
+                Пройдите короткий опрос и получите персональный план
+              </p>
+              <Button onClick={() => navigate('/onboarding')} className="w-full">
+                Начать бесплатно
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Course Progress Section */}
       <div className="px-6 pt-6 pb-4">
         <div className="max-w-lg mx-auto space-y-4">

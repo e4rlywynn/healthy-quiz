@@ -87,7 +87,7 @@ export function Header() {
                   </DropdownMenuItem>
                 </>
               ) : (
-                <DropdownMenuItem onClick={() => navigate("/auth")} className="cursor-pointer text-primary">
+                <DropdownMenuItem onClick={() => navigate("/onboarding")} className="cursor-pointer text-primary">
                   <LogIn className="mr-3 h-4 w-4" />
                   <span>{t("nav.signIn")}</span>
                 </DropdownMenuItem>
