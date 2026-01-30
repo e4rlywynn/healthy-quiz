@@ -1,92 +1,197 @@
+import { useState, useEffect } from 'react';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Users, 
   MessageCircle, 
   Heart,
-  Share2,
   Search,
   Plus,
-  TrendingUp,
-  Award,
   User,
-  ChevronRight,
-  Bookmark
+  Send
 } from "lucide-react";
+import { format } from "date-fns";
+import { ru } from "date-fns/locale";
 
-const groups = [
-  { name: "Здоровый сон", members: 1234, icon: "😴", joined: true },
-  { name: "Без стресса", members: 892, icon: "🧘", joined: true },
-  { name: "Правильное питание", members: 2156, icon: "🥗", joined: false },
-  { name: "Бросаем курить", members: 567, icon: "🚭", joined: false },
-];
+interface Group {
+  id: string;
+  name: string;
+  description: string | null;
+  icon: string | null;
+  members_count: number | null;
+}
 
-const posts = [
-  {
-    id: 1,
-    author: "Анна М.",
-    avatar: null,
-    group: "Здоровый сон",
-    time: "2 часа назад",
-    content: "Ребята, попробовала совет с книгой перед сном вместо телефона — реально работает! Уже неделю засыпаю за 15 минут 🙌",
-    likes: 45,
-    comments: 12,
-    liked: true,
-    saved: false,
-  },
-  {
-    id: 2,
-    author: "Дмитрий К.",
-    avatar: null,
-    group: "Без стресса",
-    time: "5 часов назад",
-    content: "Делюсь техникой дыхания 4-7-8: вдох 4 сек, задержка 7 сек, выдох 8 сек. Помогает успокоиться перед важными встречами. Кто пробовал?",
-    likes: 78,
-    comments: 23,
-    liked: false,
-    saved: true,
-  },
-  {
-    id: 3,
-    author: "Елена В.",
-    avatar: null,
-    group: "Здоровый сон",
-    time: "Вчера",
-    content: "30 дней без кофеина после 14:00! Сон стал глубже, утром просыпаюсь отдохнувшей. Сложно было первые 5 дней, потом привыкла ☕️❌",
-    likes: 124,
-    comments: 34,
-    liked: true,
-    saved: false,
-  },
-];
+interface Post {
+  id: string;
+  content: string;
+  likes_count: number | null;
+  comments_count: number | null;
+  created_at: string;
+  user_id: string;
+  group_id: string | null;
+}
 
-const challenges = [
-  { 
-    name: "7 дней осознанности", 
-    participants: 342, 
-    daysLeft: 3,
-    progress: 60,
-    joined: true,
-  },
-  { 
-    name: "10К шагов каждый день", 
-    participants: 1205, 
-    daysLeft: 14,
-    progress: 0,
-    joined: false,
-  },
-];
-
-const topContributors = [
-  { name: "Мария С.", points: 2450, badge: "🏆" },
-  { name: "Алексей Д.", points: 2180, badge: "🥈" },
-  { name: "Ольга К.", points: 1920, badge: "🥉" },
-];
+interface Membership {
+  group_id: string;
+}
 
 const Community = () => {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [groups, setGroups] = useState<Group[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [myMemberships, setMyMemberships] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [isPostDialogOpen, setIsPostDialogOpen] = useState(false);
+  const [newPostContent, setNewPostContent] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [likedPosts, setLikedPosts] = useState<string[]>([]);
+
+  const fetchData = async () => {
+    const [groupsRes, postsRes] = await Promise.all([
+      supabase.from('community_groups').select('*').eq('is_active', true).order('members_count', { ascending: false }),
+      supabase.from('community_posts').select('*').eq('is_approved', true).eq('is_hidden', false).order('created_at', { ascending: false }).limit(20)
+    ]);
+
+    if (groupsRes.data) setGroups(groupsRes.data);
+    if (postsRes.data) setPosts(postsRes.data);
+
+    if (user) {
+      const [membershipsRes, likesRes] = await Promise.all([
+        supabase.from('group_memberships').select('group_id').eq('user_id', user.id),
+        supabase.from('post_likes').select('post_id').eq('user_id', user.id)
+      ]);
+      if (membershipsRes.data) setMyMemberships(membershipsRes.data.map(m => m.group_id));
+      if (likesRes.data) setLikedPosts(likesRes.data.map(l => l.post_id));
+    }
+    
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [user]);
+
+  const handleJoinGroup = async (groupId: string) => {
+    if (!user) {
+      toast({ title: 'Войдите в систему', variant: 'destructive' });
+      return;
+    }
+
+    if (myMemberships.includes(groupId)) {
+      // Leave group
+      const { error } = await supabase.from('group_memberships').delete()
+        .eq('user_id', user.id).eq('group_id', groupId);
+      
+      if (!error) {
+        setMyMemberships(prev => prev.filter(id => id !== groupId));
+        toast({ title: 'Вы вышли из группы' });
+        fetchData();
+      }
+    } else {
+      // Join group
+      const { error } = await supabase.from('group_memberships').insert([{
+        user_id: user.id,
+        group_id: groupId
+      }]);
+      
+      if (error) {
+        toast({ title: 'Ошибка', description: error.message, variant: 'destructive' });
+      } else {
+        setMyMemberships(prev => [...prev, groupId]);
+        toast({ title: 'Вы вступили в группу!' });
+        fetchData();
+      }
+    }
+  };
+
+  const handleCreatePost = async () => {
+    if (!user) {
+      toast({ title: 'Войдите в систему', variant: 'destructive' });
+      return;
+    }
+
+    if (!newPostContent.trim()) {
+      toast({ title: 'Введите текст поста', variant: 'destructive' });
+      return;
+    }
+
+    const { error } = await supabase.from('community_posts').insert([{
+      user_id: user.id,
+      content: newPostContent.trim(),
+      is_approved: true
+    }]);
+
+    if (error) {
+      toast({ title: 'Ошибка', description: error.message, variant: 'destructive' });
+    } else {
+      toast({ title: 'Опубликовано!', description: 'Ваш пост добавлен в ленту' });
+      setNewPostContent('');
+      setIsPostDialogOpen(false);
+      fetchData();
+    }
+  };
+
+  const handleLikePost = async (postId: string) => {
+    if (!user) {
+      toast({ title: 'Войдите в систему', variant: 'destructive' });
+      return;
+    }
+
+    if (likedPosts.includes(postId)) {
+      // Unlike
+      await supabase.from('post_likes').delete()
+        .eq('user_id', user.id).eq('post_id', postId);
+      setLikedPosts(prev => prev.filter(id => id !== postId));
+      
+      // Update count
+      const post = posts.find(p => p.id === postId);
+      if (post) {
+        await supabase.from('community_posts').update({ 
+          likes_count: Math.max(0, (post.likes_count || 0) - 1) 
+        }).eq('id', postId);
+      }
+    } else {
+      // Like
+      await supabase.from('post_likes').insert([{
+        user_id: user.id,
+        post_id: postId
+      }]);
+      setLikedPosts(prev => [...prev, postId]);
+      
+      // Update count
+      const post = posts.find(p => p.id === postId);
+      if (post) {
+        await supabase.from('community_posts').update({ 
+          likes_count: (post.likes_count || 0) + 1 
+        }).eq('id', postId);
+      }
+    }
+    
+    fetchData();
+  };
+
+  const myGroups = groups.filter(g => myMemberships.includes(g.id));
+  const otherGroups = groups.filter(g => !myMemberships.includes(g.id));
+
+  if (loading) {
+    return (
+      <PageLayout title="Комьюнити">
+        <div className="flex justify-center h-64 items-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"/>
+        </div>
+      </PageLayout>
+    );
+  }
+
   return (
     <PageLayout title="Комьюнити">
       <div className="space-y-6">
@@ -96,175 +201,138 @@ const Community = () => {
           <Input 
             placeholder="Поиск по сообществу" 
             className="pl-10"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
 
         {/* My Groups */}
-        <div>
-          <div className="flex items-center justify-between mb-3 px-1">
-            <h3 className="font-display font-semibold text-foreground">Мои группы</h3>
-            <Button variant="ghost" size="sm" className="text-primary">
-              Все группы
-            </Button>
+        {myGroups.length > 0 && (
+          <div>
+            <h3 className="font-display font-semibold text-foreground mb-3 px-1">Мои группы</h3>
+            <div className="flex gap-3 overflow-x-auto pb-2">
+              {myGroups.map((group) => (
+                <Card key={group.id} className="p-4 min-w-[140px] text-center flex-shrink-0 border-primary/30">
+                  <span className="text-3xl mb-2 block">{group.icon}</span>
+                  <p className="font-medium text-foreground text-sm mb-1">{group.name}</p>
+                  <p className="text-xs text-muted-foreground">{group.members_count} участников</p>
+                </Card>
+              ))}
+            </div>
           </div>
-          
-          <div className="flex gap-3 overflow-x-auto pb-2">
-            {groups.filter(g => g.joined).map((group) => (
-              <Card key={group.name} className="p-4 min-w-[140px] text-center flex-shrink-0">
-                <span className="text-3xl mb-2 block">{group.icon}</span>
-                <p className="font-medium text-foreground text-sm mb-1">{group.name}</p>
-                <p className="text-xs text-muted-foreground">{group.members.toLocaleString()} участников</p>
-              </Card>
-            ))}
-            <Card className="p-4 min-w-[140px] flex flex-col items-center justify-center border-dashed cursor-pointer hover:border-primary/50 transition-colors">
-              <Plus className="w-8 h-8 text-muted-foreground mb-2" />
-              <p className="text-sm text-muted-foreground">Найти группу</p>
-            </Card>
-          </div>
-        </div>
-
-        {/* Active Challenges */}
-        <div>
-          <div className="flex items-center justify-between mb-3 px-1">
-            <h3 className="font-display font-semibold text-foreground">Челленджи</h3>
-            <Button variant="ghost" size="sm" className="text-primary">
-              Все
-            </Button>
-          </div>
-          
-          <div className="space-y-3">
-            {challenges.map((challenge, idx) => (
-              <Card key={idx} className={`p-4 ${challenge.joined ? "border-health-activity/30 bg-health-activity/5" : ""}`}>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <Award className={`w-5 h-5 ${challenge.joined ? "text-health-activity" : "text-muted-foreground"}`} />
-                    <h4 className="font-medium text-foreground text-sm">{challenge.name}</h4>
-                  </div>
-                  {challenge.joined ? (
-                    <Badge variant="secondary" className="bg-health-activity/10 text-health-activity">
-                      Участвую
-                    </Badge>
-                  ) : (
-                    <Button size="sm" variant="outline">Участвовать</Button>
-                  )}
-                </div>
-                <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-1">
-                    <Users className="w-3 h-3" />
-                    {challenge.participants}
-                  </div>
-                  <span>Осталось {challenge.daysLeft} дней</span>
-                </div>
-                {challenge.joined && (
-                  <div className="mt-3">
-                    <div className="h-1.5 bg-secondary rounded-full overflow-hidden">
-                      <div 
-                        className="h-full bg-health-activity rounded-full transition-all"
-                        style={{ width: `${challenge.progress}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-              </Card>
-            ))}
-          </div>
-        </div>
+        )}
 
         {/* Feed */}
         <div>
           <div className="flex items-center justify-between mb-3 px-1">
             <h3 className="font-display font-semibold text-foreground">Лента</h3>
-            <Button size="sm" className="bg-health-community hover:bg-health-community/90">
-              <Plus className="w-4 h-4 mr-1" />
-              Написать
-            </Button>
+            <Dialog open={isPostDialogOpen} onOpenChange={setIsPostDialogOpen}>
+              <Button 
+                size="sm" 
+                className="bg-health-community hover:bg-health-community/90"
+                onClick={() => setIsPostDialogOpen(true)}
+              >
+                <Plus className="w-4 h-4 mr-1" />
+                Написать
+              </Button>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Новый пост</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <Textarea
+                    placeholder="Поделитесь своими мыслями..."
+                    value={newPostContent}
+                    onChange={(e) => setNewPostContent(e.target.value)}
+                    rows={4}
+                  />
+                  <Button onClick={handleCreatePost} className="w-full">
+                    <Send className="w-4 h-4 mr-2" />
+                    Опубликовать
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
           
-          <div className="space-y-4">
-            {posts.map((post) => (
-              <Card key={post.id} className="p-4">
-                <div className="flex items-start gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
-                    <User className="w-5 h-5 text-muted-foreground" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-0.5">
-                      <span className="font-medium text-foreground text-sm">{post.author}</span>
-                      <span className="text-xs text-muted-foreground">·</span>
-                      <span className="text-xs text-muted-foreground">{post.time}</span>
+          {posts.length === 0 ? (
+            <Card className="p-6 text-center">
+              <MessageCircle className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
+              <p className="text-muted-foreground">Пока нет постов</p>
+              <p className="text-sm text-muted-foreground">Будьте первым!</p>
+            </Card>
+          ) : (
+            <div className="space-y-4">
+              {posts.map((post) => (
+                <Card key={post.id} className="p-4">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+                      <User className="w-5 h-5 text-muted-foreground" />
                     </div>
-                    <Badge variant="secondary" className="text-xs">
-                      {post.group}
-                    </Badge>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <span className="font-medium text-foreground text-sm">Пользователь</span>
+                        <span className="text-xs text-muted-foreground">·</span>
+                        <span className="text-xs text-muted-foreground">
+                          {format(new Date(post.created_at), 'd MMM, HH:mm', { locale: ru })}
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                
-                <p className="text-sm text-foreground mb-4 leading-relaxed">
-                  {post.content}
-                </p>
-                
-                <div className="flex items-center justify-between">
+                  
+                  <p className="text-sm text-foreground mb-4 leading-relaxed">
+                    {post.content}
+                  </p>
+                  
                   <div className="flex items-center gap-4">
-                    <button className={`flex items-center gap-1.5 text-sm ${post.liked ? "text-health-medicine" : "text-muted-foreground"}`}>
-                      <Heart className={`w-4 h-4 ${post.liked ? "fill-current" : ""}`} />
-                      {post.likes}
+                    <button 
+                      onClick={() => handleLikePost(post.id)}
+                      className={`flex items-center gap-1.5 text-sm ${
+                        likedPosts.includes(post.id) ? "text-health-medicine" : "text-muted-foreground"
+                      }`}
+                    >
+                      <Heart className={`w-4 h-4 ${likedPosts.includes(post.id) ? "fill-current" : ""}`} />
+                      {post.likes_count || 0}
                     </button>
                     <button className="flex items-center gap-1.5 text-sm text-muted-foreground">
                       <MessageCircle className="w-4 h-4" />
-                      {post.comments}
-                    </button>
-                    <button className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                      <Share2 className="w-4 h-4" />
+                      {post.comments_count || 0}
                     </button>
                   </div>
-                  <button className={`${post.saved ? "text-health-mood" : "text-muted-foreground"}`}>
-                    <Bookmark className={`w-4 h-4 ${post.saved ? "fill-current" : ""}`} />
-                  </button>
-                </div>
-              </Card>
-            ))}
-          </div>
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Top Contributors */}
-        <Card className="p-4">
-          <div className="flex items-center gap-2 mb-4">
-            <TrendingUp className="w-4 h-4 text-health-mood" />
-            <h3 className="font-display font-semibold text-foreground">Топ участников</h3>
-          </div>
-          
-          <div className="space-y-3">
-            {topContributors.map((user, idx) => (
-              <div key={idx} className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-lg">{user.badge}</span>
-                  <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
-                    <User className="w-4 h-4 text-muted-foreground" />
-                  </div>
-                  <span className="font-medium text-foreground text-sm">{user.name}</span>
-                </div>
-                <span className="text-sm text-muted-foreground">{user.points.toLocaleString()} pts</span>
-              </div>
-            ))}
-          </div>
-        </Card>
-
-        {/* Suggested Groups */}
+        {/* Available Groups */}
         <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Рекомендуемые группы</h3>
+          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Группы</h3>
           <Card className="divide-y divide-border">
-            {groups.filter(g => !g.joined).map((group) => (
-              <div key={group.name} className="p-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">{group.icon}</span>
-                  <div>
-                    <p className="font-medium text-foreground text-sm">{group.name}</p>
-                    <p className="text-xs text-muted-foreground">{group.members.toLocaleString()} участников</p>
+            {groups.map((group) => {
+              const isMember = myMemberships.includes(group.id);
+              return (
+                <div key={group.id} className="p-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl">{group.icon}</span>
+                    <div>
+                      <p className="font-medium text-foreground text-sm">{group.name}</p>
+                      <p className="text-xs text-muted-foreground">
+                        <Users className="w-3 h-3 inline mr-1" />
+                        {group.members_count} участников
+                      </p>
+                    </div>
                   </div>
+                  <Button 
+                    size="sm" 
+                    variant={isMember ? "secondary" : "outline"}
+                    onClick={() => handleJoinGroup(group.id)}
+                  >
+                    {isMember ? 'Участник' : 'Вступить'}
+                  </Button>
                 </div>
-                <Button size="sm" variant="outline">Вступить</Button>
-              </div>
-            ))}
+              );
+            })}
           </Card>
         </div>
       </div>

@@ -1,8 +1,13 @@
+import { useState, useEffect } from 'react';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Heart, 
   Smile, 
@@ -14,64 +19,59 @@ import {
   Zap,
   Brain,
   Bed,
-  ChevronRight,
   Plus,
-  Calendar
+  Save
 } from "lucide-react";
-import { useState } from "react";
+import { format } from "date-fns";
+import { ru } from "date-fns/locale";
 
 const moodOptions = [
-  { icon: Frown, label: "Плохо", value: 1, color: "text-health-medicine" },
-  { icon: Meh, label: "Так себе", value: 2, color: "text-health-mood" },
-  { icon: Smile, label: "Нормально", value: 3, color: "text-health-community" },
-  { icon: Smile, label: "Хорошо", value: 4, color: "text-health-activity" },
-  { icon: Heart, label: "Отлично", value: 5, color: "text-health-medicine" },
+  { icon: Frown, label: "Плохо", value: 1, color: "text-health-medicine", emoji: "😢" },
+  { icon: Meh, label: "Так себе", value: 2, color: "text-health-mood", emoji: "😕" },
+  { icon: Smile, label: "Нормально", value: 3, color: "text-health-community", emoji: "😐" },
+  { icon: Smile, label: "Хорошо", value: 4, color: "text-health-activity", emoji: "🙂" },
+  { icon: Heart, label: "Отлично", value: 5, color: "text-health-medicine", emoji: "😊" },
 ];
 
-const symptoms = [
-  { name: "Головная боль", active: false },
-  { name: "Усталость", active: true },
-  { name: "Тревожность", active: false },
-  { name: "Бессонница", active: true },
-  { name: "Боль в спине", active: false },
-  { name: "Тошнота", active: false },
-];
-
-const weeklyMood = [
-  { day: "Пн", mood: 4 },
-  { day: "Вт", mood: 3 },
-  { day: "Ср", mood: 5 },
-  { day: "Чт", mood: 4 },
-  { day: "Пт", mood: 3 },
-  { day: "Сб", mood: 4 },
-  { day: "Вс", mood: null },
-];
-
-const insights = [
-  { 
-    title: "Сон влияет на настроение", 
-    description: "Когда вы спите 7+ часов, настроение улучшается на 40%",
-    icon: Bed,
-    color: "text-health-exercise"
-  },
-  { 
-    title: "Активность помогает", 
-    description: "В дни с 8К+ шагов тревожность ниже",
-    icon: Zap,
-    color: "text-health-activity"
-  },
-];
-
-const journalEntries = [
-  { date: "Вчера", preview: "Сегодня чувствую себя лучше, прогулка помогла...", mood: 4 },
-  { date: "24 янв", preview: "Плохо спал, весь день усталость и рассеянность...", mood: 2 },
+const symptomsList = [
+  "Головная боль", "Усталость", "Тревожность", "Бессонница", 
+  "Боль в спине", "Тошнота", "Слабость", "Головокружение"
 ];
 
 const Wellbeing = () => {
-  const [selectedMood, setSelectedMood] = useState<number | null>(null);
-  const [energyLevel, setEnergyLevel] = useState([50]);
-  const [stressLevel, setStressLevel] = useState([30]);
-  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>(["Усталость", "Бессонница"]);
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [selectedMood, setSelectedMood] = useState<number>(3);
+  const [energyLevel, setEnergyLevel] = useState([3]);
+  const [stressLevel, setStressLevel] = useState([3]);
+  const [sleepHours, setSleepHours] = useState([7]);
+  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
+  const [notes, setNotes] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!user) { setLoading(false); return; }
+    const today = format(new Date(), 'yyyy-MM-dd');
+    
+    supabase.from('wellbeing_entries')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('date', today)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) {
+          setSelectedMood(data.mood || 3);
+          setEnergyLevel([data.energy || 3]);
+          setStressLevel([data.stress || 3]);
+          setSleepHours([Number(data.sleep_hours) || 7]);
+          setNotes(data.notes || '');
+          const symptoms = data.symptoms as string[] | null;
+          if (symptoms) setSelectedSymptoms(symptoms);
+        }
+        setLoading(false);
+      });
+  }, [user]);
 
   const toggleSymptom = (name: string) => {
     setSelectedSymptoms(prev => 
@@ -81,16 +81,59 @@ const Wellbeing = () => {
     );
   };
 
+  const handleSave = async () => {
+    if (!user) { 
+      toast({ title: 'Войдите в систему', variant: 'destructive' }); 
+      return; 
+    }
+    
+    setSaving(true);
+    const today = format(new Date(), 'yyyy-MM-dd');
+    
+    const { error } = await supabase.from('wellbeing_entries').upsert({
+      user_id: user.id,
+      date: today,
+      mood: selectedMood,
+      energy: energyLevel[0],
+      stress: stressLevel[0],
+      sleep_hours: sleepHours[0],
+      notes,
+      symptoms: selectedSymptoms
+    }, { onConflict: 'user_id,date' });
+    
+    setSaving(false);
+    
+    if (error) {
+      toast({ title: 'Ошибка', description: error.message, variant: 'destructive' });
+    } else {
+      toast({ title: 'Сохранено!', description: 'Данные о самочувствии записаны' });
+    }
+  };
+
+  if (loading) {
+    return (
+      <PageLayout title="Самочувствие">
+        <div className="flex justify-center h-64 items-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"/>
+        </div>
+      </PageLayout>
+    );
+  }
+
   return (
     <PageLayout title="Самочувствие">
       <div className="space-y-6">
-        {/* Today's Check-in */}
+        {/* Today's Date */}
+        <p className="text-sm text-muted-foreground text-center">
+          {format(new Date(), 'd MMMM yyyy', { locale: ru })}
+        </p>
+
+        {/* Mood Selection */}
         <Card className="p-5">
           <h3 className="font-display font-semibold text-foreground mb-4">Как вы себя чувствуете?</h3>
           
-          <div className="flex justify-between mb-6">
+          <div className="flex justify-between mb-2">
             {moodOptions.map((mood) => {
-              const Icon = mood.icon;
               const isSelected = selectedMood === mood.value;
               return (
                 <button
@@ -102,7 +145,7 @@ const Wellbeing = () => {
                       : "hover:bg-secondary"
                   }`}
                 >
-                  <Icon className={`w-8 h-8 ${isSelected ? mood.color : "text-muted-foreground"}`} />
+                  <span className={`text-3xl ${isSelected ? '' : 'opacity-50'}`}>{mood.emoji}</span>
                   <span className={`text-xs ${isSelected ? "font-medium text-foreground" : "text-muted-foreground"}`}>
                     {mood.label}
                   </span>
@@ -110,165 +153,116 @@ const Wellbeing = () => {
               );
             })}
           </div>
-
-          {/* Energy Level */}
-          <div className="mb-5">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-foreground">Уровень энергии</span>
-              <span className="text-sm text-muted-foreground">{energyLevel[0]}%</span>
-            </div>
-            <Slider 
-              value={energyLevel} 
-              onValueChange={setEnergyLevel}
-              max={100}
-              step={10}
-              className="[&>span:first-child>span]:bg-health-mood"
-            />
-            <div className="flex justify-between mt-1">
-              <Moon className="w-4 h-4 text-muted-foreground" />
-              <Sun className="w-4 h-4 text-health-mood" />
-            </div>
-          </div>
-
-          {/* Stress Level */}
-          <div className="mb-5">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-foreground">Уровень стресса</span>
-              <span className="text-sm text-muted-foreground">{stressLevel[0]}%</span>
-            </div>
-            <Slider 
-              value={stressLevel} 
-              onValueChange={setStressLevel}
-              max={100}
-              step={10}
-              className="[&>span:first-child>span]:bg-health-medicine"
-            />
-            <div className="flex justify-between mt-1">
-              <Smile className="w-4 h-4 text-health-activity" />
-              <CloudRain className="w-4 h-4 text-health-medicine" />
-            </div>
-          </div>
-
-          <Button className="w-full">Сохранить запись</Button>
         </Card>
 
-        {/* Symptoms Tracker */}
-        <div>
-          <div className="flex items-center justify-between mb-3 px-1">
-            <h3 className="font-display font-semibold text-foreground">Симптомы</h3>
-            <Button variant="ghost" size="sm" className="text-primary">
-              <Plus className="w-4 h-4 mr-1" />
-              Добавить
-            </Button>
+        {/* Energy Level */}
+        <Card className="p-5">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <Zap className="w-5 h-5 text-health-mood" />
+              <span className="font-semibold text-foreground">Уровень энергии</span>
+            </div>
+            <span className="text-sm font-medium text-foreground">{energyLevel[0]}/5</span>
           </div>
-          
+          <Slider 
+            value={energyLevel} 
+            onValueChange={setEnergyLevel}
+            min={1}
+            max={5}
+            step={1}
+            className="[&>span:first-child>span]:bg-health-mood"
+          />
+          <div className="flex justify-between mt-2">
+            <Moon className="w-4 h-4 text-muted-foreground" />
+            <Sun className="w-4 h-4 text-health-mood" />
+          </div>
+        </Card>
+
+        {/* Stress Level */}
+        <Card className="p-5">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <Brain className="w-5 h-5 text-health-medicine" />
+              <span className="font-semibold text-foreground">Уровень стресса</span>
+            </div>
+            <span className="text-sm font-medium text-foreground">{stressLevel[0]}/5</span>
+          </div>
+          <Slider 
+            value={stressLevel} 
+            onValueChange={setStressLevel}
+            min={1}
+            max={5}
+            step={1}
+            className="[&>span:first-child>span]:bg-health-medicine"
+          />
+          <div className="flex justify-between mt-2">
+            <Smile className="w-4 h-4 text-health-activity" />
+            <CloudRain className="w-4 h-4 text-health-medicine" />
+          </div>
+        </Card>
+
+        {/* Sleep */}
+        <Card className="p-5">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <Bed className="w-5 h-5 text-health-doctor" />
+              <span className="font-semibold text-foreground">Сон</span>
+            </div>
+            <span className="text-sm font-medium text-foreground">{sleepHours[0]} часов</span>
+          </div>
+          <Slider 
+            value={sleepHours} 
+            onValueChange={setSleepHours}
+            min={1}
+            max={12}
+            step={0.5}
+            className="[&>span:first-child>span]:bg-health-doctor"
+          />
+        </Card>
+
+        {/* Symptoms */}
+        <div>
+          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Симптомы</h3>
           <div className="flex flex-wrap gap-2">
-            {symptoms.map((symptom) => {
-              const isActive = selectedSymptoms.includes(symptom.name);
+            {symptomsList.map((symptom) => {
+              const isActive = selectedSymptoms.includes(symptom);
               return (
                 <Badge
-                  key={symptom.name}
+                  key={symptom}
                   variant={isActive ? "default" : "outline"}
                   className={`cursor-pointer transition-all ${
                     isActive ? "bg-health-medicine hover:bg-health-medicine/90" : ""
                   }`}
-                  onClick={() => toggleSymptom(symptom.name)}
+                  onClick={() => toggleSymptom(symptom)}
                 >
-                  {symptom.name}
+                  {symptom}
                 </Badge>
               );
             })}
           </div>
         </div>
 
-        {/* Weekly Mood Chart */}
+        {/* Notes */}
         <Card className="p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display font-semibold text-foreground">Настроение за неделю</h3>
-            <Button variant="ghost" size="sm" className="text-primary">
-              <Calendar className="w-4 h-4 mr-1" />
-              История
-            </Button>
-          </div>
-          
-          <div className="flex justify-between items-end h-24">
-            {weeklyMood.map((day, idx) => {
-              const height = day.mood ? (day.mood / 5) * 100 : 0;
-              const isToday = idx === weeklyMood.length - 1;
-              const moodColors = ["", "bg-health-medicine", "bg-health-mood", "bg-health-community", "bg-health-activity", "bg-health-medicine"];
-              
-              return (
-                <div key={idx} className="flex-1 flex flex-col items-center gap-2 px-1">
-                  <div className="w-full flex flex-col justify-end h-16">
-                    {day.mood ? (
-                      <div 
-                        className={`w-full rounded-lg ${moodColors[day.mood]}`}
-                        style={{ height: `${height}%` }}
-                      />
-                    ) : (
-                      <div className="w-full h-4 rounded-lg bg-secondary border-2 border-dashed border-muted-foreground/30" />
-                    )}
-                  </div>
-                  <span className={`text-xs ${isToday ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
-                    {day.day}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+          <h3 className="font-semibold text-foreground mb-3">Заметки</h3>
+          <Textarea 
+            placeholder="Как вы себя чувствуете? Что повлияло на ваше состояние?" 
+            value={notes} 
+            onChange={(e) => setNotes(e.target.value)} 
+            rows={3}
+          />
         </Card>
 
-        {/* AI Insights */}
-        <div>
-          <h3 className="font-display font-semibold text-foreground mb-3 px-1">Аналитика</h3>
-          <div className="space-y-3">
-            {insights.map((insight, idx) => {
-              const Icon = insight.icon;
-              return (
-                <Card key={idx} className="p-4">
-                  <div className="flex gap-3">
-                    <div className={`w-10 h-10 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0`}>
-                      <Icon className={`w-5 h-5 ${insight.color}`} />
-                    </div>
-                    <div>
-                      <p className="font-medium text-foreground text-sm">{insight.title}</p>
-                      <p className="text-xs text-muted-foreground">{insight.description}</p>
-                    </div>
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Journal */}
-        <div>
-          <div className="flex items-center justify-between mb-3 px-1">
-            <h3 className="font-display font-semibold text-foreground">Дневник</h3>
-            <Button variant="ghost" size="sm" className="text-primary">
-              <Plus className="w-4 h-4 mr-1" />
-              Запись
-            </Button>
-          </div>
-          
-          <Card className="divide-y divide-border">
-            {journalEntries.map((entry, idx) => {
-              const MoodIcon = moodOptions[entry.mood - 1]?.icon || Meh;
-              return (
-                <button key={idx} className="w-full p-4 flex items-center justify-between text-left">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <MoodIcon className={`w-5 h-5 flex-shrink-0 ${moodOptions[entry.mood - 1]?.color}`} />
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">{entry.date}</p>
-                      <p className="text-xs text-muted-foreground line-clamp-1">{entry.preview}</p>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-muted-foreground flex-shrink-0" />
-                </button>
-              );
-            })}
-          </Card>
-        </div>
+        {/* Save Button */}
+        <Button 
+          className="w-full" 
+          size="lg" 
+          onClick={handleSave} 
+          disabled={saving}
+        >
+          <Save className="w-4 h-4 mr-2"/>
+          {saving ? 'Сохранение...' : 'Сохранить запись'}
+        </Button>
       </div>
     </PageLayout>
   );
