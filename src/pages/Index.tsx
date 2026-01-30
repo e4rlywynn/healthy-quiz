@@ -6,6 +6,7 @@ import {
   Dumbbell, 
   Users 
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { HealthCard } from "@/components/HealthCard";
 import { Header } from "@/components/Header";
 import { Progress } from "@/components/ui/progress";
@@ -16,40 +17,48 @@ const healthFeatures = [
     description: "Контроль расписания приёма лекарств и питания",
     icon: Pill,
     variant: "medicine" as const,
+    path: "/medicine",
   },
   {
     title: "Консультации",
     description: "Онлайн-помощь врачей-специалистов",
     icon: Stethoscope,
     variant: "doctor" as const,
+    path: "/consultations",
   },
   {
     title: "Трекер активности",
     description: "Аналитика подвижности и физической активности",
     icon: Activity,
     variant: "activity" as const,
+    path: "/activity",
   },
   {
     title: "Самочувствие",
     description: "Опросы и трекинг изменений состояния",
     icon: Heart,
     variant: "mood" as const,
+    path: "/wellbeing",
   },
   {
     title: "Упражнения",
     description: "Подбор персональных упражнений для вас",
     icon: Dumbbell,
     variant: "exercise" as const,
+    path: "/exercises",
   },
   {
     title: "Комьюнити",
     description: "Общение и поддержка единомышленников",
     icon: Users,
     variant: "community" as const,
+    path: "/community",
   },
 ];
 
 const Index = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -101,7 +110,7 @@ const Index = () => {
                 icon={feature.icon}
                 variant={feature.variant}
                 delay={index * 80}
-                onClick={() => console.log(`Открыть: ${feature.title}`)}
+                onClick={() => navigate(feature.path)}
               />
             ))}
           </div>
