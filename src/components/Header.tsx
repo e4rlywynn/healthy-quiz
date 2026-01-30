@@ -13,6 +13,7 @@ import {
   LogIn,
   ShieldCheck
 } from "lucide-react";
+import { AppLogo } from "@/components/AppLogo";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,9 +39,7 @@ export function Header() {
       <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-sm">H</span>
-          </div>
+          <AppLogo size="md" />
           <span className="font-display font-bold text-foreground">{t("common.appName")}</span>
         </div>
 

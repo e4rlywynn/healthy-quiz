@@ -1,0 +1,196 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { Progress } from "@/components/ui/progress";
+import { 
+  Check, 
+  ShoppingCart, 
+  Footprints, 
+  Heart 
+} from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
+
+interface DailyTask {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  isCompleted: boolean;
+  route?: string;
+  checkCompletion: () => Promise<boolean>;
+}
+
+export function DailyTasks() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [tasks, setTasks] = useState<DailyTask[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const checkMedicationsOrdered = async (): Promise<boolean> => {
+    if (!user) return false;
+    
+    // Check if user has any medications in their course
+    const { data } = await supabase
+      .from('user_medications')
+      .select('id')
+      .eq('user_id', user.id)
+      .limit(1);
+    
+    return (data && data.length > 0);
+  };
+
+  const checkActivityLogged = async (): Promise<boolean> => {
+    if (!user) return false;
+    
+    const today = format(new Date(), 'yyyy-MM-dd');
+    const { data } = await supabase
+      .from('activity_logs')
+      .select('steps')
+      .eq('user_id', user.id)
+      .eq('date', today)
+      .maybeSingle();
+    
+    return !!(data && data.steps && data.steps >= 1000);
+  };
+
+  const checkWellbeingLogged = async (): Promise<boolean> => {
+    if (!user) return false;
+    
+    const today = format(new Date(), 'yyyy-MM-dd');
+    const { data } = await supabase
+      .from('wellbeing_entries')
+      .select('id')
+      .eq('user_id', user.id)
+      .eq('date', today)
+      .maybeSingle();
+    
+    return !!data;
+  };
+
+  const fetchTaskStatus = async () => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
+    const taskDefinitions: Omit<DailyTask, 'isCompleted'>[] = [
+      {
+        id: 'order_medications',
+        title: 'Заказать таблетки',
+        description: 'Добавьте лекарства в курс лечения',
+        icon: <ShoppingCart className="w-4 h-4" />,
+        route: '/medicine',
+        checkCompletion: checkMedicationsOrdered,
+      },
+      {
+        id: 'log_activity',
+        title: 'Записать активность',
+        description: 'Добавьте минимум 1000 шагов',
+        icon: <Footprints className="w-4 h-4" />,
+        route: '/activity',
+        checkCompletion: checkActivityLogged,
+      },
+      {
+        id: 'log_wellbeing',
+        title: 'Отметить самочувствие',
+        description: 'Заполните дневник здоровья',
+        icon: <Heart className="w-4 h-4" />,
+        route: '/wellbeing',
+        checkCompletion: checkWellbeingLogged,
+      },
+    ];
+
+    const tasksWithStatus = await Promise.all(
+      taskDefinitions.map(async (task) => ({
+        ...task,
+        isCompleted: await task.checkCompletion(),
+      }))
+    );
+
+    setTasks(tasksWithStatus);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchTaskStatus();
+  }, [user]);
+
+  const completedCount = tasks.filter(t => t.isCompleted).length;
+  const totalCount = tasks.length;
+  const progressPercent = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
+
+  if (loading) {
+    return (
+      <div className="bg-card rounded-2xl p-4 border border-border animate-pulse">
+        <div className="h-4 bg-muted rounded w-1/3 mb-3"></div>
+        <div className="h-2 bg-muted rounded mb-3"></div>
+        <div className="flex gap-2">
+          <div className="h-10 bg-muted rounded flex-1"></div>
+          <div className="h-10 bg-muted rounded flex-1"></div>
+          <div className="h-10 bg-muted rounded flex-1"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
+  return (
+    <div className="bg-card rounded-2xl p-4 border border-border">
+      <div className="flex items-center justify-between mb-2">
+        <span className="font-medium text-foreground text-sm">
+          Ежедневные задания
+        </span>
+        <span className="text-xs font-semibold text-primary">
+          {completedCount}/{totalCount}
+        </span>
+      </div>
+      
+      <Progress 
+        value={progressPercent} 
+        className="h-2 mb-3" 
+      />
+
+      <div className="flex gap-2">
+        {tasks.map((task) => (
+          <button
+            key={task.id}
+            onClick={() => task.route && navigate(task.route)}
+            className={cn(
+              "flex-1 p-3 rounded-xl transition-all duration-200 text-left",
+              "hover:scale-[1.02] active:scale-[0.98]",
+              task.isCompleted 
+                ? "bg-primary/10 border-2 border-primary/30" 
+                : "bg-secondary/50 border-2 border-transparent hover:border-primary/20"
+            )}
+          >
+            <div className="flex items-center justify-between mb-1">
+              <div className={cn(
+                "w-6 h-6 rounded-full flex items-center justify-center",
+                task.isCompleted 
+                  ? "bg-primary text-primary-foreground" 
+                  : "bg-muted text-muted-foreground"
+              )}>
+                {task.isCompleted ? (
+                  <Check className="w-3.5 h-3.5" />
+                ) : (
+                  task.icon
+                )}
+              </div>
+            </div>
+            <p className={cn(
+              "text-xs font-medium line-clamp-2",
+              task.isCompleted ? "text-primary" : "text-foreground"
+            )}>
+              {task.title}
+            </p>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

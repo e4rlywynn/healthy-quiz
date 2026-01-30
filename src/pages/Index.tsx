@@ -11,10 +11,13 @@ import { useTranslation } from "react-i18next";
 import { HealthCard } from "@/components/HealthCard";
 import { Header } from "@/components/Header";
 import { Progress } from "@/components/ui/progress";
+import { DailyTasks } from "@/components/DailyTasks";
+import { useDailyProgress } from "@/hooks/useDailyProgress";
 
 const Index = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const progress = useDailyProgress();
 
   const healthFeatures = [
     {
@@ -68,8 +71,14 @@ const Index = () => {
       {/* Course Progress Section */}
       <div className="px-6 pt-6 pb-4">
         <div className="max-w-lg mx-auto space-y-4">
+          {/* Daily Tasks */}
+          <DailyTasks />
+
           {/* Medication Course Progress */}
-          <div className="bg-card rounded-2xl p-4 border border-border">
+          <div 
+            className="bg-card rounded-2xl p-4 border border-border cursor-pointer hover:border-primary/30 transition-colors"
+            onClick={() => navigate('/medicine')}
+          >
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-health-medicine-light flex items-center justify-center">
@@ -77,14 +86,25 @@ const Index = () => {
                 </div>
                 <span className="font-medium text-foreground text-sm">{t("home.treatmentCourse")}</span>
               </div>
-              <span className="text-xs text-muted-foreground">{t("home.daysOf", { current: 12, total: 30 })}</span>
+              <span className="text-xs text-muted-foreground">
+                {progress.medicationDaysCompleted > 0 
+                  ? t("home.daysOf", { current: progress.medicationDaysCompleted, total: progress.medicationTotalDays })
+                  : "Не начат"}
+              </span>
             </div>
-            <Progress value={40} className="h-2 mb-1" />
-            <p className="text-xs text-muted-foreground">{t("home.daysLeft", { remaining: 18 })}</p>
+            <Progress value={progress.medicationProgress} className="h-2 mb-1" />
+            <p className="text-xs text-muted-foreground">
+              {progress.medicationDaysCompleted > 0 
+                ? t("home.daysLeft", { remaining: Math.max(0, progress.medicationTotalDays - progress.medicationDaysCompleted) })
+                : "Добавьте лекарства в курс лечения"}
+            </p>
           </div>
 
           {/* Activity During Course */}
-          <div className="bg-card rounded-2xl p-4 border border-border">
+          <div 
+            className="bg-card rounded-2xl p-4 border border-border cursor-pointer hover:border-primary/30 transition-colors"
+            onClick={() => navigate('/activity')}
+          >
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-health-activity-light flex items-center justify-center">
@@ -92,10 +112,16 @@ const Index = () => {
                 </div>
                 <span className="font-medium text-foreground text-sm">{t("home.activityDuringCourse")}</span>
               </div>
-              <span className="text-xs font-semibold text-health-activity">+15%</span>
+              <span className={`text-xs font-semibold ${progress.activityChange >= 0 ? 'text-health-activity' : 'text-destructive'}`}>
+                {progress.activityChange !== 0 ? `${progress.activityChange > 0 ? '+' : ''}${progress.activityChange}%` : '—'}
+              </span>
             </div>
-            <Progress value={65} className="h-2 mb-1 [&>div]:bg-health-activity" />
-            <p className="text-xs text-muted-foreground">{t("home.averageActivity", { steps: "6 500" })}</p>
+            <Progress value={progress.activityProgress} className="h-2 mb-1 [&>div]:bg-health-activity" />
+            <p className="text-xs text-muted-foreground">
+              {progress.todaySteps > 0 
+                ? t("home.averageActivity", { steps: progress.todaySteps.toLocaleString() })
+                : "Добавьте свою активность за сегодня"}
+            </p>
           </div>
         </div>
       </div>
