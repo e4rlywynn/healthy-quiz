@@ -14,6 +14,7 @@ import { Progress } from "@/components/ui/progress";
 import { DailyTasks } from "@/components/DailyTasks";
 import { PersonalizedRecommendations } from "@/components/PersonalizedRecommendations";
 import { OnboardingTour } from "@/components/OnboardingTour";
+import { DailyTasksTour } from "@/components/DailyTasksTour";
 import { useDailyProgress } from "@/hooks/useDailyProgress";
 import { useAuth } from "@/hooks/useAuth";
 import LandingPage from "@/components/landing/LandingPage";
@@ -96,6 +97,9 @@ const Index = () => {
       
       {/* Onboarding Tour - automatically shows for new users */}
       <OnboardingTour />
+      
+      {/* Daily Tasks Tour - shows after main tour completes */}
+      <DailyTasksTour />
 
       {/* Course Progress Section */}
       <div className="px-6 pt-6 pb-4">

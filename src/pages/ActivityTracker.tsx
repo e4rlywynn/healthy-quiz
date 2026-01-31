@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,8 @@ import {
   Target,
   Settings,
   Plus,
-  Minus
+  Minus,
+  Crown
 } from "lucide-react";
 import { format } from "date-fns";
 
@@ -47,11 +49,15 @@ const defaultGoals: ActivityGoals = {
 const ActivityTracker = () => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [goals, setGoals] = useState<ActivityGoals>(defaultGoals);
   const [todayLog, setTodayLog] = useState<ActivityLog>({ steps: 0, calories: 0, active_minutes: 0, water_ml: 0 });
   const [loading, setLoading] = useState(true);
   const [isGoalsDialogOpen, setIsGoalsDialogOpen] = useState(false);
   const [tempGoals, setTempGoals] = useState<ActivityGoals>(defaultGoals);
+  const [hasSubscription, setHasSubscription] = useState(false);
+  const [isActivityDialogOpen, setIsActivityDialogOpen] = useState(false);
+  const [tempActivity, setTempActivity] = useState<ActivityLog>({ steps: 0, calories: 0, active_minutes: 0, water_ml: 0 });
 
   const fetchData = async () => {
     if (!user) {
@@ -61,9 +67,10 @@ const ActivityTracker = () => {
 
     const today = format(new Date(), 'yyyy-MM-dd');
 
-    const [goalsRes, logRes] = await Promise.all([
+    const [goalsRes, logRes, subRes] = await Promise.all([
       supabase.from('activity_goals').select('*').eq('user_id', user.id).maybeSingle(),
-      supabase.from('activity_logs').select('*').eq('user_id', user.id).eq('date', today).maybeSingle()
+      supabase.from('activity_logs').select('*').eq('user_id', user.id).eq('date', today).maybeSingle(),
+      supabase.rpc('has_active_subscription', { _user_id: user.id })
     ]);
 
     if (goalsRes.data) {
@@ -72,7 +79,9 @@ const ActivityTracker = () => {
     }
     if (logRes.data) {
       setTodayLog(logRes.data);
+      setTempActivity(logRes.data);
     }
+    setHasSubscription(subRes.data ?? false);
     setLoading(false);
   };
 
@@ -177,8 +186,94 @@ const ActivityTracker = () => {
   return (
     <PageLayout title="Трекер активности">
       <div className="space-y-6">
-        {/* Goals Settings Button */}
-        <div className="flex justify-end">
+        {/* Goals Settings Button and Add Activity Button */}
+        <div className="flex justify-between">
+          <Dialog open={isActivityDialogOpen} onOpenChange={(open) => {
+            setIsActivityDialogOpen(open);
+            if (open) {
+              setTempActivity({ ...todayLog });
+            }
+          }}>
+            <DialogTrigger asChild>
+              <Button size="sm" className="gap-2">
+                <Plus className="w-4 h-4" />
+                Добавить активность
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Записать активность</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-6 py-4">
+                <div>
+                  <Label className="flex items-center gap-2 mb-3">
+                    <Footprints className="w-4 h-4" />
+                    Шаги: {tempActivity.steps.toLocaleString()}
+                  </Label>
+                  <Slider
+                    value={[tempActivity.steps]}
+                    onValueChange={([val]) => setTempActivity({ ...tempActivity, steps: val })}
+                    min={0}
+                    max={30000}
+                    step={500}
+                  />
+                </div>
+                <div>
+                  <Label className="flex items-center gap-2 mb-3">
+                    <Flame className="w-4 h-4" />
+                    Калории: {tempActivity.calories} ккал
+                  </Label>
+                  <Slider
+                    value={[tempActivity.calories]}
+                    onValueChange={([val]) => setTempActivity({ ...tempActivity, calories: val })}
+                    min={0}
+                    max={2000}
+                    step={50}
+                  />
+                </div>
+                <div>
+                  <Label className="flex items-center gap-2 mb-3">
+                    <Clock className="w-4 h-4" />
+                    Активные минуты: {tempActivity.active_minutes} мин
+                  </Label>
+                  <Slider
+                    value={[tempActivity.active_minutes]}
+                    onValueChange={([val]) => setTempActivity({ ...tempActivity, active_minutes: val })}
+                    min={0}
+                    max={180}
+                    step={5}
+                  />
+                </div>
+                <div>
+                  <Label className="flex items-center gap-2 mb-3">
+                    <Droplets className="w-4 h-4" />
+                    Вода: {tempActivity.water_ml} мл
+                  </Label>
+                  <Slider
+                    value={[tempActivity.water_ml]}
+                    onValueChange={([val]) => setTempActivity({ ...tempActivity, water_ml: val })}
+                    min={0}
+                    max={5000}
+                    step={250}
+                  />
+                </div>
+                <Button 
+                  onClick={() => {
+                    setIsActivityDialogOpen(false);
+                    navigate('/paywall');
+                  }} 
+                  className="w-full bg-gradient-to-r from-primary to-primary/80 gap-2"
+                >
+                  <Crown className="w-4 h-4" />
+                  Сохранить активность
+                </Button>
+                <p className="text-xs text-center text-muted-foreground">
+                  Для сохранения данных требуется премиум подписка
+                </p>
+              </div>
+            </DialogContent>
+          </Dialog>
+
           <Dialog open={isGoalsDialogOpen} onOpenChange={setIsGoalsDialogOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
