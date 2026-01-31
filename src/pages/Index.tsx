@@ -89,13 +89,13 @@ const Index = () => {
           <div className="max-w-lg mx-auto">
             <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 rounded-2xl p-6 border border-primary/20">
               <h2 className="text-xl font-bold text-foreground mb-2">
-                Начните свой путь к здоровью
+                {t("home.startHealthJourney")}
               </h2>
               <p className="text-sm text-muted-foreground mb-4">
-                Пройдите короткий опрос и получите персональный план
+                {t("home.takeQuizGetPlan")}
               </p>
               <Button onClick={() => navigate('/onboarding')} className="w-full">
-                Начать бесплатно
+                {t("home.startFree")}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
@@ -127,14 +127,14 @@ const Index = () => {
               <span className="text-xs text-muted-foreground">
                 {progress.medicationDaysCompleted > 0 
                   ? t("home.daysOf", { current: progress.medicationDaysCompleted, total: progress.medicationTotalDays })
-                  : "Не начат"}
+                  : t("home.notStarted")}
               </span>
             </div>
             <Progress value={progress.medicationProgress} className="h-2 mb-1" />
             <p className="text-xs text-muted-foreground">
               {progress.medicationDaysCompleted > 0 
                 ? t("home.daysLeft", { remaining: Math.max(0, progress.medicationTotalDays - progress.medicationDaysCompleted) })
-                : "Добавьте лекарства в курс лечения"}
+                : t("home.addMedications")}
             </p>
           </div>
 
@@ -158,7 +158,7 @@ const Index = () => {
             <p className="text-xs text-muted-foreground">
               {progress.todaySteps > 0 
                 ? t("home.averageActivity", { steps: progress.todaySteps.toLocaleString() })
-                : "Добавьте свою активность за сегодня"}
+                : t("home.addActivity")}
             </p>
           </div>
         </div>

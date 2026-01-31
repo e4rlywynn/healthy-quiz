@@ -16,11 +16,12 @@ import {
 import { useOnboardingData } from '@/hooks/useOnboardingData';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface Recommendation {
   id: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   icon: React.ElementType;
   path: string;
   color: string;
@@ -28,12 +29,11 @@ interface Recommendation {
   priority: number;
 }
 
-// Mapping symptoms/goals to recommendations
 const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   fatigue: {
     id: 'fatigue',
-    title: 'Борьба с усталостью',
-    description: 'Проверьте уровень энергии и получите рекомендации',
+    titleKey: 'recommendations.symptoms.fatigue.title',
+    descriptionKey: 'recommendations.symptoms.fatigue.description',
     icon: Activity,
     path: '/wellbeing',
     color: 'text-emerald-500',
@@ -42,8 +42,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   headache: {
     id: 'headache',
-    title: 'Консультация невролога',
-    description: 'Запишитесь к специалисту для диагностики',
+    titleKey: 'recommendations.symptoms.headache.title',
+    descriptionKey: 'recommendations.symptoms.headache.description',
     icon: Stethoscope,
     path: '/consultations',
     color: 'text-blue-500',
@@ -52,8 +52,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   stress: {
     id: 'stress',
-    title: 'Снижение стресса',
-    description: 'Дыхательные упражнения и медитации',
+    titleKey: 'recommendations.symptoms.stress.title',
+    descriptionKey: 'recommendations.symptoms.stress.description',
     icon: Brain,
     path: '/exercises',
     color: 'text-violet-500',
@@ -62,8 +62,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   sleep: {
     id: 'sleep',
-    title: 'Улучшение сна',
-    description: 'Отслеживайте качество сна и формируйте привычки',
+    titleKey: 'recommendations.symptoms.sleep.title',
+    descriptionKey: 'recommendations.symptoms.sleep.description',
     icon: Moon,
     path: '/wellbeing',
     color: 'text-indigo-500',
@@ -72,8 +72,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   digestion: {
     id: 'digestion',
-    title: 'Здоровье ЖКТ',
-    description: 'Консультация гастроэнтеролога',
+    titleKey: 'recommendations.symptoms.digestion.title',
+    descriptionKey: 'recommendations.symptoms.digestion.description',
     icon: Stethoscope,
     path: '/consultations',
     color: 'text-amber-500',
@@ -82,8 +82,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   weight: {
     id: 'weight',
-    title: 'Контроль веса',
-    description: 'Отслеживайте активность и калории',
+    titleKey: 'recommendations.symptoms.weight.title',
+    descriptionKey: 'recommendations.symptoms.weight.description',
     icon: Activity,
     path: '/activity',
     color: 'text-orange-500',
@@ -92,8 +92,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   skin: {
     id: 'skin',
-    title: 'Здоровье кожи',
-    description: 'Запишитесь к дерматологу',
+    titleKey: 'recommendations.symptoms.skin.title',
+    descriptionKey: 'recommendations.symptoms.skin.description',
     icon: Sparkles,
     path: '/consultations',
     color: 'text-pink-500',
@@ -102,8 +102,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   immunity: {
     id: 'immunity',
-    title: 'Укрепление иммунитета',
-    description: 'Витамины и профилактика',
+    titleKey: 'recommendations.symptoms.immunity.title',
+    descriptionKey: 'recommendations.symptoms.immunity.description',
     icon: Shield,
     path: '/medicine',
     color: 'text-teal-500',
@@ -112,8 +112,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   energy: {
     id: 'energy',
-    title: 'Повышение энергии',
-    description: 'Физическая активность и питание',
+    titleKey: 'recommendations.symptoms.energy.title',
+    descriptionKey: 'recommendations.symptoms.energy.description',
     icon: Dumbbell,
     path: '/exercises',
     color: 'text-rose-500',
@@ -125,8 +125,8 @@ const SYMPTOM_RECOMMENDATIONS: Record<string, Recommendation> = {
 const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   lose_weight: {
     id: 'lose_weight',
-    title: 'План похудения',
-    description: 'Тренировки и отслеживание прогресса',
+    titleKey: 'recommendations.goals.lose_weight.title',
+    descriptionKey: 'recommendations.goals.lose_weight.description',
     icon: Dumbbell,
     path: '/exercises',
     color: 'text-orange-500',
@@ -135,8 +135,8 @@ const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   gain_muscle: {
     id: 'gain_muscle',
-    title: 'Набор мышечной массы',
-    description: 'Силовые тренировки и питание',
+    titleKey: 'recommendations.goals.gain_muscle.title',
+    descriptionKey: 'recommendations.goals.gain_muscle.description',
     icon: Dumbbell,
     path: '/exercises',
     color: 'text-red-500',
@@ -145,8 +145,8 @@ const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   improve_sleep: {
     id: 'improve_sleep',
-    title: 'Качественный сон',
-    description: 'Трекинг и рекомендации для сна',
+    titleKey: 'recommendations.goals.improve_sleep.title',
+    descriptionKey: 'recommendations.goals.improve_sleep.description',
     icon: Moon,
     path: '/wellbeing',
     color: 'text-indigo-500',
@@ -155,8 +155,8 @@ const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   reduce_stress: {
     id: 'reduce_stress',
-    title: 'Антистресс программа',
-    description: 'Медитации и дыхательные практики',
+    titleKey: 'recommendations.goals.reduce_stress.title',
+    descriptionKey: 'recommendations.goals.reduce_stress.description',
     icon: Brain,
     path: '/exercises',
     color: 'text-violet-500',
@@ -165,8 +165,8 @@ const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   healthy_eating: {
     id: 'healthy_eating',
-    title: 'Здоровое питание',
-    description: 'Консультация диетолога',
+    titleKey: 'recommendations.goals.healthy_eating.title',
+    descriptionKey: 'recommendations.goals.healthy_eating.description',
     icon: Apple,
     path: '/consultations',
     color: 'text-green-500',
@@ -175,8 +175,8 @@ const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   mental_health: {
     id: 'mental_health',
-    title: 'Ментальное здоровье',
-    description: 'Поддержка психолога',
+    titleKey: 'recommendations.goals.mental_health.title',
+    descriptionKey: 'recommendations.goals.mental_health.description',
     icon: Heart,
     path: '/consultations',
     color: 'text-pink-500',
@@ -185,8 +185,8 @@ const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
   overall_health: {
     id: 'overall_health',
-    title: 'Общий чекап',
-    description: 'Комплексная консультация терапевта',
+    titleKey: 'recommendations.goals.overall_health.title',
+    descriptionKey: 'recommendations.goals.overall_health.description',
     icon: Stethoscope,
     path: '/consultations',
     color: 'text-blue-500',
@@ -195,17 +195,11 @@ const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
 };
 
-const TIMELINE_MESSAGES: Record<string, string> = {
-  '1_month': 'Интенсивный план на 30 дней',
-  '3_months': 'Сбалансированный план на 3 месяца',
-  '6_months': 'Устойчивые изменения за полгода',
-  'no_rush': 'Постепенные изменения в своём темпе',
-};
-
 export const PersonalizedRecommendations = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { data: onboardingData, loading } = useOnboardingData();
+  const { t } = useTranslation();
 
   const recommendations = useMemo(() => {
     if (!onboardingData) return [];
@@ -213,7 +207,6 @@ export const PersonalizedRecommendations = () => {
     const allRecs: Recommendation[] = [];
     const seenIds = new Set<string>();
 
-    // Add symptom-based recommendations
     onboardingData.symptoms.forEach((symptom) => {
       const rec = SYMPTOM_RECOMMENDATIONS[symptom];
       if (rec && !seenIds.has(rec.id)) {
@@ -222,7 +215,6 @@ export const PersonalizedRecommendations = () => {
       }
     });
 
-    // Add goal-based recommendations
     onboardingData.goals.forEach((goal) => {
       const rec = GOAL_RECOMMENDATIONS[goal];
       if (rec && !seenIds.has(rec.id)) {
@@ -231,7 +223,6 @@ export const PersonalizedRecommendations = () => {
       }
     });
 
-    // Sort by priority and limit to top 4
     return allRecs.sort((a, b) => a.priority - b.priority).slice(0, 4);
   }, [onboardingData]);
 
@@ -240,15 +231,16 @@ export const PersonalizedRecommendations = () => {
   }
 
   const timelineMessage = onboardingData.timeline 
-    ? TIMELINE_MESSAGES[onboardingData.timeline] 
+    ? t(`recommendations.timeline.${onboardingData.timeline}`)
     : null;
 
   return (
     <div className="space-y-4">
-      {/* Personalized greeting */}
       <div className="bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10 rounded-2xl p-4 border border-primary/20">
         <h2 className="text-lg font-bold text-foreground">
-          {onboardingData.name ? `${onboardingData.name}, ваш план готов!` : 'Ваш персональный план готов!'}
+          {onboardingData.name 
+            ? t('recommendations.planReadyName', { name: onboardingData.name }) 
+            : t('recommendations.planReady')}
         </h2>
         {timelineMessage && (
           <p className="text-sm text-muted-foreground mt-1">
@@ -257,11 +249,10 @@ export const PersonalizedRecommendations = () => {
         )}
       </div>
 
-      {/* Personalized recommendations */}
       <div>
         <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-primary" />
-          Рекомендации для вас
+          {t('recommendations.title')}
         </h3>
         <div className="space-y-2">
           {recommendations.map((rec) => {
@@ -276,8 +267,8 @@ export const PersonalizedRecommendations = () => {
                   <Icon className={cn('w-5 h-5', rec.color)} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-medium text-foreground text-sm">{rec.title}</h4>
-                  <p className="text-xs text-muted-foreground truncate">{rec.description}</p>
+                  <h4 className="font-medium text-foreground text-sm">{t(rec.titleKey)}</h4>
+                  <p className="text-xs text-muted-foreground truncate">{t(rec.descriptionKey)}</p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
               </button>

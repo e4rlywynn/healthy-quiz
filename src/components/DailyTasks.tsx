@@ -11,11 +11,12 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useTranslation } from 'react-i18next';
 
 interface DailyTask {
   id: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   icon: React.ReactNode;
   isCompleted: boolean;
   route?: string;
@@ -27,6 +28,7 @@ interface DailyTask {
 export function DailyTasks() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [tasks, setTasks] = useState<DailyTask[]>([]);
   const [loading, setLoading] = useState(true);
   const [callAnswered, setCallAnswered] = useState(() => {
@@ -40,7 +42,6 @@ export function DailyTasks() {
   const handleAnswerCall = () => {
     localStorage.setItem('manager_call_answered', 'true');
     setCallAnswered(true);
-    // Refresh tasks to update completion status
     fetchTaskStatus();
   };
 
@@ -81,8 +82,8 @@ export function DailyTasks() {
     const taskDefinitions: Omit<DailyTask, 'isCompleted'>[] = [
       {
         id: 'answer_call',
-        title: 'Ответить на звонок',
-        description: 'Менеджер составит план приёма',
+        titleKey: 'dailyTasks.answerCall',
+        descriptionKey: 'dailyTasks.managerPlan',
         icon: <Phone className="w-4 h-4" />,
         action: handleAnswerCall,
         checkCompletion: checkCallAnswered,
@@ -90,16 +91,16 @@ export function DailyTasks() {
       },
       {
         id: 'log_activity',
-        title: 'Записать активность',
-        description: 'Добавьте минимум 1000 шагов',
+        titleKey: 'dailyTasks.logActivity',
+        descriptionKey: 'dailyTasks.addSteps',
         icon: <Footprints className="w-4 h-4" />,
         route: '/activity',
         checkCompletion: checkActivityLogged,
       },
       {
         id: 'log_wellbeing',
-        title: 'Отметить самочувствие',
-        description: 'Заполните дневник здоровья',
+        titleKey: 'dailyTasks.logWellbeing',
+        descriptionKey: 'dailyTasks.fillDiary',
         icon: <Heart className="w-4 h-4" />,
         route: '/wellbeing',
         checkCompletion: checkWellbeingLogged,
@@ -147,7 +148,7 @@ export function DailyTasks() {
     <div className="bg-card rounded-2xl p-4 border border-border">
       <div className="flex items-center justify-between mb-2">
         <span className="font-medium text-foreground text-sm">
-          Ежедневные задания
+          {t('dailyTasks.title')}
         </span>
         <span className="text-xs font-semibold text-primary">
           {completedCount}/{totalCount}
@@ -197,7 +198,7 @@ export function DailyTasks() {
               "text-xs font-medium line-clamp-2",
               task.isCompleted ? "text-primary" : "text-foreground"
             )}>
-              {task.title}
+              {t(task.titleKey)}
             </p>
           </button>
         ))}
