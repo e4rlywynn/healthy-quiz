@@ -38,6 +38,8 @@ import StepJointGoals from './steps/StepJointGoals';
 import StepMovementLimitations from './steps/StepMovementLimitations';
 import StepPainTime from './steps/StepPainTime';
 import StepDesiredResult from './steps/StepDesiredResult';
+import StepAnalysis from './steps/StepAnalysis';
+import StepProductRecommendation from './steps/StepProductRecommendation';
 
 export interface OnboardingData {
   name: string;
@@ -139,6 +141,9 @@ const STEPS = [
   'diet',
   'motivation',
   'timeline',
+  // Analysis and product recommendation before registration
+  'analysis',
+  'productRecommendation',
   // Registration fields at the end
   'email',
   'password',
@@ -245,6 +250,10 @@ const OnboardingQuiz = () => {
         return data.motivation !== '';
       case 'timeline':
         return data.timeline !== '';
+      case 'analysis':
+        return true; // Auto-advances
+      case 'productRecommendation':
+        return true; // Has its own button
       case 'email':
         return isValidEmail(data.email);
       case 'password':
@@ -411,6 +420,10 @@ const OnboardingQuiz = () => {
         return <StepMotivation data={data} updateData={autoAdvance} />;
       case 'timeline':
         return <StepTimeline data={data} updateData={autoAdvance} />;
+      case 'analysis':
+        return <StepAnalysis onComplete={handleNext} />;
+      case 'productRecommendation':
+        return <StepProductRecommendation onContinue={handleNext} />;
       case 'email':
         return <StepEmail data={data} updateData={updateData} />;
       case 'password':
@@ -453,8 +466,15 @@ const OnboardingQuiz = () => {
     if (['sleep', 'energyLevel', 'stressLevel'].includes(step)) return 'Самочувствие';
     if (['symptoms', 'medical', 'obstacles'].includes(step)) return 'Здоровье';
     if (['motivation', 'timeline'].includes(step)) return 'Мотивация';
+    if (['analysis', 'productRecommendation'].includes(step)) return 'Ваш результат';
     if (['email', 'password', 'phone'].includes(step)) return 'Создание аккаунта';
     return 'Опрос';
+  };
+
+  // Check if we should hide the navigation for certain steps
+  const shouldHideNavigation = () => {
+    const step = STEPS[currentStep];
+    return ['analysis', 'productRecommendation'].includes(step);
   };
 
   const isLastStep = currentStep === TOTAL_STEPS - 1;
@@ -499,43 +519,45 @@ const OnboardingQuiz = () => {
           </motion.div>
         </AnimatePresence>
 
-        {/* Navigation */}
-        <div className="flex gap-3 mt-6 pb-safe">
-          {currentStep > 0 && (
-            <Button
-              variant="outline"
-              onClick={handleBack}
-              size="lg"
-              className={cn(
-                "border-2 font-semibold transition-all",
-                shouldShowNextButton() ? "flex-1" : "w-full"
-              )}
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Назад
-            </Button>
-          )}
-          {shouldShowNextButton() && (
-            <Button
-              onClick={isLastStep ? handleRegistration : handleNext}
-              disabled={!canProceed() || isRegistering}
-              size="lg"
-              className="flex-1 btn-premium"
-            >
-              {isRegistering ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Регистрация...
-                </>
-              ) : (
-                <>
-                  {getButtonText()}
-                  {!isLastStep && <ArrowRight className="w-4 h-4 ml-2" />}
-                </>
-              )}
-            </Button>
-          )}
-        </div>
+        {/* Navigation - hide for analysis and product steps */}
+        {!shouldHideNavigation() && (
+          <div className="flex gap-3 mt-6 pb-safe">
+            {currentStep > 0 && (
+              <Button
+                variant="outline"
+                onClick={handleBack}
+                size="lg"
+                className={cn(
+                  "border-2 font-semibold transition-all",
+                  shouldShowNextButton() ? "flex-1" : "w-full"
+                )}
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Назад
+              </Button>
+            )}
+            {shouldShowNextButton() && (
+              <Button
+                onClick={isLastStep ? handleRegistration : handleNext}
+                disabled={!canProceed() || isRegistering}
+                size="lg"
+                className="flex-1 btn-premium"
+              >
+                {isRegistering ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Регистрация...
+                  </>
+                ) : (
+                  <>
+                    {getButtonText()}
+                    {!isLastStep && <ArrowRight className="w-4 h-4 ml-2" />}
+                  </>
+                )}
+              </Button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
