@@ -6,16 +6,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
-import { Heart, Phone, Lock, User, ArrowLeft } from 'lucide-react';
+import { Heart, Phone, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const Auth = () => {
   const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
-  const [displayName, setDisplayName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [errors, setErrors] = useState<{ phone?: string; password?: string }>({});
-  const [isLogin, setIsLogin] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   
   const { signIn, signUp, user } = useAuth();
   const navigate = useNavigate();
@@ -35,6 +32,7 @@ const Auth = () => {
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatPhone(e.target.value);
     setPhone(formatted);
+    setError(null);
   };
 
   useEffect(() => {
@@ -73,14 +71,12 @@ const Auth = () => {
               timeline: parsed.timeline,
               email: parsed.email,
               phone: parsed.phone,
-              // New joint health fields
               joint_goal: parsed.jointGoal,
               movement_limitation: parsed.movementLimitation,
               pain_time: parsed.painTime,
               desired_result: parsed.desiredResult,
             });
             localStorage.removeItem('onboardingData');
-            // Mark as new user to trigger onboarding tour
             localStorage.setItem('is_new_user', 'true');
           } catch (error) {
             console.error('Failed to save onboarding data:', error);
@@ -92,80 +88,69 @@ const Auth = () => {
     }
   }, [user, navigate]);
 
-  const validateForm = () => {
-    const newErrors: { phone?: string; password?: string } = {};
-    
+  const validatePhone = () => {
     const phoneDigits = phone.replace(/\D/g, '');
     if (phoneDigits.length < 11) {
-      newErrors.phone = 'Введите корректный номер телефона';
+      setError('Введите корректный номер телефона');
+      return false;
     }
-    
-    if (password.length < 4) {
-      newErrors.password = 'Пароль должен быть не менее 4 символов';
-    }
-    
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return true;
+  };
+
+  // Generate a deterministic password from phone number
+  const generatePasswordFromPhone = (phoneDigits: string) => {
+    // Use phone digits to create a consistent password
+    // This allows the same phone to always generate the same password
+    const hash = phoneDigits.split('').reduce((acc, digit, idx) => {
+      return acc + parseInt(digit) * (idx + 1);
+    }, 0);
+    return `ph${phoneDigits.slice(-4)}${hash}x`;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!validateForm()) return;
+    if (!validatePhone()) return;
     
     setIsLoading(true);
+    setError(null);
 
     try {
-      // Convert phone to email format for Supabase
       const phoneDigits = phone.replace(/\D/g, '');
       const emailFromPhone = `${phoneDigits}@phone.local`;
+      const password = generatePasswordFromPhone(phoneDigits);
 
-      if (isLogin) {
-        const { error } = await signIn(emailFromPhone, password);
-        if (error) {
-          if (error.message.includes('Invalid login credentials')) {
-            toast({
-              title: 'Ошибка входа',
-              description: 'Неверный номер телефона или пароль',
-              variant: 'destructive'
-            });
+      // Try to sign in first
+      const { error: signInError } = await signIn(emailFromPhone, password);
+      
+      if (signInError) {
+        // If login fails, try to register
+        if (signInError.message.includes('Invalid login credentials')) {
+          const { error: signUpError } = await signUp(emailFromPhone, password);
+          
+          if (signUpError) {
+            if (signUpError.message.includes('already registered')) {
+              setError('Ошибка входа. Попробуйте еще раз.');
+            } else {
+              setError(signUpError.message);
+            }
           } else {
             toast({
-              title: 'Ошибка',
-              description: error.message,
-              variant: 'destructive'
+              title: 'Добро пожаловать!',
+              description: 'Ваш аккаунт создан. Добро пожаловать!'
             });
+            localStorage.setItem('is_new_user', 'true');
+            navigate('/');
           }
         } else {
-          toast({
-            title: 'Добро пожаловать!',
-            description: 'Вы успешно вошли в систему'
-          });
-          navigate('/');
+          setError(signInError.message);
         }
       } else {
-        const { error } = await signUp(emailFromPhone, password, displayName);
-        if (error) {
-          if (error.message.includes('already registered')) {
-            toast({
-              title: 'Пользователь существует',
-              description: 'Этот номер телефона уже зарегистрирован. Попробуйте войти.',
-              variant: 'destructive'
-            });
-          } else {
-            toast({
-              title: 'Ошибка регистрации',
-              description: error.message,
-              variant: 'destructive'
-            });
-          }
-        } else {
-          toast({
-            title: 'Регистрация успешна!',
-            description: 'Ваш аккаунт создан. Добро пожаловать!'
-          });
-          navigate('/');
-        }
+        toast({
+          title: 'Добро пожаловать!',
+          description: 'Вы успешно вошли в систему'
+        });
+        navigate('/');
       }
     } finally {
       setIsLoading(false);
@@ -189,34 +174,17 @@ const Auth = () => {
             <Heart className="w-8 h-8 text-primary" />
           </div>
           <h1 className="text-2xl font-bold text-foreground">
-            {isLogin ? 'Вход в аккаунт' : 'Регистрация'}
+            Вход в аккаунт
           </h1>
           <p className="text-muted-foreground mt-2">
-            {isLogin ? 'Войдите, чтобы продолжить' : 'Создайте новый аккаунт'}
+            Введите номер телефона для входа
           </p>
         </div>
 
         <Card className="p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
-            {!isLogin && (
-              <div className="space-y-2">
-                <Label htmlFor="displayName">Имя</Label>
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input
-                    id="displayName"
-                    type="text"
-                    placeholder="Ваше имя"
-                    value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
-                    className="pl-10"
-                  />
-                </div>
-              </div>
-            )}
-
             <div className="space-y-2">
-              <Label htmlFor="phone">Телефон</Label>
+              <Label htmlFor="phone">Номер телефона</Label>
               <div className="relative">
                 <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
@@ -225,51 +193,24 @@ const Auth = () => {
                   placeholder="+7 (999) 123-45-67"
                   value={phone}
                   onChange={handlePhoneChange}
-                  className="pl-10"
+                  className="pl-10 h-12 text-lg"
                   required
+                  autoFocus
                 />
               </div>
-              {errors.phone && (
-                <p className="text-sm text-destructive">{errors.phone}</p>
+              {error && (
+                <p className="text-sm text-destructive">{error}</p>
               )}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="password">Пароль</Label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="pl-10"
-                  required
-                />
-              </div>
-              {errors.password && (
-                <p className="text-sm text-destructive">{errors.password}</p>
-              )}
-            </div>
-
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Загрузка...' : (isLogin ? 'Войти' : 'Зарегистрироваться')}
+            <Button type="submit" className="w-full h-12 text-base" disabled={isLoading}>
+              {isLoading ? 'Загрузка...' : 'Войти'}
             </Button>
           </form>
 
-          <div className="mt-6 text-center">
-            <button
-              type="button"
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setErrors({});
-              }}
-              className="text-sm text-primary hover:underline"
-            >
-              {isLogin ? 'Нет аккаунта? Зарегистрируйтесь' : 'Уже есть аккаунт? Войдите'}
-            </button>
-          </div>
+          <p className="mt-4 text-center text-sm text-muted-foreground">
+            Если у вас нет аккаунта, он будет создан автоматически
+          </p>
         </Card>
       </div>
     </div>
