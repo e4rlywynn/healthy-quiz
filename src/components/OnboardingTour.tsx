@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRight } from 'lucide-react';
+import { Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -75,7 +75,6 @@ const TOUR_STEPS: TourStep[] = [
 
 const TOUR_STORAGE_KEY = 'onboarding_tour_completed';
 const NEW_USER_KEY = 'is_new_user';
-const TOUR_SHOWN_SESSION_KEY = 'tour_shown_this_session';
 
 export function OnboardingTour() {
   const { t } = useTranslation();
@@ -86,31 +85,23 @@ export function OnboardingTour() {
 
   useEffect(() => {
     const tourCompleted = localStorage.getItem(TOUR_STORAGE_KEY);
-    const isNewUser = localStorage.getItem(NEW_USER_KEY);
-    const tourShownThisSession = sessionStorage.getItem(TOUR_SHOWN_SESSION_KEY);
     
-    // Don't show tour if already completed or already shown this session
-    if (tourCompleted || tourShownThisSession) {
+    // Don't show tour if already completed
+    if (tourCompleted) {
       return;
     }
     
-    // Auto-start tour for new users who just registered and logged in
-    if (isNewUser === 'true') {
-      const timer = setTimeout(() => {
-        setIsActive(true);
-        sessionStorage.setItem(TOUR_SHOWN_SESSION_KEY, 'true');
-        // Clear the new user flag after starting the tour
-        localStorage.removeItem(NEW_USER_KEY);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
+    // Check if new user or returning user who hasn't completed tour
+    const isNewUser = localStorage.getItem(NEW_USER_KEY);
     
-    // For returning users who haven't completed the tour, show on first visit
-    const timer = setTimeout(() => {
+    // Start tour immediately without delay
+    if (isNewUser === 'true') {
       setIsActive(true);
-      sessionStorage.setItem(TOUR_SHOWN_SESSION_KEY, 'true');
-    }, 1500);
-    return () => clearTimeout(timer);
+      localStorage.removeItem(NEW_USER_KEY);
+    } else {
+      // For returning users who haven't completed the tour
+      setIsActive(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -166,8 +157,8 @@ export function OnboardingTour() {
       targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // Update positions after scroll and on resize
-    const timer = setTimeout(updatePositions, 500);
+    // Update positions immediately after scroll
+    const timer = setTimeout(updatePositions, 300);
     window.addEventListener('resize', updatePositions);
     window.addEventListener('scroll', updatePositions, true);
 
@@ -197,10 +188,6 @@ export function OnboardingTour() {
     setIsActive(false);
   };
 
-  const handleSkip = () => {
-    completeTour();
-  };
-
   if (!isActive) return null;
 
   const currentStep = TOUR_STEPS[currentStepIndex];
@@ -209,12 +196,12 @@ export function OnboardingTour() {
     <AnimatePresence>
       {isActive && (
         <>
+          {/* Overlay - no onClick to skip */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/60"
-            onClick={handleSkip}
+            className="fixed inset-0 z-[100] bg-black/60 pointer-events-auto"
           />
 
           {highlightRect && (
@@ -244,12 +231,7 @@ export function OnboardingTour() {
               left: tooltipPosition.left,
             }}
           >
-            <button
-              onClick={handleSkip}
-              className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            {/* No close button - tour is mandatory */}
 
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
