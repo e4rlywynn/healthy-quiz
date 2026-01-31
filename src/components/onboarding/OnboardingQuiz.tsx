@@ -149,6 +149,29 @@ const OnboardingQuiz = () => {
     setData((prev) => ({ ...prev, ...updates }));
   };
 
+  // Check if current step is single-select (should auto-advance)
+  const isSingleSelectStep = () => {
+    const step = STEPS[currentStep];
+    const singleSelectSteps = [
+      'welcome', 'gender', 'ageRange', 'bodyType', 'jointGoals', 
+      'movementLimitations', 'painTime', 'desiredResult', 'activity', 
+      'workoutPreference', 'lifestyle', 'mealHabits', 'water', 'sleep',
+      'energyLevel', 'stressLevel', 'motivation', 'timeline'
+    ];
+    return singleSelectSteps.includes(step);
+  };
+
+  // Auto-advance handler for single-select steps
+  const handleSingleSelect = (updates: Partial<OnboardingData>) => {
+    setData((prev) => ({ ...prev, ...updates }));
+    // Auto-advance after a short delay for visual feedback
+    setTimeout(() => {
+      if (currentStep < TOTAL_STEPS - 1) {
+        setCurrentStep((prev) => prev + 1);
+      }
+    }, 300);
+  };
+
   const isValidEmail = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   };
@@ -237,45 +260,47 @@ const OnboardingQuiz = () => {
 
   const renderStep = () => {
     const step = STEPS[currentStep];
+    const autoAdvance = isSingleSelectStep() ? handleSingleSelect : updateData;
+    
     switch (step) {
       case 'welcome':
         return <StepWelcome />;
       case 'gender':
-        return <StepGender data={data} updateData={updateData} />;
+        return <StepGender data={data} updateData={autoAdvance} />;
       case 'ageRange':
-        return <StepAgeRange data={data} updateData={updateData} />;
+        return <StepAgeRange data={data} updateData={autoAdvance} />;
       case 'name':
         return <StepName data={data} updateData={updateData} />;
       case 'body':
         return <StepBodyMetrics data={data} updateData={updateData} />;
       case 'bodyType':
-        return <StepBodyType data={data} updateData={updateData} />;
+        return <StepBodyType data={data} updateData={autoAdvance} />;
       case 'problemAreas':
         return <StepProblemAreas data={data} updateData={updateData} />;
       case 'jointGoals':
-        return <StepJointGoals data={data} updateData={updateData} />;
+        return <StepJointGoals data={data} updateData={autoAdvance} />;
       case 'movementLimitations':
-        return <StepMovementLimitations data={data} updateData={updateData} />;
+        return <StepMovementLimitations data={data} updateData={autoAdvance} />;
       case 'painTime':
-        return <StepPainTime data={data} updateData={updateData} />;
+        return <StepPainTime data={data} updateData={autoAdvance} />;
       case 'desiredResult':
-        return <StepDesiredResult data={data} updateData={updateData} />;
+        return <StepDesiredResult data={data} updateData={autoAdvance} />;
       case 'activity':
-        return <StepActivityLevel data={data} updateData={updateData} />;
+        return <StepActivityLevel data={data} updateData={autoAdvance} />;
       case 'workoutPreference':
-        return <StepWorkoutPreference data={data} updateData={updateData} />;
+        return <StepWorkoutPreference data={data} updateData={autoAdvance} />;
       case 'lifestyle':
-        return <StepLifestyle data={data} updateData={updateData} />;
+        return <StepLifestyle data={data} updateData={autoAdvance} />;
       case 'sleep':
-        return <StepSleepQuality data={data} updateData={updateData} />;
+        return <StepSleepQuality data={data} updateData={autoAdvance} />;
       case 'water':
-        return <StepWaterIntake data={data} updateData={updateData} />;
+        return <StepWaterIntake data={data} updateData={autoAdvance} />;
       case 'mealHabits':
-        return <StepMealHabits data={data} updateData={updateData} />;
+        return <StepMealHabits data={data} updateData={autoAdvance} />;
       case 'energyLevel':
-        return <StepEnergyLevel data={data} updateData={updateData} />;
+        return <StepEnergyLevel data={data} updateData={autoAdvance} />;
       case 'stressLevel':
-        return <StepStressLevel data={data} updateData={updateData} />;
+        return <StepStressLevel data={data} updateData={autoAdvance} />;
       case 'symptoms':
         return <StepSymptoms data={data} updateData={updateData} />;
       case 'medical':
@@ -289,9 +314,9 @@ const OnboardingQuiz = () => {
       case 'diet':
         return <StepDiet data={data} updateData={updateData} />;
       case 'motivation':
-        return <StepMotivation data={data} updateData={updateData} />;
+        return <StepMotivation data={data} updateData={autoAdvance} />;
       case 'timeline':
-        return <StepTimeline data={data} updateData={updateData} />;
+        return <StepTimeline data={data} updateData={autoAdvance} />;
       case 'email':
         return <StepEmail data={data} updateData={updateData} />;
       case 'phone':
@@ -299,6 +324,17 @@ const OnboardingQuiz = () => {
       default:
         return null;
     }
+  };
+
+  // Check if we should show the Next button
+  const shouldShowNextButton = () => {
+    const step = STEPS[currentStep];
+    // Multi-select steps and input steps need the Next button
+    const needsNextButton = [
+      'name', 'body', 'problemAreas', 'symptoms', 'medical', 
+      'obstacles', 'goals', 'targetWeight', 'diet', 'email', 'phone'
+    ];
+    return needsNextButton.includes(step) || step === 'welcome';
   };
 
   const getButtonText = () => {
@@ -359,20 +395,22 @@ const OnboardingQuiz = () => {
             <Button
               variant="outline"
               onClick={handleBack}
-              className="flex-1"
+              className={shouldShowNextButton() ? "flex-1" : "w-full"}
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Назад
             </Button>
           )}
-          <Button
-            onClick={handleNext}
-            disabled={!canProceed()}
-            className="flex-1"
-          >
-            {getButtonText()}
-            {currentStep < TOTAL_STEPS - 1 && <ArrowRight className="w-4 h-4 ml-2" />}
-          </Button>
+          {shouldShowNextButton() && (
+            <Button
+              onClick={handleNext}
+              disabled={!canProceed()}
+              className="flex-1"
+            >
+              {getButtonText()}
+              {currentStep < TOTAL_STEPS - 1 && <ArrowRight className="w-4 h-4 ml-2" />}
+            </Button>
+          )}
         </div>
       </div>
     </div>
