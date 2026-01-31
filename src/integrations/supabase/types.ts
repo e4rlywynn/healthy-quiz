@@ -452,20 +452,28 @@ export type Database = {
         Row: {
           activity_level: string | null
           age: number | null
+          age_range: string | null
           allergies: Json | null
+          body_type: string | null
           created_at: string
           current_medications: string | null
           diet_preferences: Json | null
           email: string | null
+          energy_level: string | null
           gender: string | null
           goals: Json | null
           height_cm: number | null
           id: string
+          lifestyle: string | null
+          meal_habits: string | null
           medical_conditions: Json | null
           motivation: string | null
           name: string | null
+          obstacles: Json | null
           phone: string | null
+          problem_areas: Json | null
           sleep_quality: string | null
+          stress_level: string | null
           symptoms: Json | null
           target_weight: number | null
           timeline: string | null
@@ -473,24 +481,33 @@ export type Database = {
           user_id: string
           water_intake: string | null
           weight_kg: number | null
+          workout_preference: string | null
         }
         Insert: {
           activity_level?: string | null
           age?: number | null
+          age_range?: string | null
           allergies?: Json | null
+          body_type?: string | null
           created_at?: string
           current_medications?: string | null
           diet_preferences?: Json | null
           email?: string | null
+          energy_level?: string | null
           gender?: string | null
           goals?: Json | null
           height_cm?: number | null
           id?: string
+          lifestyle?: string | null
+          meal_habits?: string | null
           medical_conditions?: Json | null
           motivation?: string | null
           name?: string | null
+          obstacles?: Json | null
           phone?: string | null
+          problem_areas?: Json | null
           sleep_quality?: string | null
+          stress_level?: string | null
           symptoms?: Json | null
           target_weight?: number | null
           timeline?: string | null
@@ -498,24 +515,33 @@ export type Database = {
           user_id: string
           water_intake?: string | null
           weight_kg?: number | null
+          workout_preference?: string | null
         }
         Update: {
           activity_level?: string | null
           age?: number | null
+          age_range?: string | null
           allergies?: Json | null
+          body_type?: string | null
           created_at?: string
           current_medications?: string | null
           diet_preferences?: Json | null
           email?: string | null
+          energy_level?: string | null
           gender?: string | null
           goals?: Json | null
           height_cm?: number | null
           id?: string
+          lifestyle?: string | null
+          meal_habits?: string | null
           medical_conditions?: Json | null
           motivation?: string | null
           name?: string | null
+          obstacles?: Json | null
           phone?: string | null
+          problem_areas?: Json | null
           sleep_quality?: string | null
+          stress_level?: string | null
           symptoms?: Json | null
           target_weight?: number | null
           timeline?: string | null
@@ -523,6 +549,7 @@ export type Database = {
           user_id?: string
           water_intake?: string | null
           weight_kg?: number | null
+          workout_preference?: string | null
         }
         Relationships: []
       }
