@@ -35,7 +35,7 @@ const TOUR_STEPS: ActivityTourStep[] = [
 ];
 
 const ACTIVITY_TOUR_STORAGE_KEY = 'activity_tracker_tour_completed';
-const DAILY_TOUR_COMPLETED_KEY = 'daily_tasks_tour_completed';
+const ONBOARDING_TOUR_KEY = 'onboarding_tour_completed';
 
 export function ActivityTrackerTour() {
   const location = useLocation();
@@ -48,6 +48,7 @@ export function ActivityTrackerTour() {
   // Only show on /activity route
   useEffect(() => {
     if (location.pathname !== '/activity') {
+      setIsActive(false);
       return;
     }
 
@@ -58,11 +59,13 @@ export function ActivityTrackerTour() {
       return;
     }
 
-    // Check if daily tour is completed
-    const dailyTourCompleted = localStorage.getItem(DAILY_TOUR_COMPLETED_KEY);
-    if (dailyTourCompleted === 'true' && !isActive) {
-      // Delay to let page render
-      const timer = setTimeout(() => setIsActive(true), 500);
+    // Check if main onboarding tour is completed (user has finished basic onboarding)
+    const onboardingCompleted = localStorage.getItem(ONBOARDING_TOUR_KEY);
+    if (onboardingCompleted === 'true') {
+      // Delay to let page fully render
+      const timer = setTimeout(() => {
+        setIsActive(true);
+      }, 800);
       return () => clearTimeout(timer);
     }
   }, [location.pathname]);
@@ -74,6 +77,8 @@ export function ActivityTrackerTour() {
     let retryCount = 0;
     const maxRetries = 30;
     let retryTimeout: NodeJS.Timeout | null = null;
+    let lastRect: DOMRect | null = null;
+    let stableCount = 0;
 
     const updatePositions = () => {
       const targetElement = document.querySelector(currentStep.targetSelector);
@@ -94,10 +99,23 @@ export function ActivityTrackerTour() {
       const rect = targetElement.getBoundingClientRect();
       
       if (rect.width === 0 || rect.height === 0) {
-        if (retryCount < maxRetries) {
-          retryCount++;
-          retryTimeout = setTimeout(updatePositions, 100);
-        }
+        retryTimeout = setTimeout(updatePositions, 100);
+        return;
+      }
+
+      // Check if element position is stable (animation finished)
+      if (lastRect && 
+          Math.abs(rect.left - lastRect.left) < 2 && 
+          Math.abs(rect.top - lastRect.top) < 2) {
+        stableCount++;
+      } else {
+        stableCount = 0;
+      }
+      lastRect = rect;
+
+      // Wait for position to be stable for at least 3 checks
+      if (stableCount < 3) {
+        retryTimeout = setTimeout(updatePositions, 50);
         return;
       }
 
