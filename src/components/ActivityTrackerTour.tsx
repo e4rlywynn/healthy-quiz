@@ -48,39 +48,24 @@ export function ActivityTrackerTour() {
   // Only show on /activity route
   useEffect(() => {
     if (location.pathname !== '/activity') {
+      return;
+    }
+
+    // Check if already completed - exit early
+    const activityTourCompleted = localStorage.getItem(ACTIVITY_TOUR_STORAGE_KEY);
+    if (activityTourCompleted === 'true') {
       setIsActive(false);
       return;
     }
 
-    const activityTourCompleted = localStorage.getItem(ACTIVITY_TOUR_STORAGE_KEY);
-    
-    if (activityTourCompleted) {
-      return;
+    // Check if daily tour is completed
+    const dailyTourCompleted = localStorage.getItem(DAILY_TOUR_COMPLETED_KEY);
+    if (dailyTourCompleted === 'true' && !isActive) {
+      // Delay to let page render
+      const timer = setTimeout(() => setIsActive(true), 500);
+      return () => clearTimeout(timer);
     }
-
-    // Start when daily tour is completed
-    const checkDailyTourCompletion = () => {
-      const dailyTourCompleted = localStorage.getItem(DAILY_TOUR_COMPLETED_KEY);
-      if (dailyTourCompleted) {
-        // Delay to let page render
-        setTimeout(() => setIsActive(true), 500);
-      }
-    };
-
-    checkDailyTourCompletion();
-    
-    // Poll for daily tour completion
-    const pollInterval = setInterval(() => {
-      const dailyTourCompleted = localStorage.getItem(DAILY_TOUR_COMPLETED_KEY);
-      const activityTourDone = localStorage.getItem(ACTIVITY_TOUR_STORAGE_KEY);
-      if (dailyTourCompleted && !activityTourDone && !isActive) {
-        setTimeout(() => setIsActive(true), 300);
-        clearInterval(pollInterval);
-      }
-    }, 200);
-
-    return () => clearInterval(pollInterval);
-  }, [location.pathname, isActive]);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!isActive) return;
