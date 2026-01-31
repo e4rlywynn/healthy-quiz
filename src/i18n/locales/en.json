@@ -66,6 +66,8 @@
     "addSteps": "Add at least 1000 steps",
     "logWellbeing": "Log wellbeing",
     "fillDiary": "Fill in your health diary",
+    "bookConsultation": "Book consultation",
+    "bookConsultationDesc": "Book a consultation with your doctor",
     "taskCompleted": "Task completed! 🎉",
     "allCompleted": "All tasks completed! 🏆",
     "greatJob": "Great job! You're on your way to better health!"
