@@ -115,11 +115,11 @@ export default {
         },
         "float": {
           "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-5px)" },
+          "50%": { transform: "translateY(-8px)" },
         },
         "pulse-glow": {
           "0%, 100%": { opacity: "1", boxShadow: "0 0 20px rgba(var(--primary), 0.3)" },
-          "50%": { opacity: "0.8", boxShadow: "0 0 30px rgba(var(--primary), 0.5)" },
+          "50%": { opacity: "0.8", boxShadow: "0 0 40px rgba(var(--primary), 0.5)" },
         },
         "shimmer": {
           from: { backgroundPosition: "200% 0" },
@@ -128,6 +128,24 @@ export default {
         "countdown": {
           "0%, 100%": { transform: "scale(1)" },
           "50%": { transform: "scale(1.05)" },
+        },
+        "gradient-shift": {
+          "0%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+          "100%": { backgroundPosition: "0% 50%" },
+        },
+        "bounce-subtle": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-4px)" },
+        },
+        "wiggle": {
+          "0%, 100%": { transform: "rotate(-1deg)" },
+          "50%": { transform: "rotate(1deg)" },
+        },
+        "pop": {
+          "0%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.05)" },
+          "100%": { transform: "scale(1)" },
         },
       },
       animation: {
@@ -138,10 +156,14 @@ export default {
         "slide-in-bottom": "slide-in-bottom 0.6s ease-out forwards",
         "scale-in": "scale-in 0.3s ease-out forwards",
         "scale-bounce": "scale-bounce 0.5s ease-out forwards",
-        "float": "float 3s ease-in-out infinite",
+        "float": "float 4s ease-in-out infinite",
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
         "shimmer": "shimmer 3s linear infinite",
         "countdown": "countdown 1s ease-in-out infinite",
+        "gradient-shift": "gradient-shift 8s ease infinite",
+        "bounce-subtle": "bounce-subtle 2s ease-in-out infinite",
+        "wiggle": "wiggle 0.3s ease-in-out",
+        "pop": "pop 0.3s ease-out",
       },
     },
   },

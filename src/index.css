@@ -15,7 +15,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 200 25% 20%;
 
-    --primary: 168 60% 45%;
+    --primary: 168 65% 42%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 200 30% 95%;
@@ -32,7 +32,7 @@
 
     --border: 180 20% 90%;
     --input: 180 20% 90%;
-    --ring: 168 60% 45%;
+    --ring: 168 65% 42%;
 
     --radius: 1rem;
 
@@ -55,6 +55,12 @@
     --health-community: 200 70% 55%;
     --health-community-light: 200 80% 94%;
 
+    /* Premium gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(168 65% 42%) 0%, hsl(190 70% 45%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(280 55% 60%) 0%, hsl(320 60% 55%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(35 85% 60%) 0%, hsl(15 80% 55%) 100%);
+    --gradient-cool: linear-gradient(135deg, hsl(200 70% 55%) 0%, hsl(220 70% 60%) 100%);
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -66,42 +72,48 @@
   }
 
   .dark {
-    --background: 220 20% 10%;
+    --background: 225 25% 8%;
     --foreground: 215 20% 95%;
 
-    --card: 220 20% 14%;
+    --card: 225 25% 12%;
     --card-foreground: 215 20% 95%;
 
-    --popover: 220 20% 14%;
+    --popover: 225 25% 12%;
     --popover-foreground: 215 20% 95%;
 
-    --primary: 210 70% 55%;
+    --primary: 200 80% 55%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 20% 18%;
+    --secondary: 225 20% 16%;
     --secondary-foreground: 215 20% 90%;
 
-    --muted: 220 18% 16%;
+    --muted: 225 18% 14%;
     --muted-foreground: 215 15% 55%;
 
-    --accent: 215 35% 22%;
-    --accent-foreground: 210 60% 80%;
+    --accent: 200 40% 20%;
+    --accent-foreground: 200 70% 80%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 18% 20%;
-    --input: 220 18% 20%;
-    --ring: 210 70% 55%;
+    --border: 225 18% 18%;
+    --input: 225 18% 18%;
+    --ring: 200 80% 55%;
 
-    --sidebar-background: 220 20% 10%;
+    /* Premium gradients for dark mode */
+    --gradient-primary: linear-gradient(135deg, hsl(200 80% 50%) 0%, hsl(220 75% 55%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(280 60% 55%) 0%, hsl(320 65% 50%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(35 80% 55%) 0%, hsl(15 75% 50%) 100%);
+    --gradient-cool: linear-gradient(135deg, hsl(190 70% 50%) 0%, hsl(210 75% 55%) 100%);
+
+    --sidebar-background: 225 25% 8%;
     --sidebar-foreground: 215 20% 95%;
-    --sidebar-primary: 210 70% 50%;
+    --sidebar-primary: 200 80% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 18% 16%;
+    --sidebar-accent: 225 18% 14%;
     --sidebar-accent-foreground: 215 20% 95%;
-    --sidebar-border: 220 18% 18%;
-    --sidebar-ring: 210 70% 55%;
+    --sidebar-border: 225 18% 16%;
+    --sidebar-ring: 200 80% 55%;
   }
 }
 
@@ -125,33 +137,139 @@
 }
 
 @layer components {
-  .health-card {
-    @apply rounded-2xl p-6 transition-all duration-300 cursor-pointer;
-    @apply hover:scale-[1.02] hover:shadow-lg;
+  /* Quiz option cards */
+  .quiz-option {
+    @apply relative flex items-center gap-4 p-5 rounded-2xl border-2 transition-all duration-300;
+    @apply bg-card hover:bg-accent/30;
+    @apply border-border hover:border-primary/40;
     @apply active:scale-[0.98];
   }
 
+  .quiz-option-selected {
+    @apply border-primary bg-primary/10;
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.2), 0 8px 24px -8px hsl(var(--primary) / 0.25);
+  }
+
+  .quiz-option-icon {
+    @apply w-14 h-14 rounded-xl flex items-center justify-center text-3xl;
+    @apply bg-gradient-to-br from-accent to-secondary;
+  }
+
+  .quiz-option-icon-selected {
+    background: var(--gradient-primary);
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-card/90 border border-border/60;
+  }
+
+  /* Premium button styles */
+  .btn-premium {
+    background: var(--gradient-primary);
+    @apply text-white font-semibold rounded-xl px-6 py-3;
+    @apply shadow-lg shadow-primary/25;
+    @apply transition-all duration-300;
+    @apply hover:shadow-xl hover:shadow-primary/35 hover:scale-[1.02];
+    @apply active:scale-[0.98];
+  }
+
+  /* Glow effects */
+  .glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.4);
+  }
+
+  /* Health cards with enhanced gradients */
+  .health-card {
+    @apply rounded-2xl p-6 transition-all duration-300 cursor-pointer;
+    @apply hover:scale-[1.02] hover:shadow-xl;
+    @apply active:scale-[0.98];
+    @apply border border-transparent;
+  }
+
   .health-card-medicine {
-    background: linear-gradient(135deg, hsl(var(--health-medicine-light)) 0%, hsl(340 70% 92%) 100%);
+    background: linear-gradient(135deg, hsl(var(--health-medicine-light)) 0%, hsl(340 70% 90%) 100%);
+    @apply hover:border-health-medicine/30;
   }
 
   .health-card-doctor {
-    background: linear-gradient(135deg, hsl(var(--health-doctor-light)) 0%, hsl(220 80% 92%) 100%);
+    background: linear-gradient(135deg, hsl(var(--health-doctor-light)) 0%, hsl(220 80% 90%) 100%);
+    @apply hover:border-health-doctor/30;
   }
 
   .health-card-activity {
-    background: linear-gradient(135deg, hsl(var(--health-activity-light)) 0%, hsl(145 60% 90%) 100%);
+    background: linear-gradient(135deg, hsl(var(--health-activity-light)) 0%, hsl(145 60% 88%) 100%);
+    @apply hover:border-health-activity/30;
   }
 
   .health-card-mood {
-    background: linear-gradient(135deg, hsl(var(--health-mood-light)) 0%, hsl(35 90% 90%) 100%);
+    background: linear-gradient(135deg, hsl(var(--health-mood-light)) 0%, hsl(35 90% 88%) 100%);
+    @apply hover:border-health-mood/30;
   }
 
   .health-card-exercise {
-    background: linear-gradient(135deg, hsl(var(--health-exercise-light)) 0%, hsl(280 70% 92%) 100%);
+    background: linear-gradient(135deg, hsl(var(--health-exercise-light)) 0%, hsl(280 70% 90%) 100%);
+    @apply hover:border-health-exercise/30;
   }
 
   .health-card-community {
-    background: linear-gradient(135deg, hsl(var(--health-community-light)) 0%, hsl(200 80% 90%) 100%);
+    background: linear-gradient(135deg, hsl(var(--health-community-light)) 0%, hsl(200 80% 88%) 100%);
+    @apply hover:border-health-community/30;
+  }
+
+  /* Floating decoration circles */
+  .floating-circle {
+    @apply absolute rounded-full pointer-events-none;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Progress bar enhanced */
+  .progress-enhanced {
+    @apply h-2 rounded-full overflow-hidden bg-secondary;
+  }
+
+  .progress-enhanced-bar {
+    @apply h-full rounded-full transition-all duration-500;
+    background: var(--gradient-primary);
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card shine effect */
+  .card-shine {
+    @apply relative overflow-hidden;
+  }
+
+  .card-shine::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 60%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .card-shine:hover::before {
+    transform: translateX(100%);
   }
 }

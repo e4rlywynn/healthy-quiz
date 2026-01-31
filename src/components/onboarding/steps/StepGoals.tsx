@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { motion } from 'framer-motion';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepGoalsProps {
@@ -32,41 +33,68 @@ const StepGoals = ({ data, updateData }: StepGoalsProps) => {
 
   return (
     <div className="flex-1 flex flex-col">
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-foreground text-center mb-2">
+      <motion.div 
+        className="mb-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <h2 className="text-3xl font-extrabold text-foreground text-center mb-3">
           Каких целей хотите достичь?
         </h2>
         
-        <p className="text-muted-foreground text-center">
+        <p className="text-muted-foreground text-center text-lg">
           Выберите важные для вас цели
         </p>
-      </div>
+      </motion.div>
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto -mx-1 px-1">
         <div className="grid grid-cols-2 gap-3">
-          {GOALS.map((goal) => {
+          {GOALS.map((goal, index) => {
             const isSelected = data.goals.includes(goal.id);
             return (
-              <button
+              <motion.button
                 key={goal.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, delay: index * 0.03 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={() => toggleGoal(goal.id)}
                 className={cn(
-                  'relative flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all',
-                  isSelected
-                    ? 'border-primary bg-primary/10'
-                    : 'border-border hover:border-primary/50 bg-card'
+                  'quiz-option relative flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all duration-300',
+                  isSelected && 'quiz-option-selected'
                 )}
               >
                 {isSelected && (
-                  <div className="absolute top-2 right-2 w-5 h-5 bg-primary rounded-full flex items-center justify-center">
-                    <Check className="w-3 h-3 text-primary-foreground" />
-                  </div>
+                  <motion.div 
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute top-2 right-2 w-6 h-6 bg-primary rounded-full flex items-center justify-center shadow-md"
+                  >
+                    <Check className="w-3.5 h-3.5 text-primary-foreground" />
+                  </motion.div>
                 )}
-                <span className="text-2xl mb-2">{goal.icon}</span>
-                <span className="text-sm font-medium text-foreground text-center">
+                
+                <motion.div
+                  className={cn(
+                    "w-12 h-12 rounded-xl flex items-center justify-center mb-2 transition-all duration-300",
+                    isSelected 
+                      ? "quiz-option-icon-selected" 
+                      : "quiz-option-icon"
+                  )}
+                  animate={isSelected ? { scale: [1, 1.1, 1] } : {}}
+                  transition={{ duration: 0.3 }}
+                >
+                  <span className="text-2xl">{goal.icon}</span>
+                </motion.div>
+                
+                <span className={cn(
+                  "text-sm font-semibold text-center transition-colors",
+                  isSelected ? "text-primary" : "text-foreground"
+                )}>
                   {goal.label}
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>

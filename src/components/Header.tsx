@@ -35,91 +35,141 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
+    <header className="sticky top-0 z-50 glass-strong">
+      <div className="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
-          <AppLogo size="md" />
-          <span className="font-display font-bold text-foreground">{t("common.appName")}</span>
+        <div 
+          className="flex items-center gap-3 cursor-pointer group" 
+          onClick={() => navigate("/")}
+        >
+          <div className="transition-transform duration-300 group-hover:scale-105">
+            <AppLogo size="md" />
+          </div>
+          <span className="font-display font-bold text-lg text-foreground group-hover:text-gradient transition-all">
+            {t("common.appName")}
+          </span>
         </div>
 
         {/* Right side actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           {/* Notifications */}
           <Button 
             variant="ghost" 
             size="icon" 
-            className="relative"
+            className="relative rounded-xl hover:bg-primary/10 transition-colors"
             onClick={() => navigate("/notifications")}
           >
             <Bell className="h-5 w-5 text-muted-foreground" />
+            {/* Notification dot */}
+            <span className="absolute top-2 right-2 w-2 h-2 bg-health-medicine rounded-full" />
           </Button>
 
           {/* Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button 
+                variant="ghost" 
+                size="icon"
+                className="rounded-xl hover:bg-primary/10 transition-colors"
+              >
                 <Menu className="h-5 w-5 text-muted-foreground" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 bg-card border border-border shadow-lg">
+            <DropdownMenuContent 
+              align="end" 
+              className="w-60 glass-strong rounded-xl shadow-xl border-border/50 p-2"
+            >
               {user ? (
                 <>
-                  <DropdownMenuItem onClick={() => navigate("/profile")} className="cursor-pointer">
-                    <User className="mr-3 h-4 w-4" />
-                    <span>{t("nav.profile")}</span>
+                  <DropdownMenuItem 
+                    onClick={() => navigate("/profile")} 
+                    className="cursor-pointer rounded-lg py-3 px-3 focus:bg-primary/10"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                      <User className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="font-medium">{t("nav.profile")}</span>
                   </DropdownMenuItem>
                   
                   {isAdmin && (
-                    <DropdownMenuItem onClick={() => navigate("/admin")} className="cursor-pointer text-primary">
-                      <ShieldCheck className="mr-3 h-4 w-4" />
-                      <span>{t("nav.admin")}</span>
+                    <DropdownMenuItem 
+                      onClick={() => navigate("/admin")} 
+                      className="cursor-pointer rounded-lg py-3 px-3 text-primary focus:bg-primary/10"
+                    >
+                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                        <ShieldCheck className="h-4 w-4" />
+                      </div>
+                      <span className="font-medium">{t("nav.admin")}</span>
                     </DropdownMenuItem>
                   )}
                   
-                  <DropdownMenuItem onClick={() => navigate("/settings")} className="cursor-pointer">
-                    <Settings className="mr-3 h-4 w-4" />
-                    <span>{t("nav.settings")}</span>
+                  <DropdownMenuItem 
+                    onClick={() => navigate("/settings")} 
+                    className="cursor-pointer rounded-lg py-3 px-3 focus:bg-primary/10"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center mr-3">
+                      <Settings className="h-4 w-4 text-muted-foreground" />
+                    </div>
+                    <span className="font-medium">{t("nav.settings")}</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => navigate("/subscription")} className="cursor-pointer">
-                    <CreditCard className="mr-3 h-4 w-4" />
-                    <span>{t("nav.subscription")}</span>
+                  <DropdownMenuItem 
+                    onClick={() => navigate("/subscription")} 
+                    className="cursor-pointer rounded-lg py-3 px-3 focus:bg-primary/10"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center mr-3">
+                      <CreditCard className="h-4 w-4 text-muted-foreground" />
+                    </div>
+                    <span className="font-medium">{t("nav.subscription")}</span>
                   </DropdownMenuItem>
                 </>
               ) : (
-                <DropdownMenuItem onClick={() => navigate("/onboarding")} className="cursor-pointer text-primary">
-                  <LogIn className="mr-3 h-4 w-4" />
-                  <span>{t("nav.signIn")}</span>
+                <DropdownMenuItem 
+                  onClick={() => navigate("/onboarding")} 
+                  className="cursor-pointer rounded-lg py-3 px-3 text-primary focus:bg-primary/10"
+                >
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                    <LogIn className="h-4 w-4" />
+                  </div>
+                  <span className="font-medium">{t("nav.signIn")}</span>
                 </DropdownMenuItem>
               )}
               
-              <DropdownMenuSeparator />
+              <DropdownMenuSeparator className="my-2 bg-border/50" />
               
-              <DropdownMenuItem onClick={() => navigate("/help")} className="cursor-pointer">
-                <HelpCircle className="mr-3 h-4 w-4" />
+              <DropdownMenuItem 
+                onClick={() => navigate("/help")} 
+                className="cursor-pointer rounded-lg py-2.5 px-3 focus:bg-primary/10"
+              >
+                <HelpCircle className="mr-3 h-4 w-4 text-muted-foreground" />
                 <span>{t("nav.help")}</span>
               </DropdownMenuItem>
               
-              <DropdownMenuSeparator />
+              <DropdownMenuSeparator className="my-2 bg-border/50" />
               
-              <DropdownMenuItem onClick={() => navigate("/terms")} className="cursor-pointer">
-                <FileText className="mr-3 h-4 w-4" />
+              <DropdownMenuItem 
+                onClick={() => navigate("/terms")} 
+                className="cursor-pointer rounded-lg py-2.5 px-3 focus:bg-primary/10"
+              >
+                <FileText className="mr-3 h-4 w-4 text-muted-foreground" />
                 <span>{t("nav.terms")}</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => navigate("/privacy")} className="cursor-pointer">
-                <Shield className="mr-3 h-4 w-4" />
+              <DropdownMenuItem 
+                onClick={() => navigate("/privacy")} 
+                className="cursor-pointer rounded-lg py-2.5 px-3 focus:bg-primary/10"
+              >
+                <Shield className="mr-3 h-4 w-4 text-muted-foreground" />
                 <span>{t("nav.privacy")}</span>
               </DropdownMenuItem>
               
               {user && (
                 <>
-                  <DropdownMenuSeparator />
+                  <DropdownMenuSeparator className="my-2 bg-border/50" />
                   <DropdownMenuItem 
                     onClick={handleSignOut} 
-                    className="cursor-pointer text-destructive focus:text-destructive"
+                    className="cursor-pointer rounded-lg py-2.5 px-3 text-destructive focus:text-destructive focus:bg-destructive/10"
                   >
                     <LogOut className="mr-3 h-4 w-4" />
-                    <span>{t("nav.signOut")}</span>
+                    <span className="font-medium">{t("nav.signOut")}</span>
                   </DropdownMenuItem>
                 </>
               )}
