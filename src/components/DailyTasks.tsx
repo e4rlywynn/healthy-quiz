@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -12,6 +12,8 @@ import {
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useTranslation } from 'react-i18next';
+import { useCelebration } from './CelebrationEffect';
+import { toast } from 'sonner';
 
 interface DailyTask {
   id: string;
@@ -29,8 +31,10 @@ export function DailyTasks() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { celebrate } = useCelebration();
   const [tasks, setTasks] = useState<DailyTask[]>([]);
   const [loading, setLoading] = useState(true);
+  const previousCompletedRef = useRef<Set<string>>(new Set());
   const [callAnswered, setCallAnswered] = useState(() => {
     return localStorage.getItem('manager_call_answered') === 'true';
   });
@@ -40,8 +44,18 @@ export function DailyTasks() {
   };
 
   const handleAnswerCall = () => {
+    const wasCompleted = localStorage.getItem('manager_call_answered') === 'true';
     localStorage.setItem('manager_call_answered', 'true');
     setCallAnswered(true);
+    
+    if (!wasCompleted) {
+      // Trigger celebration for newly completed task
+      celebrate('casino');
+      toast.success(t('dailyTasks.taskCompleted'), {
+        description: t('dailyTasks.answerCall'),
+      });
+    }
+    
     fetchTaskStatus();
   };
 
@@ -114,12 +128,50 @@ export function DailyTasks() {
       }))
     );
 
+    // Check for newly completed tasks
+    const currentCompleted = new Set(
+      tasksWithStatus.filter(t => t.isCompleted).map(t => t.id)
+    );
+    
+    // Find tasks that are now completed but weren't before
+    currentCompleted.forEach(taskId => {
+      if (!previousCompletedRef.current.has(taskId) && previousCompletedRef.current.size > 0) {
+        // New task completed - trigger celebration
+        const task = tasksWithStatus.find(t => t.id === taskId);
+        if (task) {
+          celebrate('casino');
+          toast.success(t('dailyTasks.taskCompleted'), {
+            description: t(task.titleKey),
+          });
+        }
+      }
+    });
+
+    // Check if all tasks completed
+    const allCompleted = tasksWithStatus.every(t => t.isCompleted);
+    const wasAllCompleted = previousCompletedRef.current.size === taskDefinitions.length;
+    
+    if (allCompleted && !wasAllCompleted && previousCompletedRef.current.size > 0) {
+      // All tasks just completed - extra celebration!
+      setTimeout(() => {
+        celebrate('fireworks');
+        toast.success(t('dailyTasks.allCompleted'), {
+          description: t('dailyTasks.greatJob'),
+        });
+      }, 1500);
+    }
+
+    previousCompletedRef.current = currentCompleted;
     setTasks(tasksWithStatus);
     setLoading(false);
   };
 
   useEffect(() => {
     fetchTaskStatus();
+    
+    // Set up interval to check for task completion periodically
+    const interval = setInterval(fetchTaskStatus, 10000);
+    return () => clearInterval(interval);
   }, [user]);
 
   const completedCount = tasks.filter(t => t.isCompleted).length;
@@ -183,9 +235,9 @@ export function DailyTasks() {
           >
             <div className="flex items-center justify-between mb-1">
               <div className={cn(
-                "w-6 h-6 rounded-full flex items-center justify-center",
+                "w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300",
                 task.isCompleted 
-                  ? "bg-primary text-primary-foreground" 
+                  ? "bg-primary text-primary-foreground scale-110" 
                   : "bg-muted text-muted-foreground"
               )}>
                 {task.isCompleted ? (

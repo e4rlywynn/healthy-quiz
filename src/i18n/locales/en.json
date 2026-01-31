@@ -65,7 +65,10 @@
     "logActivity": "Log activity",
     "addSteps": "Add at least 1000 steps",
     "logWellbeing": "Log wellbeing",
-    "fillDiary": "Fill in your health diary"
+    "fillDiary": "Fill in your health diary",
+    "taskCompleted": "Task completed! 🎉",
+    "allCompleted": "All tasks completed! 🏆",
+    "greatJob": "Great job! You're on your way to better health!"
   },
   "tour": {
     "managerCall": "Manager Call",
