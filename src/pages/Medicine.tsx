@@ -19,16 +19,21 @@ import {
   Check,
   Bell,
   ChevronRight,
-  Trash2
+  Trash2,
+  Info,
+  Star,
+  Sparkles
 } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Medication {
   id: string;
   name: string;
   icon: string | null;
   dosage_form: string | null;
+  description: string | null;
 }
 
 interface UserMedication {
@@ -49,6 +54,8 @@ const Medicine = () => {
   const [userMedications, setUserMedications] = useState<UserMedication[]>([]);
   const [loading, setLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [selectedMedication, setSelectedMedication] = useState<Medication | null>(null);
+  const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false);
   const [formData, setFormData] = useState({
     medication_id: '',
     dosage: '',
@@ -149,6 +156,66 @@ const Medicine = () => {
       as_needed: 'По необходимости'
     };
     return labels[freq] || freq;
+  };
+
+  const renderMarkdownDescription = (description: string) => {
+    // Simple markdown-like rendering for the description
+    const lines = description.split('\n');
+    return lines.map((line, index) => {
+      // Bold text with **
+      let processedLine = line.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      
+      // Headers with #
+      if (line.startsWith('### ')) {
+        return (
+          <h3 key={index} className="text-xl font-bold text-foreground mt-4 mb-2" 
+              dangerouslySetInnerHTML={{ __html: processedLine.replace('### ', '') }} />
+        );
+      }
+      if (line.startsWith('## ')) {
+        return (
+          <h2 key={index} className="text-2xl font-bold text-foreground mt-4 mb-2" 
+              dangerouslySetInnerHTML={{ __html: processedLine.replace('## ', '') }} />
+        );
+      }
+      
+      // List items with •
+      if (line.startsWith('• ')) {
+        return (
+          <div key={index} className="flex items-start gap-2 my-1">
+            <span className="text-primary mt-0.5">•</span>
+            <span className="text-foreground" dangerouslySetInnerHTML={{ __html: processedLine.replace('• ', '') }} />
+          </div>
+        );
+      }
+      
+      // Emoji-prefixed lines (like 🔥, 🌿, etc.)
+      if (/^[🍫✨🔥🌿💪⭐📋]/.test(line)) {
+        return (
+          <p key={index} className="text-foreground my-2 font-medium" 
+             dangerouslySetInnerHTML={{ __html: processedLine }} />
+        );
+      }
+      
+      // Quote-style testimonials
+      if (line.startsWith('«') || line.startsWith('"')) {
+        return (
+          <p key={index} className="text-muted-foreground italic my-2 pl-3 border-l-2 border-primary/30" 
+             dangerouslySetInnerHTML={{ __html: processedLine }} />
+        );
+      }
+      
+      // Empty lines
+      if (line.trim() === '') {
+        return <div key={index} className="h-2" />;
+      }
+      
+      // Default paragraph
+      return (
+        <p key={index} className="text-foreground my-1" 
+           dangerouslySetInnerHTML={{ __html: processedLine }} />
+      );
+    });
   };
 
   if (loading) {
@@ -318,8 +385,15 @@ const Medicine = () => {
             Доступные лекарства ({medications.length})
           </h3>
           <Card className="divide-y divide-border">
-            {medications.slice(0, 8).map((med) => (
-              <div key={med.id} className="p-3 flex items-center justify-between">
+            {medications.map((med) => (
+              <div 
+                key={med.id} 
+                className="p-3 flex items-center justify-between cursor-pointer hover:bg-secondary/50 transition-colors"
+                onClick={() => {
+                  setSelectedMedication(med);
+                  setIsDetailDialogOpen(true);
+                }}
+              >
                 <div className="flex items-center gap-3">
                   <span className="text-lg">{med.icon}</span>
                   <div>
@@ -327,11 +401,62 @@ const Medicine = () => {
                     <p className="text-xs text-muted-foreground">{med.dosage_form}</p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                <div className="flex items-center gap-2">
+                  {med.description && (
+                    <Info className="w-4 h-4 text-primary" />
+                  )}
+                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                </div>
               </div>
             ))}
           </Card>
         </div>
+
+        {/* Medication Detail Dialog */}
+        <Dialog open={isDetailDialogOpen} onOpenChange={setIsDetailDialogOpen}>
+          <DialogContent className="max-w-md max-h-[85vh]">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3">
+                <span className="text-2xl">{selectedMedication?.icon || '💊'}</span>
+                <div>
+                  <span className="text-xl">{selectedMedication?.name}</span>
+                  {selectedMedication?.dosage_form && (
+                    <p className="text-sm font-normal text-muted-foreground">
+                      {selectedMedication.dosage_form}
+                    </p>
+                  )}
+                </div>
+              </DialogTitle>
+            </DialogHeader>
+            <ScrollArea className="max-h-[60vh] pr-4">
+              {selectedMedication?.description ? (
+                <div className="py-2">
+                  {renderMarkdownDescription(selectedMedication.description)}
+                </div>
+              ) : (
+                <div className="py-8 text-center">
+                  <Pill className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
+                  <p className="text-muted-foreground">Описание недоступно</p>
+                </div>
+              )}
+            </ScrollArea>
+            <div className="flex gap-2 mt-4">
+              <Button 
+                className="flex-1"
+                onClick={() => {
+                  if (selectedMedication) {
+                    setFormData({ ...formData, medication_id: selectedMedication.id });
+                    setIsDetailDialogOpen(false);
+                    setIsDialogOpen(true);
+                  }
+                }}
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Добавить в курс
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </PageLayout>
   );
