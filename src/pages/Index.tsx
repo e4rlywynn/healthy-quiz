@@ -5,21 +5,18 @@ import {
   Heart, 
   Dumbbell, 
   Users,
-  ArrowRight,
-  Sparkles
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { HealthCard } from "@/components/HealthCard";
 import { Header } from "@/components/Header";
 import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
 import { DailyTasks } from "@/components/DailyTasks";
 import { PersonalizedRecommendations } from "@/components/PersonalizedRecommendations";
 import { OnboardingTour } from "@/components/OnboardingTour";
 import { useDailyProgress } from "@/hooks/useDailyProgress";
 import { useAuth } from "@/hooks/useAuth";
-import { motion } from "framer-motion";
+import LandingPage from "@/components/landing/LandingPage";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -89,87 +86,7 @@ const Index = () => {
 
   // Landing page for non-authenticated users
   if (!user) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 flex flex-col">
-        <Header />
-        
-        <main className="flex-1 flex flex-col items-center justify-center px-6 py-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-md w-full text-center space-y-8"
-          >
-            {/* Hero Icon */}
-            <div className="w-24 h-24 mx-auto bg-gradient-to-br from-primary to-primary/60 rounded-3xl flex items-center justify-center shadow-lg shadow-primary/25">
-              <Sparkles className="w-12 h-12 text-primary-foreground" />
-            </div>
-
-            {/* Hero Text */}
-            <div className="space-y-4">
-              <h1 className="text-3xl font-bold text-foreground">
-                {t("landing.title")}
-              </h1>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                {t("landing.subtitle")}
-              </p>
-            </div>
-
-            {/* Features Preview */}
-            <div className="grid grid-cols-3 gap-4 py-6">
-              {[
-                { icon: Pill, label: t("landing.feature1"), color: "text-health-medicine" },
-                { icon: Activity, label: t("landing.feature2"), color: "text-health-activity" },
-                { icon: Heart, label: t("landing.feature3"), color: "text-health-mood" },
-              ].map((feature, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: 0.2 + index * 0.1 }}
-                  className="flex flex-col items-center gap-2"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center">
-                    <feature.icon className={`w-6 h-6 ${feature.color}`} />
-                  </div>
-                  <span className="text-xs text-muted-foreground">{feature.label}</span>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* CTA Button */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3, delay: 0.5 }}
-              className="space-y-4"
-            >
-              <Button 
-                size="lg" 
-                onClick={() => navigate('/onboarding')} 
-                className="w-full h-14 text-lg font-semibold shadow-lg shadow-primary/25"
-              >
-                {t("landing.startQuiz")}
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-              <p className="text-xs text-muted-foreground">
-                {t("landing.quizDuration")}
-              </p>
-            </motion.div>
-
-            {/* Login Link */}
-            <div className="pt-4">
-              <button
-                onClick={() => navigate('/auth')}
-                className="text-sm text-primary hover:underline"
-              >
-                {t("landing.alreadyHaveAccount")}
-              </button>
-            </div>
-          </motion.div>
-        </main>
-      </div>
-    );
+    return <LandingPage />;
   }
 
   // Authenticated user view

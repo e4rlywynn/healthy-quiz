@@ -1,5 +1,4 @@
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { NumberSlider } from '@/components/ui/number-slider';
 import { Ruler, Scale, Calendar } from 'lucide-react';
 import type { OnboardingData } from '../OnboardingQuiz';
 
@@ -20,69 +19,50 @@ const StepBodyMetrics = ({ data, updateData }: StepBodyMetricsProps) => {
           Эти данные помогут подобрать персональные рекомендации
         </p>
 
-        <div className="space-y-6">
+        <div className="space-y-8">
+          {/* Age Slider */}
           <div className="space-y-2">
-            <Label className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
               <Calendar className="w-4 h-4 text-muted-foreground" />
               Возраст
-            </Label>
-            <div className="relative">
-              <Input
-                type="number"
-                placeholder="25"
-                value={data.age ?? ''}
-                onChange={(e) => updateData({ age: e.target.value ? parseInt(e.target.value) : null })}
-                className="text-lg h-12 pr-12"
-                min={1}
-                max={120}
-              />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground">
-                лет
-              </span>
             </div>
+            <NumberSlider
+              value={data.age}
+              onChange={(value) => updateData({ age: value })}
+              min={18}
+              max={80}
+              unit=" лет"
+            />
           </div>
 
+          {/* Height Slider */}
           <div className="space-y-2">
-            <Label className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
               <Ruler className="w-4 h-4 text-muted-foreground" />
               Рост
-            </Label>
-            <div className="relative">
-              <Input
-                type="number"
-                placeholder="170"
-                value={data.heightCm ?? ''}
-                onChange={(e) => updateData({ heightCm: e.target.value ? parseInt(e.target.value) : null })}
-                className="text-lg h-12 pr-12"
-                min={50}
-                max={250}
-              />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground">
-                см
-              </span>
             </div>
+            <NumberSlider
+              value={data.heightCm}
+              onChange={(value) => updateData({ heightCm: value })}
+              min={140}
+              max={210}
+              unit=" см"
+            />
           </div>
 
+          {/* Weight Slider */}
           <div className="space-y-2">
-            <Label className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
               <Scale className="w-4 h-4 text-muted-foreground" />
               Вес
-            </Label>
-            <div className="relative">
-              <Input
-                type="number"
-                placeholder="65"
-                value={data.weightKg ?? ''}
-                onChange={(e) => updateData({ weightKg: e.target.value ? parseFloat(e.target.value) : null })}
-                className="text-lg h-12 pr-12"
-                min={20}
-                max={300}
-                step={0.1}
-              />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground">
-                кг
-              </span>
             </div>
+            <NumberSlider
+              value={data.weightKg}
+              onChange={(value) => updateData({ weightKg: value })}
+              min={40}
+              max={150}
+              unit=" кг"
+            />
           </div>
         </div>
       </div>
