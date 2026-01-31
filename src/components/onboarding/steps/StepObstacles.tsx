@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepObstaclesProps {
@@ -8,45 +9,17 @@ interface StepObstaclesProps {
 }
 
 const OBSTACLES = [
-  { 
-    id: 'no_time', 
-    label: 'Нет времени',
-    description: 'Загружен работой/учёбой',
-    icon: '⏰'
-  },
-  { 
-    id: 'no_motivation', 
-    label: 'Нет мотивации',
-    description: 'Трудно начать и не бросить',
-    icon: '😔'
-  },
-  { 
-    id: 'no_knowledge', 
-    label: 'Не знаю как',
-    description: 'Нужен план и поддержка',
-    icon: '❓'
-  },
-  { 
-    id: 'health_issues', 
-    label: 'Проблемы со здоровьем',
-    description: 'Есть ограничения',
-    icon: '🏥'
-  },
-  { 
-    id: 'stress_eating', 
-    label: 'Заедаю стресс',
-    description: 'Эмоциональное переедание',
-    icon: '🍔'
-  },
-  { 
-    id: 'tried_before', 
-    label: 'Уже пробовал',
-    description: 'Ничего не помогало',
-    icon: '🔄'
-  },
+  { id: 'no_time', icon: '⏰', translationKey: 'no_time' },
+  { id: 'no_motivation', icon: '😔', translationKey: 'no_motivation' },
+  { id: 'no_knowledge', icon: '❓', translationKey: 'no_knowledge' },
+  { id: 'health_issues', icon: '🏥', translationKey: 'health_issues' },
+  { id: 'stress_eating', icon: '🍔', translationKey: 'stress_eating' },
+  { id: 'tried_before', icon: '🔄', translationKey: 'tried_before' },
 ];
 
 const StepObstacles = ({ data, updateData }: StepObstaclesProps) => {
+  const { t } = useTranslation();
+
   const toggleObstacle = (id: string) => {
     const newObstacles = data.obstacles.includes(id)
       ? data.obstacles.filter((o) => o !== id)
@@ -58,11 +31,11 @@ const StepObstacles = ({ data, updateData }: StepObstaclesProps) => {
     <div className="flex-1 flex flex-col">
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Что мешает достичь целей?
+          {t('quiz.obstacles.title')}
         </h2>
         
         <p className="text-muted-foreground text-center">
-          Выберите всё, что применимо
+          {t('quiz.obstacles.subtitle')}
         </p>
       </div>
 
@@ -83,8 +56,12 @@ const StepObstacles = ({ data, updateData }: StepObstaclesProps) => {
               >
                 <span className="text-2xl">{obstacle.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{obstacle.label}</h3>
-                  <p className="text-sm text-muted-foreground">{obstacle.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.obstacles.${obstacle.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.obstacles.${obstacle.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

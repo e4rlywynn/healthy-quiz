@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepStressLevelProps {
@@ -7,53 +8,25 @@ interface StepStressLevelProps {
 }
 
 const STRESS_LEVELS = [
-  { 
-    id: 'very_low', 
-    label: 'Минимальный',
-    description: 'Редко испытываю стресс',
-    emoji: '😌',
-    bars: 1
-  },
-  { 
-    id: 'low', 
-    label: 'Низкий',
-    description: 'Иногда бывает, но справляюсь',
-    emoji: '🙂',
-    bars: 2
-  },
-  { 
-    id: 'medium', 
-    label: 'Умеренный',
-    description: 'Периодически стрессую',
-    emoji: '😐',
-    bars: 3
-  },
-  { 
-    id: 'high', 
-    label: 'Высокий',
-    description: 'Часто нахожусь в напряжении',
-    emoji: '😰',
-    bars: 4
-  },
-  { 
-    id: 'very_high', 
-    label: 'Очень высокий',
-    description: 'Постоянный стресс',
-    emoji: '😵',
-    bars: 5
-  },
+  { id: 'very_low', emoji: '😌', bars: 1, translationKey: 'very_low' },
+  { id: 'low', emoji: '🙂', bars: 2, translationKey: 'low' },
+  { id: 'medium', emoji: '😐', bars: 3, translationKey: 'medium' },
+  { id: 'high', emoji: '😰', bars: 4, translationKey: 'high' },
+  { id: 'very_high', emoji: '😵', bars: 5, translationKey: 'very_high' },
 ];
 
 const StepStressLevel = ({ data, updateData }: StepStressLevelProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Уровень стресса
+          {t('quiz.stressLevel.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Насколько вы подвержены стрессу?
+          {t('quiz.stressLevel.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -73,7 +46,9 @@ const StepStressLevel = ({ data, updateData }: StepStressLevelProps) => {
                 <span className="text-3xl">{level.emoji}</span>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-semibold text-foreground">{level.label}</h3>
+                    <h3 className="font-semibold text-foreground">
+                      {t(`quiz.stressLevel.${level.translationKey}.label`)}
+                    </h3>
                     <div className="flex gap-0.5">
                       {[1, 2, 3, 4, 5].map((i) => (
                         <div
@@ -88,7 +63,9 @@ const StepStressLevel = ({ data, updateData }: StepStressLevelProps) => {
                       ))}
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground">{level.description}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.stressLevel.${level.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

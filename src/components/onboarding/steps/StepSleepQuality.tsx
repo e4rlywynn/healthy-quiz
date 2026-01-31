@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepSleepQualityProps {
@@ -8,42 +9,24 @@ interface StepSleepQualityProps {
 }
 
 const SLEEP_OPTIONS = [
-  { 
-    id: 'poor', 
-    label: 'Плохо сплю', 
-    description: 'Менее 5 часов, частые пробуждения',
-    icon: '😫'
-  },
-  { 
-    id: 'average', 
-    label: 'Средне', 
-    description: '5-6 часов, иногда проблемы с засыпанием',
-    icon: '😐'
-  },
-  { 
-    id: 'good', 
-    label: 'Хорошо', 
-    description: '7-8 часов, просыпаюсь отдохнувшим',
-    icon: '😊'
-  },
-  { 
-    id: 'excellent', 
-    label: 'Отлично', 
-    description: 'Более 8 часов, глубокий сон',
-    icon: '😴'
-  },
+  { id: 'poor', icon: '😫', translationKey: 'poor' },
+  { id: 'average', icon: '😐', translationKey: 'average' },
+  { id: 'good', icon: '😊', translationKey: 'good' },
+  { id: 'excellent', icon: '😴', translationKey: 'excellent' },
 ];
 
 const StepSleepQuality = ({ data, updateData }: StepSleepQualityProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Как вы обычно спите?
+          {t('quiz.sleepQuality.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Качество сна влияет на ваше здоровье
+          {t('quiz.sleepQuality.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -62,8 +45,12 @@ const StepSleepQuality = ({ data, updateData }: StepSleepQualityProps) => {
               >
                 <span className="text-3xl">{option.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{option.label}</h3>
-                  <p className="text-sm text-muted-foreground">{option.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.sleepQuality.${option.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.sleepQuality.${option.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

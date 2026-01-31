@@ -1,5 +1,6 @@
 import { NumberSlider } from '@/components/ui/number-slider';
 import { Target } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepTargetWeightProps {
@@ -8,6 +9,7 @@ interface StepTargetWeightProps {
 }
 
 const StepTargetWeight = ({ data, updateData }: StepTargetWeightProps) => {
+  const { t } = useTranslation();
   const currentWeight = data.weightKg ?? 70;
   const targetWeight = data.targetWeight ?? currentWeight;
   const difference = targetWeight - currentWeight;
@@ -20,11 +22,11 @@ const StepTargetWeight = ({ data, updateData }: StepTargetWeightProps) => {
         </div>
 
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Какой вес вы хотите достичь?
+          {t('quiz.targetWeight.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Мы поможем составить план для достижения цели
+          {t('quiz.targetWeight.subtitle')}
         </p>
 
         <div className="space-y-6">
@@ -33,7 +35,7 @@ const StepTargetWeight = ({ data, updateData }: StepTargetWeightProps) => {
               <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-2">
                 <span className="text-xl font-bold text-muted-foreground">{currentWeight}</span>
               </div>
-              <span className="text-xs text-muted-foreground">Сейчас</span>
+              <span className="text-xs text-muted-foreground">{t('common.current')}</span>
             </div>
             
             <div className="text-xl text-muted-foreground">→</div>
@@ -42,7 +44,7 @@ const StepTargetWeight = ({ data, updateData }: StepTargetWeightProps) => {
               <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-2 border-2 border-primary">
                 <span className="text-xl font-bold text-primary">{targetWeight}</span>
               </div>
-              <span className="text-xs text-muted-foreground">Цель</span>
+              <span className="text-xs text-muted-foreground">{t('common.goal')}</span>
             </div>
           </div>
 
@@ -52,7 +54,7 @@ const StepTargetWeight = ({ data, updateData }: StepTargetWeightProps) => {
             min={40}
             max={150}
             step={0.5}
-            unit=" кг"
+            unit={` ${t('quiz.bodyMetrics.kg')}`}
           />
 
           {data.targetWeight && (
@@ -62,10 +64,10 @@ const StepTargetWeight = ({ data, updateData }: StepTargetWeightProps) => {
               'bg-blue-500/10 text-blue-600'
             }`}>
               {difference < 0 
-                ? `Цель: сбросить ${Math.abs(difference).toFixed(1)} кг`
+                ? t('common.goalLose', { value: Math.abs(difference).toFixed(1) })
                 : difference > 0 
-                ? `Цель: набрать ${difference.toFixed(1)} кг`
-                : 'Цель: поддержать текущий вес'}
+                ? t('common.goalGain', { value: difference.toFixed(1) })
+                : t('common.goalMaintain')}
             </div>
           )}
         </div>

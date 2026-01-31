@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepDietProps {
@@ -8,17 +9,19 @@ interface StepDietProps {
 }
 
 const DIET_OPTIONS = [
-  { id: 'regular', label: 'Обычное питание', icon: '🍽️' },
-  { id: 'vegetarian', label: 'Вегетарианство', icon: '🥗' },
-  { id: 'vegan', label: 'Веганство', icon: '🌱' },
-  { id: 'keto', label: 'Кето', icon: '🥑' },
-  { id: 'gluten_free', label: 'Без глютена', icon: '🌾' },
-  { id: 'lactose_free', label: 'Без лактозы', icon: '🥛' },
-  { id: 'halal', label: 'Халяль', icon: '☪️' },
-  { id: 'kosher', label: 'Кошерное', icon: '✡️' },
+  { id: 'regular', icon: '🍽️', translationKey: 'regular' },
+  { id: 'vegetarian', icon: '🥗', translationKey: 'vegetarian' },
+  { id: 'vegan', icon: '🌱', translationKey: 'vegan' },
+  { id: 'keto', icon: '🥑', translationKey: 'keto' },
+  { id: 'gluten_free', icon: '🌾', translationKey: 'gluten_free' },
+  { id: 'lactose_free', icon: '🥛', translationKey: 'lactose_free' },
+  { id: 'halal', icon: '☪️', translationKey: 'halal' },
+  { id: 'kosher', icon: '✡️', translationKey: 'kosher' },
 ];
 
 const StepDiet = ({ data, updateData }: StepDietProps) => {
+  const { t } = useTranslation();
+
   const toggleDiet = (id: string) => {
     const newDiet = data.dietPreferences.includes(id)
       ? data.dietPreferences.filter((d) => d !== id)
@@ -30,11 +33,11 @@ const StepDiet = ({ data, updateData }: StepDietProps) => {
     <div className="flex-1 flex flex-col">
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Пищевые предпочтения
+          {t('quiz.diet.title')}
         </h2>
         
         <p className="text-muted-foreground text-center">
-          Выберите подходящие варианты
+          {t('quiz.diet.subtitle')}
         </p>
       </div>
 
@@ -60,7 +63,7 @@ const StepDiet = ({ data, updateData }: StepDietProps) => {
                 )}
                 <span className="text-2xl mb-2">{option.icon}</span>
                 <span className="text-sm font-medium text-foreground text-center">
-                  {option.label}
+                  {t(`quiz.diet.${option.translationKey}`)}
                 </span>
               </button>
             );

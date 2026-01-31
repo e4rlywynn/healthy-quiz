@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepDesiredResultProps {
@@ -8,42 +9,24 @@ interface StepDesiredResultProps {
 }
 
 const RESULTS = [
-  { 
-    id: 'pain_free', 
-    label: 'Полностью избавиться от боли',
-    description: 'Жить без постоянного дискомфорта',
-    icon: '✨'
-  },
-  { 
-    id: 'improve_mobility', 
-    label: 'Улучшить подвижность',
-    description: 'Свободно двигаться без ограничений',
-    icon: '🏃'
-  },
-  { 
-    id: 'prevent_progression', 
-    label: 'Остановить прогрессирование',
-    description: 'Не допустить ухудшения состояния',
-    icon: '🛡️'
-  },
-  { 
-    id: 'return_activity', 
-    label: 'Вернуться к активной жизни',
-    description: 'Снова заниматься любимыми делами',
-    icon: '🎯'
-  },
+  { id: 'pain_free', icon: '✨', translationKey: 'pain_free' },
+  { id: 'improve_mobility', icon: '🏃', translationKey: 'improve_mobility' },
+  { id: 'prevent_progression', icon: '🛡️', translationKey: 'prevent_progression' },
+  { id: 'return_activity', icon: '🎯', translationKey: 'return_activity' },
 ];
 
 const StepDesiredResult = ({ data, updateData }: StepDesiredResultProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Какого результата вы хотите достичь за 30 дней?
+          {t('quiz.desiredResult.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Определите свою главную цель на ближайший месяц
+          {t('quiz.desiredResult.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -62,8 +45,12 @@ const StepDesiredResult = ({ data, updateData }: StepDesiredResultProps) => {
               >
                 <span className="text-3xl">{result.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{result.label}</h3>
-                  <p className="text-sm text-muted-foreground">{result.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.desiredResult.${result.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.desiredResult.${result.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

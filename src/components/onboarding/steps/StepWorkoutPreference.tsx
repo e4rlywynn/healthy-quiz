@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepWorkoutPreferenceProps {
@@ -8,42 +9,24 @@ interface StepWorkoutPreferenceProps {
 }
 
 const WORKOUT_PREFERENCES = [
-  { 
-    id: 'home', 
-    label: 'Дома',
-    description: 'Без оборудования',
-    icon: '🏠'
-  },
-  { 
-    id: 'gym', 
-    label: 'В зале',
-    description: 'С тренажёрами',
-    icon: '🏋️'
-  },
-  { 
-    id: 'outdoor', 
-    label: 'На улице',
-    description: 'Бег, ходьба, спорт',
-    icon: '🌳'
-  },
-  { 
-    id: 'mixed', 
-    label: 'Комбинация',
-    description: 'Разные варианты',
-    icon: '🔄'
-  },
+  { id: 'home', icon: '🏠', translationKey: 'home' },
+  { id: 'gym', icon: '🏋️', translationKey: 'gym' },
+  { id: 'outdoor', icon: '🌳', translationKey: 'outdoor' },
+  { id: 'mixed', icon: '🔄', translationKey: 'mixed' },
 ];
 
 const StepWorkoutPreference = ({ data, updateData }: StepWorkoutPreferenceProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Где вы предпочитаете заниматься?
+          {t('quiz.workoutPreference.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Мы подберём подходящие упражнения
+          {t('quiz.workoutPreference.subtitle')}
         </p>
 
         <div className="grid grid-cols-2 gap-4">
@@ -66,8 +49,12 @@ const StepWorkoutPreference = ({ data, updateData }: StepWorkoutPreferenceProps)
                   </div>
                 )}
                 <span className="text-4xl mb-3">{pref.icon}</span>
-                <span className="font-semibold text-foreground">{pref.label}</span>
-                <span className="text-xs text-muted-foreground mt-1">{pref.description}</span>
+                <span className="font-semibold text-foreground">
+                  {t(`quiz.workoutPreference.${pref.translationKey}.label`)}
+                </span>
+                <span className="text-xs text-muted-foreground mt-1">
+                  {t(`quiz.workoutPreference.${pref.translationKey}.description`)}
+                </span>
               </button>
             );
           })}

@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepActivityLevelProps {
@@ -8,42 +9,24 @@ interface StepActivityLevelProps {
 }
 
 const ACTIVITY_LEVELS = [
-  { 
-    id: 'sedentary', 
-    label: 'Сидячий образ жизни', 
-    description: 'Мало двигаюсь, работа за компьютером',
-    icon: '🪑'
-  },
-  { 
-    id: 'light', 
-    label: 'Низкая активность', 
-    description: 'Лёгкие прогулки 1-2 раза в неделю',
-    icon: '🚶'
-  },
-  { 
-    id: 'moderate', 
-    label: 'Умеренная активность', 
-    description: 'Тренировки 3-4 раза в неделю',
-    icon: '🏃'
-  },
-  { 
-    id: 'active', 
-    label: 'Высокая активность', 
-    description: 'Ежедневные тренировки или физическая работа',
-    icon: '💪'
-  },
+  { id: 'sedentary', icon: '🪑', translationKey: 'sedentary' },
+  { id: 'light', icon: '🚶', translationKey: 'light' },
+  { id: 'moderate', icon: '🏃', translationKey: 'moderate' },
+  { id: 'active', icon: '💪', translationKey: 'active' },
 ];
 
 const StepActivityLevel = ({ data, updateData }: StepActivityLevelProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Ваш уровень активности?
+          {t('quiz.activityLevel.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Оцените вашу обычную физическую нагрузку
+          {t('quiz.activityLevel.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -62,8 +45,12 @@ const StepActivityLevel = ({ data, updateData }: StepActivityLevelProps) => {
               >
                 <span className="text-3xl">{level.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{level.label}</h3>
-                  <p className="text-sm text-muted-foreground">{level.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.activityLevel.${level.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.activityLevel.${level.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

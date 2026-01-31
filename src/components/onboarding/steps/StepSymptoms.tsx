@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepSymptomsProps {
@@ -8,21 +9,23 @@ interface StepSymptomsProps {
 }
 
 const SYMPTOMS = [
-  { id: 'fatigue', label: 'Усталость', icon: '😴' },
-  { id: 'headache', label: 'Головные боли', icon: '🤕' },
-  { id: 'stress', label: 'Стресс и тревога', icon: '😰' },
-  { id: 'sleep', label: 'Проблемы со сном', icon: '🌙' },
-  { id: 'digestion', label: 'Проблемы с ЖКТ', icon: '🍽️' },
-  { id: 'weight', label: 'Лишний вес', icon: '⚖️' },
-  { id: 'skin', label: 'Проблемы с кожей', icon: '✨' },
-  { id: 'joints', label: 'Боли в суставах', icon: '🦴' },
-  { id: 'immunity', label: 'Частые простуды', icon: '🤒' },
-  { id: 'energy', label: 'Низкая энергия', icon: '🔋' },
-  { id: 'focus', label: 'Сложности с концентрацией', icon: '🧠' },
-  { id: 'mood', label: 'Перепады настроения', icon: '🎭' },
+  { id: 'fatigue', icon: '😴', translationKey: 'fatigue' },
+  { id: 'headache', icon: '🤕', translationKey: 'headache' },
+  { id: 'stress', icon: '😰', translationKey: 'stress' },
+  { id: 'sleep', icon: '🌙', translationKey: 'sleep' },
+  { id: 'digestion', icon: '🍽️', translationKey: 'digestion' },
+  { id: 'weight', icon: '⚖️', translationKey: 'weight' },
+  { id: 'skin', icon: '✨', translationKey: 'skin' },
+  { id: 'joints', icon: '🦴', translationKey: 'joints' },
+  { id: 'immunity', icon: '🤒', translationKey: 'immunity' },
+  { id: 'energy', icon: '🔋', translationKey: 'energy' },
+  { id: 'focus', icon: '🧠', translationKey: 'focus' },
+  { id: 'mood', icon: '🎭', translationKey: 'mood' },
 ];
 
 const StepSymptoms = ({ data, updateData }: StepSymptomsProps) => {
+  const { t } = useTranslation();
+
   const toggleSymptom = (id: string) => {
     const newSymptoms = data.symptoms.includes(id)
       ? data.symptoms.filter((s) => s !== id)
@@ -34,11 +37,11 @@ const StepSymptoms = ({ data, updateData }: StepSymptomsProps) => {
     <div className="flex-1 flex flex-col">
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Что вас беспокоит?
+          {t('quiz.symptoms.title')}
         </h2>
         
         <p className="text-muted-foreground text-center">
-          Выберите один или несколько симптомов
+          {t('quiz.symptoms.subtitle')}
         </p>
       </div>
 
@@ -64,7 +67,7 @@ const StepSymptoms = ({ data, updateData }: StepSymptomsProps) => {
                 )}
                 <span className="text-2xl mb-2">{symptom.icon}</span>
                 <span className="text-sm font-medium text-foreground text-center">
-                  {symptom.label}
+                  {t(`quiz.symptoms.${symptom.translationKey}`)}
                 </span>
               </button>
             );

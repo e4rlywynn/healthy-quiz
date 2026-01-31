@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 import StepWelcome from './steps/StepWelcome';
 import StepGender from './steps/StepGender';
 import StepAgeRange from './steps/StepAgeRange';
@@ -156,6 +157,7 @@ const OnboardingQuiz = () => {
   const navigate = useNavigate();
   const { signUp } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
   const [data, setData] = useState<OnboardingData>(initialData);
   const [isRegistering, setIsRegistering] = useState(false);
@@ -274,13 +276,13 @@ const OnboardingQuiz = () => {
       if (error) {
         if (error.message.includes('already registered')) {
           toast({
-            title: 'Пользователь существует',
-            description: 'Этот email уже зарегистрирован. Попробуйте войти.',
+            title: t('auth.userExists'),
+            description: t('auth.userExistsDescription'),
             variant: 'destructive'
           });
         } else {
           toast({
-            title: 'Ошибка регистрации',
+            title: t('auth.registrationError'),
             description: error.message,
             variant: 'destructive'
           });
@@ -333,15 +335,15 @@ const OnboardingQuiz = () => {
       }
 
       toast({
-        title: 'Регистрация успешна!',
-        description: 'Проверьте email для подтверждения аккаунта'
+        title: t('auth.registrationSuccess'),
+        description: t('auth.checkEmailDescription')
       });
       
       navigate('/');
     } catch (error) {
       toast({
-        title: 'Ошибка',
-        description: 'Что-то пошло не так. Попробуйте снова.',
+        title: t('auth.error'),
+        description: t('auth.somethingWentWrong'),
         variant: 'destructive'
       });
     } finally {
@@ -448,27 +450,27 @@ const OnboardingQuiz = () => {
 
   const getButtonText = () => {
     const step = STEPS[currentStep];
-    if (currentStep === TOTAL_STEPS - 1) return 'Создать аккаунт';
-    if (step === 'diet' && data.dietPreferences.length === 0) return 'Пропустить';
-    if (step === 'symptoms' && data.symptoms.length === 0) return 'Пропустить';
-    if (step === 'medical' && data.medicalConditions.length === 0) return 'Пропустить';
-    return 'Далее';
+    if (currentStep === TOTAL_STEPS - 1) return t('common.createAccount');
+    if (step === 'diet' && data.dietPreferences.length === 0) return t('common.skip');
+    if (step === 'symptoms' && data.symptoms.length === 0) return t('common.skip');
+    if (step === 'medical' && data.medicalConditions.length === 0) return t('common.skip');
+    return t('common.next');
   };
 
   // Get section label for progress
   const getSectionLabel = () => {
     const step = STEPS[currentStep];
-    if (['welcome', 'gender', 'ageRange', 'name'].includes(step)) return 'Знакомство';
-    if (['body', 'bodyType', 'problemAreas', 'targetWeight'].includes(step)) return 'О вашем теле';
-    if (['jointGoals', 'movementLimitations', 'painTime', 'desiredResult'].includes(step)) return 'Здоровье суставов';
-    if (['goals', 'activity', 'workoutPreference', 'lifestyle'].includes(step)) return 'Ваши цели';
-    if (['mealHabits', 'water', 'diet'].includes(step)) return 'Питание';
-    if (['sleep', 'energyLevel', 'stressLevel'].includes(step)) return 'Самочувствие';
-    if (['symptoms', 'medical', 'obstacles'].includes(step)) return 'Здоровье';
-    if (['motivation', 'timeline'].includes(step)) return 'Мотивация';
-    if (['analysis', 'productRecommendation'].includes(step)) return 'Ваш результат';
-    if (['email', 'password', 'phone'].includes(step)) return 'Создание аккаунта';
-    return 'Опрос';
+    if (['welcome', 'gender', 'ageRange', 'name'].includes(step)) return t('quiz.sections.introduction');
+    if (['body', 'bodyType', 'problemAreas', 'targetWeight'].includes(step)) return t('quiz.sections.aboutBody');
+    if (['jointGoals', 'movementLimitations', 'painTime', 'desiredResult'].includes(step)) return t('quiz.sections.jointHealth');
+    if (['goals', 'activity', 'workoutPreference', 'lifestyle'].includes(step)) return t('quiz.sections.yourGoals');
+    if (['mealHabits', 'water', 'diet'].includes(step)) return t('quiz.sections.nutrition');
+    if (['sleep', 'energyLevel', 'stressLevel'].includes(step)) return t('quiz.sections.wellbeing');
+    if (['symptoms', 'medical', 'obstacles'].includes(step)) return t('quiz.sections.health');
+    if (['motivation', 'timeline'].includes(step)) return t('quiz.sections.motivation');
+    if (['analysis', 'productRecommendation'].includes(step)) return t('quiz.sections.yourResult');
+    if (['email', 'password', 'phone'].includes(step)) return t('quiz.sections.createAccount');
+    return t('quiz.sections.quiz');
   };
 
   // Check if we should hide the navigation for certain steps

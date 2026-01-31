@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepWaterIntakeProps {
@@ -8,42 +9,24 @@ interface StepWaterIntakeProps {
 }
 
 const WATER_OPTIONS = [
-  { 
-    id: 'less_1l', 
-    label: 'Менее 1 литра', 
-    description: 'Пью мало воды',
-    icon: '💧'
-  },
-  { 
-    id: '1_2l', 
-    label: '1-2 литра', 
-    description: 'Стараюсь пить достаточно',
-    icon: '💧💧'
-  },
-  { 
-    id: '2_3l', 
-    label: '2-3 литра', 
-    description: 'Слежу за водным балансом',
-    icon: '💧💧💧'
-  },
-  { 
-    id: 'more_3l', 
-    label: 'Более 3 литров', 
-    description: 'Пью много воды',
-    icon: '🌊'
-  },
+  { id: 'less_1l', icon: '💧', translationKey: 'less_1l' },
+  { id: '1_2l', icon: '💧💧', translationKey: '1_2l' },
+  { id: '2_3l', icon: '💧💧💧', translationKey: '2_3l' },
+  { id: 'more_3l', icon: '🌊', translationKey: 'more_3l' },
 ];
 
 const StepWaterIntake = ({ data, updateData }: StepWaterIntakeProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Сколько воды вы пьёте в день?
+          {t('quiz.waterIntake.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Водный баланс важен для здоровья
+          {t('quiz.waterIntake.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -62,8 +45,12 @@ const StepWaterIntake = ({ data, updateData }: StepWaterIntakeProps) => {
               >
                 <span className="text-2xl">{option.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{option.label}</h3>
-                  <p className="text-sm text-muted-foreground">{option.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.waterIntake.${option.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.waterIntake.${option.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

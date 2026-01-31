@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepJointGoalsProps {
@@ -8,36 +9,23 @@ interface StepJointGoalsProps {
 }
 
 const JOINT_GOALS = [
-  { 
-    id: 'reduce_pain', 
-    label: 'Уменьшить ежедневную боль',
-    description: 'Вернуться к комфортным движениям',
-    icon: '🎯'
-  },
-  { 
-    id: 'restore_mobility', 
-    label: 'Восстановить подвижность',
-    description: 'Легче ходить, вставать и подниматься по лестнице',
-    icon: '🚶'
-  },
-  { 
-    id: 'reduce_stiffness', 
-    label: 'Устранить скованность',
-    description: 'Уменьшить воспаление в суставах',
-    icon: '💪'
-  },
+  { id: 'reduce_pain', icon: '🎯', translationKey: 'reduce_pain' },
+  { id: 'restore_mobility', icon: '🚶', translationKey: 'restore_mobility' },
+  { id: 'reduce_stiffness', icon: '💪', translationKey: 'reduce_stiffness' },
 ];
 
 const StepJointGoals = ({ data, updateData }: StepJointGoalsProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Какой цели вы хотите достичь в первую очередь?
+          {t('quiz.jointGoals.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Выберите то, что для вас сейчас наиболее важно
+          {t('quiz.jointGoals.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -56,8 +44,12 @@ const StepJointGoals = ({ data, updateData }: StepJointGoalsProps) => {
               >
                 <span className="text-3xl">{goal.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{goal.label}</h3>
-                  <p className="text-sm text-muted-foreground">{goal.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.jointGoals.${goal.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.jointGoals.${goal.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

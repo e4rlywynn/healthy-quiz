@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
 import { 
   Sparkles, 
   Shield, 
@@ -17,20 +18,22 @@ interface StepProductRecommendationProps {
   onContinue: () => void;
 }
 
-const benefits = [
-  { icon: Zap, text: 'Снижение боли на 67% за 30 дней', color: 'text-yellow-500' },
-  { icon: Shield, text: 'Восстановление хрящевой ткани', color: 'text-blue-500' },
-  { icon: Leaf, text: '100% натуральный состав', color: 'text-green-500' },
-  { icon: Award, text: 'Клинически доказанная эффективность', color: 'text-purple-500' },
-];
-
-const stats = [
-  { value: '97%', label: 'довольных клиентов' },
-  { value: '30 дней', label: 'для первых результатов' },
-  { value: '50,000+', label: 'успешных курсов' },
-];
-
 export default function StepProductRecommendation({ onContinue }: StepProductRecommendationProps) {
+  const { t } = useTranslation();
+
+  const benefits = [
+    { icon: Zap, text: t('quiz.productRecommendation.benefits.painReduction'), color: 'text-yellow-500' },
+    { icon: Shield, text: t('quiz.productRecommendation.benefits.cartilage'), color: 'text-blue-500' },
+    { icon: Leaf, text: t('quiz.productRecommendation.benefits.natural'), color: 'text-green-500' },
+    { icon: Award, text: t('quiz.productRecommendation.benefits.clinicallyProven'), color: 'text-purple-500' },
+  ];
+
+  const stats = [
+    { value: '97%', label: t('quiz.productRecommendation.stats.satisfied') },
+    { value: '30', label: t('quiz.productRecommendation.stats.firstResults') },
+    { value: '50,000+', label: t('quiz.productRecommendation.stats.successfulCourses') },
+  ];
+
   return (
     <div className="flex-1 flex flex-col overflow-y-auto -mx-5 px-5">
       {/* Hero section with product */}
@@ -48,7 +51,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           transition={{ delay: 0.2 }}
         >
           <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-sm font-semibold text-primary">Персональная рекомендация</span>
+          <span className="text-sm font-semibold text-primary">{t('quiz.productRecommendation.badge')}</span>
         </motion.div>
 
         <motion.h1 
@@ -57,7 +60,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          Ваше идеальное решение
+          {t('quiz.productRecommendation.title')}
         </motion.h1>
         
         <motion.p 
@@ -66,7 +69,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          На основе ваших ответов мы подобрали
+          {t('quiz.productRecommendation.subtitle')}
         </motion.p>
       </motion.div>
 
@@ -87,17 +90,17 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                  #1 выбор экспертов
+                  {t('quiz.productRecommendation.expertChoice')}
                 </span>
               </div>
-              <h2 className="text-2xl font-bold text-foreground">Magicoa</h2>
-              <p className="text-sm text-muted-foreground">Комплекс для здоровья суставов</p>
+              <h2 className="text-2xl font-bold text-foreground">{t('quiz.productRecommendation.productName')}</h2>
+              <p className="text-sm text-muted-foreground">{t('quiz.productRecommendation.productDescription')}</p>
             </div>
             
             {/* Rating */}
             <div className="flex items-center gap-1 bg-yellow-500/10 px-2 py-1 rounded-lg">
               <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-              <span className="text-sm font-bold text-yellow-600">4.9</span>
+              <span className="text-sm font-bold text-yellow-600">{t('quiz.productRecommendation.rating')}</span>
             </div>
           </div>
 
@@ -150,19 +153,19 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           </div>
           <div className="flex-1">
             <h3 className="font-semibold text-foreground mb-1">
-              Персональный менеджер свяжется с вами
+              {t('quiz.productRecommendation.managerTitle')}
             </h3>
             <p className="text-sm text-muted-foreground mb-3">
-              После регистрации наш специалист позвонит вам и расскажет все детали о программе, ответит на вопросы и поможет начать курс
+              {t('quiz.productRecommendation.managerDescription')}
             </p>
             <div className="flex items-center gap-4 text-xs text-muted-foreground">
               <div className="flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
-                <span>Звонок в течение 15 минут</span>
+                <span>{t('quiz.productRecommendation.callTime')}</span>
               </div>
               <div className="flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
-                <span>Бесплатно</span>
+                <span>{t('quiz.productRecommendation.free')}</span>
               </div>
             </div>
           </div>
@@ -178,8 +181,8 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
       >
         <Shield className="w-8 h-8 text-green-500" />
         <div>
-          <p className="text-sm font-medium text-foreground">Гарантия результата</p>
-          <p className="text-xs text-muted-foreground">Вернём деньги, если не увидите эффект за 30 дней</p>
+          <p className="text-sm font-medium text-foreground">{t('quiz.productRecommendation.guaranteeTitle')}</p>
+          <p className="text-xs text-muted-foreground">{t('quiz.productRecommendation.guaranteeDescription')}</p>
         </div>
       </motion.div>
 
@@ -194,12 +197,12 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           onClick={onContinue}
           className="w-full h-14 text-lg font-semibold rounded-2xl bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg shadow-primary/25"
         >
-          Продолжить регистрацию
+          {t('quiz.productRecommendation.cta')}
           <ArrowRight className="w-5 h-5 ml-2" />
         </Button>
         
         <p className="text-center text-xs text-muted-foreground mt-3">
-          Осталось всего 3 шага до получения персональной программы
+          {t('quiz.productRecommendation.stepsLeft')}
         </p>
       </motion.div>
     </div>

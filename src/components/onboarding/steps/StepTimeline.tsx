@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check, Zap, Clock, Calendar, Target } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepTimelineProps {
@@ -8,46 +9,24 @@ interface StepTimelineProps {
 }
 
 const TIMELINES = [
-  { 
-    id: '1_month', 
-    label: '1 месяц', 
-    description: 'Быстрый старт',
-    icon: Zap,
-    iconColor: 'text-amber-500'
-  },
-  { 
-    id: '3_months', 
-    label: '3 месяца', 
-    description: 'Оптимальный срок',
-    icon: Clock,
-    iconColor: 'text-emerald-500'
-  },
-  { 
-    id: '6_months', 
-    label: '6 месяцев', 
-    description: 'Устойчивый результат',
-    icon: Calendar,
-    iconColor: 'text-blue-500'
-  },
-  { 
-    id: 'no_rush', 
-    label: 'Не тороплюсь', 
-    description: 'В своём темпе',
-    icon: Target,
-    iconColor: 'text-violet-500'
-  },
+  { id: '1_month', icon: Zap, iconColor: 'text-amber-500', translationKey: '1_month' },
+  { id: '3_months', icon: Clock, iconColor: 'text-emerald-500', translationKey: '3_months' },
+  { id: '6_months', icon: Calendar, iconColor: 'text-blue-500', translationKey: '6_months' },
+  { id: 'no_rush', icon: Target, iconColor: 'text-violet-500', translationKey: 'no_rush' },
 ];
 
 const StepTimeline = ({ data, updateData }: StepTimelineProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          За какой срок хотите достичь целей?
+          {t('quiz.timeline.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Это поможет нам составить план
+          {t('quiz.timeline.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -74,8 +53,12 @@ const StepTimeline = ({ data, updateData }: StepTimelineProps) => {
                 </div>
                 
                 <div className="flex-1 text-left">
-                  <h3 className="font-semibold text-foreground">{timeline.label}</h3>
-                  <p className="text-sm text-muted-foreground">{timeline.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.timeline.${timeline.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.timeline.${timeline.translationKey}.description`)}
+                  </p>
                 </div>
 
                 {isSelected && (

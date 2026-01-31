@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepLifestyleProps {
@@ -8,54 +9,26 @@ interface StepLifestyleProps {
 }
 
 const LIFESTYLE_OPTIONS = [
-  { 
-    id: 'office', 
-    label: 'Офисная работа',
-    description: 'Большую часть дня сижу',
-    icon: '💻'
-  },
-  { 
-    id: 'active_work', 
-    label: 'Активная работа',
-    description: 'Много двигаюсь на работе',
-    icon: '🚶'
-  },
-  { 
-    id: 'remote', 
-    label: 'Удалённая работа',
-    description: 'Работаю из дома',
-    icon: '🏠'
-  },
-  { 
-    id: 'student', 
-    label: 'Учёба',
-    description: 'Студент или школьник',
-    icon: '📚'
-  },
-  { 
-    id: 'parent', 
-    label: 'Родитель',
-    description: 'Забочусь о детях',
-    icon: '👨‍👩‍👧'
-  },
-  { 
-    id: 'retired', 
-    label: 'На пенсии',
-    description: 'Свободное время',
-    icon: '🌅'
-  },
+  { id: 'office', icon: '💻', translationKey: 'office' },
+  { id: 'active_work', icon: '🚶', translationKey: 'active_work' },
+  { id: 'remote', icon: '🏠', translationKey: 'remote' },
+  { id: 'student', icon: '📚', translationKey: 'student' },
+  { id: 'parent', icon: '👨‍👩‍👧', translationKey: 'parent' },
+  { id: 'retired', icon: '🌅', translationKey: 'retired' },
 ];
 
 const StepLifestyle = ({ data, updateData }: StepLifestyleProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Ваш образ жизни
+          {t('quiz.lifestyle.title')}
         </h2>
         
         <p className="text-muted-foreground text-center">
-          Это поможет адаптировать рекомендации
+          {t('quiz.lifestyle.subtitle')}
         </p>
       </div>
 
@@ -80,8 +53,12 @@ const StepLifestyle = ({ data, updateData }: StepLifestyleProps) => {
                   </div>
                 )}
                 <span className="text-3xl mb-2">{option.icon}</span>
-                <span className="font-semibold text-foreground text-sm text-center">{option.label}</span>
-                <span className="text-xs text-muted-foreground text-center mt-1">{option.description}</span>
+                <span className="font-semibold text-foreground text-sm text-center">
+                  {t(`quiz.lifestyle.${option.translationKey}.label`)}
+                </span>
+                <span className="text-xs text-muted-foreground text-center mt-1">
+                  {t(`quiz.lifestyle.${option.translationKey}.description`)}
+                </span>
               </button>
             );
           })}

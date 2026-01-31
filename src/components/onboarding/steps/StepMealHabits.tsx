@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepMealHabitsProps {
@@ -8,42 +9,24 @@ interface StepMealHabitsProps {
 }
 
 const MEAL_HABITS = [
-  { 
-    id: '2_meals', 
-    label: '2 раза в день',
-    description: 'Завтрак и ужин',
-    icon: '🍽️'
-  },
-  { 
-    id: '3_meals', 
-    label: '3 раза в день',
-    description: 'Классический режим',
-    icon: '🍽️🍽️🍽️'
-  },
-  { 
-    id: '4_plus_meals', 
-    label: '4+ раз в день',
-    description: 'Частые небольшие приёмы',
-    icon: '🥗'
-  },
-  { 
-    id: 'irregular', 
-    label: 'Нерегулярно',
-    description: 'Как получится',
-    icon: '🤷'
-  },
+  { id: '2_meals', icon: '🍽️', translationKey: '2_meals' },
+  { id: '3_meals', icon: '🍽️🍽️🍽️', translationKey: '3_meals' },
+  { id: '4_plus_meals', icon: '🥗', translationKey: '4_plus_meals' },
+  { id: 'irregular', icon: '🤷', translationKey: 'irregular' },
 ];
 
 const StepMealHabits = ({ data, updateData }: StepMealHabitsProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Как часто вы едите?
+          {t('quiz.mealHabits.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Обычное количество приёмов пищи в день
+          {t('quiz.mealHabits.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -62,8 +45,12 @@ const StepMealHabits = ({ data, updateData }: StepMealHabitsProps) => {
               >
                 <span className="text-2xl w-12 text-center">{habit.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{habit.label}</h3>
-                  <p className="text-sm text-muted-foreground">{habit.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.mealHabits.${habit.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.mealHabits.${habit.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
