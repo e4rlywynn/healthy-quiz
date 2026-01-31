@@ -76,6 +76,11 @@ const Auth = () => {
               timeline: parsed.timeline,
               email: parsed.email,
               phone: parsed.phone,
+              // New joint health fields
+              joint_goal: parsed.jointGoal,
+              movement_limitation: parsed.movementLimitation,
+              pain_time: parsed.painTime,
+              desired_result: parsed.desiredResult,
             });
             localStorage.removeItem('onboardingData');
             // Mark as new user to trigger onboarding tour
