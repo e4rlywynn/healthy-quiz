@@ -138,6 +138,37 @@
       "yesterday": "Yesterday"
     }
   },
+  "activityTimer": {
+    "nextActivity": "Next activity:",
+    "now": "Now!",
+    "timeForActivity": "Time for activity!",
+    "improveHealth": "Improve your health",
+    "smallStepsBigResults": "Small steps lead to big results",
+    "remindLater": "Remind me later",
+    "nextReminder": "Next reminder in 60 minutes",
+    "reminders": {
+      "water": {
+        "title": "Time to drink water",
+        "description": "Staying hydrated is essential for your health. Drink a glass of water now and log it in your activity tracker.",
+        "action": "Log water intake"
+      },
+      "walk": {
+        "title": "Time for a walk",
+        "description": "Take a short walk to boost your energy and mood. Even 10 minutes of walking can make a difference!",
+        "action": "Log steps"
+      },
+      "calories": {
+        "title": "Plan your nutrition",
+        "description": "Take a moment to think about your next meal. Make sure it fits within your daily calorie goals.",
+        "action": "Track calories"
+      },
+      "exercise": {
+        "title": "Time for exercise",
+        "description": "Complete a quick workout from your personalized exercise plan to stay active and healthy.",
+        "action": "Start workout"
+      }
+    }
+  },
   "exercises": {
     "title": "Exercises",
     "categories": "Categories",
@@ -159,6 +190,150 @@
     },
     "duration": "{{minutes}} min",
     "calories": "{{calories}} kcal"
+  },
+  "activity": {
+    "title": "Activity Tracker",
+    "addActivity": "Add activity",
+    "recordActivity": "Record activity",
+    "steps": "Steps",
+    "calories": "Calories",
+    "activeMinutes": "Active minutes",
+    "water": "Water",
+    "of": "of",
+    "kcal": "kcal",
+    "min": "min",
+    "ml": "ml",
+    "goalSettings": "Set goals",
+    "dailyGoals": "Daily goals",
+    "saveGoals": "Save goals",
+    "saveActivity": "Save activity",
+    "premiumRequired": "Premium subscription required to save data",
+    "progressToGoals": "Progress to goals"
+  },
+  "medicine": {
+    "title": "Medications",
+    "addMedication": "Add medication",
+    "addToCourse": "Add medication to course",
+    "myCourse": "My treatment course",
+    "noMedications": "No medications in course",
+    "addMedicationHint": "Add a medication to track your intake",
+    "medication": "Medication",
+    "selectMedication": "Select medication",
+    "dosage": "Dosage",
+    "dosageExample": "e.g., 500 mg",
+    "frequency": "Frequency",
+    "onceDaily": "Once daily",
+    "twiceDaily": "Twice daily",
+    "threeTimesDaily": "Three times daily",
+    "asNeeded": "As needed",
+    "courseStart": "Course start",
+    "courseEnd": "Course end",
+    "addToCourseButton": "Add to course",
+    "courseTo": "Course until",
+    "availableMedications": "Available medications",
+    "descriptionUnavailable": "Description not available",
+    "takenMark": "Taken",
+    "saved": "Saved",
+    "goalsUpdated": "Goals updated",
+    "medicationAdded": "Medication added to course",
+    "removed": "Removed",
+    "medicationRemoved": "Medication removed from course",
+    "error": "Error",
+    "signInRequired": "Please sign in"
+  },
+  "wellbeing": {
+    "title": "Wellbeing",
+    "howDoYouFeel": "How are you feeling?",
+    "energyLevel": "Energy level",
+    "stressLevel": "Stress level",
+    "sleep": "Sleep",
+    "hours": "hours",
+    "symptoms": "Symptoms",
+    "notes": "Notes",
+    "notesPlaceholder": "How are you feeling? What affected your mood?",
+    "saveEntry": "Save entry",
+    "saving": "Saving...",
+    "saved": "Saved!",
+    "dataSaved": "Wellbeing data recorded",
+    "moods": {
+      "bad": "Bad",
+      "okay": "Okay",
+      "normal": "Normal",
+      "good": "Good",
+      "great": "Great"
+    },
+    "symptomsList": {
+      "headache": "Headache",
+      "fatigue": "Fatigue",
+      "anxiety": "Anxiety",
+      "insomnia": "Insomnia",
+      "backPain": "Back pain",
+      "nausea": "Nausea",
+      "weakness": "Weakness",
+      "dizziness": "Dizziness"
+    }
+  },
+  "consultations": {
+    "title": "Consultations",
+    "doctor": "Doctor",
+    "back": "Back",
+    "experience": "experience",
+    "years": "years",
+    "reviews": "reviews",
+    "about": "About doctor",
+    "patientReviews": "Patient reviews",
+    "helpful": "Helpful",
+    "bookConsultation": "Book consultation",
+    "consultationTypes": {
+      "video": "Video call",
+      "chat": "Chat",
+      "phone": "Phone call"
+    },
+    "searchPlaceholder": "Search doctor...",
+    "specializations": "Specializations",
+    "allDoctors": "All doctors",
+    "online": "Online",
+    "booked": "Booked!",
+    "bookedDescription": "You are booked for consultation",
+    "signInRequired": "Please sign in to book"
+  },
+  "community": {
+    "title": "Community",
+    "groups": "Groups",
+    "feed": "Feed",
+    "members": "members",
+    "join": "Join",
+    "joined": "Joined",
+    "writePost": "Write a post...",
+    "publish": "Publish",
+    "signInToPost": "Sign in to post",
+    "noPostsYet": "No posts yet",
+    "beFirstToPost": "Be the first to share something"
+  },
+  "profile": {
+    "title": "Profile",
+    "user": "User",
+    "addInfo": "Add information about yourself",
+    "editProfile": "Edit profile",
+    "email": "Email",
+    "phone": "Phone",
+    "birthday": "Date of birth",
+    "notSpecified": "Not specified",
+    "medicalInfo": "Medical information",
+    "medicalInfoHint": "Add health information for better recommendations",
+    "addInformation": "Add information"
+  },
+  "help": {
+    "title": "Help & Support",
+    "chatSupport": "Chat support",
+    "chatResponseTime": "Usually reply within 5 minutes",
+    "email": "Email",
+    "emailResponseTime": "Reply within 24 hours",
+    "write": "Write",
+    "faq": "FAQ",
+    "reportProblem": "Report a problem",
+    "suggestImprovement": "Suggest improvement",
+    "helpCenter": "Help center"
   },
   "languages": {
     "en": "English",

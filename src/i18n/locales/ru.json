@@ -138,6 +138,37 @@
       "yesterday": "Вчера"
     }
   },
+  "activityTimer": {
+    "nextActivity": "До активности:",
+    "now": "Сейчас!",
+    "timeForActivity": "Время для активности!",
+    "improveHealth": "Улучшите своё здоровье",
+    "smallStepsBigResults": "Маленькие шаги ведут к большим результатам",
+    "remindLater": "Напомнить позже",
+    "nextReminder": "Следующее напоминание через 60 минут",
+    "reminders": {
+      "water": {
+        "title": "Время пить воду",
+        "description": "Поддержание водного баланса важно для здоровья. Выпейте стакан воды и отметьте это в трекере активности.",
+        "action": "Отметить воду"
+      },
+      "walk": {
+        "title": "Время прогуляться",
+        "description": "Сделайте короткую прогулку, чтобы повысить энергию и настроение. Даже 10 минут ходьбы могут изменить ситуацию!",
+        "action": "Добавить шаги"
+      },
+      "calories": {
+        "title": "Спланируйте питание",
+        "description": "Подумайте о вашем следующем приёме пищи. Убедитесь, что он укладывается в дневную норму калорий.",
+        "action": "Отслеживать калории"
+      },
+      "exercise": {
+        "title": "Время упражнений",
+        "description": "Выполните быструю тренировку из вашего персонального плана, чтобы оставаться активным и здоровым.",
+        "action": "Начать тренировку"
+      }
+    }
+  },
   "exercises": {
     "title": "Упражнения",
     "categories": "Категории",
@@ -159,6 +190,150 @@
     },
     "duration": "{{minutes}} мин",
     "calories": "{{calories}} ккал"
+  },
+  "activity": {
+    "title": "Трекер активности",
+    "addActivity": "Добавить активность",
+    "recordActivity": "Записать активность",
+    "steps": "Шаги",
+    "calories": "Калории",
+    "activeMinutes": "Активные минуты",
+    "water": "Вода",
+    "of": "из",
+    "kcal": "ккал",
+    "min": "мин",
+    "ml": "мл",
+    "goalSettings": "Настроить цели",
+    "dailyGoals": "Дневные цели",
+    "saveGoals": "Сохранить цели",
+    "saveActivity": "Сохранить активность",
+    "premiumRequired": "Для сохранения данных требуется премиум подписка",
+    "progressToGoals": "Прогресс к целям"
+  },
+  "medicine": {
+    "title": "Приём лекарств",
+    "addMedication": "Добавить лекарство",
+    "addToCourse": "Добавить лекарство в курс",
+    "myCourse": "Мой курс лечения",
+    "noMedications": "Нет лекарств в курсе",
+    "addMedicationHint": "Добавьте лекарство, чтобы отслеживать приём",
+    "medication": "Лекарство",
+    "selectMedication": "Выберите лекарство",
+    "dosage": "Дозировка",
+    "dosageExample": "Например: 500 мг",
+    "frequency": "Частота приёма",
+    "onceDaily": "1 раз в день",
+    "twiceDaily": "2 раза в день",
+    "threeTimesDaily": "3 раза в день",
+    "asNeeded": "По необходимости",
+    "courseStart": "Начало курса",
+    "courseEnd": "Конец курса",
+    "addToCourseButton": "Добавить в курс",
+    "courseTo": "Курс до",
+    "availableMedications": "Доступные лекарства",
+    "descriptionUnavailable": "Описание недоступно",
+    "takenMark": "Принято",
+    "saved": "Сохранено",
+    "goalsUpdated": "Цели обновлены",
+    "medicationAdded": "Лекарство добавлено в курс",
+    "removed": "Удалено",
+    "medicationRemoved": "Лекарство удалено из курса",
+    "error": "Ошибка",
+    "signInRequired": "Войдите в систему"
+  },
+  "wellbeing": {
+    "title": "Самочувствие",
+    "howDoYouFeel": "Как вы себя чувствуете?",
+    "energyLevel": "Уровень энергии",
+    "stressLevel": "Уровень стресса",
+    "sleep": "Сон",
+    "hours": "часов",
+    "symptoms": "Симптомы",
+    "notes": "Заметки",
+    "notesPlaceholder": "Как вы себя чувствуете? Что повлияло на ваше состояние?",
+    "saveEntry": "Сохранить запись",
+    "saving": "Сохранение...",
+    "saved": "Сохранено!",
+    "dataSaved": "Данные о самочувствии записаны",
+    "moods": {
+      "bad": "Плохо",
+      "okay": "Так себе",
+      "normal": "Нормально",
+      "good": "Хорошо",
+      "great": "Отлично"
+    },
+    "symptomsList": {
+      "headache": "Головная боль",
+      "fatigue": "Усталость",
+      "anxiety": "Тревожность",
+      "insomnia": "Бессонница",
+      "backPain": "Боль в спине",
+      "nausea": "Тошнота",
+      "weakness": "Слабость",
+      "dizziness": "Головокружение"
+    }
+  },
+  "consultations": {
+    "title": "Консультации",
+    "doctor": "Врач",
+    "back": "Назад",
+    "experience": "стаж",
+    "years": "лет",
+    "reviews": "отзывов",
+    "about": "О враче",
+    "patientReviews": "Отзывы пациентов",
+    "helpful": "Полезно",
+    "bookConsultation": "Записаться на консультацию",
+    "consultationTypes": {
+      "video": "Видеозвонок",
+      "chat": "Чат",
+      "phone": "Телефон"
+    },
+    "searchPlaceholder": "Найти врача...",
+    "specializations": "Специализации",
+    "allDoctors": "Все врачи",
+    "online": "Онлайн",
+    "booked": "Записано!",
+    "bookedDescription": "Вы записаны на консультацию",
+    "signInRequired": "Войдите для записи"
+  },
+  "community": {
+    "title": "Сообщество",
+    "groups": "Группы",
+    "feed": "Лента",
+    "members": "участников",
+    "join": "Вступить",
+    "joined": "Вступили",
+    "writePost": "Написать пост...",
+    "publish": "Опубликовать",
+    "signInToPost": "Войдите, чтобы написать пост",
+    "noPostsYet": "Пока нет постов",
+    "beFirstToPost": "Станьте первым, кто поделится чем-то"
+  },
+  "profile": {
+    "title": "Профиль",
+    "user": "Пользователь",
+    "addInfo": "Добавьте информацию о себе",
+    "editProfile": "Редактировать профиль",
+    "email": "Email",
+    "phone": "Телефон",
+    "birthday": "Дата рождения",
+    "notSpecified": "Не указан",
+    "medicalInfo": "Медицинская информация",
+    "medicalInfoHint": "Добавьте информацию о здоровье для более точных рекомендаций",
+    "addInformation": "Добавить информацию"
+  },
+  "help": {
+    "title": "Помощь и поддержка",
+    "chatSupport": "Чат поддержки",
+    "chatResponseTime": "Обычно отвечаем за 5 минут",
+    "email": "Email",
+    "emailResponseTime": "Ответим в течение 24 часов",
+    "write": "Написать",
+    "faq": "Частые вопросы",
+    "reportProblem": "Сообщить о проблеме",
+    "suggestImprovement": "Предложить улучшение",
+    "helpCenter": "Справочный центр"
   },
   "languages": {
     "en": "Английский",
