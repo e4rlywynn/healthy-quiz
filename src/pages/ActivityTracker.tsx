@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { ActivityTrackerTour } from "@/components/ActivityTrackerTour";
 import { 
   Footprints, 
   Flame, 
@@ -186,6 +187,7 @@ const ActivityTracker = () => {
 
   return (
     <PageLayout title={t('activity.title')}>
+      <ActivityTrackerTour />
       <div className="space-y-6">
         {/* Goals Settings Button and Add Activity Button */}
         <div className="flex justify-between">
