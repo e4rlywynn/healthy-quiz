@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Progress } from "@/components/ui/progress";
 import { 
   Check, 
-  ShoppingCart, 
+  Phone, 
   Footprints, 
   Heart 
 } from "lucide-react";
@@ -19,7 +19,9 @@ interface DailyTask {
   icon: React.ReactNode;
   isCompleted: boolean;
   route?: string;
+  action?: () => void;
   checkCompletion: () => Promise<boolean>;
+  tourId?: string;
 }
 
 export function DailyTasks() {
@@ -27,18 +29,19 @@ export function DailyTasks() {
   const navigate = useNavigate();
   const [tasks, setTasks] = useState<DailyTask[]>([]);
   const [loading, setLoading] = useState(true);
+  const [callAnswered, setCallAnswered] = useState(() => {
+    return localStorage.getItem('manager_call_answered') === 'true';
+  });
 
-  const checkMedicationsOrdered = async (): Promise<boolean> => {
-    if (!user) return false;
-    
-    // Check if user has any medications in their course
-    const { data } = await supabase
-      .from('user_medications')
-      .select('id')
-      .eq('user_id', user.id)
-      .limit(1);
-    
-    return (data && data.length > 0);
+  const checkCallAnswered = async (): Promise<boolean> => {
+    return localStorage.getItem('manager_call_answered') === 'true';
+  };
+
+  const handleAnswerCall = () => {
+    localStorage.setItem('manager_call_answered', 'true');
+    setCallAnswered(true);
+    // Refresh tasks to update completion status
+    fetchTaskStatus();
   };
 
   const checkActivityLogged = async (): Promise<boolean> => {
@@ -77,12 +80,13 @@ export function DailyTasks() {
 
     const taskDefinitions: Omit<DailyTask, 'isCompleted'>[] = [
       {
-        id: 'order_medications',
-        title: 'Заказать таблетки',
-        description: 'Добавьте лекарства в курс лечения',
-        icon: <ShoppingCart className="w-4 h-4" />,
-        route: '/medicine',
-        checkCompletion: checkMedicationsOrdered,
+        id: 'answer_call',
+        title: 'Ответить на звонок',
+        description: 'Менеджер составит план приёма',
+        icon: <Phone className="w-4 h-4" />,
+        action: handleAnswerCall,
+        checkCompletion: checkCallAnswered,
+        tourId: 'daily-call',
       },
       {
         id: 'log_activity',
@@ -159,7 +163,14 @@ export function DailyTasks() {
         {tasks.map((task) => (
           <button
             key={task.id}
-            onClick={() => task.route && navigate(task.route)}
+            data-tour={task.tourId}
+            onClick={() => {
+              if (task.action) {
+                task.action();
+              } else if (task.route) {
+                navigate(task.route);
+              }
+            }}
             className={cn(
               "flex-1 p-3 rounded-xl transition-all duration-200 text-left",
               "hover:scale-[1.02] active:scale-[0.98]",

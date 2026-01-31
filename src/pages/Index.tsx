@@ -15,6 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { DailyTasks } from "@/components/DailyTasks";
 import { PersonalizedRecommendations } from "@/components/PersonalizedRecommendations";
+import { OnboardingTour } from "@/components/OnboardingTour";
 import { useDailyProgress } from "@/hooks/useDailyProgress";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -31,6 +32,7 @@ const Index = () => {
       icon: Pill,
       variant: "medicine" as const,
       path: "/medicine",
+      tourId: "medicine",
     },
     {
       title: t("features.consultations.title"),
@@ -38,6 +40,7 @@ const Index = () => {
       icon: Stethoscope,
       variant: "doctor" as const,
       path: "/consultations",
+      tourId: "consultations",
     },
     {
       title: t("features.activity.title"),
@@ -45,6 +48,7 @@ const Index = () => {
       icon: Activity,
       variant: "activity" as const,
       path: "/activity",
+      tourId: "activity",
     },
     {
       title: t("features.wellbeing.title"),
@@ -52,6 +56,7 @@ const Index = () => {
       icon: Heart,
       variant: "mood" as const,
       path: "/wellbeing",
+      tourId: "wellbeing",
     },
     {
       title: t("features.exercises.title"),
@@ -59,6 +64,7 @@ const Index = () => {
       icon: Dumbbell,
       variant: "exercise" as const,
       path: "/exercises",
+      tourId: "exercises",
     },
     {
       title: t("features.community.title"),
@@ -66,12 +72,16 @@ const Index = () => {
       icon: Users,
       variant: "community" as const,
       path: "/community",
+      tourId: "community",
     },
   ];
 
   return (
     <div className="min-h-screen bg-background">
       <Header />
+      
+      {/* Onboarding Tour */}
+      {user && <OnboardingTour />}
       
       {/* Onboarding CTA for non-authenticated users */}
       {!loading && !user && (
@@ -167,6 +177,7 @@ const Index = () => {
                 variant={feature.variant}
                 delay={index * 80}
                 onClick={() => navigate(feature.path)}
+                tourId={feature.tourId}
               />
             ))}
           </div>
