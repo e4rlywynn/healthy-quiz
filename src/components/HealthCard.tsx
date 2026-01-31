@@ -7,6 +7,7 @@ interface HealthCardProps {
   variant: "medicine" | "doctor" | "activity" | "mood" | "exercise" | "community";
   delay?: number;
   onClick?: () => void;
+  tourId?: string;
 }
 
 const variantStyles = {
@@ -48,13 +49,15 @@ export function HealthCard({
   icon: Icon, 
   variant, 
   delay = 0,
-  onClick 
+  onClick,
+  tourId
 }: HealthCardProps) {
   const styles = variantStyles[variant];
   
   return (
     <button
       onClick={onClick}
+      data-tour={tourId}
       className={`
         text-left w-full opacity-0 animate-fade-in
         rounded-2xl p-5 
