@@ -107,44 +107,72 @@ export function OnboardingTour() {
   useEffect(() => {
     if (!isActive) return;
 
+    let retryCount = 0;
+    const maxRetries = 20; // 2 seconds max wait
+    let retryTimeout: NodeJS.Timeout | null = null;
+
     const updatePositions = () => {
       const currentStep = TOUR_STEPS[currentStepIndex];
       const targetElement = document.querySelector(currentStep.targetSelector);
 
-      if (targetElement) {
-        const rect = targetElement.getBoundingClientRect();
-        setHighlightRect(rect);
-
-        let top = 0;
-        let left = 0;
-        const tooltipWidth = 300;
-        const tooltipHeight = 160;
-        const offset = 16;
-
-        switch (currentStep.position) {
-          case 'bottom':
-            top = rect.bottom + offset;
-            left = rect.left + rect.width / 2 - tooltipWidth / 2;
-            break;
-          case 'top':
-            top = rect.top - tooltipHeight - offset;
-            left = rect.left + rect.width / 2 - tooltipWidth / 2;
-            break;
-          case 'left':
-            top = rect.top + rect.height / 2 - tooltipHeight / 2;
-            left = rect.left - tooltipWidth - offset;
-            break;
-          case 'right':
-            top = rect.top + rect.height / 2 - tooltipHeight / 2;
-            left = rect.right + offset;
-            break;
+      if (!targetElement) {
+        // Element not found - retry with delay
+        if (retryCount < maxRetries) {
+          retryCount++;
+          retryTimeout = setTimeout(updatePositions, 100);
+        } else {
+          // Element doesn't exist after retries - skip this step
+          console.warn(`Tour target not found: ${currentStep.targetSelector}`);
+          setHighlightRect(null);
         }
-
-        left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
-        top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
-
-        setTooltipPosition({ top, left });
+        return;
       }
+
+      // Reset retry count on success
+      retryCount = 0;
+
+      const rect = targetElement.getBoundingClientRect();
+      
+      // Validate rect is visible
+      if (rect.width === 0 || rect.height === 0) {
+        if (retryCount < maxRetries) {
+          retryCount++;
+          retryTimeout = setTimeout(updatePositions, 100);
+        }
+        return;
+      }
+
+      setHighlightRect(rect);
+
+      let top = 0;
+      let left = 0;
+      const tooltipWidth = 300;
+      const tooltipHeight = 160;
+      const offset = 16;
+
+      switch (currentStep.position) {
+        case 'bottom':
+          top = rect.bottom + offset;
+          left = rect.left + rect.width / 2 - tooltipWidth / 2;
+          break;
+        case 'top':
+          top = rect.top - tooltipHeight - offset;
+          left = rect.left + rect.width / 2 - tooltipWidth / 2;
+          break;
+        case 'left':
+          top = rect.top + rect.height / 2 - tooltipHeight / 2;
+          left = rect.left - tooltipWidth - offset;
+          break;
+        case 'right':
+          top = rect.top + rect.height / 2 - tooltipHeight / 2;
+          left = rect.right + offset;
+          break;
+      }
+
+      left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
+      top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
+
+      setTooltipPosition({ top, left });
     };
 
     // Initial update
@@ -157,13 +185,14 @@ export function OnboardingTour() {
       targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // Update positions immediately after scroll
+    // Update positions after scroll
     const timer = setTimeout(updatePositions, 300);
     window.addEventListener('resize', updatePositions);
     window.addEventListener('scroll', updatePositions, true);
 
     return () => {
       clearTimeout(timer);
+      if (retryTimeout) clearTimeout(retryTimeout);
       window.removeEventListener('resize', updatePositions);
       window.removeEventListener('scroll', updatePositions, true);
     };
