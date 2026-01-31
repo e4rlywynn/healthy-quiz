@@ -6,13 +6,22 @@ import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import StepWelcome from './steps/StepWelcome';
 import StepGender from './steps/StepGender';
+import StepAgeRange from './steps/StepAgeRange';
 import StepName from './steps/StepName';
 import StepBodyMetrics from './steps/StepBodyMetrics';
+import StepBodyType from './steps/StepBodyType';
+import StepProblemAreas from './steps/StepProblemAreas';
 import StepActivityLevel from './steps/StepActivityLevel';
+import StepWorkoutPreference from './steps/StepWorkoutPreference';
+import StepLifestyle from './steps/StepLifestyle';
 import StepSleepQuality from './steps/StepSleepQuality';
 import StepWaterIntake from './steps/StepWaterIntake';
+import StepMealHabits from './steps/StepMealHabits';
+import StepEnergyLevel from './steps/StepEnergyLevel';
+import StepStressLevel from './steps/StepStressLevel';
 import StepSymptoms from './steps/StepSymptoms';
 import StepMedicalConditions from './steps/StepMedicalConditions';
+import StepObstacles from './steps/StepObstacles';
 import StepGoals from './steps/StepGoals';
 import StepTargetWeight from './steps/StepTargetWeight';
 import StepDiet from './steps/StepDiet';
@@ -24,14 +33,23 @@ import StepPhone from './steps/StepPhone';
 export interface OnboardingData {
   name: string;
   age: number | null;
+  ageRange: string;
   heightCm: number | null;
   weightKg: number | null;
   gender: string;
+  bodyType: string;
+  problemAreas: string[];
   activityLevel: string;
+  workoutPreference: string;
+  lifestyle: string;
   sleepQuality: string;
   waterIntake: string;
+  mealHabits: string;
+  energyLevel: string;
+  stressLevel: string;
   symptoms: string[];
   medicalConditions: string[];
+  obstacles: string[];
   goals: string[];
   targetWeight: number | null;
   dietPreferences: string[];
@@ -44,14 +62,23 @@ export interface OnboardingData {
 const initialData: OnboardingData = {
   name: '',
   age: null,
+  ageRange: '',
   heightCm: null,
   weightKg: null,
   gender: '',
+  bodyType: '',
+  problemAreas: [],
   activityLevel: '',
+  workoutPreference: '',
+  lifestyle: '',
   sleepQuality: '',
   waterIntake: '',
+  mealHabits: '',
+  energyLevel: '',
+  stressLevel: '',
   symptoms: [],
   medicalConditions: [],
+  obstacles: [],
   goals: [],
   targetWeight: null,
   dietPreferences: [],
@@ -64,15 +91,24 @@ const initialData: OnboardingData = {
 const STEPS = [
   'welcome',
   'gender',
+  'ageRange',
   'name',
   'body',
-  'activity',
-  'sleep',
-  'water',
-  'symptoms',
-  'medical',
+  'bodyType',
+  'problemAreas',
   'goals',
   'targetWeight',
+  'activity',
+  'workoutPreference',
+  'lifestyle',
+  'mealHabits',
+  'water',
+  'sleep',
+  'energyLevel',
+  'stressLevel',
+  'obstacles',
+  'symptoms',
+  'medical',
   'diet',
   'motivation',
   'timeline',
@@ -104,20 +140,38 @@ const OnboardingQuiz = () => {
         return true;
       case 'gender':
         return data.gender !== '';
+      case 'ageRange':
+        return data.ageRange !== '';
       case 'name':
         return data.name.trim().length >= 2;
       case 'body':
-        return data.age !== null && data.heightCm !== null && data.weightKg !== null;
+        return data.heightCm !== null && data.weightKg !== null;
+      case 'bodyType':
+        return data.bodyType !== '';
+      case 'problemAreas':
+        return data.problemAreas.length > 0;
       case 'activity':
         return data.activityLevel !== '';
+      case 'workoutPreference':
+        return data.workoutPreference !== '';
+      case 'lifestyle':
+        return data.lifestyle !== '';
       case 'sleep':
         return data.sleepQuality !== '';
       case 'water':
         return data.waterIntake !== '';
+      case 'mealHabits':
+        return data.mealHabits !== '';
+      case 'energyLevel':
+        return data.energyLevel !== '';
+      case 'stressLevel':
+        return data.stressLevel !== '';
       case 'symptoms':
-        return data.symptoms.length > 0;
+        return true; // Optional
       case 'medical':
-        return data.medicalConditions.length > 0;
+        return true; // Optional
+      case 'obstacles':
+        return data.obstacles.length > 0;
       case 'goals':
         return data.goals.length > 0;
       case 'targetWeight':
@@ -160,20 +214,38 @@ const OnboardingQuiz = () => {
         return <StepWelcome />;
       case 'gender':
         return <StepGender data={data} updateData={updateData} />;
+      case 'ageRange':
+        return <StepAgeRange data={data} updateData={updateData} />;
       case 'name':
         return <StepName data={data} updateData={updateData} />;
       case 'body':
         return <StepBodyMetrics data={data} updateData={updateData} />;
+      case 'bodyType':
+        return <StepBodyType data={data} updateData={updateData} />;
+      case 'problemAreas':
+        return <StepProblemAreas data={data} updateData={updateData} />;
       case 'activity':
         return <StepActivityLevel data={data} updateData={updateData} />;
+      case 'workoutPreference':
+        return <StepWorkoutPreference data={data} updateData={updateData} />;
+      case 'lifestyle':
+        return <StepLifestyle data={data} updateData={updateData} />;
       case 'sleep':
         return <StepSleepQuality data={data} updateData={updateData} />;
       case 'water':
         return <StepWaterIntake data={data} updateData={updateData} />;
+      case 'mealHabits':
+        return <StepMealHabits data={data} updateData={updateData} />;
+      case 'energyLevel':
+        return <StepEnergyLevel data={data} updateData={updateData} />;
+      case 'stressLevel':
+        return <StepStressLevel data={data} updateData={updateData} />;
       case 'symptoms':
         return <StepSymptoms data={data} updateData={updateData} />;
       case 'medical':
         return <StepMedicalConditions data={data} updateData={updateData} />;
+      case 'obstacles':
+        return <StepObstacles data={data} updateData={updateData} />;
       case 'goals':
         return <StepGoals data={data} updateData={updateData} />;
       case 'targetWeight':
@@ -197,17 +269,36 @@ const OnboardingQuiz = () => {
     const step = STEPS[currentStep];
     if (currentStep === TOTAL_STEPS - 1) return 'Создать аккаунт';
     if (step === 'diet' && data.dietPreferences.length === 0) return 'Пропустить';
+    if (step === 'symptoms' && data.symptoms.length === 0) return 'Пропустить';
+    if (step === 'medical' && data.medicalConditions.length === 0) return 'Пропустить';
     return 'Далее';
+  };
+
+  // Get section label for progress
+  const getSectionLabel = () => {
+    const step = STEPS[currentStep];
+    if (['welcome', 'gender', 'ageRange', 'name'].includes(step)) return 'Знакомство';
+    if (['body', 'bodyType', 'problemAreas', 'targetWeight'].includes(step)) return 'О вашем теле';
+    if (['goals', 'activity', 'workoutPreference', 'lifestyle'].includes(step)) return 'Ваши цели';
+    if (['mealHabits', 'water', 'diet'].includes(step)) return 'Питание';
+    if (['sleep', 'energyLevel', 'stressLevel'].includes(step)) return 'Самочувствие';
+    if (['symptoms', 'medical', 'obstacles'].includes(step)) return 'Здоровье';
+    if (['motivation', 'timeline'].includes(step)) return 'Мотивация';
+    if (['email', 'phone'].includes(step)) return 'Контакты';
+    return 'Опрос';
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 flex flex-col">
       {/* Progress bar */}
       <div className="p-4 pt-safe">
-        <Progress value={progress} className="h-2" />
-        <p className="text-xs text-muted-foreground mt-2 text-center">
-          {currentStep + 1} из {TOTAL_STEPS}
-        </p>
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-xs font-medium text-primary">{getSectionLabel()}</span>
+          <span className="text-xs text-muted-foreground">
+            {currentStep + 1} / {TOTAL_STEPS}
+          </span>
+        </div>
+        <Progress value={progress} className="h-1.5" />
       </div>
 
       {/* Content */}
