@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -459,27 +460,39 @@ const OnboardingQuiz = () => {
   const isLastStep = currentStep === TOTAL_STEPS - 1;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary/5 blur-3xl animate-float" />
+        <div className="absolute top-1/2 -left-48 w-80 h-80 rounded-full bg-accent/10 blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+        <div className="absolute -bottom-32 right-1/4 w-72 h-72 rounded-full bg-primary/8 blur-3xl animate-float" style={{ animationDelay: '4s' }} />
+      </div>
+
       {/* Progress bar */}
-      <div className="p-4 pt-safe">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-medium text-primary">{getSectionLabel()}</span>
-          <span className="text-xs text-muted-foreground">
-            {currentStep + 1} / {TOTAL_STEPS}
+      <div className="relative z-10 p-4 pt-safe">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-sm font-semibold text-gradient">{getSectionLabel()}</span>
+          <span className="text-sm text-muted-foreground font-medium">
+            {currentStep + 1} из {TOTAL_STEPS}
           </span>
         </div>
-        <Progress value={progress} className="h-1.5" />
+        <div className="progress-enhanced">
+          <div 
+            className="progress-enhanced-bar" 
+            style={{ width: `${progress}%` }}
+          />
+        </div>
       </div>
 
       {/* Content */}
-      <div className="flex-1 flex flex-col px-4 pb-4">
+      <div className="relative z-10 flex-1 flex flex-col px-5 pb-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
             className="flex-1 flex flex-col"
           >
             {renderStep()}
@@ -492,7 +505,11 @@ const OnboardingQuiz = () => {
             <Button
               variant="outline"
               onClick={handleBack}
-              className={shouldShowNextButton() ? "flex-1" : "w-full"}
+              size="lg"
+              className={cn(
+                "border-2 font-semibold transition-all",
+                shouldShowNextButton() ? "flex-1" : "w-full"
+              )}
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Назад
@@ -502,7 +519,8 @@ const OnboardingQuiz = () => {
             <Button
               onClick={isLastStep ? handleRegistration : handleNext}
               disabled={!canProceed() || isRegistering}
-              className="flex-1"
+              size="lg"
+              className="flex-1 btn-premium"
             >
               {isRegistering ? (
                 <>
