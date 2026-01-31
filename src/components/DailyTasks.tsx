@@ -165,6 +165,7 @@ export function DailyTasks() {
           <button
             key={task.id}
             data-tour={task.tourId}
+            data-daily-task={task.id}
             onClick={() => {
               if (task.action) {
                 task.action();
