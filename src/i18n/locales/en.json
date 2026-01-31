@@ -84,7 +84,17 @@
     "exercises": "Exercises",
     "exercisesDesc": "Personal workout programs tailored to your goals and fitness level",
     "community": "Community",
-    "communityDesc": "Connect with like-minded people, share experiences and get support"
+    "communityDesc": "Connect with like-minded people, share experiences and get support",
+    "dailyTour": {
+      "callTask": "Answer the Call!",
+      "callTaskDesc": "Make sure to answer — your manager will call soon to create your personalized plan. After the call, don't forget to mark it complete by clicking this button.",
+      "activityTask": "Log Your Activity",
+      "activityTaskDesc": "Click here to open the activity tracker and log your steps, calories, and other metrics.",
+      "goalsSettings": "Set Your Goals",
+      "goalsSettingsDesc": "Here you can customize your daily goals for steps, calories, active time, and water intake. We'll keep the default values for now, but you can change them anytime.",
+      "addActivity": "Add Activity",
+      "addActivityDesc": "Click this button to quickly add your today's activity — steps, burned calories, workout minutes, and water intake."
+    }
   },
   "features": {
     "medicine": {

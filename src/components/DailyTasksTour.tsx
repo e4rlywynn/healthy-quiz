@@ -1,18 +1,20 @@
 import { useState, useEffect } from 'react';
-import { X, Phone, Footprints, ArrowRight } from 'lucide-react';
+import { Phone, Footprints, ArrowRight, Target, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface DailyTourStep {
   id: string;
   targetSelector: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   icon: React.ReactNode;
   position: 'top' | 'bottom' | 'left' | 'right';
   action?: () => void;
+  route?: string;
 }
 
 const DAILY_TOUR_STORAGE_KEY = 'daily_tasks_tour_completed';
@@ -20,6 +22,8 @@ const MAIN_TOUR_COMPLETED_KEY = 'onboarding_tour_completed';
 
 export function DailyTasksTour() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { t } = useTranslation();
   const [isActive, setIsActive] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
@@ -29,20 +33,40 @@ export function DailyTasksTour() {
     {
       id: 'call_task',
       targetSelector: '[data-tour="daily-call"]',
-      title: 'Ответьте на звонок!',
-      description: 'Обязательно возьмите трубку — скоро вам позвонит менеджер для составления персонального плана. После разговора не забудьте отметить выполнение, нажав на эту кнопку.',
+      titleKey: 'tour.dailyTour.callTask',
+      descriptionKey: 'tour.dailyTour.callTaskDesc',
       icon: <Phone className="w-5 h-5" />,
       position: 'bottom',
+      route: '/',
     },
     {
       id: 'activity_task',
       targetSelector: '[data-daily-task="log_activity"]',
-      title: 'Записывайте активность',
-      description: 'Нажмите сюда, чтобы открыть трекер активности и записать свои шаги, калории и другие показатели.',
+      titleKey: 'tour.dailyTour.activityTask',
+      descriptionKey: 'tour.dailyTour.activityTaskDesc',
       icon: <Footprints className="w-5 h-5" />,
       position: 'bottom',
+      route: '/',
+    },
+    {
+      id: 'goals_settings',
+      targetSelector: '[data-tour="goals-settings"]',
+      titleKey: 'tour.dailyTour.goalsSettings',
+      descriptionKey: 'tour.dailyTour.goalsSettingsDesc',
+      icon: <Target className="w-5 h-5" />,
+      position: 'bottom',
+      route: '/activity',
+    },
+    {
+      id: 'add_activity',
+      targetSelector: '[data-tour="add-activity"]',
+      titleKey: 'tour.dailyTour.addActivity',
+      descriptionKey: 'tour.dailyTour.addActivityDesc',
+      icon: <Plus className="w-5 h-5" />,
+      position: 'bottom',
+      route: '/activity',
       action: () => {
-        navigate('/activity');
+        // Final step - just complete the tour
       },
     },
   ];
@@ -54,56 +78,63 @@ export function DailyTasksTour() {
       return;
     }
 
-    // Listen for main tour completion
+    // Start immediately when main tour completes - no delay
     const checkMainTourCompletion = () => {
       const mainTourCompleted = localStorage.getItem(MAIN_TOUR_COMPLETED_KEY);
       if (mainTourCompleted) {
-        // Wait 3 seconds after main tour completes
-        const timer = setTimeout(() => {
-          setIsActive(true);
-        }, 3000);
-        return () => clearTimeout(timer);
+        setIsActive(true);
       }
     };
 
     // Initial check
-    const cleanup = checkMainTourCompletion();
+    checkMainTourCompletion();
     
     // Also set up a storage event listener for when main tour completes
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === MAIN_TOUR_COMPLETED_KEY && e.newValue === 'true') {
-        setTimeout(() => {
-          setIsActive(true);
-        }, 3000);
+        setIsActive(true);
       }
     };
 
-    // Also poll for changes (for same-tab updates)
+    // Also poll for changes (for same-tab updates) - no delay
     const pollInterval = setInterval(() => {
       const mainTourCompleted = localStorage.getItem(MAIN_TOUR_COMPLETED_KEY);
       const dailyTourDone = localStorage.getItem(DAILY_TOUR_STORAGE_KEY);
       if (mainTourCompleted && !dailyTourDone && !isActive) {
-        setTimeout(() => {
-          setIsActive(true);
-        }, 3000);
+        setIsActive(true);
         clearInterval(pollInterval);
       }
-    }, 500);
+    }, 100);
 
     window.addEventListener('storage', handleStorageChange);
     
     return () => {
-      if (cleanup) cleanup();
       window.removeEventListener('storage', handleStorageChange);
       clearInterval(pollInterval);
     };
   }, [isActive]);
 
+  // Navigate to the correct route when step changes
+  useEffect(() => {
+    if (!isActive) return;
+    
+    const currentStep = TOUR_STEPS[currentStepIndex];
+    if (currentStep.route && location.pathname !== currentStep.route) {
+      navigate(currentStep.route);
+    }
+  }, [isActive, currentStepIndex, location.pathname, navigate]);
+
   useEffect(() => {
     if (!isActive) return;
 
+    const currentStep = TOUR_STEPS[currentStepIndex];
+    
+    // Check if we're on the correct route
+    if (currentStep.route && location.pathname !== currentStep.route) {
+      return;
+    }
+
     const updatePositions = () => {
-      const currentStep = TOUR_STEPS[currentStepIndex];
       const targetElement = document.querySelector(currentStep.targetSelector);
 
       if (targetElement) {
@@ -142,15 +173,16 @@ export function DailyTasksTour() {
       }
     };
 
+    // Try to update positions immediately
     updatePositions();
 
-    const currentStep = TOUR_STEPS[currentStepIndex];
     const targetElement = document.querySelector(currentStep.targetSelector);
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    const timer = setTimeout(updatePositions, 500);
+    // Update positions quickly after scroll
+    const timer = setTimeout(updatePositions, 300);
     window.addEventListener('resize', updatePositions);
     window.addEventListener('scroll', updatePositions, true);
 
@@ -159,21 +191,18 @@ export function DailyTasksTour() {
       window.removeEventListener('resize', updatePositions);
       window.removeEventListener('scroll', updatePositions, true);
     };
-  }, [isActive, currentStepIndex]);
+  }, [isActive, currentStepIndex, location.pathname]);
 
   const handleNext = () => {
     const currentStep = TOUR_STEPS[currentStepIndex];
-    
-    if (currentStep.action) {
-      completeTour();
-      currentStep.action();
-      return;
-    }
 
     if (currentStepIndex < TOUR_STEPS.length - 1) {
       setCurrentStepIndex(currentStepIndex + 1);
     } else {
       completeTour();
+      if (currentStep.action) {
+        currentStep.action();
+      }
     }
   };
 
@@ -188,24 +217,25 @@ export function DailyTasksTour() {
     setIsActive(false);
   };
 
-  const handleSkip = () => {
-    completeTour();
-  };
-
   if (!isActive) return null;
 
   const currentStep = TOUR_STEPS[currentStepIndex];
+  
+  // Don't render if we're on the wrong route
+  if (currentStep.route && location.pathname !== currentStep.route) {
+    return null;
+  }
 
   return (
     <AnimatePresence>
       {isActive && (
         <>
+          {/* Overlay - no onClick to skip, tour is mandatory */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/60"
-            onClick={handleSkip}
+            className="fixed inset-0 z-[100] bg-black/60 pointer-events-auto"
           />
 
           {highlightRect && (
@@ -235,24 +265,19 @@ export function DailyTasksTour() {
               left: tooltipPosition.left,
             }}
           >
-            <button
-              onClick={handleSkip}
-              className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            {/* No close button - tour is mandatory */}
 
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
                 {currentStep.icon}
               </div>
               <h3 className="font-semibold text-foreground text-base">
-                {currentStep.title}
+                {t(currentStep.titleKey)}
               </h3>
             </div>
 
             <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-              {currentStep.description}
+              {t(currentStep.descriptionKey)}
             </p>
 
             <div className="flex items-center justify-between">
@@ -279,7 +304,7 @@ export function DailyTasksTour() {
                     size="sm"
                     onClick={handlePrev}
                   >
-                    Назад
+                    {t('common.back')}
                   </Button>
                 )}
                 <Button
@@ -287,8 +312,8 @@ export function DailyTasksTour() {
                   onClick={handleNext}
                   className="gap-1"
                 >
-                  {currentStepIndex === TOUR_STEPS.length - 1 || currentStep.action ? 'Понятно' : 'Далее'}
-                  {currentStepIndex < TOUR_STEPS.length - 1 && !currentStep.action && (
+                  {currentStepIndex === TOUR_STEPS.length - 1 ? t('common.done') : t('common.next')}
+                  {currentStepIndex < TOUR_STEPS.length - 1 && (
                     <ArrowRight className="w-3.5 h-3.5" />
                   )}
                 </Button>

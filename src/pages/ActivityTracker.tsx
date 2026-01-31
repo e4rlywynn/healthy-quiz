@@ -196,7 +196,7 @@ const ActivityTracker = () => {
             }
           }}>
             <DialogTrigger asChild>
-              <Button size="sm" className="gap-2">
+              <Button size="sm" className="gap-2" data-tour="add-activity">
                 <Plus className="w-4 h-4" />
                 {t('activity.addActivity')}
               </Button>
@@ -277,7 +277,7 @@ const ActivityTracker = () => {
 
           <Dialog open={isGoalsDialogOpen} onOpenChange={setIsGoalsDialogOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" data-tour="goals-settings">
                 <Settings className="w-4 h-4 mr-2" />
                 {t('activity.goalSettings')}
               </Button>
