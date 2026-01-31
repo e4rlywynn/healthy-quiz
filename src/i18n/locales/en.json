@@ -149,25 +149,34 @@
     "smallStepsBigResults": "Small steps lead to big results",
     "remindLater": "Remind me later",
     "nextReminder": "Next reminder in 60 minutes",
+    "schedule": {
+      "title": "Activity Schedule",
+      "description": "Reminders every 60 minutes to maintain your health",
+      "next": "NEXT",
+      "remaining": "remaining",
+      "hoursMinutes": "{{hours}}h {{minutes}}min",
+      "minutes": "{{minutes}} min",
+      "cycleInfo": "Reminders repeat every 4 hours"
+    },
     "reminders": {
       "water": {
         "title": "Time to drink water",
-        "description": "Staying hydrated is essential for your health. Drink a glass of water now and log it in your activity tracker.",
+        "description": "Drink a glass of water for health",
         "action": "Log water intake"
       },
       "walk": {
         "title": "Time for a walk",
-        "description": "Take a short walk to boost your energy and mood. Even 10 minutes of walking can make a difference!",
+        "description": "Take a short walk",
         "action": "Log steps"
       },
       "calories": {
         "title": "Plan your nutrition",
-        "description": "Take a moment to think about your next meal. Make sure it fits within your daily calorie goals.",
+        "description": "Check your daily calorie goals",
         "action": "Track calories"
       },
       "exercise": {
         "title": "Time for exercise",
-        "description": "Complete a quick workout from your personalized exercise plan to stay active and healthy.",
+        "description": "Complete a workout from your plan",
         "action": "Start workout"
       }
     }
