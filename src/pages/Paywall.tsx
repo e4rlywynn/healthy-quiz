@@ -38,9 +38,11 @@ const Paywall = () => {
   const [showExitIntent, setShowExitIntent] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
-  // Trigger animations on mount
+  // Trigger animations on mount and mark paywall as visited
   useEffect(() => {
     setIsVisible(true);
+    // Mark that user has visited the paywall - stops all tours
+    localStorage.setItem('paywall_visited', 'true');
   }, []);
 
   // Countdown timer for urgency
