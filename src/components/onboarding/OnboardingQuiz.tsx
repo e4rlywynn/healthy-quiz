@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import StepWelcome from './steps/StepWelcome';
 import StepGender from './steps/StepGender';
 import StepAgeRange from './steps/StepAgeRange';
-import StepName from './steps/StepName';
+// StepName removed - not asking for name in quiz
 import StepBodyMetrics from './steps/StepBodyMetrics';
 import StepBodyType from './steps/StepBodyType';
 import StepProblemAreas from './steps/StepProblemAreas';
@@ -115,7 +115,6 @@ const STEPS = [
   'welcome',
   'gender',
   'ageRange',
-  'name',
   'body',
   'bodyType',
   'problemAreas',
@@ -198,8 +197,6 @@ const OnboardingQuiz = () => {
         return data.gender !== '';
       case 'ageRange':
         return data.ageRange !== '';
-      case 'name':
-        return data.name.trim().length >= 2;
       case 'body':
         return data.heightCm !== null && data.weightKg !== null;
       case 'bodyType':
@@ -374,8 +371,6 @@ const OnboardingQuiz = () => {
         return <StepGender data={data} updateData={autoAdvance} />;
       case 'ageRange':
         return <StepAgeRange data={data} updateData={autoAdvance} />;
-      case 'name':
-        return <StepName data={data} updateData={updateData} />;
       case 'body':
         return <StepBodyMetrics data={data} updateData={updateData} />;
       case 'bodyType':
@@ -438,7 +433,7 @@ const OnboardingQuiz = () => {
     const step = STEPS[currentStep];
     // Multi-select steps and input steps need the Next button
     const needsNextButton = [
-      'name', 'body', 'problemAreas', 'symptoms', 'medical', 
+      'body', 'problemAreas', 'symptoms', 'medical', 
       'obstacles', 'goals', 'targetWeight', 'diet', 'phone'
     ];
     return needsNextButton.includes(step) || step === 'welcome';
@@ -456,7 +451,7 @@ const OnboardingQuiz = () => {
   // Get section label for progress
   const getSectionLabel = () => {
     const step = STEPS[currentStep];
-    if (['welcome', 'gender', 'ageRange', 'name'].includes(step)) return t('quiz.sections.introduction');
+    if (['welcome', 'gender', 'ageRange'].includes(step)) return t('quiz.sections.introduction');
     if (['body', 'bodyType', 'problemAreas', 'targetWeight'].includes(step)) return t('quiz.sections.aboutBody');
     if (['jointGoals', 'movementLimitations', 'painTime', 'desiredResult'].includes(step)) return t('quiz.sections.jointHealth');
     if (['goals', 'activity', 'workoutPreference', 'lifestyle'].includes(step)) return t('quiz.sections.yourGoals');
