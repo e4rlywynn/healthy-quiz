@@ -457,6 +457,7 @@ export type Database = {
           body_type: string | null
           created_at: string
           current_medications: string | null
+          desired_result: string | null
           diet_preferences: Json | null
           email: string | null
           energy_level: string | null
@@ -464,12 +465,15 @@ export type Database = {
           goals: Json | null
           height_cm: number | null
           id: string
+          joint_goal: string | null
           lifestyle: string | null
           meal_habits: string | null
           medical_conditions: Json | null
           motivation: string | null
+          movement_limitation: string | null
           name: string | null
           obstacles: Json | null
+          pain_time: string | null
           phone: string | null
           problem_areas: Json | null
           sleep_quality: string | null
@@ -491,6 +495,7 @@ export type Database = {
           body_type?: string | null
           created_at?: string
           current_medications?: string | null
+          desired_result?: string | null
           diet_preferences?: Json | null
           email?: string | null
           energy_level?: string | null
@@ -498,12 +503,15 @@ export type Database = {
           goals?: Json | null
           height_cm?: number | null
           id?: string
+          joint_goal?: string | null
           lifestyle?: string | null
           meal_habits?: string | null
           medical_conditions?: Json | null
           motivation?: string | null
+          movement_limitation?: string | null
           name?: string | null
           obstacles?: Json | null
+          pain_time?: string | null
           phone?: string | null
           problem_areas?: Json | null
           sleep_quality?: string | null
@@ -525,6 +533,7 @@ export type Database = {
           body_type?: string | null
           created_at?: string
           current_medications?: string | null
+          desired_result?: string | null
           diet_preferences?: Json | null
           email?: string | null
           energy_level?: string | null
@@ -532,12 +541,15 @@ export type Database = {
           goals?: Json | null
           height_cm?: number | null
           id?: string
+          joint_goal?: string | null
           lifestyle?: string | null
           meal_habits?: string | null
           medical_conditions?: Json | null
           motivation?: string | null
+          movement_limitation?: string | null
           name?: string | null
           obstacles?: Json | null
+          pain_time?: string | null
           phone?: string | null
           problem_areas?: Json | null
           sleep_quality?: string | null
