@@ -263,11 +263,13 @@ const OnboardingQuiz = () => {
       // Create email from phone number for Supabase auth
       const phoneDigits = data.phone.replace(/\D/g, '');
       const generatedEmail = `${phoneDigits}@phone.local`;
-      // Generate random 6-digit password
-      const generatedPassword = String(Math.floor(100000 + Math.random() * 900000));
       
-      // Store password in localStorage so user can see it in settings
-      localStorage.setItem('user_generated_password', generatedPassword);
+      // Generate deterministic password from phone number
+      // This allows the same phone to always generate the same password for login
+      const hash = phoneDigits.split('').reduce((acc, digit, idx) => {
+        return acc + parseInt(digit) * (idx + 1);
+      }, 0);
+      const generatedPassword = `ph${phoneDigits.slice(-4)}${hash}x`;
       
       const { error } = await signUp(generatedEmail, generatedPassword);
       
