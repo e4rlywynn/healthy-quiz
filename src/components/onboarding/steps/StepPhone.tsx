@@ -34,11 +34,11 @@ const StepPhone = ({ data, updateData }: StepPhoneProps) => {
         </div>
 
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Доставим препараты на дом
+          Бесплатная доставка
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Укажите номер для связи по вопросам доставки назначенных лекарств
+          Укажите номер телефона для регистрации и связи с менеджером
         </p>
 
         <div className="space-y-4">
