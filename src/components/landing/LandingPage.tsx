@@ -58,8 +58,16 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5">
       {/* Header */}
-      <header className="px-6 py-4 flex items-center justify-center">
+      <header className="px-6 py-4 flex items-center justify-between">
         <AppLogo size="md" />
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          onClick={() => navigate('/auth')}
+          className="text-muted-foreground"
+        >
+          Войти
+        </Button>
       </header>
 
       {/* Hero Section */}
