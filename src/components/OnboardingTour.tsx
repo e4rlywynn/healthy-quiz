@@ -110,6 +110,8 @@ export function OnboardingTour() {
     let retryCount = 0;
     const maxRetries = 20; // 2 seconds max wait
     let retryTimeout: NodeJS.Timeout | null = null;
+    let lastRect: DOMRect | null = null;
+    let stableCount = 0;
 
     const updatePositions = () => {
       const currentStep = TOUR_STEPS[currentStepIndex];
@@ -139,6 +141,22 @@ export function OnboardingTour() {
           retryCount++;
           retryTimeout = setTimeout(updatePositions, 100);
         }
+        return;
+      }
+
+      // Check if element position is stable (animation finished)
+      if (lastRect && 
+          Math.abs(rect.left - lastRect.left) < 2 && 
+          Math.abs(rect.top - lastRect.top) < 2) {
+        stableCount++;
+      } else {
+        stableCount = 0;
+      }
+      lastRect = rect;
+
+      // Wait for position to be stable for at least 2 checks
+      if (stableCount < 2) {
+        retryTimeout = setTimeout(updatePositions, 50);
         return;
       }
 

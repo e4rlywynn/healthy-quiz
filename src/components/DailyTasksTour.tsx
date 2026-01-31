@@ -137,6 +137,8 @@ export function DailyTasksTour() {
     let retryCount = 0;
     const maxRetries = 30; // 3 seconds max wait
     let retryTimeout: NodeJS.Timeout | null = null;
+    let lastRect: DOMRect | null = null;
+    let stableCount = 0;
 
     const updatePositions = () => {
       const targetElement = document.querySelector(currentStep.targetSelector);
@@ -165,6 +167,22 @@ export function DailyTasksTour() {
           retryCount++;
           retryTimeout = setTimeout(updatePositions, 100);
         }
+        return;
+      }
+
+      // Check if element position is stable (animation finished)
+      if (lastRect && 
+          Math.abs(rect.left - lastRect.left) < 2 && 
+          Math.abs(rect.top - lastRect.top) < 2) {
+        stableCount++;
+      } else {
+        stableCount = 0;
+      }
+      lastRect = rect;
+
+      // Wait for position to be stable for at least 3 checks (animation complete)
+      if (stableCount < 3) {
+        retryTimeout = setTimeout(updatePositions, 50);
         return;
       }
 
