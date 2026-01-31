@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -47,6 +47,7 @@ const defaultGoals: ActivityGoals = {
 };
 
 const ActivityTracker = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -98,10 +99,10 @@ const ActivityTracker = () => {
     }, { onConflict: 'user_id' });
 
     if (error) {
-      toast({ title: 'Ошибка', description: error.message, variant: 'destructive' });
+      toast({ title: t('medicine.error'), description: error.message, variant: 'destructive' });
     } else {
       setGoals(tempGoals);
-      toast({ title: 'Сохранено', description: 'Цели обновлены' });
+      toast({ title: t('medicine.saved'), description: t('medicine.goalsUpdated') });
       setIsGoalsDialogOpen(false);
     }
   };
@@ -122,7 +123,7 @@ const ActivityTracker = () => {
     }, { onConflict: 'user_id,date' });
 
     if (error) {
-      toast({ title: 'Ошибка', description: error.message, variant: 'destructive' });
+      toast({ title: t('medicine.error'), description: error.message, variant: 'destructive' });
     }
   };
 
@@ -175,7 +176,7 @@ const ActivityTracker = () => {
 
   if (loading) {
     return (
-      <PageLayout title="Активность">
+      <PageLayout title={t('activity.title')}>
         <div className="flex items-center justify-center h-64">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
         </div>
@@ -184,7 +185,7 @@ const ActivityTracker = () => {
   }
 
   return (
-    <PageLayout title="Трекер активности">
+    <PageLayout title={t('activity.title')}>
       <div className="space-y-6">
         {/* Goals Settings Button and Add Activity Button */}
         <div className="flex justify-between">
@@ -197,18 +198,18 @@ const ActivityTracker = () => {
             <DialogTrigger asChild>
               <Button size="sm" className="gap-2">
                 <Plus className="w-4 h-4" />
-                Добавить активность
+                {t('activity.addActivity')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Записать активность</DialogTitle>
+                <DialogTitle>{t('activity.recordActivity')}</DialogTitle>
               </DialogHeader>
               <div className="space-y-6 py-4">
                 <div>
                   <Label className="flex items-center gap-2 mb-3">
                     <Footprints className="w-4 h-4" />
-                    Шаги: {tempActivity.steps.toLocaleString()}
+                    {t('activity.steps')}: {tempActivity.steps.toLocaleString()}
                   </Label>
                   <Slider
                     value={[tempActivity.steps]}
@@ -221,7 +222,7 @@ const ActivityTracker = () => {
                 <div>
                   <Label className="flex items-center gap-2 mb-3">
                     <Flame className="w-4 h-4" />
-                    Калории: {tempActivity.calories} ккал
+                    {t('activity.calories')}: {tempActivity.calories} {t('activity.kcal')}
                   </Label>
                   <Slider
                     value={[tempActivity.calories]}
@@ -234,7 +235,7 @@ const ActivityTracker = () => {
                 <div>
                   <Label className="flex items-center gap-2 mb-3">
                     <Clock className="w-4 h-4" />
-                    Активные минуты: {tempActivity.active_minutes} мин
+                    {t('activity.activeMinutes')}: {tempActivity.active_minutes} {t('activity.min')}
                   </Label>
                   <Slider
                     value={[tempActivity.active_minutes]}
@@ -247,7 +248,7 @@ const ActivityTracker = () => {
                 <div>
                   <Label className="flex items-center gap-2 mb-3">
                     <Droplets className="w-4 h-4" />
-                    Вода: {tempActivity.water_ml} мл
+                    {t('activity.water')}: {tempActivity.water_ml} {t('activity.ml')}
                   </Label>
                   <Slider
                     value={[tempActivity.water_ml]}
@@ -265,10 +266,10 @@ const ActivityTracker = () => {
                   className="w-full bg-gradient-to-r from-primary to-primary/80 gap-2"
                 >
                   <Crown className="w-4 h-4" />
-                  Сохранить активность
+                  {t('activity.saveActivity')}
                 </Button>
                 <p className="text-xs text-center text-muted-foreground">
-                  Для сохранения данных требуется премиум подписка
+                  {t('activity.premiumRequired')}
                 </p>
               </div>
             </DialogContent>
@@ -278,18 +279,18 @@ const ActivityTracker = () => {
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
                 <Settings className="w-4 h-4 mr-2" />
-                Настроить цели
+                {t('activity.goalSettings')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Дневные цели</DialogTitle>
+                <DialogTitle>{t('activity.dailyGoals')}</DialogTitle>
               </DialogHeader>
               <div className="space-y-6 py-4">
                 <div>
                   <Label className="flex items-center gap-2 mb-3">
                     <Footprints className="w-4 h-4" />
-                    Шаги: {tempGoals.daily_steps.toLocaleString()}
+                    {t('activity.steps')}: {tempGoals.daily_steps.toLocaleString()}
                   </Label>
                   <Slider
                     value={[tempGoals.daily_steps]}
@@ -302,7 +303,7 @@ const ActivityTracker = () => {
                 <div>
                   <Label className="flex items-center gap-2 mb-3">
                     <Flame className="w-4 h-4" />
-                    Калории: {tempGoals.daily_calories} ккал
+                    {t('activity.calories')}: {tempGoals.daily_calories} {t('activity.kcal')}
                   </Label>
                   <Slider
                     value={[tempGoals.daily_calories]}
@@ -315,7 +316,7 @@ const ActivityTracker = () => {
                 <div>
                   <Label className="flex items-center gap-2 mb-3">
                     <Clock className="w-4 h-4" />
-                    Активность: {tempGoals.daily_active_minutes} мин
+                    {t('activity.activeMinutes')}: {tempGoals.daily_active_minutes} {t('activity.min')}
                   </Label>
                   <Slider
                     value={[tempGoals.daily_active_minutes]}
@@ -328,7 +329,7 @@ const ActivityTracker = () => {
                 <div>
                   <Label className="flex items-center gap-2 mb-3">
                     <Droplets className="w-4 h-4" />
-                    Вода: {tempGoals.daily_water_ml} мл
+                    {t('activity.water')}: {tempGoals.daily_water_ml} {t('activity.ml')}
                   </Label>
                   <Slider
                     value={[tempGoals.daily_water_ml]}
@@ -339,7 +340,7 @@ const ActivityTracker = () => {
                   />
                 </div>
                 <Button onClick={handleSaveGoals} className="w-full">
-                  Сохранить цели
+                  {t('activity.saveGoals')}
                 </Button>
               </div>
             </DialogContent>
@@ -360,7 +361,7 @@ const ActivityTracker = () => {
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <Footprints className="w-6 h-6 text-health-activity mb-1" />
                 <span className="text-3xl font-bold text-foreground">{todayLog.steps.toLocaleString()}</span>
-                <span className="text-sm text-muted-foreground">из {goals.daily_steps.toLocaleString()}</span>
+                <span className="text-sm text-muted-foreground">{t('activity.of')} {goals.daily_steps.toLocaleString()}</span>
               </div>
             </div>
           </div>
@@ -384,7 +385,7 @@ const ActivityTracker = () => {
           <Card className="p-4 text-center">
             <Flame className="w-5 h-5 text-health-mood mx-auto mb-2" />
             <p className="text-xl font-bold text-foreground">{todayLog.calories}</p>
-            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_calories} ккал</p>
+            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_calories} {t('activity.kcal')}</p>
             <div className="flex justify-center gap-1">
               <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('calories', -50)}>
                 <Minus className="w-3 h-3" />
@@ -399,7 +400,7 @@ const ActivityTracker = () => {
           <Card className="p-4 text-center">
             <Clock className="w-5 h-5 text-health-exercise mx-auto mb-2" />
             <p className="text-xl font-bold text-foreground">{todayLog.active_minutes}</p>
-            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_active_minutes} мин</p>
+            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_active_minutes} {t('activity.min')}</p>
             <div className="flex justify-center gap-1">
               <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('active_minutes', -5)}>
                 <Minus className="w-3 h-3" />
@@ -414,7 +415,7 @@ const ActivityTracker = () => {
           <Card className="p-4 text-center">
             <Droplets className="w-5 h-5 text-health-doctor mx-auto mb-2" />
             <p className="text-xl font-bold text-foreground">{todayLog.water_ml}</p>
-            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_water_ml} мл</p>
+            <p className="text-xs text-muted-foreground mb-2">/{goals.daily_water_ml} {t('activity.ml')}</p>
             <div className="flex justify-center gap-1">
               <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => updateTodayLog('water_ml', -250)}>
                 <Minus className="w-3 h-3" />
@@ -430,12 +431,12 @@ const ActivityTracker = () => {
         <Card className="p-4">
           <div className="flex items-center gap-2 mb-4">
             <Target className="w-4 h-4 text-primary" />
-            <h4 className="font-medium text-foreground">Прогресс к целям</h4>
+            <h4 className="font-medium text-foreground">{t('activity.progressToGoals')}</h4>
           </div>
           <div className="space-y-3">
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-muted-foreground">Шаги</span>
+                <span className="text-muted-foreground">{t('activity.steps')}</span>
                 <span className="text-foreground font-medium">{Math.round(getProgress(todayLog.steps, goals.daily_steps))}%</span>
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">
@@ -447,7 +448,7 @@ const ActivityTracker = () => {
             </div>
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-muted-foreground">Калории</span>
+                <span className="text-muted-foreground">{t('activity.calories')}</span>
                 <span className="text-foreground font-medium">{Math.round(getProgress(todayLog.calories, goals.daily_calories))}%</span>
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">
@@ -459,7 +460,7 @@ const ActivityTracker = () => {
             </div>
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-muted-foreground">Активность</span>
+                <span className="text-muted-foreground">{t('activity.activeMinutes')}</span>
                 <span className="text-foreground font-medium">{Math.round(getProgress(todayLog.active_minutes, goals.daily_active_minutes))}%</span>
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">
@@ -471,7 +472,7 @@ const ActivityTracker = () => {
             </div>
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-muted-foreground">Вода</span>
+                <span className="text-muted-foreground">{t('activity.water')}</span>
                 <span className="text-foreground font-medium">{Math.round(getProgress(todayLog.water_ml, goals.daily_water_ml))}%</span>
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">

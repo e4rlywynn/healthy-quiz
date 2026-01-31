@@ -14,6 +14,7 @@ import {
   ShieldCheck
 } from "lucide-react";
 import { AppLogo } from "@/components/AppLogo";
+import { ActivityTimer } from "@/components/ActivityTimer";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,16 +40,19 @@ export function Header() {
       <div className="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <div 
-          className="flex items-center gap-3 cursor-pointer group" 
+          className="flex items-center gap-2 cursor-pointer group" 
           onClick={() => navigate("/")}
         >
           <div className="transition-transform duration-300 group-hover:scale-105">
             <AppLogo size="md" />
           </div>
-          <span className="font-display font-bold text-lg text-foreground group-hover:text-gradient transition-all">
+          <span className="font-display font-bold text-lg text-foreground group-hover:text-gradient transition-all hidden sm:inline">
             {t("common.appName")}
           </span>
         </div>
+
+        {/* Activity Timer - only for logged in users */}
+        {user && <ActivityTimer />}
 
         {/* Right side actions */}
         <div className="flex items-center gap-1">
