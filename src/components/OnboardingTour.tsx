@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRight } from 'lucide-react';
+import { Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
+const PAYWALL_VISITED_KEY = 'paywall_visited';
 interface TourStep {
   id: string;
   targetSelector: string;
@@ -85,9 +86,10 @@ export function OnboardingTour() {
 
   useEffect(() => {
     const tourCompleted = localStorage.getItem(TOUR_STORAGE_KEY);
+    const paywallVisited = localStorage.getItem(PAYWALL_VISITED_KEY);
     
-    // Don't show tour if already completed
-    if (tourCompleted) {
+    // Don't show tour if already completed or paywall was visited
+    if (tourCompleted || paywallVisited === 'true') {
       return;
     }
     
@@ -235,6 +237,11 @@ export function OnboardingTour() {
     setIsActive(false);
   };
 
+  const dismissTour = () => {
+    localStorage.setItem(TOUR_STORAGE_KEY, 'true');
+    setIsActive(false);
+  };
+
   if (!isActive) return null;
 
   const currentStep = TOUR_STEPS[currentStepIndex];
@@ -272,13 +279,20 @@ export function OnboardingTour() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed z-[102] w-[300px] bg-card rounded-2xl border border-border shadow-2xl p-4"
+            className="fixed z-[102] w-[300px] bg-card rounded-2xl border border-border shadow-2xl p-4 relative"
             style={{
               top: tooltipPosition.top,
               left: tooltipPosition.left,
             }}
           >
-            {/* No close button - tour is mandatory */}
+            {/* Close button */}
+            <button
+              onClick={dismissTour}
+              className="absolute top-2 right-2 p-1 rounded-full hover:bg-muted transition-colors"
+              aria-label="Close tour"
+            >
+              <X className="w-4 h-4 text-muted-foreground" />
+            </button>
 
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
