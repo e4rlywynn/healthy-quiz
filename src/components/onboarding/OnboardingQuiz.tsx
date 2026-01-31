@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 import StepWelcome from './steps/StepWelcome';
 import StepGender from './steps/StepGender';
 import StepAgeRange from './steps/StepAgeRange';
@@ -28,6 +31,7 @@ import StepDiet from './steps/StepDiet';
 import StepMotivation from './steps/StepMotivation';
 import StepTimeline from './steps/StepTimeline';
 import StepEmail from './steps/StepEmail';
+import StepPassword from './steps/StepPassword';
 import StepPhone from './steps/StepPhone';
 import StepJointGoals from './steps/StepJointGoals';
 import StepMovementLimitations from './steps/StepMovementLimitations';
@@ -60,8 +64,9 @@ export interface OnboardingData {
   motivation: string;
   timeline: string;
   email: string;
+  password: string;
   phone: string;
-  // New joint health fields
+  // Joint health fields
   jointGoal: string;
   movementLimitation: string;
   painTime: string;
@@ -94,8 +99,9 @@ const initialData: OnboardingData = {
   motivation: '',
   timeline: '',
   email: '',
+  password: '',
   phone: '',
-  // New joint health fields
+  // Joint health fields
   jointGoal: '',
   movementLimitation: '',
   painTime: '',
@@ -110,12 +116,12 @@ const STEPS = [
   'body',
   'bodyType',
   'problemAreas',
-  // New joint health steps
+  // Joint health steps
   'jointGoals',
   'movementLimitations',
   'painTime',
   'desiredResult',
-  // Continue with existing steps
+  // Goals and body
   'goals',
   'targetWeight',
   'activity',
@@ -132,7 +138,9 @@ const STEPS = [
   'diet',
   'motivation',
   'timeline',
+  // Registration fields at the end
   'email',
+  'password',
   'phone',
 ] as const;
 
@@ -140,8 +148,11 @@ const TOTAL_STEPS = STEPS.length;
 
 const OnboardingQuiz = () => {
   const navigate = useNavigate();
+  const { signUp } = useAuth();
+  const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState(0);
   const [data, setData] = useState<OnboardingData>(initialData);
+  const [isRegistering, setIsRegistering] = useState(false);
 
   const progress = ((currentStep + 1) / TOTAL_STEPS) * 100;
 
@@ -235,6 +246,8 @@ const OnboardingQuiz = () => {
         return data.timeline !== '';
       case 'email':
         return isValidEmail(data.email);
+      case 'password':
+        return data.password.length >= 6;
       case 'phone':
         return true; // Optional but encouraged
       default:
@@ -242,13 +255,93 @@ const OnboardingQuiz = () => {
     }
   };
 
+  const handleRegistration = async () => {
+    setIsRegistering(true);
+    
+    try {
+      const { error } = await signUp(data.email, data.password, data.name);
+      
+      if (error) {
+        if (error.message.includes('already registered')) {
+          toast({
+            title: 'Пользователь существует',
+            description: 'Этот email уже зарегистрирован. Попробуйте войти.',
+            variant: 'destructive'
+          });
+        } else {
+          toast({
+            title: 'Ошибка регистрации',
+            description: error.message,
+            variant: 'destructive'
+          });
+        }
+        setIsRegistering(false);
+        return;
+      }
+
+      // Save onboarding data to localStorage for the auth callback to pick up
+      localStorage.setItem('onboardingData', JSON.stringify(data));
+      localStorage.setItem('is_new_user', 'true');
+      
+      // Try to save to database immediately if user is created
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        await supabase.from('onboarding_data').upsert({
+          user_id: user.id,
+          name: data.name,
+          age: data.age,
+          age_range: data.ageRange,
+          height_cm: data.heightCm,
+          weight_kg: data.weightKg,
+          gender: data.gender,
+          body_type: data.bodyType,
+          problem_areas: data.problemAreas,
+          activity_level: data.activityLevel,
+          workout_preference: data.workoutPreference,
+          lifestyle: data.lifestyle,
+          sleep_quality: data.sleepQuality,
+          water_intake: data.waterIntake,
+          meal_habits: data.mealHabits,
+          energy_level: data.energyLevel,
+          stress_level: data.stressLevel,
+          symptoms: data.symptoms,
+          medical_conditions: data.medicalConditions,
+          obstacles: data.obstacles,
+          goals: data.goals,
+          target_weight: data.targetWeight,
+          diet_preferences: data.dietPreferences,
+          motivation: data.motivation,
+          timeline: data.timeline,
+          email: data.email,
+          phone: data.phone,
+          joint_goal: data.jointGoal,
+          movement_limitation: data.movementLimitation,
+          pain_time: data.painTime,
+          desired_result: data.desiredResult,
+        });
+        localStorage.removeItem('onboardingData');
+      }
+
+      toast({
+        title: 'Регистрация успешна!',
+        description: 'Проверьте email для подтверждения аккаунта'
+      });
+      
+      navigate('/');
+    } catch (error) {
+      toast({
+        title: 'Ошибка',
+        description: 'Что-то пошло не так. Попробуйте снова.',
+        variant: 'destructive'
+      });
+    } finally {
+      setIsRegistering(false);
+    }
+  };
+
   const handleNext = () => {
     if (currentStep < TOTAL_STEPS - 1) {
       setCurrentStep((prev) => prev + 1);
-    } else {
-      // Save to localStorage and navigate to auth
-      localStorage.setItem('onboardingData', JSON.stringify(data));
-      navigate('/auth');
     }
   };
 
@@ -319,6 +412,8 @@ const OnboardingQuiz = () => {
         return <StepTimeline data={data} updateData={autoAdvance} />;
       case 'email':
         return <StepEmail data={data} updateData={updateData} />;
+      case 'password':
+        return <StepPassword data={data} updateData={updateData} />;
       case 'phone':
         return <StepPhone data={data} updateData={updateData} />;
       default:
@@ -332,7 +427,7 @@ const OnboardingQuiz = () => {
     // Multi-select steps and input steps need the Next button
     const needsNextButton = [
       'name', 'body', 'problemAreas', 'symptoms', 'medical', 
-      'obstacles', 'goals', 'targetWeight', 'diet', 'email', 'phone'
+      'obstacles', 'goals', 'targetWeight', 'diet', 'email', 'password', 'phone'
     ];
     return needsNextButton.includes(step) || step === 'welcome';
   };
@@ -357,9 +452,11 @@ const OnboardingQuiz = () => {
     if (['sleep', 'energyLevel', 'stressLevel'].includes(step)) return 'Самочувствие';
     if (['symptoms', 'medical', 'obstacles'].includes(step)) return 'Здоровье';
     if (['motivation', 'timeline'].includes(step)) return 'Мотивация';
-    if (['email', 'phone'].includes(step)) return 'Контакты';
+    if (['email', 'password', 'phone'].includes(step)) return 'Создание аккаунта';
     return 'Опрос';
   };
+
+  const isLastStep = currentStep === TOTAL_STEPS - 1;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 flex flex-col">
@@ -403,12 +500,21 @@ const OnboardingQuiz = () => {
           )}
           {shouldShowNextButton() && (
             <Button
-              onClick={handleNext}
-              disabled={!canProceed()}
+              onClick={isLastStep ? handleRegistration : handleNext}
+              disabled={!canProceed() || isRegistering}
               className="flex-1"
             >
-              {getButtonText()}
-              {currentStep < TOTAL_STEPS - 1 && <ArrowRight className="w-4 h-4 ml-2" />}
+              {isRegistering ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Регистрация...
+                </>
+              ) : (
+                <>
+                  {getButtonText()}
+                  {!isLastStep && <ArrowRight className="w-4 h-4 ml-2" />}
+                </>
+              )}
             </Button>
           )}
         </div>

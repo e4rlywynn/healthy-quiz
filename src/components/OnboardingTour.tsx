@@ -109,44 +109,66 @@ export function OnboardingTour() {
   useEffect(() => {
     if (!isActive) return;
 
+    const updatePositions = () => {
+      const currentStep = TOUR_STEPS[currentStepIndex];
+      const targetElement = document.querySelector(currentStep.targetSelector);
+
+      if (targetElement) {
+        const rect = targetElement.getBoundingClientRect();
+        setHighlightRect(rect);
+
+        let top = 0;
+        let left = 0;
+        const tooltipWidth = 300;
+        const tooltipHeight = 160;
+        const offset = 16;
+
+        switch (currentStep.position) {
+          case 'bottom':
+            top = rect.bottom + offset;
+            left = rect.left + rect.width / 2 - tooltipWidth / 2;
+            break;
+          case 'top':
+            top = rect.top - tooltipHeight - offset;
+            left = rect.left + rect.width / 2 - tooltipWidth / 2;
+            break;
+          case 'left':
+            top = rect.top + rect.height / 2 - tooltipHeight / 2;
+            left = rect.left - tooltipWidth - offset;
+            break;
+          case 'right':
+            top = rect.top + rect.height / 2 - tooltipHeight / 2;
+            left = rect.right + offset;
+            break;
+        }
+
+        left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
+        top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
+
+        setTooltipPosition({ top, left });
+      }
+    };
+
+    // Initial update
+    updatePositions();
+
+    // Scroll to element
     const currentStep = TOUR_STEPS[currentStepIndex];
     const targetElement = document.querySelector(currentStep.targetSelector);
-
     if (targetElement) {
-      const rect = targetElement.getBoundingClientRect();
-      setHighlightRect(rect);
-
-      let top = 0;
-      let left = 0;
-      const tooltipWidth = 300;
-      const tooltipHeight = 160;
-      const offset = 16;
-
-      switch (currentStep.position) {
-        case 'bottom':
-          top = rect.bottom + offset;
-          left = rect.left + rect.width / 2 - tooltipWidth / 2;
-          break;
-        case 'top':
-          top = rect.top - tooltipHeight - offset;
-          left = rect.left + rect.width / 2 - tooltipWidth / 2;
-          break;
-        case 'left':
-          top = rect.top + rect.height / 2 - tooltipHeight / 2;
-          left = rect.left - tooltipWidth - offset;
-          break;
-        case 'right':
-          top = rect.top + rect.height / 2 - tooltipHeight / 2;
-          left = rect.right + offset;
-          break;
-      }
-
-      left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
-      top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
-
-      setTooltipPosition({ top, left });
       targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+
+    // Update positions after scroll and on resize
+    const timer = setTimeout(updatePositions, 500);
+    window.addEventListener('resize', updatePositions);
+    window.addEventListener('scroll', updatePositions, true);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', updatePositions);
+      window.removeEventListener('scroll', updatePositions, true);
+    };
   }, [isActive, currentStepIndex]);
 
   const handleNext = () => {

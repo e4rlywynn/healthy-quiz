@@ -1,6 +1,5 @@
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Scale, Target } from 'lucide-react';
+import { NumberSlider } from '@/components/ui/number-slider';
+import { Target } from 'lucide-react';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepTargetWeightProps {
@@ -29,45 +28,32 @@ const StepTargetWeight = ({ data, updateData }: StepTargetWeightProps) => {
         </p>
 
         <div className="space-y-6">
-          <div className="flex items-center justify-center gap-8">
+          <div className="flex items-center justify-center gap-8 mb-4">
             <div className="text-center">
-              <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mb-2">
-                <span className="text-2xl font-bold text-muted-foreground">{currentWeight}</span>
+              <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-2">
+                <span className="text-xl font-bold text-muted-foreground">{currentWeight}</span>
               </div>
-              <span className="text-xs text-muted-foreground">Сейчас (кг)</span>
+              <span className="text-xs text-muted-foreground">Сейчас</span>
             </div>
             
-            <div className="text-2xl text-muted-foreground">→</div>
+            <div className="text-xl text-muted-foreground">→</div>
             
             <div className="text-center">
-              <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mb-2 border-2 border-primary">
-                <span className="text-2xl font-bold text-primary">{targetWeight || '?'}</span>
+              <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-2 border-2 border-primary">
+                <span className="text-xl font-bold text-primary">{targetWeight}</span>
               </div>
-              <span className="text-xs text-muted-foreground">Цель (кг)</span>
+              <span className="text-xs text-muted-foreground">Цель</span>
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label className="flex items-center gap-2">
-              <Scale className="w-4 h-4 text-muted-foreground" />
-              Желаемый вес
-            </Label>
-            <div className="relative">
-              <Input
-                type="number"
-                placeholder="65"
-                value={data.targetWeight ?? ''}
-                onChange={(e) => updateData({ targetWeight: e.target.value ? parseFloat(e.target.value) : null })}
-                className="text-lg h-12 pr-12 text-center"
-                min={30}
-                max={200}
-                step={0.5}
-              />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground">
-                кг
-              </span>
-            </div>
-          </div>
+          <NumberSlider
+            value={data.targetWeight ?? currentWeight}
+            onChange={(value) => updateData({ targetWeight: value })}
+            min={40}
+            max={150}
+            step={0.5}
+            unit=" кг"
+          />
 
           {data.targetWeight && (
             <div className={`text-center p-3 rounded-xl ${
