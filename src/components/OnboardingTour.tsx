@@ -74,6 +74,7 @@ const TOUR_STEPS: TourStep[] = [
 ];
 
 const TOUR_STORAGE_KEY = 'onboarding_tour_completed';
+const NEW_USER_KEY = 'is_new_user';
 
 export function OnboardingTour() {
   const { t } = useTranslation();
@@ -84,6 +85,19 @@ export function OnboardingTour() {
 
   useEffect(() => {
     const tourCompleted = localStorage.getItem(TOUR_STORAGE_KEY);
+    const isNewUser = localStorage.getItem(NEW_USER_KEY);
+    
+    // Auto-start tour for new users who just registered
+    if (isNewUser === 'true' && !tourCompleted) {
+      const timer = setTimeout(() => {
+        setIsActive(true);
+        // Clear the new user flag after starting the tour
+        localStorage.removeItem(NEW_USER_KEY);
+      }, 800);
+      return () => clearTimeout(timer);
+    }
+    
+    // Also start for users who haven't completed the tour
     if (!tourCompleted) {
       const timer = setTimeout(() => {
         setIsActive(true);

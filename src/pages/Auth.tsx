@@ -78,6 +78,8 @@ const Auth = () => {
               phone: parsed.phone,
             });
             localStorage.removeItem('onboardingData');
+            // Mark as new user to trigger onboarding tour
+            localStorage.setItem('is_new_user', 'true');
           } catch (error) {
             console.error('Failed to save onboarding data:', error);
           }

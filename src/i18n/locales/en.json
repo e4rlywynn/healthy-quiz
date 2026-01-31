@@ -14,6 +14,16 @@
     "version": "App version",
     "skip": "Skip"
   },
+  "landing": {
+    "title": "Your Personal Health Plan",
+    "subtitle": "Take a short quiz and we'll create an individual wellness program just for you",
+    "feature1": "Medications",
+    "feature2": "Activity",
+    "feature3": "Wellbeing",
+    "startQuiz": "Start Quiz",
+    "quizDuration": "Takes about 3 minutes",
+    "alreadyHaveAccount": "Already have an account? Sign in"
+  },
   "nav": {
     "profile": "Profile",
     "settings": "Settings",
