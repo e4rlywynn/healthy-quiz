@@ -59,8 +59,8 @@ export function DailyTasks() {
     setHiddenTaskIds(newHidden);
     localStorage.setItem('hidden_daily_tasks', JSON.stringify([...newHidden]));
     
-    // If we've hidden 2 tasks, show consultation task
-    if (newHidden.size >= 2 && !showConsultation) {
+    // When first task (answer_call) is hidden, show consultation task
+    if (taskId === 'answer_call' && !showConsultation) {
       setTimeout(() => {
         setShowConsultation(true);
         localStorage.setItem('show_consultation_task', 'true');
