@@ -29,6 +29,10 @@ import StepMotivation from './steps/StepMotivation';
 import StepTimeline from './steps/StepTimeline';
 import StepEmail from './steps/StepEmail';
 import StepPhone from './steps/StepPhone';
+import StepJointGoals from './steps/StepJointGoals';
+import StepMovementLimitations from './steps/StepMovementLimitations';
+import StepPainTime from './steps/StepPainTime';
+import StepDesiredResult from './steps/StepDesiredResult';
 
 export interface OnboardingData {
   name: string;
@@ -57,6 +61,11 @@ export interface OnboardingData {
   timeline: string;
   email: string;
   phone: string;
+  // New joint health fields
+  jointGoal: string;
+  movementLimitation: string;
+  painTime: string;
+  desiredResult: string;
 }
 
 const initialData: OnboardingData = {
@@ -86,6 +95,11 @@ const initialData: OnboardingData = {
   timeline: '',
   email: '',
   phone: '',
+  // New joint health fields
+  jointGoal: '',
+  movementLimitation: '',
+  painTime: '',
+  desiredResult: '',
 };
 
 const STEPS = [
@@ -96,6 +110,12 @@ const STEPS = [
   'body',
   'bodyType',
   'problemAreas',
+  // New joint health steps
+  'jointGoals',
+  'movementLimitations',
+  'painTime',
+  'desiredResult',
+  // Continue with existing steps
   'goals',
   'targetWeight',
   'activity',
@@ -150,6 +170,14 @@ const OnboardingQuiz = () => {
         return data.bodyType !== '';
       case 'problemAreas':
         return data.problemAreas.length > 0;
+      case 'jointGoals':
+        return data.jointGoal !== '';
+      case 'movementLimitations':
+        return data.movementLimitation !== '';
+      case 'painTime':
+        return data.painTime !== '';
+      case 'desiredResult':
+        return data.desiredResult !== '';
       case 'activity':
         return data.activityLevel !== '';
       case 'workoutPreference':
@@ -224,6 +252,14 @@ const OnboardingQuiz = () => {
         return <StepBodyType data={data} updateData={updateData} />;
       case 'problemAreas':
         return <StepProblemAreas data={data} updateData={updateData} />;
+      case 'jointGoals':
+        return <StepJointGoals data={data} updateData={updateData} />;
+      case 'movementLimitations':
+        return <StepMovementLimitations data={data} updateData={updateData} />;
+      case 'painTime':
+        return <StepPainTime data={data} updateData={updateData} />;
+      case 'desiredResult':
+        return <StepDesiredResult data={data} updateData={updateData} />;
       case 'activity':
         return <StepActivityLevel data={data} updateData={updateData} />;
       case 'workoutPreference':
@@ -279,6 +315,7 @@ const OnboardingQuiz = () => {
     const step = STEPS[currentStep];
     if (['welcome', 'gender', 'ageRange', 'name'].includes(step)) return 'Знакомство';
     if (['body', 'bodyType', 'problemAreas', 'targetWeight'].includes(step)) return 'О вашем теле';
+    if (['jointGoals', 'movementLimitations', 'painTime', 'desiredResult'].includes(step)) return 'Здоровье суставов';
     if (['goals', 'activity', 'workoutPreference', 'lifestyle'].includes(step)) return 'Ваши цели';
     if (['mealHabits', 'water', 'diet'].includes(step)) return 'Питание';
     if (['sleep', 'energyLevel', 'stressLevel'].includes(step)) return 'Самочувствие';
