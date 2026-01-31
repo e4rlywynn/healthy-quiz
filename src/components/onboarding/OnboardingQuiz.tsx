@@ -523,14 +523,14 @@ const OnboardingQuiz = () => {
 
         {/* Navigation - hide for analysis and product steps */}
         {!shouldHideNavigation() && (
-          <div className="flex gap-3 mt-6 pb-safe">
+          <div className="flex gap-3 mt-6 pb-8 mb-4">
             {currentStep > 0 && (
               <Button
                 variant="outline"
                 onClick={handleBack}
                 size="lg"
                 className={cn(
-                  "border-2 font-semibold transition-all",
+                  "border-2 font-semibold transition-all h-14",
                   shouldShowNextButton() ? "flex-1" : "w-full"
                 )}
               >
@@ -543,7 +543,7 @@ const OnboardingQuiz = () => {
                 onClick={isLastStep ? handleRegistration : handleNext}
                 disabled={!canProceed() || isRegistering}
                 size="lg"
-                className="flex-1 btn-premium"
+                className="flex-1 btn-premium h-14"
               >
                 {isRegistering ? (
                   <>
