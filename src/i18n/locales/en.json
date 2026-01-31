@@ -11,7 +11,8 @@
     "done": "Done",
     "start": "Start",
     "finish": "Finish",
-    "version": "App version"
+    "version": "App version",
+    "skip": "Skip"
   },
   "nav": {
     "profile": "Profile",
@@ -30,7 +31,38 @@
     "daysLeft": "{{remaining}} days until completion",
     "daysOf": "{{current}} of {{total}} days",
     "activityDuringCourse": "Activity During Course",
-    "averageActivity": "Average activity: {{steps}} steps/day"
+    "averageActivity": "Average activity: {{steps}} steps/day",
+    "notStarted": "Not started",
+    "addMedications": "Add medications to your treatment course",
+    "addActivity": "Add your activity for today",
+    "startHealthJourney": "Start Your Health Journey",
+    "takeQuizGetPlan": "Take a short quiz and get a personalized plan",
+    "startFree": "Start Free"
+  },
+  "dailyTasks": {
+    "title": "Daily Tasks",
+    "answerCall": "Answer the call",
+    "managerPlan": "Manager will create a plan",
+    "logActivity": "Log activity",
+    "addSteps": "Add at least 1000 steps",
+    "logWellbeing": "Log wellbeing",
+    "fillDiary": "Fill in your health diary"
+  },
+  "tour": {
+    "managerCall": "Manager Call",
+    "managerCallDesc": "Your personal manager will contact you to create an individual medication plan",
+    "medicationControl": "Medication Control",
+    "medicationControlDesc": "Manage your medication course, get reminders and track treatment progress",
+    "doctorConsultations": "Doctor Consultations",
+    "doctorConsultationsDesc": "Book online consultations with specialists in various fields",
+    "activityTracker": "Activity Tracker",
+    "activityTrackerDesc": "Track steps, calories and physical activity for a healthy lifestyle",
+    "wellbeingDiary": "Wellbeing Diary",
+    "wellbeingDiaryDesc": "Keep a mood and symptom diary to track your health",
+    "exercises": "Exercises",
+    "exercisesDesc": "Personal workout programs tailored to your goals and fitness level",
+    "community": "Community",
+    "communityDesc": "Connect with like-minded people, share experiences and get support"
   },
   "features": {
     "medicine": {
@@ -112,6 +144,85 @@
   "languages": {
     "en": "English",
     "ru": "Russian"
+  },
+  "recommendations": {
+    "title": "Recommendations for you",
+    "planReady": "Your personalized plan is ready!",
+    "planReadyName": "{{name}}, your plan is ready!",
+    "timeline": {
+      "1_month": "Intensive 30-day plan",
+      "3_months": "Balanced 3-month plan",
+      "6_months": "Sustainable 6-month changes",
+      "no_rush": "Gradual changes at your own pace"
+    },
+    "symptoms": {
+      "fatigue": {
+        "title": "Fight Fatigue",
+        "description": "Check your energy level and get recommendations"
+      },
+      "headache": {
+        "title": "Neurologist Consultation",
+        "description": "Schedule a specialist visit for diagnosis"
+      },
+      "stress": {
+        "title": "Stress Reduction",
+        "description": "Breathing exercises and meditation"
+      },
+      "sleep": {
+        "title": "Improve Sleep",
+        "description": "Track sleep quality and build habits"
+      },
+      "digestion": {
+        "title": "Digestive Health",
+        "description": "Gastroenterologist consultation"
+      },
+      "weight": {
+        "title": "Weight Control",
+        "description": "Track activity and calories"
+      },
+      "skin": {
+        "title": "Skin Health",
+        "description": "Schedule a dermatologist visit"
+      },
+      "immunity": {
+        "title": "Boost Immunity",
+        "description": "Vitamins and prevention"
+      },
+      "energy": {
+        "title": "Increase Energy",
+        "description": "Physical activity and nutrition"
+      }
+    },
+    "goals": {
+      "lose_weight": {
+        "title": "Weight Loss Plan",
+        "description": "Workouts and progress tracking"
+      },
+      "gain_muscle": {
+        "title": "Build Muscle",
+        "description": "Strength training and nutrition"
+      },
+      "improve_sleep": {
+        "title": "Quality Sleep",
+        "description": "Tracking and sleep recommendations"
+      },
+      "reduce_stress": {
+        "title": "Anti-stress Program",
+        "description": "Meditation and breathing exercises"
+      },
+      "healthy_eating": {
+        "title": "Healthy Eating",
+        "description": "Dietitian consultation"
+      },
+      "mental_health": {
+        "title": "Mental Health",
+        "description": "Psychologist support"
+      },
+      "overall_health": {
+        "title": "General Checkup",
+        "description": "Comprehensive therapist consultation"
+      }
+    }
   },
   "paywall": {
     "title": "Premium",

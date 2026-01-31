@@ -3,12 +3,13 @@ import { X, Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRig
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface TourStep {
   id: string;
   targetSelector: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   icon: React.ReactNode;
   position: 'top' | 'bottom' | 'left' | 'right';
 }
@@ -17,56 +18,56 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'call',
     targetSelector: '[data-tour="daily-call"]',
-    title: 'Звонок менеджера',
-    description: 'Ваш персональный менеджер свяжется с вами для составления индивидуального плана приёма лекарственных препаратов',
+    titleKey: 'tour.managerCall',
+    descriptionKey: 'tour.managerCallDesc',
     icon: <Phone className="w-5 h-5" />,
     position: 'bottom',
   },
   {
     id: 'medicine',
     targetSelector: '[data-tour="medicine"]',
-    title: 'Контроль лекарств',
-    description: 'Управляйте курсом приёма лекарств, получайте напоминания и отслеживайте прогресс лечения',
+    titleKey: 'tour.medicationControl',
+    descriptionKey: 'tour.medicationControlDesc',
     icon: <Pill className="w-5 h-5" />,
     position: 'top',
   },
   {
     id: 'consultations',
     targetSelector: '[data-tour="consultations"]',
-    title: 'Консультации врачей',
-    description: 'Записывайтесь на онлайн-консультации к специалистам разных направлений',
+    titleKey: 'tour.doctorConsultations',
+    descriptionKey: 'tour.doctorConsultationsDesc',
     icon: <Stethoscope className="w-5 h-5" />,
     position: 'top',
   },
   {
     id: 'activity',
     targetSelector: '[data-tour="activity"]',
-    title: 'Трекер активности',
-    description: 'Отслеживайте шаги, калории и физическую активность для поддержания здорового образа жизни',
+    titleKey: 'tour.activityTracker',
+    descriptionKey: 'tour.activityTrackerDesc',
     icon: <Activity className="w-5 h-5" />,
     position: 'top',
   },
   {
     id: 'wellbeing',
     targetSelector: '[data-tour="wellbeing"]',
-    title: 'Дневник самочувствия',
-    description: 'Ведите дневник настроения и симптомов, чтобы отслеживать своё состояние здоровья',
+    titleKey: 'tour.wellbeingDiary',
+    descriptionKey: 'tour.wellbeingDiaryDesc',
     icon: <Heart className="w-5 h-5" />,
     position: 'top',
   },
   {
     id: 'exercises',
     targetSelector: '[data-tour="exercises"]',
-    title: 'Упражнения',
-    description: 'Персональные программы тренировок, адаптированные под ваши цели и физическую форму',
+    titleKey: 'tour.exercises',
+    descriptionKey: 'tour.exercisesDesc',
     icon: <Dumbbell className="w-5 h-5" />,
     position: 'top',
   },
   {
     id: 'community',
     targetSelector: '[data-tour="community"]',
-    title: 'Сообщество',
-    description: 'Общайтесь с единомышленниками, делитесь опытом и получайте поддержку',
+    titleKey: 'tour.community',
+    descriptionKey: 'tour.communityDesc',
     icon: <Users className="w-5 h-5" />,
     position: 'top',
   },
@@ -75,6 +76,7 @@ const TOUR_STEPS: TourStep[] = [
 const TOUR_STORAGE_KEY = 'onboarding_tour_completed';
 
 export function OnboardingTour() {
+  const { t } = useTranslation();
   const [isActive, setIsActive] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
@@ -83,7 +85,6 @@ export function OnboardingTour() {
   useEffect(() => {
     const tourCompleted = localStorage.getItem(TOUR_STORAGE_KEY);
     if (!tourCompleted) {
-      // Start tour after a small delay to let page render
       const timer = setTimeout(() => {
         setIsActive(true);
       }, 1000);
@@ -101,7 +102,6 @@ export function OnboardingTour() {
       const rect = targetElement.getBoundingClientRect();
       setHighlightRect(rect);
 
-      // Calculate tooltip position based on step position
       let top = 0;
       let left = 0;
       const tooltipWidth = 300;
@@ -127,13 +127,10 @@ export function OnboardingTour() {
           break;
       }
 
-      // Keep tooltip within viewport
       left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
       top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
 
       setTooltipPosition({ top, left });
-
-      // Scroll element into view if needed
       targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, [isActive, currentStepIndex]);
@@ -169,7 +166,6 @@ export function OnboardingTour() {
     <AnimatePresence>
       {isActive && (
         <>
-          {/* Overlay */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -178,7 +174,6 @@ export function OnboardingTour() {
             onClick={handleSkip}
           />
 
-          {/* Highlight cutout */}
           {highlightRect && (
             <motion.div
               initial={{ opacity: 0 }}
@@ -195,7 +190,6 @@ export function OnboardingTour() {
             />
           )}
 
-          {/* Tooltip */}
           <motion.div
             key={currentStep.id}
             initial={{ opacity: 0, y: 10 }}
@@ -207,7 +201,6 @@ export function OnboardingTour() {
               left: tooltipPosition.left,
             }}
           >
-            {/* Close button */}
             <button
               onClick={handleSkip}
               className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
@@ -215,22 +208,19 @@ export function OnboardingTour() {
               <X className="w-4 h-4" />
             </button>
 
-            {/* Icon & Title */}
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
                 {currentStep.icon}
               </div>
               <h3 className="font-semibold text-foreground text-base">
-                {currentStep.title}
+                {t(currentStep.titleKey)}
               </h3>
             </div>
 
-            {/* Description */}
             <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-              {currentStep.description}
+              {t(currentStep.descriptionKey)}
             </p>
 
-            {/* Progress & Navigation */}
             <div className="flex items-center justify-between">
               <div className="flex gap-1.5">
                 {TOUR_STEPS.map((_, index) => (
@@ -255,7 +245,7 @@ export function OnboardingTour() {
                     size="sm"
                     onClick={handlePrev}
                   >
-                    Назад
+                    {t('common.back')}
                   </Button>
                 )}
                 <Button
@@ -263,7 +253,7 @@ export function OnboardingTour() {
                   onClick={handleNext}
                   className="gap-1"
                 >
-                  {currentStepIndex === TOUR_STEPS.length - 1 ? 'Готово' : 'Далее'}
+                  {currentStepIndex === TOUR_STEPS.length - 1 ? t('common.done') : t('common.next')}
                   {currentStepIndex < TOUR_STEPS.length - 1 && (
                     <ArrowRight className="w-3.5 h-3.5" />
                   )}
