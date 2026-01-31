@@ -75,6 +75,7 @@ const TOUR_STEPS: TourStep[] = [
 
 const TOUR_STORAGE_KEY = 'onboarding_tour_completed';
 const NEW_USER_KEY = 'is_new_user';
+const TOUR_SHOWN_SESSION_KEY = 'tour_shown_this_session';
 
 export function OnboardingTour() {
   const { t } = useTranslation();
@@ -86,24 +87,30 @@ export function OnboardingTour() {
   useEffect(() => {
     const tourCompleted = localStorage.getItem(TOUR_STORAGE_KEY);
     const isNewUser = localStorage.getItem(NEW_USER_KEY);
+    const tourShownThisSession = sessionStorage.getItem(TOUR_SHOWN_SESSION_KEY);
     
-    // Auto-start tour for new users who just registered
-    if (isNewUser === 'true' && !tourCompleted) {
-      const timer = setTimeout(() => {
-        setIsActive(true);
-        // Clear the new user flag after starting the tour
-        localStorage.removeItem(NEW_USER_KEY);
-      }, 800);
-      return () => clearTimeout(timer);
+    // Don't show tour if already completed or already shown this session
+    if (tourCompleted || tourShownThisSession) {
+      return;
     }
     
-    // Also start for users who haven't completed the tour
-    if (!tourCompleted) {
+    // Auto-start tour for new users who just registered and logged in
+    if (isNewUser === 'true') {
       const timer = setTimeout(() => {
         setIsActive(true);
+        sessionStorage.setItem(TOUR_SHOWN_SESSION_KEY, 'true');
+        // Clear the new user flag after starting the tour
+        localStorage.removeItem(NEW_USER_KEY);
       }, 1000);
       return () => clearTimeout(timer);
     }
+    
+    // For returning users who haven't completed the tour, show on first visit
+    const timer = setTimeout(() => {
+      setIsActive(true);
+      sessionStorage.setItem(TOUR_SHOWN_SESSION_KEY, 'true');
+    }, 1500);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
