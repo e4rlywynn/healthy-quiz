@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepMovementLimitationsProps {
@@ -8,36 +9,23 @@ interface StepMovementLimitationsProps {
 }
 
 const LIMITATIONS = [
-  { 
-    id: 'overweight_sedentary', 
-    label: 'Лишний вес или малоподвижный образ жизни',
-    description: 'Недостаток активности влияет на суставы',
-    icon: '🪑'
-  },
-  { 
-    id: 'heavy_work', 
-    label: 'Постоянные нагрузки или тяжёлая физическая работа',
-    description: 'Суставы страдают от перегрузок',
-    icon: '🏋️'
-  },
-  { 
-    id: 'injuries_arthritis', 
-    label: 'Травмы, артроз/артрит или возрастные изменения',
-    description: 'Хронические проблемы с суставами',
-    icon: '🩹'
-  },
+  { id: 'overweight_sedentary', icon: '🪑', translationKey: 'overweight_sedentary' },
+  { id: 'heavy_work', icon: '🏋️', translationKey: 'heavy_work' },
+  { id: 'injuries_arthritis', icon: '🩹', translationKey: 'injuries_arthritis' },
 ];
 
 const StepMovementLimitations = ({ data, updateData }: StepMovementLimitationsProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Что больше всего ограничивает вас в движении?
+          {t('quiz.movementLimitations.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Ваш ответ поможет составить рекомендации, которые подойдут именно вам
+          {t('quiz.movementLimitations.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -56,8 +44,12 @@ const StepMovementLimitations = ({ data, updateData }: StepMovementLimitationsPr
               >
                 <span className="text-3xl">{limitation.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{limitation.label}</h3>
-                  <p className="text-sm text-muted-foreground">{limitation.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.movementLimitations.${limitation.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.movementLimitations.${limitation.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

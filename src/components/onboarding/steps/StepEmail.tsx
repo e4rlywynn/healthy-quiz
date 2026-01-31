@@ -1,5 +1,6 @@
 import { Input } from '@/components/ui/input';
 import { Mail, Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepEmailProps {
@@ -8,6 +9,8 @@ interface StepEmailProps {
 }
 
 const StepEmail = ({ data, updateData }: StepEmailProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
@@ -16,11 +19,11 @@ const StepEmail = ({ data, updateData }: StepEmailProps) => {
         </div>
 
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Ваш персональный план готов!
+          {t('quiz.email.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Введите email, чтобы сохранить результаты и получить доступ к плану
+          {t('quiz.email.subtitle')}
         </p>
 
         <div className="space-y-4">
@@ -28,7 +31,7 @@ const StepEmail = ({ data, updateData }: StepEmailProps) => {
             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
               type="email"
-              placeholder="your@email.com"
+              placeholder={t('quiz.email.placeholder')}
               value={data.email}
               onChange={(e) => updateData({ email: e.target.value })}
               className="text-lg h-14 pl-12"
@@ -40,12 +43,12 @@ const StepEmail = ({ data, updateData }: StepEmailProps) => {
             <div className="flex items-start gap-3">
               <Sparkles className="w-5 h-5 text-primary mt-0.5" />
               <div>
-                <h4 className="font-medium text-foreground text-sm">Что вы получите:</h4>
+                <h4 className="font-medium text-foreground text-sm">{t('quiz.email.benefits.title')}</h4>
                 <ul className="text-xs text-muted-foreground mt-1 space-y-1">
-                  <li>• Персональный план лечения</li>
-                  <li>• Рекомендации по питанию и активности</li>
-                  <li>• Напоминания о приёме лекарств</li>
-                  <li>• Доступ к консультациям с врачами</li>
+                  <li>• {t('quiz.email.benefits.plan')}</li>
+                  <li>• {t('quiz.email.benefits.recommendations')}</li>
+                  <li>• {t('quiz.email.benefits.reminders')}</li>
+                  <li>• {t('quiz.email.benefits.consultations')}</li>
                 </ul>
               </div>
             </div>

@@ -12,7 +12,16 @@
     "start": "Start",
     "finish": "Finish",
     "version": "App version",
-    "skip": "Skip"
+    "skip": "Skip",
+    "createAccount": "Create Account",
+    "selected": "Selected",
+    "zone": "zone",
+    "zones": "zones",
+    "current": "Current",
+    "goal": "Goal",
+    "goalLose": "Goal: lose {{value}} kg",
+    "goalGain": "Goal: gain {{value}} kg",
+    "goalMaintain": "Goal: maintain current weight"
   },
   "landing": {
     "title": "Your Personal Health Plan",
@@ -135,7 +144,7 @@
     "allExercises": "All exercises",
     "difficulty": {
       "easy": "Easy",
-      "medium": "Medium", 
+      "medium": "Medium",
       "hard": "Hard"
     },
     "step": "Step {{current}} of {{total}}",
@@ -294,5 +303,549 @@
     "cta": "Start Free Trial",
     "skipTrial": "Continue with limited features",
     "terms": "Cancel anytime. By subscribing you agree to our Terms & Privacy Policy"
+  },
+  "quiz": {
+    "sections": {
+      "introduction": "Introduction",
+      "aboutBody": "About Your Body",
+      "jointHealth": "Joint Health",
+      "yourGoals": "Your Goals",
+      "nutrition": "Nutrition",
+      "wellbeing": "Wellbeing",
+      "health": "Health",
+      "motivation": "Motivation",
+      "yourResult": "Your Result",
+      "createAccount": "Create Account",
+      "quiz": "Quiz"
+    },
+    "welcome": {
+      "title": "Let's Start!",
+      "subtitle": "Take a short quiz so we can create a personalized health plan for you",
+      "features": {
+        "personalized": {
+          "title": "Personal Plan",
+          "description": "Customized to your goals"
+        },
+        "support": {
+          "title": "24/7 Support",
+          "description": "Personal manager"
+        },
+        "results": {
+          "title": "Visible Results",
+          "description": "From the first week"
+        }
+      },
+      "cta": "Start Quiz",
+      "duration": "Takes about 3 minutes"
+    },
+    "gender": {
+      "title": "What is your gender?",
+      "subtitle": "This will help us create personalized recommendations",
+      "male": "Male",
+      "female": "Female"
+    },
+    "ageRange": {
+      "title": "What is your age range?",
+      "subtitle": "Age affects metabolic rate"
+    },
+    "name": {
+      "title": "What is your name?",
+      "subtitle": "We'll address you by name",
+      "placeholder": "Enter your name"
+    },
+    "bodyMetrics": {
+      "title": "Tell us about yourself",
+      "subtitle": "This data will help select personalized recommendations",
+      "age": "Age",
+      "height": "Height",
+      "weight": "Weight",
+      "years": "years",
+      "cm": "cm",
+      "kg": "kg"
+    },
+    "bodyType": {
+      "title": "Your body type",
+      "subtitle": "This will help select the optimal program",
+      "slim": {
+        "label": "Slim",
+        "description": "Fast metabolism"
+      },
+      "average": {
+        "label": "Average",
+        "description": "Balanced"
+      },
+      "athletic": {
+        "label": "Athletic",
+        "description": "Muscular"
+      },
+      "curvy": {
+        "label": "Full",
+        "description": "Tendency to gain weight"
+      }
+    },
+    "problemAreas": {
+      "title": "Which areas need attention?",
+      "subtitle": "Select problem areas",
+      "arms": "Arms",
+      "chest": "Chest",
+      "belly": "Belly",
+      "back": "Back",
+      "hips": "Hips",
+      "legs": "Legs"
+    },
+    "jointGoals": {
+      "title": "What goal do you want to achieve first?",
+      "subtitle": "Choose what's most important to you right now",
+      "reduce_pain": {
+        "label": "Reduce daily pain",
+        "description": "Return to comfortable movements"
+      },
+      "restore_mobility": {
+        "label": "Restore mobility",
+        "description": "Walk, stand up and climb stairs easier"
+      },
+      "reduce_stiffness": {
+        "label": "Eliminate stiffness",
+        "description": "Reduce inflammation in joints"
+      }
+    },
+    "movementLimitations": {
+      "title": "What limits your movement the most?",
+      "subtitle": "Your answer will help create recommendations that suit you",
+      "overweight_sedentary": {
+        "label": "Overweight or sedentary lifestyle",
+        "description": "Lack of activity affects joints"
+      },
+      "heavy_work": {
+        "label": "Constant stress or heavy physical work",
+        "description": "Joints suffer from overload"
+      },
+      "injuries_arthritis": {
+        "label": "Injuries, arthrosis/arthritis or age-related changes",
+        "description": "Chronic joint problems"
+      }
+    },
+    "painTime": {
+      "title": "When do you feel discomfort or pain the most?",
+      "subtitle": "Choose the most relevant option for you - this is important",
+      "morning": {
+        "label": "In the morning",
+        "description": "When I just get out of bed"
+      },
+      "evening": {
+        "label": "In the evening",
+        "description": "After exertion or effort"
+      },
+      "during_movement": {
+        "label": "During movement",
+        "description": "When walking, climbing stairs or bending"
+      },
+      "constant": {
+        "label": "Constantly",
+        "description": "Pain is present all the time"
+      }
+    },
+    "desiredResult": {
+      "title": "What result do you want to achieve in 30 days?",
+      "subtitle": "Define your main goal for the next month",
+      "pain_free": {
+        "label": "Completely get rid of pain",
+        "description": "Live without constant discomfort"
+      },
+      "improve_mobility": {
+        "label": "Improve mobility",
+        "description": "Move freely without restrictions"
+      },
+      "prevent_progression": {
+        "label": "Stop progression",
+        "description": "Prevent condition from worsening"
+      },
+      "return_activity": {
+        "label": "Return to active life",
+        "description": "Do favorite activities again"
+      }
+    },
+    "goals": {
+      "title": "What are your main goals?",
+      "subtitle": "Select one or more",
+      "lose_weight": "Lose weight",
+      "gain_muscle": "Build muscle",
+      "improve_health": "Improve health",
+      "more_energy": "More energy",
+      "reduce_stress": "Reduce stress",
+      "better_sleep": "Better sleep",
+      "healthy_eating": "Healthy eating",
+      "flexibility": "Improve flexibility"
+    },
+    "targetWeight": {
+      "title": "What weight do you want to achieve?",
+      "subtitle": "We'll help create a plan to reach your goal"
+    },
+    "activityLevel": {
+      "title": "Your activity level?",
+      "subtitle": "Rate your typical physical activity",
+      "sedentary": {
+        "label": "Sedentary lifestyle",
+        "description": "Little movement, desk job"
+      },
+      "light": {
+        "label": "Low activity",
+        "description": "Light walks 1-2 times a week"
+      },
+      "moderate": {
+        "label": "Moderate activity",
+        "description": "Workouts 3-4 times a week"
+      },
+      "active": {
+        "label": "High activity",
+        "description": "Daily workouts or physical job"
+      }
+    },
+    "workoutPreference": {
+      "title": "Where do you prefer to exercise?",
+      "subtitle": "We'll select suitable exercises",
+      "home": {
+        "label": "At home",
+        "description": "No equipment"
+      },
+      "gym": {
+        "label": "At the gym",
+        "description": "With machines"
+      },
+      "outdoor": {
+        "label": "Outdoors",
+        "description": "Running, walking, sports"
+      },
+      "mixed": {
+        "label": "Combination",
+        "description": "Different options"
+      }
+    },
+    "lifestyle": {
+      "title": "Your lifestyle",
+      "subtitle": "This will help adapt recommendations",
+      "office": {
+        "label": "Office work",
+        "description": "Sitting most of the day"
+      },
+      "active_work": {
+        "label": "Active work",
+        "description": "Moving a lot at work"
+      },
+      "remote": {
+        "label": "Remote work",
+        "description": "Working from home"
+      },
+      "student": {
+        "label": "Studies",
+        "description": "Student or pupil"
+      },
+      "parent": {
+        "label": "Parent",
+        "description": "Taking care of children"
+      },
+      "retired": {
+        "label": "Retired",
+        "description": "Free time"
+      }
+    },
+    "sleepQuality": {
+      "title": "How do you usually sleep?",
+      "subtitle": "Sleep quality affects your health",
+      "poor": {
+        "label": "Sleep poorly",
+        "description": "Less than 5 hours, frequent awakenings"
+      },
+      "average": {
+        "label": "Average",
+        "description": "5-6 hours, sometimes trouble falling asleep"
+      },
+      "good": {
+        "label": "Good",
+        "description": "7-8 hours, wake up rested"
+      },
+      "excellent": {
+        "label": "Excellent",
+        "description": "More than 8 hours, deep sleep"
+      }
+    },
+    "waterIntake": {
+      "title": "How much water do you drink per day?",
+      "subtitle": "Water balance is important for health",
+      "less_1l": {
+        "label": "Less than 1 liter",
+        "description": "I drink little water"
+      },
+      "1_2l": {
+        "label": "1-2 liters",
+        "description": "I try to drink enough"
+      },
+      "2_3l": {
+        "label": "2-3 liters",
+        "description": "I monitor water balance"
+      },
+      "more_3l": {
+        "label": "More than 3 liters",
+        "description": "I drink a lot of water"
+      }
+    },
+    "mealHabits": {
+      "title": "How often do you eat?",
+      "subtitle": "Usual number of meals per day",
+      "2_meals": {
+        "label": "2 times a day",
+        "description": "Breakfast and dinner"
+      },
+      "3_meals": {
+        "label": "3 times a day",
+        "description": "Classic schedule"
+      },
+      "4_plus_meals": {
+        "label": "4+ times a day",
+        "description": "Frequent small meals"
+      },
+      "irregular": {
+        "label": "Irregular",
+        "description": "As it happens"
+      }
+    },
+    "energyLevel": {
+      "title": "Your energy level",
+      "subtitle": "How do you usually feel during the day?",
+      "very_low": {
+        "label": "Very low",
+        "description": "Constant fatigue"
+      },
+      "low": {
+        "label": "Low",
+        "description": "Often tired"
+      },
+      "medium": {
+        "label": "Medium",
+        "description": "Varies"
+      },
+      "high": {
+        "label": "High",
+        "description": "Usually energetic"
+      },
+      "very_high": {
+        "label": "Very high",
+        "description": "Always full of energy"
+      }
+    },
+    "stressLevel": {
+      "title": "Stress level",
+      "subtitle": "How prone to stress are you?",
+      "very_low": {
+        "label": "Minimal",
+        "description": "Rarely experience stress"
+      },
+      "low": {
+        "label": "Low",
+        "description": "Sometimes happens, but I cope"
+      },
+      "medium": {
+        "label": "Moderate",
+        "description": "Periodically stressed"
+      },
+      "high": {
+        "label": "High",
+        "description": "Often tense"
+      },
+      "very_high": {
+        "label": "Very high",
+        "description": "Constant stress"
+      }
+    },
+    "symptoms": {
+      "title": "What bothers you?",
+      "subtitle": "Select one or more symptoms",
+      "fatigue": "Fatigue",
+      "headache": "Headaches",
+      "stress": "Stress and anxiety",
+      "sleep": "Sleep problems",
+      "digestion": "Digestive issues",
+      "weight": "Excess weight",
+      "skin": "Skin problems",
+      "joints": "Joint pain",
+      "immunity": "Frequent colds",
+      "energy": "Low energy",
+      "focus": "Concentration issues",
+      "mood": "Mood swings"
+    },
+    "medicalConditions": {
+      "title": "Do you have any conditions?",
+      "subtitle": "This will help avoid contraindications",
+      "diabetes": "Diabetes",
+      "hypertension": "Hypertension",
+      "heart": "Heart disease",
+      "thyroid": "Thyroid issues",
+      "arthritis": "Arthritis",
+      "allergies": "Allergies",
+      "back_pain": "Back pain",
+      "none": "No conditions"
+    },
+    "obstacles": {
+      "title": "What prevents you from reaching your goals?",
+      "subtitle": "Select all that apply",
+      "no_time": {
+        "label": "No time",
+        "description": "Busy with work/studies"
+      },
+      "no_motivation": {
+        "label": "No motivation",
+        "description": "Hard to start and not give up"
+      },
+      "no_knowledge": {
+        "label": "Don't know how",
+        "description": "Need a plan and support"
+      },
+      "health_issues": {
+        "label": "Health issues",
+        "description": "Have limitations"
+      },
+      "stress_eating": {
+        "label": "Stress eating",
+        "description": "Emotional overeating"
+      },
+      "tried_before": {
+        "label": "Tried before",
+        "description": "Nothing helped"
+      }
+    },
+    "diet": {
+      "title": "Dietary preferences",
+      "subtitle": "Select suitable options",
+      "regular": "Regular diet",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "keto": "Keto",
+      "gluten_free": "Gluten-free",
+      "lactose_free": "Lactose-free",
+      "halal": "Halal",
+      "kosher": "Kosher"
+    },
+    "motivation": {
+      "title": "What motivates you?",
+      "subtitle": "Understanding motivation helps not to give up",
+      "health": {
+        "label": "Improve health",
+        "description": "I want to feel better"
+      },
+      "appearance": {
+        "label": "Improve appearance",
+        "description": "I want to like myself in the mirror"
+      },
+      "energy": {
+        "label": "More energy",
+        "description": "I want to be active all day"
+      },
+      "sport": {
+        "label": "Sports goals",
+        "description": "Preparing for competition or marathon"
+      },
+      "doctor": {
+        "label": "Doctor's recommendations",
+        "description": "Doctor advised lifestyle change"
+      }
+    },
+    "timeline": {
+      "title": "How quickly do you want to achieve your goals?",
+      "subtitle": "This will help us create a plan",
+      "1_month": {
+        "label": "1 month",
+        "description": "Quick start"
+      },
+      "3_months": {
+        "label": "3 months",
+        "description": "Optimal timeframe"
+      },
+      "6_months": {
+        "label": "6 months",
+        "description": "Sustainable results"
+      },
+      "no_rush": {
+        "label": "No rush",
+        "description": "At my own pace"
+      }
+    },
+    "analysis": {
+      "title": "Analyzing your answers",
+      "titleComplete": "Analysis complete!",
+      "subtitle": "Please wait, this will take a few seconds...",
+      "subtitleComplete": "We've found the perfect solution for you",
+      "steps": {
+        "lifestyle": "Analyzing lifestyle...",
+        "activity": "Assessing physical activity...",
+        "problemAreas": "Identifying problem areas...",
+        "program": "Selecting personalized program..."
+      }
+    },
+    "productRecommendation": {
+      "badge": "Personalized Recommendation",
+      "title": "Your Perfect Solution",
+      "subtitle": "Based on your answers, we've selected",
+      "expertChoice": "#1 expert choice",
+      "productName": "Magicoa",
+      "productDescription": "Joint health complex",
+      "rating": "4.9",
+      "benefits": {
+        "painReduction": "67% pain reduction in 30 days",
+        "cartilage": "Cartilage tissue restoration",
+        "natural": "100% natural composition",
+        "clinicallyProven": "Clinically proven effectiveness"
+      },
+      "stats": {
+        "satisfied": "satisfied customers",
+        "firstResults": "for first results",
+        "successfulCourses": "successful courses"
+      },
+      "managerTitle": "Personal manager will contact you",
+      "managerDescription": "After registration, our specialist will call you and explain all the details about the program, answer questions and help start the course",
+      "callTime": "Call within 15 minutes",
+      "free": "Free",
+      "guaranteeTitle": "Result guarantee",
+      "guaranteeDescription": "Money back if you don't see results in 30 days",
+      "cta": "Continue Registration",
+      "stepsLeft": "Only 3 steps left to get your personalized program"
+    },
+    "email": {
+      "title": "Your personalized plan is ready!",
+      "subtitle": "Enter email to save results and access the plan",
+      "placeholder": "your@email.com",
+      "benefits": {
+        "title": "What you'll get:",
+        "plan": "Personalized treatment plan",
+        "recommendations": "Diet and activity recommendations",
+        "reminders": "Medication reminders",
+        "consultations": "Access to doctor consultations"
+      }
+    },
+    "password": {
+      "title": "Create a password",
+      "subtitle": "It will protect your data",
+      "placeholder": "Enter password",
+      "requirements": {
+        "length": "At least 6 characters",
+        "hasNumber": "Contains a number",
+        "hasLetter": "Contains a letter"
+      }
+    },
+    "phone": {
+      "title": "Your phone number",
+      "subtitle": "Manager will contact you to discuss the treatment plan",
+      "placeholder": "+1 (234) 567-8900",
+      "callInfo": "We'll call within 15 minutes to discuss the details",
+      "privacyNote": "We don't share your data with third parties"
+    }
+  },
+  "auth": {
+    "userExists": "User exists",
+    "userExistsDescription": "This email is already registered. Try signing in.",
+    "registrationError": "Registration error",
+    "error": "Error",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "registrationSuccess": "Registration successful!",
+    "checkEmailDescription": "Check your email to confirm your account"
   }
 }

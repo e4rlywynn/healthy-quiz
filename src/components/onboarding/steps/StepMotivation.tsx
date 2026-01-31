@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepMotivationProps {
@@ -8,48 +9,25 @@ interface StepMotivationProps {
 }
 
 const MOTIVATIONS = [
-  { 
-    id: 'health', 
-    label: 'Улучшить здоровье', 
-    description: 'Хочу чувствовать себя лучше',
-    icon: '❤️'
-  },
-  { 
-    id: 'appearance', 
-    label: 'Улучшить внешний вид', 
-    description: 'Хочу нравиться себе в зеркале',
-    icon: '✨'
-  },
-  { 
-    id: 'energy', 
-    label: 'Больше энергии', 
-    description: 'Хочу быть активным весь день',
-    icon: '⚡'
-  },
-  { 
-    id: 'sport', 
-    label: 'Спортивные цели', 
-    description: 'Подготовка к соревнованиям или марафону',
-    icon: '🏆'
-  },
-  { 
-    id: 'doctor', 
-    label: 'Рекомендации врача', 
-    description: 'Врач посоветовал изменить образ жизни',
-    icon: '👨‍⚕️'
-  },
+  { id: 'health', icon: '❤️', translationKey: 'health' },
+  { id: 'appearance', icon: '✨', translationKey: 'appearance' },
+  { id: 'energy', icon: '⚡', translationKey: 'energy' },
+  { id: 'sport', icon: '🏆', translationKey: 'sport' },
+  { id: 'doctor', icon: '👨‍⚕️', translationKey: 'doctor' },
 ];
 
 const StepMotivation = ({ data, updateData }: StepMotivationProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Что вас мотивирует?
+          {t('quiz.motivation.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Понимание мотивации поможет не сдаваться
+          {t('quiz.motivation.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -68,8 +46,12 @@ const StepMotivation = ({ data, updateData }: StepMotivationProps) => {
               >
                 <span className="text-3xl">{motivation.icon}</span>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{motivation.label}</h3>
-                  <p className="text-sm text-muted-foreground">{motivation.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.motivation.${motivation.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.motivation.${motivation.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

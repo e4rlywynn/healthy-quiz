@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepBodyTypeProps {
@@ -8,42 +9,24 @@ interface StepBodyTypeProps {
 }
 
 const BODY_TYPES = [
-  { 
-    id: 'slim', 
-    label: 'Худощавое',
-    emoji: '🧍',
-    description: 'Быстрый метаболизм'
-  },
-  { 
-    id: 'average', 
-    label: 'Среднее',
-    emoji: '🧑',
-    description: 'Сбалансированное'
-  },
-  { 
-    id: 'athletic', 
-    label: 'Атлетичное',
-    emoji: '💪',
-    description: 'Мускулистое'
-  },
-  { 
-    id: 'curvy', 
-    label: 'Полное',
-    emoji: '🧑‍🦱',
-    description: 'Склонность к набору веса'
-  },
+  { id: 'slim', emoji: '🧍', translationKey: 'slim' },
+  { id: 'average', emoji: '🧑', translationKey: 'average' },
+  { id: 'athletic', emoji: '💪', translationKey: 'athletic' },
+  { id: 'curvy', emoji: '🧑‍🦱', translationKey: 'curvy' },
 ];
 
 const StepBodyType = ({ data, updateData }: StepBodyTypeProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Ваш тип телосложения
+          {t('quiz.bodyType.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Это поможет подобрать оптимальную программу
+          {t('quiz.bodyType.subtitle')}
         </p>
 
         <div className="grid grid-cols-2 gap-3">
@@ -66,8 +49,12 @@ const StepBodyType = ({ data, updateData }: StepBodyTypeProps) => {
                   </div>
                 )}
                 <span className="text-4xl mb-2">{type.emoji}</span>
-                <span className="font-semibold text-foreground text-sm">{type.label}</span>
-                <span className="text-xs text-muted-foreground mt-1">{type.description}</span>
+                <span className="font-semibold text-foreground text-sm">
+                  {t(`quiz.bodyType.${type.translationKey}.label`)}
+                </span>
+                <span className="text-xs text-muted-foreground mt-1">
+                  {t(`quiz.bodyType.${type.translationKey}.description`)}
+                </span>
               </button>
             );
           })}

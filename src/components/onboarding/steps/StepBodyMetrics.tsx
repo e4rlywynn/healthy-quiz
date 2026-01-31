@@ -1,5 +1,6 @@
 import { NumberSlider } from '@/components/ui/number-slider';
 import { Ruler, Scale, Calendar } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepBodyMetricsProps {
@@ -8,15 +9,17 @@ interface StepBodyMetricsProps {
 }
 
 const StepBodyMetrics = ({ data, updateData }: StepBodyMetricsProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Расскажите о себе
+          {t('quiz.bodyMetrics.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Эти данные помогут подобрать персональные рекомендации
+          {t('quiz.bodyMetrics.subtitle')}
         </p>
 
         <div className="space-y-8">
@@ -24,14 +27,14 @@ const StepBodyMetrics = ({ data, updateData }: StepBodyMetricsProps) => {
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
               <Calendar className="w-4 h-4 text-muted-foreground" />
-              Возраст
+              {t('quiz.bodyMetrics.age')}
             </div>
             <NumberSlider
               value={data.age}
               onChange={(value) => updateData({ age: value })}
               min={18}
               max={80}
-              unit=" лет"
+              unit={` ${t('quiz.bodyMetrics.years')}`}
             />
           </div>
 
@@ -39,14 +42,14 @@ const StepBodyMetrics = ({ data, updateData }: StepBodyMetricsProps) => {
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
               <Ruler className="w-4 h-4 text-muted-foreground" />
-              Рост
+              {t('quiz.bodyMetrics.height')}
             </div>
             <NumberSlider
               value={data.heightCm}
               onChange={(value) => updateData({ heightCm: value })}
               min={140}
               max={210}
-              unit=" см"
+              unit={` ${t('quiz.bodyMetrics.cm')}`}
             />
           </div>
 
@@ -54,14 +57,14 @@ const StepBodyMetrics = ({ data, updateData }: StepBodyMetricsProps) => {
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
               <Scale className="w-4 h-4 text-muted-foreground" />
-              Вес
+              {t('quiz.bodyMetrics.weight')}
             </div>
             <NumberSlider
               value={data.weightKg}
               onChange={(value) => updateData({ weightKg: value })}
               min={40}
               max={150}
-              unit=" кг"
+              unit={` ${t('quiz.bodyMetrics.kg')}`}
             />
           </div>
         </div>

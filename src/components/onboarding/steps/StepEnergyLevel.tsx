@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepEnergyLevelProps {
@@ -7,58 +8,25 @@ interface StepEnergyLevelProps {
 }
 
 const ENERGY_LEVELS = [
-  { 
-    id: 'very_low', 
-    value: 1,
-    label: 'Очень низкий',
-    description: 'Постоянная усталость',
-    emoji: '😴',
-    color: 'bg-red-500'
-  },
-  { 
-    id: 'low', 
-    value: 2,
-    label: 'Низкий',
-    description: 'Часто устаю',
-    emoji: '😔',
-    color: 'bg-orange-500'
-  },
-  { 
-    id: 'medium', 
-    value: 3,
-    label: 'Средний',
-    description: 'Бывает по-разному',
-    emoji: '😐',
-    color: 'bg-yellow-500'
-  },
-  { 
-    id: 'high', 
-    value: 4,
-    label: 'Высокий',
-    description: 'Обычно энергичен',
-    emoji: '😊',
-    color: 'bg-lime-500'
-  },
-  { 
-    id: 'very_high', 
-    value: 5,
-    label: 'Очень высокий',
-    description: 'Всегда полон сил',
-    emoji: '⚡',
-    color: 'bg-emerald-500'
-  },
+  { id: 'very_low', value: 1, emoji: '😴', color: 'bg-red-500', translationKey: 'very_low' },
+  { id: 'low', value: 2, emoji: '😔', color: 'bg-orange-500', translationKey: 'low' },
+  { id: 'medium', value: 3, emoji: '😐', color: 'bg-yellow-500', translationKey: 'medium' },
+  { id: 'high', value: 4, emoji: '😊', color: 'bg-lime-500', translationKey: 'high' },
+  { id: 'very_high', value: 5, emoji: '⚡', color: 'bg-emerald-500', translationKey: 'very_high' },
 ];
 
 const StepEnergyLevel = ({ data, updateData }: StepEnergyLevelProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Ваш уровень энергии
+          {t('quiz.energyLevel.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Как вы обычно себя чувствуете в течение дня?
+          {t('quiz.energyLevel.subtitle')}
         </p>
 
         <div className="space-y-3">
@@ -90,8 +58,12 @@ const StepEnergyLevel = ({ data, updateData }: StepEnergyLevelProps) => {
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{level.label}</h3>
-                  <p className="text-sm text-muted-foreground">{level.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`quiz.energyLevel.${level.translationKey}.label`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`quiz.energyLevel.${level.translationKey}.description`)}
+                  </p>
                 </div>
                 {isSelected && (
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">

@@ -1,28 +1,24 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Loader2, CheckCircle2, Brain, Activity, Heart, Sparkles } from 'lucide-react';
-
-interface AnalysisStep {
-  icon: typeof Brain;
-  label: string;
-  delay: number;
-}
-
-const analysisSteps: AnalysisStep[] = [
-  { icon: Brain, label: 'Анализ образа жизни...', delay: 0 },
-  { icon: Activity, label: 'Оценка физической активности...', delay: 1500 },
-  { icon: Heart, label: 'Определение проблемных зон...', delay: 3000 },
-  { icon: Sparkles, label: 'Подбор персональной программы...', delay: 4500 },
-];
+import { useTranslation } from 'react-i18next';
 
 interface StepAnalysisProps {
   onComplete: () => void;
 }
 
 export default function StepAnalysis({ onComplete }: StepAnalysisProps) {
+  const { t } = useTranslation();
   const [currentAnalysisStep, setCurrentAnalysisStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [isComplete, setIsComplete] = useState(false);
+
+  const analysisSteps = [
+    { icon: Brain, label: t('quiz.analysis.steps.lifestyle'), delay: 0 },
+    { icon: Activity, label: t('quiz.analysis.steps.activity'), delay: 1500 },
+    { icon: Heart, label: t('quiz.analysis.steps.problemAreas'), delay: 3000 },
+    { icon: Sparkles, label: t('quiz.analysis.steps.program'), delay: 4500 },
+  ];
 
   useEffect(() => {
     const timers: NodeJS.Timeout[] = [];
@@ -101,7 +97,7 @@ export default function StepAnalysis({ onComplete }: StepAnalysisProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
       >
-        {isComplete ? 'Анализ завершён!' : 'Анализируем ваши ответы'}
+        {isComplete ? t('quiz.analysis.titleComplete') : t('quiz.analysis.title')}
       </motion.h2>
       
       <motion.p 
@@ -111,8 +107,8 @@ export default function StepAnalysis({ onComplete }: StepAnalysisProps) {
         transition={{ delay: 0.5 }}
       >
         {isComplete 
-          ? 'Мы подобрали для вас идеальное решение'
-          : 'Подождите, это займёт несколько секунд...'
+          ? t('quiz.analysis.subtitleComplete')
+          : t('quiz.analysis.subtitle')
         }
       </motion.p>
 

@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepProblemAreasProps {
@@ -8,15 +9,17 @@ interface StepProblemAreasProps {
 }
 
 const PROBLEM_AREAS = [
-  { id: 'arms', label: 'Руки', icon: '💪' },
-  { id: 'chest', label: 'Грудь', icon: '🫁' },
-  { id: 'belly', label: 'Живот', icon: '🎯' },
-  { id: 'back', label: 'Спина', icon: '🔙' },
-  { id: 'hips', label: 'Бёдра', icon: '🦵' },
-  { id: 'legs', label: 'Ноги', icon: '🦿' },
+  { id: 'arms', icon: '💪', translationKey: 'arms' },
+  { id: 'chest', icon: '🫁', translationKey: 'chest' },
+  { id: 'belly', icon: '🎯', translationKey: 'belly' },
+  { id: 'back', icon: '🔙', translationKey: 'back' },
+  { id: 'hips', icon: '🦵', translationKey: 'hips' },
+  { id: 'legs', icon: '🦿', translationKey: 'legs' },
 ];
 
 const StepProblemAreas = ({ data, updateData }: StepProblemAreasProps) => {
+  const { t } = useTranslation();
+
   const toggleArea = (id: string) => {
     const newAreas = data.problemAreas.includes(id)
       ? data.problemAreas.filter((a) => a !== id)
@@ -28,11 +31,11 @@ const StepProblemAreas = ({ data, updateData }: StepProblemAreasProps) => {
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Какие зоны требуют внимания?
+          {t('quiz.problemAreas.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Выберите проблемные области
+          {t('quiz.problemAreas.subtitle')}
         </p>
 
         {/* Body silhouette visualization */}
@@ -65,14 +68,16 @@ const StepProblemAreas = ({ data, updateData }: StepProblemAreasProps) => {
                   </div>
                 )}
                 <span className="text-2xl mb-1">{area.icon}</span>
-                <span className="text-xs font-medium text-foreground">{area.label}</span>
+                <span className="text-xs font-medium text-foreground">
+                  {t(`quiz.problemAreas.${area.translationKey}`)}
+                </span>
               </button>
             );
           })}
         </div>
 
         <p className="text-xs text-muted-foreground text-center mt-4">
-          Выбрано: {data.problemAreas.length} {data.problemAreas.length === 1 ? 'зона' : 'зон'}
+          {t('common.selected')}: {data.problemAreas.length} {data.problemAreas.length === 1 ? t('common.zone') : t('common.zones')}
         </p>
       </div>
     </div>

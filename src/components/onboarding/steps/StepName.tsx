@@ -1,5 +1,6 @@
 import { Input } from '@/components/ui/input';
 import { User } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepNameProps {
@@ -8,6 +9,8 @@ interface StepNameProps {
 }
 
 const StepName = ({ data, updateData }: StepNameProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
@@ -16,16 +19,16 @@ const StepName = ({ data, updateData }: StepNameProps) => {
         </div>
 
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Как вас зовут?
+          {t('quiz.name.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Мы будем обращаться к вам по имени
+          {t('quiz.name.subtitle')}
         </p>
 
         <Input
           type="text"
-          placeholder="Введите ваше имя"
+          placeholder={t('quiz.name.placeholder')}
           value={data.name}
           onChange={(e) => updateData({ name: e.target.value })}
           className="text-lg h-14 text-center"
