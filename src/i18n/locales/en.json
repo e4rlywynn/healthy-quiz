@@ -959,30 +959,87 @@
     "productRecommendation": {
       "badge": "Personalized Recommendation",
       "title": "Your Perfect Solution",
-      "subtitle": "Based on your answers, we've selected",
+      "subtitle": "Based on your answers, we've selected the ideal product for you",
       "expertChoice": "#1 expert choice",
+      "bestseller": "Bestseller",
       "productName": "Magicoa",
-      "productDescription": "Joint health complex",
+      "productDescription": "Premium joint health complex",
       "rating": "4.9",
+      "reviewsCount": "2,847 reviews",
+      "liveViewers": "{{count}} people viewing now",
       "benefits": {
         "painReduction": "67% pain reduction in 30 days",
         "cartilage": "Cartilage tissue restoration",
         "natural": "100% natural composition",
-        "clinicallyProven": "Clinically proven effectiveness"
+        "clinicallyProven": "Clinically proven effectiveness",
+        "noSideEffects": "No side effects",
+        "longLastingEffect": "Long-lasting effect after course"
       },
       "stats": {
         "satisfied": "satisfied customers",
-        "firstResults": "for first results",
+        "firstResults": "days to first results",
         "successfulCourses": "successful courses"
       },
+      "limitedOffer": {
+        "title": "Special Offer",
+        "discount": "40% OFF your first order",
+        "expires": "Time remaining:"
+      },
+      "socialProof": {
+        "recentPurchases": "23 people purchased",
+        "inYourCity": "in the last hour in your area"
+      },
+      "reviews": {
+        "title": "Customer Reviews",
+        "verified": "Verified Purchase",
+        "review1": {
+          "name": "Sarah",
+          "age": "54 years old",
+          "text": "After 2 weeks of taking it, my knee pain almost disappeared. Now I can garden again without discomfort. Highly recommend!"
+        },
+        "review2": {
+          "name": "Michael",
+          "age": "61 years old",
+          "text": "I've tried many products, but only Magicoa gave real results. It's been 3 months since I forgot about my back problems."
+        },
+        "review3": {
+          "name": "Jennifer",
+          "age": "48 years old",
+          "text": "The manager explained everything in detail and selected the right course. After a month, I feel 10 years younger!"
+        }
+      },
+      "doctorReviews": {
+        "title": "Expert Opinions",
+        "doctor1": {
+          "name": "Dr. James Wilson",
+          "specialty": "Senior Rheumatologist",
+          "experience": "25 years of experience",
+          "text": "Magicoa is one of the few complexes with scientifically proven effectiveness. I recommend it to my patients with joint conditions."
+        },
+        "doctor2": {
+          "name": "Dr. Emily Chen",
+          "specialty": "Orthopedic Specialist, MD",
+          "experience": "18 years of experience",
+          "text": "Magicoa's unique formula provides comprehensive effect on joint tissue. My patients' results are impressive."
+        }
+      },
+      "badges": {
+        "certified": "Certified",
+        "clinicalTrials": "Clinical Trials",
+        "gmp": "GMP Standard"
+      },
       "managerTitle": "Personal manager will contact you",
-      "managerDescription": "After registration, our specialist will call you and explain all the details about the program, answer questions and help start the course",
+      "managerDescription": "After registration, our specialist will call you within 15 minutes, explain all the program details, answer your questions and help you start the course",
       "callTime": "Call within 15 minutes",
-      "free": "Free",
-      "guaranteeTitle": "Result guarantee",
-      "guaranteeDescription": "Money back if you don't see results in 30 days",
-      "cta": "Continue Registration",
-      "stepsLeft": "Only 3 steps left to get your personalized program"
+      "free": "Free consultation",
+      "freeGift": {
+        "title": "Free gift with today's order",
+        "description": "\"30 Exercises for Healthy Joints\" book + vitamin complex"
+      },
+      "guaranteeTitle": "100% Result Guarantee",
+      "guaranteeDescription": "Full refund if you don't see improvement in 30 days. No questions asked!",
+      "cta": "Get Your Personal Program",
+      "stepsLeft": "3 steps left • Free consultation"
     },
     "email": {
       "title": "Your personalized plan is ready!",
