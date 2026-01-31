@@ -263,9 +263,13 @@ const OnboardingQuiz = () => {
       // Create email from phone number for Supabase auth
       const phoneDigits = data.phone.replace(/\D/g, '');
       const generatedEmail = `${phoneDigits}@phone.local`;
-      const defaultPassword = '1234'; // Simple default password, can be changed in settings
+      // Generate random 6-digit password
+      const generatedPassword = String(Math.floor(100000 + Math.random() * 900000));
       
-      const { error } = await signUp(generatedEmail, defaultPassword, data.name);
+      // Store password in localStorage so user can see it in settings
+      localStorage.setItem('user_generated_password', generatedPassword);
+      
+      const { error } = await signUp(generatedEmail, generatedPassword);
       
       if (error) {
         if (error.message.includes('already registered')) {

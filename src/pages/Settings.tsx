@@ -10,9 +10,12 @@ import {
   Lock, 
   Smartphone,
   ChevronRight,
-  Check
+  Check,
+  Eye,
+  EyeOff,
+  Key
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTheme } from "@/hooks/useTheme";
 import { useTranslation } from "react-i18next";
 import {
@@ -31,8 +34,17 @@ const Settings = () => {
   const [notifications, setNotifications] = useState(true);
   const [medicineReminders, setMedicineReminders] = useState(true);
   const [activityReminders, setActivityReminders] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [generatedPassword, setGeneratedPassword] = useState<string | null>(null);
   const { theme, setTheme } = useTheme();
   const { t, i18n } = useTranslation();
+
+  useEffect(() => {
+    const storedPassword = localStorage.getItem('user_generated_password');
+    if (storedPassword) {
+      setGeneratedPassword(storedPassword);
+    }
+  }, []);
 
   const currentLanguage = languages.find(l => l.code === i18n.language) || languages[0];
 
@@ -152,6 +164,39 @@ const Settings = () => {
             </DropdownMenu>
           </Card>
         </div>
+
+        {/* Account Password */}
+        {generatedPassword && (
+          <div>
+            <h3 className="font-display font-semibold text-foreground mb-3 px-1">Ваш пароль</h3>
+            <Card className="p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Key className="w-5 h-5 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-1">Пароль от аккаунта</p>
+                    <p className="text-foreground font-mono text-lg">
+                      {showPassword ? generatedPassword : '••••••'}
+                    </p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="p-2 hover:bg-muted rounded-lg transition-colors"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-5 h-5 text-muted-foreground" />
+                  ) : (
+                    <Eye className="w-5 h-5 text-muted-foreground" />
+                  )}
+                </button>
+              </div>
+              <p className="text-xs text-muted-foreground mt-3">
+                Сохраните этот пароль. Он нужен для входа в аккаунт.
+              </p>
+            </Card>
+          </div>
+        )}
 
         {/* Privacy */}
         <div>
