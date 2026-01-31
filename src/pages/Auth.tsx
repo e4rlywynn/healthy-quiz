@@ -6,39 +6,36 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
-import { Heart, Mail, Lock, User, ArrowLeft } from 'lucide-react';
+import { Heart, Phone, Lock, User, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { z } from 'zod';
-
-const emailSchema = z.string().email('Неверный формат email');
-const passwordSchema = z.string().min(6, 'Пароль должен быть не менее 6 символов');
 
 const Auth = () => {
-  const [isLogin, setIsLogin] = useState(true);
-  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [errors, setErrors] = useState<{ phone?: string; password?: string }>({});
+  const [isLogin, setIsLogin] = useState(true);
   
   const { signIn, signUp, user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Check for onboarding data and prefill email
-  useEffect(() => {
-    const onboardingData = localStorage.getItem('onboardingData');
-    if (onboardingData) {
-      const parsed = JSON.parse(onboardingData);
-      if (parsed.name) {
-        setDisplayName(parsed.name);
-      }
-      if (parsed.email) {
-        setEmail(parsed.email);
-        setIsLogin(false); // Switch to registration mode
-      }
-    }
-  }, []);
+  // Format phone number
+  const formatPhone = (value: string) => {
+    const digits = value.replace(/\D/g, '');
+    if (digits.length === 0) return '';
+    if (digits.length <= 1) return `+${digits}`;
+    if (digits.length <= 4) return `+${digits.slice(0, 1)} (${digits.slice(1)}`;
+    if (digits.length <= 7) return `+${digits.slice(0, 1)} (${digits.slice(1, 4)}) ${digits.slice(4)}`;
+    if (digits.length <= 9) return `+${digits.slice(0, 1)} (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+    return `+${digits.slice(0, 1)} (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7, 9)}-${digits.slice(9, 11)}`;
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formatted = formatPhone(e.target.value);
+    setPhone(formatted);
+  };
 
   useEffect(() => {
     if (user) {
@@ -96,16 +93,15 @@ const Auth = () => {
   }, [user, navigate]);
 
   const validateForm = () => {
-    const newErrors: { email?: string; password?: string } = {};
+    const newErrors: { phone?: string; password?: string } = {};
     
-    const emailResult = emailSchema.safeParse(email);
-    if (!emailResult.success) {
-      newErrors.email = emailResult.error.errors[0].message;
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length < 11) {
+      newErrors.phone = 'Введите корректный номер телефона';
     }
     
-    const passwordResult = passwordSchema.safeParse(password);
-    if (!passwordResult.success) {
-      newErrors.password = passwordResult.error.errors[0].message;
+    if (password.length < 4) {
+      newErrors.password = 'Пароль должен быть не менее 4 символов';
     }
     
     setErrors(newErrors);
@@ -120,13 +116,17 @@ const Auth = () => {
     setIsLoading(true);
 
     try {
+      // Convert phone to email format for Supabase
+      const phoneDigits = phone.replace(/\D/g, '');
+      const emailFromPhone = `${phoneDigits}@phone.local`;
+
       if (isLogin) {
-        const { error } = await signIn(email, password);
+        const { error } = await signIn(emailFromPhone, password);
         if (error) {
           if (error.message.includes('Invalid login credentials')) {
             toast({
               title: 'Ошибка входа',
-              description: 'Неверный email или пароль',
+              description: 'Неверный номер телефона или пароль',
               variant: 'destructive'
             });
           } else {
@@ -144,12 +144,12 @@ const Auth = () => {
           navigate('/');
         }
       } else {
-        const { error } = await signUp(email, password, displayName);
+        const { error } = await signUp(emailFromPhone, password, displayName);
         if (error) {
           if (error.message.includes('already registered')) {
             toast({
               title: 'Пользователь существует',
-              description: 'Этот email уже зарегистрирован. Попробуйте войти.',
+              description: 'Этот номер телефона уже зарегистрирован. Попробуйте войти.',
               variant: 'destructive'
             });
           } else {
@@ -162,8 +162,9 @@ const Auth = () => {
         } else {
           toast({
             title: 'Регистрация успешна!',
-            description: 'Проверьте email для подтверждения аккаунта'
+            description: 'Ваш аккаунт создан. Добро пожаловать!'
           });
+          navigate('/');
         }
       }
     } finally {
@@ -215,21 +216,21 @@ const Auth = () => {
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="phone">Телефон</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="your@email.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  id="phone"
+                  type="tel"
+                  placeholder="+7 (999) 123-45-67"
+                  value={phone}
+                  onChange={handlePhoneChange}
                   className="pl-10"
                   required
                 />
               </div>
-              {errors.email && (
-                <p className="text-sm text-destructive">{errors.email}</p>
+              {errors.phone && (
+                <p className="text-sm text-destructive">{errors.phone}</p>
               )}
             </div>
 

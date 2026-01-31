@@ -32,8 +32,7 @@ import StepTargetWeight from './steps/StepTargetWeight';
 import StepDiet from './steps/StepDiet';
 import StepMotivation from './steps/StepMotivation';
 import StepTimeline from './steps/StepTimeline';
-import StepEmail from './steps/StepEmail';
-import StepPassword from './steps/StepPassword';
+// Email and Password steps removed - using phone-only registration
 import StepPhone from './steps/StepPhone';
 import StepJointGoals from './steps/StepJointGoals';
 import StepMovementLimitations from './steps/StepMovementLimitations';
@@ -145,9 +144,7 @@ const STEPS = [
   // Analysis and product recommendation before registration
   'analysis',
   'productRecommendation',
-  // Registration fields at the end
-  'email',
-  'password',
+  // Registration - phone only
   'phone',
 ] as const;
 
@@ -191,9 +188,6 @@ const OnboardingQuiz = () => {
     }, 300);
   };
 
-  const isValidEmail = (email: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  };
 
   const canProceed = () => {
     const step = STEPS[currentStep];
@@ -256,12 +250,10 @@ const OnboardingQuiz = () => {
         return true; // Auto-advances
       case 'productRecommendation':
         return true; // Has its own button
-      case 'email':
-        return isValidEmail(data.email);
-      case 'password':
-        return data.password.length >= 6;
       case 'phone':
-        return true; // Optional but encouraged
+        // Phone is required for registration - must have at least 11 digits
+        const phoneDigits = data.phone.replace(/\D/g, '');
+        return phoneDigits.length >= 11;
       default:
         return false;
     }
@@ -271,13 +263,18 @@ const OnboardingQuiz = () => {
     setIsRegistering(true);
     
     try {
-      const { error } = await signUp(data.email, data.password, data.name);
+      // Create email from phone number for Supabase auth
+      const phoneDigits = data.phone.replace(/\D/g, '');
+      const generatedEmail = `${phoneDigits}@phone.local`;
+      const defaultPassword = '1234'; // Simple default password, can be changed in settings
+      
+      const { error } = await signUp(generatedEmail, defaultPassword, data.name);
       
       if (error) {
         if (error.message.includes('already registered')) {
           toast({
             title: t('auth.userExists'),
-            description: t('auth.userExistsDescription'),
+            description: 'Этот номер телефона уже зарегистрирован. Попробуйте войти.',
             variant: 'destructive'
           });
         } else {
@@ -292,7 +289,10 @@ const OnboardingQuiz = () => {
       }
 
       // Save onboarding data to localStorage for the auth callback to pick up
-      localStorage.setItem('onboardingData', JSON.stringify(data));
+      localStorage.setItem('onboardingData', JSON.stringify({
+        ...data,
+        email: generatedEmail // Save generated email for database
+      }));
       localStorage.setItem('is_new_user', 'true');
       
       // Try to save to database immediately if user is created
@@ -324,7 +324,7 @@ const OnboardingQuiz = () => {
           diet_preferences: data.dietPreferences,
           motivation: data.motivation,
           timeline: data.timeline,
-          email: data.email,
+          email: generatedEmail,
           phone: data.phone,
           joint_goal: data.jointGoal,
           movement_limitation: data.movementLimitation,
@@ -336,7 +336,7 @@ const OnboardingQuiz = () => {
 
       toast({
         title: t('auth.registrationSuccess'),
-        description: t('auth.checkEmailDescription')
+        description: 'Ваш аккаунт создан! Добро пожаловать.'
       });
       
       navigate('/');
@@ -426,10 +426,6 @@ const OnboardingQuiz = () => {
         return <StepAnalysis onComplete={handleNext} />;
       case 'productRecommendation':
         return <StepProductRecommendation onContinue={handleNext} />;
-      case 'email':
-        return <StepEmail data={data} updateData={updateData} />;
-      case 'password':
-        return <StepPassword data={data} updateData={updateData} />;
       case 'phone':
         return <StepPhone data={data} updateData={updateData} />;
       default:
@@ -443,7 +439,7 @@ const OnboardingQuiz = () => {
     // Multi-select steps and input steps need the Next button
     const needsNextButton = [
       'name', 'body', 'problemAreas', 'symptoms', 'medical', 
-      'obstacles', 'goals', 'targetWeight', 'diet', 'email', 'password', 'phone'
+      'obstacles', 'goals', 'targetWeight', 'diet', 'phone'
     ];
     return needsNextButton.includes(step) || step === 'welcome';
   };
@@ -469,7 +465,7 @@ const OnboardingQuiz = () => {
     if (['symptoms', 'medical', 'obstacles'].includes(step)) return t('quiz.sections.health');
     if (['motivation', 'timeline'].includes(step)) return t('quiz.sections.motivation');
     if (['analysis', 'productRecommendation'].includes(step)) return t('quiz.sections.yourResult');
-    if (['email', 'password', 'phone'].includes(step)) return t('quiz.sections.createAccount');
+    if (['phone'].includes(step)) return t('quiz.sections.createAccount');
     return t('quiz.sections.quiz');
   };
 
