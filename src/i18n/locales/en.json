@@ -96,6 +96,12 @@
       "goalsSettingsDesc": "Here you can customize your daily goals for steps, calories, active time, and water intake. We'll keep the default values for now, but you can change them anytime.",
       "addActivity": "Add Activity",
       "addActivityDesc": "Click this button to quickly add your today's activity — steps, burned calories, workout minutes, and water intake."
+    },
+    "activityTour": {
+      "goalsSettings": "Goals Settings",
+      "goalsSettingsDesc": "Click this button to customize your daily goals: steps, calories, active minutes, and water intake. Goals help you track your progress!",
+      "addActivity": "Add Activity",
+      "addActivityDesc": "Click here to add your activity plan for today. Enter your steps, burned calories, and water intake. Try it now!"
     }
   },
   "features": {
