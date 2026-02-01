@@ -40,21 +40,13 @@ function getVideoSrc(data: OnboardingData): string {
 export default function StepPersonalVideo({ data, onContinue }: StepPersonalVideoProps) {
   const { t } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [showPlayButton, setShowPlayButton] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const [showPlayButton, setShowPlayButton] = useState(false);
   const [videoEnded, setVideoEnded] = useState(false);
 
   const videoSrc = getVideoSrc(data);
   const userName = data.name?.trim() || '';
-
-  const handlePlay = () => {
-    if (videoRef.current) {
-      videoRef.current.play();
-      setIsPlaying(true);
-      setShowPlayButton(false);
-    }
-  };
 
   const togglePlayPause = () => {
     if (videoRef.current) {
@@ -85,10 +77,15 @@ export default function StepPersonalVideo({ data, onContinue }: StepPersonalVide
   };
 
   useEffect(() => {
-    // Reset state when component mounts
-    setIsPlaying(false);
-    setShowPlayButton(true);
-    setVideoEnded(false);
+    // Auto-play video when component mounts
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.play().catch(() => {
+        // If autoplay fails, show play button
+        setShowPlayButton(true);
+        setIsPlaying(false);
+      });
+    }
   }, []);
 
   return (
@@ -124,18 +121,27 @@ export default function StepPersonalVideo({ data, onContinue }: StepPersonalVide
             src={videoSrc}
             className="w-full h-full object-cover"
             playsInline
+            autoPlay
+            muted
             onEnded={handleVideoEnd}
-            onPlay={() => setIsPlaying(true)}
+            onPlay={() => { setIsPlaying(true); setShowPlayButton(false); }}
             onPause={() => setIsPlaying(false)}
           />
 
-          {/* Play button overlay */}
+          {/* Play button overlay - only shows if autoplay fails */}
           {showPlayButton && (
             <motion.button
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.5, type: 'spring' }}
-              onClick={handlePlay}
+              onClick={() => {
+                if (videoRef.current) {
+                  videoRef.current.muted = true;
+                  videoRef.current.play();
+                  setIsPlaying(true);
+                  setShowPlayButton(false);
+                }
+              }}
               className="absolute inset-0 flex items-center justify-center bg-black/40"
             >
               <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30">
