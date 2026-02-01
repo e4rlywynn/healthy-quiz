@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import { 
@@ -20,11 +21,11 @@ import {
   Timer,
   Flame,
   Heart,
-  MessageCircle,
   Quote,
   Play,
   Target,
-  Calendar
+  Calendar,
+  X
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
@@ -41,6 +42,8 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
   const [timeLeft, setTimeLeft] = useState({ minutes: 14, seconds: 59 });
   const [viewersCount, setViewersCount] = useState(127);
   const [progressWeek, setProgressWeek] = useState(0);
+  const [showPhoneModal, setShowPhoneModal] = useState(false);
+  const [phone, setPhone] = useState('');
   
   // Use regional doctor
   const { doctor: famousDoctor, region } = useRegion();
@@ -484,17 +487,76 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           {t('quiz.productRecommendation.manager.message')}
         </p>
 
-        <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" size="sm" className="gap-2">
-            <MessageCircle className="w-4 h-4" />
-            {t('quiz.productRecommendation.manager.chat')}
-          </Button>
-          <Button variant="outline" size="sm" className="gap-2">
-            <Phone className="w-4 h-4" />
-            {t('quiz.productRecommendation.manager.call')}
-          </Button>
-        </div>
+        <Button 
+          variant="outline" 
+          size="sm" 
+          className="w-full gap-2"
+          onClick={() => setShowPhoneModal(true)}
+        >
+          <Phone className="w-4 h-4" />
+          {t('quiz.productRecommendation.manager.call')}
+        </Button>
       </motion.div>
+
+      {/* Phone Registration Modal */}
+      <AnimatePresence>
+        {showPhoneModal && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowPhoneModal(false)}
+          >
+            <motion.div
+              className="w-full max-w-sm bg-card rounded-3xl p-6 shadow-2xl border border-border"
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-bold text-foreground">
+                  {t('quiz.productRecommendation.phoneModal.title')}
+                </h3>
+                <button 
+                  onClick={() => setShowPhoneModal(false)}
+                  className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              
+              <p className="text-sm text-muted-foreground mb-4">
+                {t('quiz.productRecommendation.phoneModal.description')}
+              </p>
+
+              <div className="space-y-4">
+                <Input
+                  type="tel"
+                  placeholder={t('quiz.productRecommendation.phoneModal.placeholder')}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="h-12 text-lg"
+                />
+                
+                <Button 
+                  onClick={onContinue}
+                  disabled={!phone || phone.length < 10}
+                  className="w-full h-12 text-base font-semibold"
+                >
+                  <Phone className="w-4 h-4 mr-2" />
+                  {t('quiz.productRecommendation.phoneModal.submit')}
+                </Button>
+              </div>
+
+              <p className="text-xs text-muted-foreground text-center mt-4">
+                {t('quiz.productRecommendation.phoneModal.privacy')}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Fixed bottom CTA */}
       <motion.div 
