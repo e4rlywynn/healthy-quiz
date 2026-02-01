@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Phone, Footprints, ArrowRight, Target, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -207,6 +208,10 @@ export function DailyTasksTour() {
         setTimeout(() => {
           calculatePositions();
           setIsReady(true);
+
+          // Safety re-checks: layout/animations may still shift the target
+          setTimeout(calculatePositions, 150);
+          setTimeout(calculatePositions, 450);
         }, 400);
       } else {
         // Retry finding element
@@ -220,6 +225,10 @@ export function DailyTasksTour() {
             setTimeout(() => {
               calculatePositions();
               setIsReady(true);
+
+              // Safety re-checks: layout/animations may still shift the target
+              setTimeout(calculatePositions, 150);
+              setTimeout(calculatePositions, 450);
             }, 400);
           } else if (retryCount < maxRetries) {
             retryCount++;
@@ -297,10 +306,12 @@ export function DailyTasksTour() {
     return null;
   }
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isActive && (
-        <>
+        <div>
           {/* Overlay - no onClick to skip, tour is mandatory */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -398,9 +409,10 @@ export function DailyTasksTour() {
               </div>
             </div>
           </motion.div>
-        </>
+        </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -85,7 +86,6 @@ export function OnboardingTour() {
   const [highlightRect, setHighlightRect] = useState<DOMRect | null>(null);
   const [isReady, setIsReady] = useState(false);
   const rafRef = useRef<number | null>(null);
-  const isInitialScrollRef = useRef(false);
 
   useEffect(() => {
     const tourCompleted = localStorage.getItem(TOUR_STORAGE_KEY);
@@ -171,7 +171,6 @@ export function OnboardingTour() {
     if (!isActive) return;
 
     setIsReady(false);
-    isInitialScrollRef.current = true;
 
     const currentStep = TOUR_STEPS[currentStepIndex];
     const targetElement = document.querySelector(currentStep.targetSelector);
@@ -183,7 +182,10 @@ export function OnboardingTour() {
       const checkReady = () => {
         calculatePositions();
         setIsReady(true);
-        isInitialScrollRef.current = false;
+
+        // Safety re-checks: layout/animations may still shift the target
+        setTimeout(calculatePositions, 150);
+        setTimeout(calculatePositions, 450);
       };
       
       setTimeout(checkReady, 400);
@@ -199,7 +201,10 @@ export function OnboardingTour() {
           setTimeout(() => {
             calculatePositions();
             setIsReady(true);
-            isInitialScrollRef.current = false;
+
+            // Safety re-checks: layout/animations may still shift the target
+            setTimeout(calculatePositions, 150);
+            setTimeout(calculatePositions, 450);
           }, 400);
         } else if (retryCount < maxRetries) {
           retryCount++;
@@ -262,13 +267,14 @@ export function OnboardingTour() {
   };
 
   if (!isActive) return null;
+  if (typeof document === 'undefined') return null;
 
   const currentStep = TOUR_STEPS[currentStepIndex];
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isActive && (
-        <>
+        <div>
           {/* Overlay - no onClick to skip */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -333,10 +339,10 @@ export function OnboardingTour() {
                     key={index}
                     className={cn(
                       "w-2 h-2 rounded-full transition-colors",
-                      index === currentStepIndex 
-                        ? "bg-primary" 
-                        : index < currentStepIndex 
-                          ? "bg-primary/40" 
+                      index === currentStepIndex
+                        ? "bg-primary"
+                        : index < currentStepIndex
+                          ? "bg-primary/40"
                           : "bg-muted"
                     )}
                   />
@@ -345,19 +351,11 @@ export function OnboardingTour() {
 
               <div className="flex gap-2">
                 {currentStepIndex > 0 && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handlePrev}
-                  >
+                  <Button variant="ghost" size="sm" onClick={handlePrev}>
                     {t('common.back')}
                   </Button>
                 )}
-                <Button
-                  size="sm"
-                  onClick={handleNext}
-                  className="gap-1"
-                >
+                <Button size="sm" onClick={handleNext} className="gap-1">
                   {currentStepIndex === TOUR_STEPS.length - 1 ? t('common.done') : t('common.next')}
                   {currentStepIndex < TOUR_STEPS.length - 1 && (
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -366,9 +364,10 @@ export function OnboardingTour() {
               </div>
             </div>
           </motion.div>
-        </>
+        </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 
