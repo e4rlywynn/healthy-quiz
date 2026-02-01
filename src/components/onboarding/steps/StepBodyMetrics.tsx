@@ -1,4 +1,4 @@
-import { NumberSlider } from '@/components/ui/number-slider';
+import { ScrollNumberPicker } from '@/components/ui/scroll-number-picker';
 import { Ruler, Scale, Calendar } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { OnboardingData } from '../OnboardingQuiz';
@@ -18,53 +18,53 @@ const StepBodyMetrics = ({ data, updateData }: StepBodyMetricsProps) => {
           {t('quiz.bodyMetrics.title')}
         </h2>
         
-        <p className="text-muted-foreground text-center mb-8">
+        <p className="text-muted-foreground text-center mb-6">
           {t('quiz.bodyMetrics.subtitle')}
         </p>
 
-        <div className="space-y-8">
-          {/* Age Slider */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <Calendar className="w-4 h-4 text-muted-foreground" />
+        <div className="flex flex-wrap justify-center gap-6">
+          {/* Age Picker */}
+          <div className="flex flex-col items-center">
+            <div className="flex items-center gap-2 text-sm font-medium mb-2">
+              <Calendar className="w-4 h-4 text-primary" />
               {t('quiz.bodyMetrics.age')}
             </div>
-            <NumberSlider
+            <ScrollNumberPicker
               value={data.age}
               onChange={(value) => updateData({ age: value })}
               min={18}
               max={80}
-              unit={` ${t('quiz.bodyMetrics.years')}`}
+              unit={t('quiz.bodyMetrics.years')}
             />
           </div>
 
-          {/* Height Slider */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <Ruler className="w-4 h-4 text-muted-foreground" />
+          {/* Height Picker */}
+          <div className="flex flex-col items-center">
+            <div className="flex items-center gap-2 text-sm font-medium mb-2">
+              <Ruler className="w-4 h-4 text-primary" />
               {t('quiz.bodyMetrics.height')}
             </div>
-            <NumberSlider
+            <ScrollNumberPicker
               value={data.heightCm}
               onChange={(value) => updateData({ heightCm: value })}
               min={140}
               max={210}
-              unit={` ${t('quiz.bodyMetrics.cm')}`}
+              unit={t('quiz.bodyMetrics.cm')}
             />
           </div>
 
-          {/* Weight Slider */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <Scale className="w-4 h-4 text-muted-foreground" />
+          {/* Weight Picker */}
+          <div className="flex flex-col items-center">
+            <div className="flex items-center gap-2 text-sm font-medium mb-2">
+              <Scale className="w-4 h-4 text-primary" />
               {t('quiz.bodyMetrics.weight')}
             </div>
-            <NumberSlider
+            <ScrollNumberPicker
               value={data.weightKg}
               onChange={(value) => updateData({ weightKg: value })}
               min={40}
               max={150}
-              unit={` ${t('quiz.bodyMetrics.kg')}`}
+              unit={t('quiz.bodyMetrics.kg')}
             />
           </div>
         </div>
