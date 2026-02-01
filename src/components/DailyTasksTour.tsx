@@ -127,6 +127,56 @@ export function DailyTasksTour() {
     }
   }, [isActive, currentStepIndex, location.pathname, navigate]);
 
+  // Helper function to check if element is in viewport
+  const isElementInViewport = (rect: DOMRect) => {
+    const padding = 100;
+    return (
+      rect.top >= padding &&
+      rect.left >= 0 &&
+      rect.bottom <= window.innerHeight - padding &&
+      rect.right <= window.innerWidth
+    );
+  };
+
+  // Helper function to scroll element into view and wait
+  const scrollToElementAndWait = (element: Element): Promise<void> => {
+    return new Promise((resolve) => {
+      const rect = element.getBoundingClientRect();
+      
+      if (isElementInViewport(rect)) {
+        resolve();
+        return;
+      }
+
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      let scrollTimeout: NodeJS.Timeout;
+      let lastScrollY = window.scrollY;
+      let stableScrollCount = 0;
+
+      const checkScrollComplete = () => {
+        if (window.scrollY === lastScrollY) {
+          stableScrollCount++;
+          if (stableScrollCount >= 3) {
+            resolve();
+            return;
+          }
+        } else {
+          stableScrollCount = 0;
+          lastScrollY = window.scrollY;
+        }
+        scrollTimeout = setTimeout(checkScrollComplete, 50);
+      };
+
+      scrollTimeout = setTimeout(checkScrollComplete, 100);
+
+      setTimeout(() => {
+        clearTimeout(scrollTimeout);
+        resolve();
+      }, 600);
+    });
+  };
+
   useEffect(() => {
     if (!isActive) return;
 
@@ -142,35 +192,40 @@ export function DailyTasksTour() {
     let retryTimeout: NodeJS.Timeout | null = null;
     let lastRect: DOMRect | null = null;
     let stableCount = 0;
+    let isScrolling = false;
 
-    const updatePositions = () => {
+    const updatePositions = async () => {
       const targetElement = document.querySelector(currentStep.targetSelector);
 
       if (!targetElement) {
-        // Element not found - retry with delay
         if (retryCount < maxRetries) {
           retryCount++;
           retryTimeout = setTimeout(updatePositions, 100);
         } else {
-          // Element doesn't exist after retries - hide highlight but keep tooltip visible
           console.warn(`Daily tour target not found: ${currentStep.targetSelector}`);
           setHighlightRect(null);
         }
         return;
       }
 
-      // Reset retry count on success
       retryCount = 0;
 
-      const rect = targetElement.getBoundingClientRect();
+      let rect = targetElement.getBoundingClientRect();
       
-      // Validate rect is visible (element is rendered and has dimensions)
       if (rect.width === 0 || rect.height === 0) {
         if (retryCount < maxRetries) {
           retryCount++;
           retryTimeout = setTimeout(updatePositions, 100);
         }
         return;
+      }
+
+      // Check if element is in viewport, if not - scroll to it
+      if (!isElementInViewport(rect) && !isScrolling) {
+        isScrolling = true;
+        await scrollToElementAndWait(targetElement);
+        isScrolling = false;
+        rect = targetElement.getBoundingClientRect();
       }
 
       // Check if element position is stable (animation finished)
@@ -183,7 +238,7 @@ export function DailyTasksTour() {
       }
       lastRect = rect;
 
-      // Wait for position to be stable for at least 3 checks (animation complete)
+      // Wait for position to be stable for at least 3 checks
       if (stableCount < 3) {
         retryTimeout = setTimeout(updatePositions, 50);
         return;
@@ -219,27 +274,36 @@ export function DailyTasksTour() {
       left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
       top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
 
+      // Additional check: if tooltip would be below viewport, position it above
+      if (top + tooltipHeight > window.innerHeight - 16) {
+        top = rect.top - tooltipHeight - offset;
+        top = Math.max(16, top);
+      }
+
+      // If tooltip would be above viewport, position it below
+      if (top < 16) {
+        top = rect.bottom + offset;
+        top = Math.min(top, window.innerHeight - tooltipHeight - 16);
+      }
+
       setTooltipPosition({ top, left });
     };
 
-    // Try to update positions immediately
     updatePositions();
 
-    const targetElement = document.querySelector(currentStep.targetSelector);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+    const handleScroll = () => {
+      if (!isScrolling) {
+        updatePositions();
+      }
+    };
 
-    // Update positions quickly after scroll
-    const timer = setTimeout(updatePositions, 300);
     window.addEventListener('resize', updatePositions);
-    window.addEventListener('scroll', updatePositions, true);
+    window.addEventListener('scroll', handleScroll, true);
 
     return () => {
-      clearTimeout(timer);
       if (retryTimeout) clearTimeout(retryTimeout);
       window.removeEventListener('resize', updatePositions);
-      window.removeEventListener('scroll', updatePositions, true);
+      window.removeEventListener('scroll', handleScroll, true);
     };
   }, [isActive, currentStepIndex, location.pathname]);
 

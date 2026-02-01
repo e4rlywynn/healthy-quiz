@@ -106,6 +106,60 @@ export function OnboardingTour() {
     }
   }, []);
 
+  // Helper function to check if element is in viewport
+  const isElementInViewport = (rect: DOMRect) => {
+    const padding = 100; // Extra padding to ensure visibility
+    return (
+      rect.top >= padding &&
+      rect.left >= 0 &&
+      rect.bottom <= window.innerHeight - padding &&
+      rect.right <= window.innerWidth
+    );
+  };
+
+  // Helper function to scroll element into view and wait
+  const scrollToElementAndWait = (element: Element): Promise<void> => {
+    return new Promise((resolve) => {
+      const rect = element.getBoundingClientRect();
+      
+      // If already visible, resolve immediately
+      if (isElementInViewport(rect)) {
+        resolve();
+        return;
+      }
+
+      // Scroll into view
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Wait for scroll to complete
+      let scrollTimeout: NodeJS.Timeout;
+      let lastScrollY = window.scrollY;
+      let stableScrollCount = 0;
+
+      const checkScrollComplete = () => {
+        if (window.scrollY === lastScrollY) {
+          stableScrollCount++;
+          if (stableScrollCount >= 3) {
+            resolve();
+            return;
+          }
+        } else {
+          stableScrollCount = 0;
+          lastScrollY = window.scrollY;
+        }
+        scrollTimeout = setTimeout(checkScrollComplete, 50);
+      };
+
+      scrollTimeout = setTimeout(checkScrollComplete, 100);
+
+      // Fallback timeout
+      setTimeout(() => {
+        clearTimeout(scrollTimeout);
+        resolve();
+      }, 600);
+    });
+  };
+
   useEffect(() => {
     if (!isActive) return;
 
@@ -114,8 +168,9 @@ export function OnboardingTour() {
     let retryTimeout: NodeJS.Timeout | null = null;
     let lastRect: DOMRect | null = null;
     let stableCount = 0;
+    let isScrolling = false;
 
-    const updatePositions = () => {
+    const updatePositions = async () => {
       const currentStep = TOUR_STEPS[currentStepIndex];
       const targetElement = document.querySelector(currentStep.targetSelector);
 
@@ -135,7 +190,7 @@ export function OnboardingTour() {
       // Reset retry count on success
       retryCount = 0;
 
-      const rect = targetElement.getBoundingClientRect();
+      let rect = targetElement.getBoundingClientRect();
       
       // Validate rect is visible
       if (rect.width === 0 || rect.height === 0) {
@@ -144,6 +199,15 @@ export function OnboardingTour() {
           retryTimeout = setTimeout(updatePositions, 100);
         }
         return;
+      }
+
+      // Check if element is in viewport, if not - scroll to it
+      if (!isElementInViewport(rect) && !isScrolling) {
+        isScrolling = true;
+        await scrollToElementAndWait(targetElement);
+        isScrolling = false;
+        // Get fresh rect after scroll
+        rect = targetElement.getBoundingClientRect();
       }
 
       // Check if element position is stable (animation finished)
@@ -189,8 +253,21 @@ export function OnboardingTour() {
           break;
       }
 
+      // Ensure tooltip stays within viewport
       left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
       top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
+
+      // Additional check: if tooltip would be below viewport, position it above the element
+      if (top + tooltipHeight > window.innerHeight - 16) {
+        top = rect.top - tooltipHeight - offset;
+        top = Math.max(16, top);
+      }
+
+      // If tooltip would be above viewport, position it below
+      if (top < 16) {
+        top = rect.bottom + offset;
+        top = Math.min(top, window.innerHeight - tooltipHeight - 16);
+      }
 
       setTooltipPosition({ top, left });
     };
@@ -198,23 +275,20 @@ export function OnboardingTour() {
     // Initial update
     updatePositions();
 
-    // Scroll to element
-    const currentStep = TOUR_STEPS[currentStepIndex];
-    const targetElement = document.querySelector(currentStep.targetSelector);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+    // Handle scroll events - re-check visibility and reposition
+    const handleScroll = () => {
+      if (!isScrolling) {
+        updatePositions();
+      }
+    };
 
-    // Update positions after scroll
-    const timer = setTimeout(updatePositions, 300);
     window.addEventListener('resize', updatePositions);
-    window.addEventListener('scroll', updatePositions, true);
+    window.addEventListener('scroll', handleScroll, true);
 
     return () => {
-      clearTimeout(timer);
       if (retryTimeout) clearTimeout(retryTimeout);
       window.removeEventListener('resize', updatePositions);
-      window.removeEventListener('scroll', updatePositions, true);
+      window.removeEventListener('scroll', handleScroll, true);
     };
   }, [isActive, currentStepIndex]);
 
