@@ -997,6 +997,17 @@
       "rating": "4.9",
       "reviewsCount": "2,847 reviews",
       "liveViewers": "{{count}} people viewing now",
+      "progressTitle": "Your Progress with Magicoa",
+      "week": "Week {{week}}",
+      "painLevel": "Pain Level",
+      "mobility": "Mobility",
+      "famousDoctor": {
+        "badge": "Expert Recommendation",
+        "name": "Dr. Mehmet Oz",
+        "title": "Cardiothoracic Surgeon & TV Personality",
+        "credentials": "Professor of Surgery at Columbia University, Host of 'The Dr. Oz Show'",
+        "quote": "Magicoa represents a breakthrough in joint health. In over 20 years of practice, I haven't seen a more effective and safe solution. I recommend it to all my patients suffering from joint pain."
+      },
       "benefits": {
         "painReduction": "67% pain reduction in 30 days",
         "cartilage": "Cartilage tissue restoration",
