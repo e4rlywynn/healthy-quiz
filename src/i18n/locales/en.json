@@ -1097,8 +1097,14 @@
         "title": "Personal Consultant",
         "status": "Online",
         "message": "Hello! I'll help you choose the optimal treatment course and answer all your questions.",
-        "chat": "Chat",
         "call": "Call"
+      },
+      "phoneModal": {
+        "title": "Leave your phone number",
+        "description": "Our consultant will call you back within 15 minutes and help you choose the optimal treatment course",
+        "placeholder": "+1 (___) ___-____",
+        "submit": "Call me",
+        "privacy": "By clicking, you agree to the privacy policy"
       },
       "managerTitle": "Personal manager will contact you",
       "managerDescription": "After registration, our specialist will call you within 15 minutes, explain all the program details, answer your questions and help you start the course",
