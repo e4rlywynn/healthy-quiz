@@ -27,6 +27,7 @@ import {
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import congelumProduct from '@/assets/products/congelum-product.png';
 
 interface Medication {
   id: string;
@@ -395,7 +396,17 @@ const Medicine = () => {
                 }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-lg">{med.icon}</span>
+                  {med.name === 'Congelum' ? (
+                    <div className="w-10 h-12 rounded-lg overflow-hidden border border-primary/20 bg-white flex-shrink-0">
+                      <img 
+                        src={congelumProduct} 
+                        alt="Congelum"
+                        className="w-full h-full object-contain p-0.5"
+                      />
+                    </div>
+                  ) : (
+                    <span className="text-lg">{med.icon}</span>
+                  )}
                   <div>
                     <p className="text-sm font-medium text-foreground">{med.name}</p>
                     <p className="text-xs text-muted-foreground">{med.dosage_form}</p>
@@ -417,7 +428,17 @@ const Medicine = () => {
           <DialogContent className="max-w-md max-h-[85vh]">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-3">
-                <span className="text-2xl">{selectedMedication?.icon || '💊'}</span>
+                {selectedMedication?.name === 'Congelum' ? (
+                  <div className="w-16 h-20 rounded-xl overflow-hidden border-2 border-primary/20 shadow-md bg-white flex-shrink-0">
+                    <img 
+                      src={congelumProduct} 
+                      alt="Congelum"
+                      className="w-full h-full object-contain p-1"
+                    />
+                  </div>
+                ) : (
+                  <span className="text-2xl">{selectedMedication?.icon || '💊'}</span>
+                )}
                 <div>
                   <span className="text-xl">{selectedMedication?.name}</span>
                   {selectedMedication?.dosage_form && (
@@ -428,7 +449,19 @@ const Medicine = () => {
                 </div>
               </DialogTitle>
             </DialogHeader>
-            <ScrollArea className="max-h-[60vh] pr-4">
+            
+            {/* Product hero image for Congelum */}
+            {selectedMedication?.name === 'Congelum' && (
+              <div className="rounded-xl overflow-hidden mb-2">
+                <img 
+                  src={congelumProduct}
+                  alt="Congelum Product"
+                  className="w-full h-32 object-contain bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30"
+                />
+              </div>
+            )}
+            
+            <ScrollArea className="max-h-[50vh] pr-4">
               {selectedMedication?.description ? (
                 <div className="py-2">
                   {renderMarkdownDescription(selectedMedication.description)}
