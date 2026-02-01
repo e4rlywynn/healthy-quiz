@@ -180,7 +180,12 @@ export function DailyTasksTour() {
       padding: 16,
     });
 
-    setTooltipPosition(pos);
+    // Some mobile browsers position `fixed` elements against the *layout* viewport.
+    // visualViewport offsets map our visual-viewport coordinates back to layout viewport.
+    setTooltipPosition({
+      top: pos.top + (viewport.offsetTop || 0),
+      left: pos.left + (viewport.offsetLeft || 0),
+    });
   }, [currentStepIndex, location.pathname, tooltipSize]);
 
   // Scroll to element on step change
@@ -345,73 +350,75 @@ export function DailyTasksTour() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             ref={tooltipRef}
-            className="fixed z-[102] w-[320px] max-w-[calc(100vw-32px)] bg-card rounded-2xl border border-border shadow-2xl p-4 relative"
+             className="fixed z-[102] w-[320px] max-w-[calc(100vw-32px)] bg-card rounded-2xl border border-border shadow-2xl p-4"
             style={{
               top: tooltipPosition.top,
               left: tooltipPosition.left,
             }}
           >
-            {/* Close button */}
-            <button
-              onClick={dismissTour}
-              className="absolute top-2 right-2 p-1 rounded-full hover:bg-muted transition-colors"
-              aria-label="Close tour"
-            >
-              <X className="w-4 h-4 text-muted-foreground" />
-            </button>
+             <div className="relative">
+               {/* Close button */}
+               <button
+                 onClick={dismissTour}
+                 className="absolute top-0 right-0 p-1 rounded-full hover:bg-muted transition-colors"
+                 aria-label="Close tour"
+               >
+                 <X className="w-4 h-4 text-muted-foreground" />
+               </button>
 
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                {currentStep.icon}
-              </div>
-              <h3 className="font-semibold text-foreground text-base">
-                {t(currentStep.titleKey)}
-              </h3>
-            </div>
+               <div className="flex items-center gap-3 mb-3">
+                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                   {currentStep.icon}
+                 </div>
+                 <h3 className="font-semibold text-foreground text-base">
+                   {t(currentStep.titleKey)}
+                 </h3>
+               </div>
 
-            <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-              {t(currentStep.descriptionKey)}
-            </p>
+               <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                 {t(currentStep.descriptionKey)}
+               </p>
 
-            <div className="flex items-center justify-between">
-              <div className="flex gap-1.5">
-                {TOUR_STEPS.map((_, index) => (
-                  <div
-                    key={index}
-                    className={cn(
-                      "w-2 h-2 rounded-full transition-colors",
-                      index === currentStepIndex 
-                        ? "bg-primary" 
-                        : index < currentStepIndex 
-                          ? "bg-primary/40" 
-                          : "bg-muted"
-                    )}
-                  />
-                ))}
-              </div>
+               <div className="flex items-center justify-between">
+                 <div className="flex gap-1.5">
+                   {TOUR_STEPS.map((_, index) => (
+                     <div
+                       key={index}
+                       className={cn(
+                         "w-2 h-2 rounded-full transition-colors",
+                         index === currentStepIndex 
+                           ? "bg-primary" 
+                           : index < currentStepIndex 
+                             ? "bg-primary/40" 
+                             : "bg-muted"
+                       )}
+                     />
+                   ))}
+                 </div>
 
-              <div className="flex gap-2">
-                {currentStepIndex > 0 && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handlePrev}
-                  >
-                    {t('common.back')}
-                  </Button>
-                )}
-                <Button
-                  size="sm"
-                  onClick={handleNext}
-                  className="gap-1"
-                >
-                  {currentStepIndex === TOUR_STEPS.length - 1 ? t('common.done') : t('common.next')}
-                  {currentStepIndex < TOUR_STEPS.length - 1 && (
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  )}
-                </Button>
-              </div>
-            </div>
+                 <div className="flex gap-2">
+                   {currentStepIndex > 0 && (
+                     <Button
+                       variant="ghost"
+                       size="sm"
+                       onClick={handlePrev}
+                     >
+                       {t('common.back')}
+                     </Button>
+                   )}
+                   <Button
+                     size="sm"
+                     onClick={handleNext}
+                     className="gap-1"
+                   >
+                     {currentStepIndex === TOUR_STEPS.length - 1 ? t('common.done') : t('common.next')}
+                     {currentStepIndex < TOUR_STEPS.length - 1 && (
+                       <ArrowRight className="w-3.5 h-3.5" />
+                     )}
+                   </Button>
+                 </div>
+               </div>
+             </div>
           </motion.div>
         </div>
       )}
