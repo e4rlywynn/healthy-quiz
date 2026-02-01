@@ -236,18 +236,30 @@ export const PersonalizedRecommendations = () => {
 
   return (
     <div className="space-y-4">
-      <div className="bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10 rounded-2xl p-4 border border-primary/20">
-        <h2 className="text-lg font-bold text-foreground">
-          {onboardingData.name 
-            ? t('recommendations.planReadyName', { name: onboardingData.name }) 
-            : t('recommendations.planReady')}
-        </h2>
-        {timelineMessage && (
-          <p className="text-sm text-muted-foreground mt-1">
-            {timelineMessage}
-          </p>
-        )}
-      </div>
+      <button
+        onClick={() => navigate('/my-plan')}
+        className="w-full bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10 rounded-2xl p-4 border border-primary/20 hover:border-primary/40 hover:shadow-lg transition-all text-left group"
+      >
+        <div className="flex items-center justify-between">
+          <div className="flex-1">
+            <div className="flex items-center gap-2 mb-1">
+              <Sparkles className="w-4 h-4 text-primary" />
+              <span className="text-xs font-medium text-primary">{t('recommendations.personalPlan')}</span>
+            </div>
+            <h2 className="text-lg font-bold text-foreground">
+              {onboardingData.name 
+                ? t('recommendations.planReadyName', { name: onboardingData.name }) 
+                : t('recommendations.planReady')}
+            </h2>
+            {timelineMessage && (
+              <p className="text-sm text-muted-foreground mt-1">
+                {timelineMessage}
+              </p>
+            )}
+          </div>
+          <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+        </div>
+      </button>
 
       <div>
         <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
