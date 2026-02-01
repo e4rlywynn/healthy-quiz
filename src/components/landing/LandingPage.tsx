@@ -23,7 +23,7 @@ const LandingPage = () => {
     {
       icon: Target,
       title: 'Персонализированный план',
-      description: 'ИИ анализирует 29 параметров вашего здоровья'
+      description: 'Эксперт анализирует ваши симптомы и цели'
     },
     {
       icon: Clock,
@@ -37,7 +37,7 @@ const LandingPage = () => {
     },
     {
       icon: Users,
-      title: '50 000+ пользователей',
+      title: '47 000+ клиентов',
       description: 'Уже улучшили своё здоровье'
     }
   ];
@@ -96,8 +96,8 @@ const LandingPage = () => {
           </h1>
 
           <p className="text-lg text-muted-foreground">
-            Пройдите 5-минутный тест и получите персональную программу восстановления, 
-            составленную специально для вас
+            Пройдите короткий тест и получите персональную программу восстановления, 
+            составленную экспертом специально для вас
           </p>
 
           {/* Features List */}
@@ -131,7 +131,7 @@ const LandingPage = () => {
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
             <p className="text-xs text-muted-foreground mt-3">
-              ⏱️ Займёт всего 5 минут • 100% бесплатно
+              ⏱️ Займёт всего 2 минуты • 100% бесплатно
             </p>
           </motion.div>
         </motion.div>
@@ -202,8 +202,8 @@ const LandingPage = () => {
           <h2 className="text-xl font-bold text-center mb-6">Как это работает?</h2>
           <div className="space-y-4">
             {[
-              { step: 1, icon: Brain, title: 'Пройдите тест', desc: 'Ответьте на вопросы о вашем здоровье' },
-              { step: 2, icon: Activity, title: 'Получите план', desc: 'ИИ создаст персональную программу' },
+              { step: 1, icon: Brain, title: 'Пройдите тест', desc: 'Ответьте на 5 вопросов о вашем здоровье' },
+              { step: 2, icon: Activity, title: 'Получите план', desc: 'Эксперт создаст персональную программу' },
               { step: 3, icon: Heart, title: 'Следуйте рекомендациям', desc: 'Увидите результат уже через неделю' }
             ].map((item, index) => (
               <motion.div
@@ -237,7 +237,7 @@ const LandingPage = () => {
               Начните бесплатно уже сейчас
             </h3>
             <p className="text-muted-foreground mb-4">
-              Присоединяйтесь к 50 000+ людей, которые уже изменили свою жизнь
+              Присоединяйтесь к 47 000+ людей, которые уже изменили свою жизнь
             </p>
             <Button 
               size="lg" 
