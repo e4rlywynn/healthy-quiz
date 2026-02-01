@@ -73,6 +73,9 @@ export interface OnboardingData {
   movementLimitation: string;
   painTime: string;
   desiredResult: string;
+  // New fields for simplified quiz
+  personalResult: string;
+  skipName: boolean;
 }
 
 const initialData: OnboardingData = {
@@ -108,6 +111,9 @@ const initialData: OnboardingData = {
   movementLimitation: '',
   painTime: '',
   desiredResult: '',
+  // New fields for simplified quiz
+  personalResult: '',
+  skipName: false,
 };
 
 const STEPS = [

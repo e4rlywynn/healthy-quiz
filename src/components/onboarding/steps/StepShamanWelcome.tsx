@@ -1,0 +1,102 @@
+import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
+import { useRegion } from '@/hooks/useRegion';
+import { Sparkles, Star } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+interface StepShamanWelcomeProps {
+  onStart: () => void;
+}
+
+const StepShamanWelcome = ({ onStart }: StepShamanWelcomeProps) => {
+  const { t } = useTranslation();
+  const { doctor } = useRegion();
+
+  return (
+    <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col justify-center items-center text-center px-4">
+        {/* Shaman/Doctor Avatar */}
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="relative mb-6"
+        >
+          <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl shadow-primary/20">
+            <img
+              src={doctor.image}
+              alt={doctor.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="absolute -bottom-2 -right-2 w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center shadow-lg">
+            <Sparkles className="w-5 h-5 text-white" />
+          </div>
+        </motion.div>
+
+        {/* Title */}
+        <motion.h1
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="text-2xl md:text-3xl font-bold text-foreground mb-4 leading-tight"
+        >
+          {t('quizSimplified.shamanWelcome.title')}
+        </motion.h1>
+
+        {/* Subtitle with doctor name */}
+        <motion.p
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+          className="text-muted-foreground mb-8 max-w-sm leading-relaxed"
+        >
+          {t('quizSimplified.shamanWelcome.subtitle', { doctorName: doctor.name })}
+        </motion.p>
+
+        {/* Benefits */}
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+          className="w-full max-w-sm space-y-3 mb-8"
+        >
+          {['benefit1', 'benefit2', 'benefit3'].map((key) => (
+            <div 
+              key={key}
+              className="flex items-center gap-3 bg-card/50 rounded-xl p-3 border border-border/50"
+            >
+              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <Star className="w-4 h-4 text-primary" />
+              </div>
+              <span className="text-sm text-foreground text-left">
+                {t(`quizSimplified.shamanWelcome.${key}`)}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+
+        {/* CTA Button */}
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.5 }}
+          className="w-full max-w-sm"
+        >
+          <Button 
+            onClick={onStart}
+            size="lg"
+            className="w-full btn-premium h-14 text-lg"
+          >
+            {t('quizSimplified.shamanWelcome.startQuiz')}
+          </Button>
+          <p className="text-xs text-muted-foreground mt-3">
+            {t('quizSimplified.shamanWelcome.duration')}
+          </p>
+        </motion.div>
+      </div>
+    </div>
+  );
+};
+
+export default StepShamanWelcome;

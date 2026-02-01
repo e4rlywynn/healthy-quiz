@@ -23,6 +23,7 @@ import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import Paywall from "./pages/Paywall";
 import Onboarding from "./pages/Onboarding";
+import OnboardingSimplified from "./pages/OnboardingSimplified";
 import MyPlan from "./pages/MyPlan";
 import NotFound from "./pages/NotFound";
 
@@ -39,6 +40,7 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/onboarding" element={<Onboarding />} />
+              <Route path="/quiz" element={<OnboardingSimplified />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/profile" element={<Profile />} />
