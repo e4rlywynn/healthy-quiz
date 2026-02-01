@@ -19,7 +19,7 @@ const JOINT_GOALS = [
 const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
   const { t } = useTranslation();
   const { doctor } = useRegion();
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
