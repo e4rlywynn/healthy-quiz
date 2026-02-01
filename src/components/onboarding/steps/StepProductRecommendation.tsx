@@ -28,11 +28,7 @@ import {
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
-import i18n from '@/i18n';
-
-// Import doctor images
-import doctorRuImage from '@/assets/doctors/doctor-ru.png';
-import doctorEnImage from '@/assets/doctors/doctor-en.png';
+import { useRegion } from '@/hooks/useRegion';
 
 interface StepProductRecommendationProps {
   onContinue: () => void;
@@ -43,9 +39,9 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
   const [timeLeft, setTimeLeft] = useState({ minutes: 14, seconds: 59 });
   const [viewersCount, setViewersCount] = useState(127);
   const [progressWeek, setProgressWeek] = useState(0);
-
-  const currentLanguage = i18n.language;
-  const isRussian = currentLanguage === 'ru' || currentLanguage.startsWith('ru-');
+  
+  // Use regional doctor
+  const { doctor: famousDoctor, region } = useRegion();
 
   // Countdown timer for urgency
   useEffect(() => {
@@ -104,15 +100,6 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
     { value: '30', label: t('quiz.productRecommendation.stats.firstResults') },
     { value: '50,000+', label: t('quiz.productRecommendation.stats.successfulCourses') },
   ];
-
-  // Get famous doctor based on language
-  const famousDoctor = {
-    name: t('quiz.productRecommendation.famousDoctor.name'),
-    title: t('quiz.productRecommendation.famousDoctor.title'),
-    credentials: t('quiz.productRecommendation.famousDoctor.credentials'),
-    quote: t('quiz.productRecommendation.famousDoctor.quote'),
-    image: isRussian ? doctorRuImage : doctorEnImage,
-  };
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto -mx-5 px-5 pb-24">
@@ -426,89 +413,73 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           {t('quiz.productRecommendation.badges.certified')}
         </div>
         <div className="px-3 py-1.5 rounded-lg bg-muted/50 border border-border text-xs font-medium text-muted-foreground flex items-center gap-1">
-          <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
-          {t('quiz.productRecommendation.badges.clinicalTrials')}
+          <Shield className="w-3.5 h-3.5 text-blue-500" />
+          {t('quiz.productRecommendation.badges.natural')}
         </div>
         <div className="px-3 py-1.5 rounded-lg bg-muted/50 border border-border text-xs font-medium text-muted-foreground flex items-center gap-1">
-          <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
-          {t('quiz.productRecommendation.badges.gmp')}
+          <Award className="w-3.5 h-3.5 text-amber-500" />
+          {t('quiz.productRecommendation.badges.tested')}
         </div>
       </motion.div>
 
-      {/* Guarantee */}
+      {/* Manager contact */}
       <motion.div 
-        className="rounded-2xl bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/30 p-4 mb-4"
+        className="rounded-2xl border border-border bg-card p-4 mb-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5 }}
       >
-        <div className="flex items-start gap-3">
-          <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center flex-shrink-0">
-            <Shield className="w-6 h-6 text-green-500" />
-          </div>
+        <div className="flex items-center gap-3 mb-3">
+          <Avatar className="w-12 h-12 border-2 border-primary/30">
+            <AvatarImage src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=face" />
+            <AvatarFallback>МК</AvatarFallback>
+          </Avatar>
           <div>
-            <h3 className="font-semibold text-foreground mb-1">
-              {t('quiz.productRecommendation.guaranteeTitle')}
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {t('quiz.productRecommendation.guaranteeDescription')}
-            </p>
+            <h4 className="font-semibold text-foreground">{t('quiz.productRecommendation.manager.name')}</h4>
+            <p className="text-sm text-muted-foreground">{t('quiz.productRecommendation.manager.title')}</p>
           </div>
+          <div className="ml-auto">
+            <span className="inline-flex items-center gap-1 text-xs text-green-600 bg-green-500/10 px-2 py-1 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+              {t('quiz.productRecommendation.manager.status')}
+            </span>
+          </div>
+        </div>
+        
+        <p className="text-sm text-muted-foreground mb-3">
+          {t('quiz.productRecommendation.manager.message')}
+        </p>
+
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="outline" size="sm" className="gap-2">
+            <MessageCircle className="w-4 h-4" />
+            {t('quiz.productRecommendation.manager.chat')}
+          </Button>
+          <Button variant="outline" size="sm" className="gap-2">
+            <Phone className="w-4 h-4" />
+            {t('quiz.productRecommendation.manager.call')}
+          </Button>
         </div>
       </motion.div>
 
-      {/* Manager contact info */}
+      {/* Fixed bottom CTA */}
       <motion.div 
-        className="rounded-2xl bg-gradient-to-r from-accent/20 to-primary/10 border border-accent/30 p-4 mb-4"
+        className="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.6 }}
-      >
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
-            <Phone className="w-6 h-6 text-accent-foreground" />
-          </div>
-          <div className="flex-1">
-            <h3 className="font-semibold text-foreground mb-1">
-              {t('quiz.productRecommendation.managerTitle')}
-            </h3>
-            <p className="text-sm text-muted-foreground mb-3">
-              {t('quiz.productRecommendation.managerDescription')}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                <Clock className="w-3 h-3" />
-                {t('quiz.productRecommendation.callTime')}
-              </span>
-              <span className="inline-flex items-center gap-1 text-xs text-green-600">
-                <CheckCircle2 className="w-3 h-3" />
-                {t('quiz.productRecommendation.free')}
-              </span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* CTA Button */}
-      <motion.div 
-        className="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent z-50"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.7 }}
+        transition={{ delay: 0.5 }}
       >
         <Button 
           onClick={onContinue}
-          size="lg"
-          className="w-full btn-premium h-14 text-base font-semibold relative overflow-hidden group"
+          className="w-full h-14 text-lg font-bold rounded-2xl bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-xl shadow-primary/30"
         >
-          <span className="relative z-10 flex items-center gap-2">
+          <span className="flex items-center gap-2">
             {t('quiz.productRecommendation.cta')}
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-5 h-5" />
           </span>
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
         </Button>
         <p className="text-center text-xs text-muted-foreground mt-2">
-          {t('quiz.productRecommendation.stepsLeft')}
+          {t('quiz.productRecommendation.ctaSubtext')}
         </p>
       </motion.div>
     </div>
