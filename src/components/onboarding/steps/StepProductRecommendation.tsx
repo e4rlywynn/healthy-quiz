@@ -418,7 +418,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
         </div>
         <div className="px-3 py-1.5 rounded-lg bg-muted/50 border border-border text-xs font-medium text-muted-foreground flex items-center gap-1">
           <Award className="w-3.5 h-3.5 text-amber-500" />
-          {t('quiz.productRecommendation.badges.tested')}
+          {t('quiz.productRecommendation.badges.gmp')}
         </div>
       </motion.div>
 
