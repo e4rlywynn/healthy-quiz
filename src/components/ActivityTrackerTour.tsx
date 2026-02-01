@@ -1,7 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Settings, Plus, ArrowRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { getViewportMetrics } from '@/lib/viewport';
+import { computeAnchoredTooltipPosition } from '@/lib/tour/anchoredTooltip';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -45,6 +48,8 @@ export function ActivityTrackerTour() {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
   const [highlightRect, setHighlightRect] = useState<DOMRect | null>(null);
+  const tooltipRef = useRef<HTMLDivElement | null>(null);
+  const [tooltipSize, setTooltipSize] = useState({ width: 320, height: 180 });
 
   // Only show on /activity route
   useEffect(() => {
@@ -71,6 +76,23 @@ export function ActivityTrackerTour() {
       return () => clearTimeout(timer);
     }
   }, [location.pathname]);
+
+  // Measure tooltip size (important on mobile where text can wrap differently)
+  useEffect(() => {
+    if (!isActive) return;
+    const raf = requestAnimationFrame(() => {
+      const el = tooltipRef.current;
+      if (!el) return;
+      const next = {
+        width: el.offsetWidth || 320,
+        height: el.offsetHeight || 180,
+      };
+      setTooltipSize((prev) =>
+        prev.width === next.width && prev.height === next.height ? prev : next
+      );
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isActive, currentStepIndex]);
 
   useEffect(() => {
     if (!isActive) return;
@@ -123,35 +145,20 @@ export function ActivityTrackerTour() {
 
       setHighlightRect(rect);
 
-      let top = 0;
-      let left = 0;
-      const tooltipWidth = 320;
-      const tooltipHeight = 180;
-      const offset = 16;
+      const viewport = getViewportMetrics();
+      const viewportWidth = Math.max(1, viewport.width);
+      const viewportHeight = Math.max(1, viewport.height);
 
-      switch (currentStep.position) {
-        case 'bottom':
-          top = rect.bottom + offset;
-          left = rect.left + rect.width / 2 - tooltipWidth / 2;
-          break;
-        case 'top':
-          top = rect.top - tooltipHeight - offset;
-          left = rect.left + rect.width / 2 - tooltipWidth / 2;
-          break;
-        case 'left':
-          top = rect.top + rect.height / 2 - tooltipHeight / 2;
-          left = rect.left - tooltipWidth - offset;
-          break;
-        case 'right':
-          top = rect.top + rect.height / 2 - tooltipHeight / 2;
-          left = rect.right + offset;
-          break;
-      }
+      const pos = computeAnchoredTooltipPosition({
+        anchorRect: rect,
+        preferredSide: currentStep.position,
+        tooltipSize,
+        viewportSize: { width: viewportWidth, height: viewportHeight },
+        gap: 16,
+        padding: 16,
+      });
 
-      left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
-      top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
-
-      setTooltipPosition({ top, left });
+      setTooltipPosition(pos);
     };
 
     updatePositions();
@@ -165,13 +172,20 @@ export function ActivityTrackerTour() {
     window.addEventListener('resize', updatePositions);
     window.addEventListener('scroll', updatePositions, true);
 
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', updatePositions);
+    vv?.addEventListener('scroll', updatePositions);
+
     return () => {
       clearTimeout(timer);
       if (retryTimeout) clearTimeout(retryTimeout);
       window.removeEventListener('resize', updatePositions);
       window.removeEventListener('scroll', updatePositions, true);
+
+      vv?.removeEventListener('resize', updatePositions);
+      vv?.removeEventListener('scroll', updatePositions);
     };
-  }, [isActive, currentStepIndex]);
+  }, [isActive, currentStepIndex, tooltipSize]);
 
   const handleNext = () => {
     if (currentStepIndex < TOUR_STEPS.length - 1) {
@@ -198,10 +212,11 @@ export function ActivityTrackerTour() {
   };
 
   if (!isActive) return null;
+  if (typeof document === 'undefined') return null;
 
   const currentStep = TOUR_STEPS[currentStepIndex];
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isActive && (
         <>
@@ -230,10 +245,11 @@ export function ActivityTrackerTour() {
 
           <motion.div
             key={currentStep.id}
+            ref={tooltipRef}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed z-[102] w-[320px] bg-card rounded-2xl border border-border shadow-2xl p-4 relative"
+            className="fixed z-[102] w-[320px] max-w-[calc(100vw-32px)] bg-card rounded-2xl border border-border shadow-2xl p-4 relative"
             style={{
               top: tooltipPosition.top,
               left: tooltipPosition.left,
@@ -302,7 +318,8 @@ export function ActivityTrackerTour() {
           </motion.div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 

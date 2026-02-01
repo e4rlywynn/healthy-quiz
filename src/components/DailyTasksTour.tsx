@@ -4,6 +4,7 @@ import { Phone, Footprints, ArrowRight, Target, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { getViewportMetrics } from '@/lib/viewport';
+import { computeAnchoredTooltipPosition } from '@/lib/tour/anchoredTooltip';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -33,6 +34,8 @@ export function DailyTasksTour() {
   const [highlightRect, setHighlightRect] = useState<DOMRect | null>(null);
   const [isReady, setIsReady] = useState(false);
   const rafRef = useRef<number | null>(null);
+  const tooltipRef = useRef<HTMLDivElement | null>(null);
+  const [tooltipSize, setTooltipSize] = useState({ width: 320, height: 180 });
 
   const TOUR_STEPS: DailyTourStep[] = [
     {
@@ -114,6 +117,23 @@ export function DailyTasksTour() {
     };
   }, [isActive]);
 
+  // Measure tooltip size (important on mobile where text can wrap differently)
+  useEffect(() => {
+    if (!isActive) return;
+    const raf = requestAnimationFrame(() => {
+      const el = tooltipRef.current;
+      if (!el) return;
+      const next = {
+        width: el.offsetWidth || 320,
+        height: el.offsetHeight || 180,
+      };
+      setTooltipSize((prev) =>
+        prev.width === next.width && prev.height === next.height ? prev : next
+      );
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isActive, currentStepIndex]);
+
   // Navigate to the correct route when step changes
   useEffect(() => {
     if (!isActive) return;
@@ -151,46 +171,17 @@ export function DailyTasksTour() {
     const viewportWidth = Math.max(1, viewport.width);
     const viewportHeight = Math.max(1, viewport.height);
 
-    let top = 0;
-    let left = 0;
-    const tooltipWidth = 320;
-    const tooltipHeight = 180;
-    const offset = 16;
+    const pos = computeAnchoredTooltipPosition({
+      anchorRect: rect,
+      preferredSide: currentStep.position,
+      tooltipSize,
+      viewportSize: { width: viewportWidth, height: viewportHeight },
+      gap: 16,
+      padding: 16,
+    });
 
-    switch (currentStep.position) {
-      case 'bottom':
-        top = rect.bottom + offset;
-        left = rect.left + rect.width / 2 - tooltipWidth / 2;
-        break;
-      case 'top':
-        top = rect.top - tooltipHeight - offset;
-        left = rect.left + rect.width / 2 - tooltipWidth / 2;
-        break;
-      case 'left':
-        top = rect.top + rect.height / 2 - tooltipHeight / 2;
-        left = rect.left - tooltipWidth - offset;
-        break;
-      case 'right':
-        top = rect.top + rect.height / 2 - tooltipHeight / 2;
-        left = rect.right + offset;
-        break;
-    }
-
-    left = Math.max(16, Math.min(left, viewportWidth - tooltipWidth - 16));
-    top = Math.max(16, Math.min(top, viewportHeight - tooltipHeight - 16));
-
-    if (top + tooltipHeight > viewportHeight - 16) {
-      top = rect.top - tooltipHeight - offset;
-      top = Math.max(16, top);
-    }
-
-    if (top < 16) {
-      top = rect.bottom + offset;
-      top = Math.min(top, viewportHeight - tooltipHeight - 16);
-    }
-
-    setTooltipPosition({ top, left });
-  }, [currentStepIndex, location.pathname]);
+    setTooltipPosition(pos);
+  }, [currentStepIndex, location.pathname, tooltipSize]);
 
   // Scroll to element on step change
   useEffect(() => {
@@ -353,7 +344,8 @@ export function DailyTasksTour() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-             className="fixed z-[102] w-[320px] max-w-[calc(100vw-32px)] bg-card rounded-2xl border border-border shadow-2xl p-4 relative"
+            ref={tooltipRef}
+            className="fixed z-[102] w-[320px] max-w-[calc(100vw-32px)] bg-card rounded-2xl border border-border shadow-2xl p-4 relative"
             style={{
               top: tooltipPosition.top,
               left: tooltipPosition.left,
