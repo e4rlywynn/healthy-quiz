@@ -126,11 +126,11 @@ const countryToRegion: Record<string, RegionCode> = {
 // Famous doctors per region
 const regionDoctors: Record<RegionCode, Omit<RegionalDoctor, 'region'>> = {
   ru: {
-    name: 'Елена Малышева',
-    title: 'Доктор медицинских наук, профессор',
-    credentials: 'Телеведущая, главный редактор журнала "Здоровье"',
-    quote: 'Congelum — это революция в лечении суставов. Охлаждающая формула с ментолом и эфирными маслами обеспечивает мгновенное облегчение и глубокое восстановление.',
-    image: doctorRuImage,
+    name: 'Хорхе Гонсалес "Эль Брухо"',
+    title: 'Традиционный целитель и шаман',
+    credentials: 'Специалист по народной медицине и восстановлению суставов',
+    quote: 'Congelum объединяет древнюю мудрость с современной наукой. Охлаждающая формула с ментолом обеспечивает мгновенное облегчение и глубокое восстановление.',
+    image: doctorMxImage,
   },
   en: {
     name: 'Dr. Mehmet Oz',
