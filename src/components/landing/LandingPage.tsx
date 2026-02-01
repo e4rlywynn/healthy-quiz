@@ -124,7 +124,7 @@ const LandingPage = () => {
           >
             <Button 
               size="lg" 
-              onClick={() => navigate('/onboarding')} 
+              onClick={() => navigate('/quiz')}
               className="w-full h-14 text-lg font-semibold shadow-lg shadow-primary/25 group"
             >
               Пройти бесплатный тест
@@ -241,7 +241,7 @@ const LandingPage = () => {
             </p>
             <Button 
               size="lg" 
-              onClick={() => navigate('/onboarding')} 
+              onClick={() => navigate('/quiz')} 
               className="w-full h-14 text-lg font-semibold"
             >
               Начать бесплатный тест

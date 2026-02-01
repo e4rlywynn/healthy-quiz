@@ -536,7 +536,8 @@
       "motivation": "Motivation",
       "yourResult": "Your Result",
       "createAccount": "Create Account",
-      "quiz": "Quiz"
+      "quiz": "Quiz",
+      "question": "Question {{number}}"
     },
     "welcome": {
       "title": "Let's Start!",
@@ -1143,5 +1144,40 @@
     "somethingWentWrong": "Something went wrong. Please try again.",
     "registrationSuccess": "Registration successful!",
     "checkEmailDescription": "Check your email to confirm your account"
+  },
+  "quizSimplified": {
+    "shamanWelcome": {
+      "title": "Get Your Personal Joint Recovery Plan",
+      "subtitle": "{{doctorName}} will prepare personalized recommendations for you. Answer 5 questions to receive them.",
+      "benefit1": "Personal recovery program",
+      "benefit2": "Recommendations based on your symptoms",
+      "benefit3": "Free specialist consultation",
+      "startQuiz": "Take the Quiz",
+      "duration": "Takes about 2 minutes • Free"
+    },
+    "personalResult": {
+      "title": "What result do you want to achieve in 30 days?",
+      "subtitle": "Write as briefly and clearly as possible",
+      "placeholder": "For example: I want to walk without pain, climb stairs easily...",
+      "hint": "Your answer will help create the most accurate recommendations to achieve your desired result",
+      "continue": "Continue",
+      "skip": "Skip question"
+    },
+    "userName": {
+      "title": "How should we address you in your personal plan?",
+      "subtitle": "This will help personalize your recommendations",
+      "placeholder": "For example, Maria",
+      "skipOption": "Continue without name",
+      "privacyNote": "Your data will remain confidential. You don't have to provide your name — it won't affect the quality of recommendations."
+    },
+    "loadingAnalysis": {
+      "title": "Almost ready!",
+      "subtitle": "Analyzing your answers...",
+      "steps": {
+        "collecting": "Collecting your answers",
+        "analyzing": "Analyzing symptoms and goals",
+        "preparing": "Preparing personalized recommendations"
+      }
+    }
   }
 }

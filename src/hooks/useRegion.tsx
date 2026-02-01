@@ -140,10 +140,10 @@ const regionDoctors: Record<RegionCode, Omit<RegionalDoctor, 'region'>> = {
     image: doctorEnImage,
   },
   es: {
-    name: 'Dra. Ana García',
-    title: 'Especialista en Reumatología',
-    credentials: 'Hospital Universitario La Paz, Madrid',
-    quote: 'Congelum es un avance revolucionario en el tratamiento de las articulaciones. La fórmula refrescante con mentol proporciona alivio instantáneo.',
+    name: 'Jorge González "El Brujo"',
+    title: 'Médico y chamán tradicional',
+    credentials: 'Especialista en medicina natural y recuperación articular',
+    quote: 'Congelum combina la sabiduría ancestral con la ciencia moderna. La fórmula refrescante con mentol proporciona alivio instantáneo y recuperación profunda.',
     image: doctorEsImage,
   },
   br: {
@@ -154,10 +154,10 @@ const regionDoctors: Record<RegionCode, Omit<RegionalDoctor, 'region'>> = {
     image: doctorBrImage,
   },
   mx: {
-    name: 'Dr. Juan Rivera',
-    title: 'Especialista en Medicina Interna',
-    credentials: 'Corresponsal Médico de Univision',
-    quote: 'Congelum es un avance extraordinario para la salud de las articulaciones. La fórmula refrescante ofrece resultados visibles en semanas.',
+    name: 'Jorge González "El Brujo"',
+    title: 'Médico y chamán tradicional',
+    credentials: 'Especialista en medicina natural y recuperación articular',
+    quote: 'Congelum combina la sabiduría ancestral con la ciencia moderna. La fórmula refrescante con mentol proporciona alivio instantáneo y recuperación profunda.',
     image: doctorMxImage,
   },
   pt: {
