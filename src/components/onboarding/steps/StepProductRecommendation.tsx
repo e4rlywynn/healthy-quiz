@@ -29,6 +29,8 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
 import { useRegion } from '@/hooks/useRegion';
+import congelumProduct from '@/assets/products/congelum-product.png';
+import congelumHero from '@/assets/products/congelum-hero.png';
 
 interface StepProductRecommendationProps {
   onContinue: () => void;
@@ -296,6 +298,32 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
         </div>
       </motion.div>
 
+      {/* Product Hero Image */}
+      <motion.div 
+        className="relative rounded-2xl overflow-hidden mb-4"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.85 }}
+      >
+        <img 
+          src={congelumHero} 
+          alt="Congelum Joint Cooling Gel"
+          className="w-full h-48 object-cover rounded-2xl"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+        <div className="absolute bottom-3 left-3 right-3">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium text-white bg-primary/80 backdrop-blur px-2 py-1 rounded-full">
+              {t('quiz.productRecommendation.expertChoice')}
+            </span>
+            <span className="text-xs font-medium text-white bg-green-500/80 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1">
+              <Flame className="w-3 h-3" />
+              {t('quiz.productRecommendation.bestseller')}
+            </span>
+          </div>
+        </div>
+      </motion.div>
+
       {/* Product card with benefits */}
       <motion.div 
         className="relative rounded-3xl bg-gradient-to-br from-primary/10 via-card to-accent/10 border border-primary/30 p-5 mb-4 overflow-hidden"
@@ -307,27 +335,33 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
         <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-accent/20 rounded-full blur-3xl" />
         
         <div className="relative">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                  {t('quiz.productRecommendation.expertChoice')}
-                </span>
-                <span className="text-xs font-medium text-green-600 bg-green-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <Flame className="w-3 h-3" />
-                  {t('quiz.productRecommendation.bestseller')}
-                </span>
+          {/* Product Image in Card */}
+          <div className="flex items-start gap-4 mb-4">
+            <motion.div 
+              className="relative flex-shrink-0"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.95, type: "spring" }}
+            >
+              <div className="w-20 h-24 rounded-xl overflow-hidden border-2 border-primary/20 shadow-lg bg-white">
+                <img 
+                  src={congelumProduct} 
+                  alt="Congelum"
+                  className="w-full h-full object-contain p-1"
+                />
               </div>
+            </motion.div>
+            
+            <div className="flex-1">
               <h2 className="text-2xl font-bold text-foreground">{t('quiz.productRecommendation.productName')}</h2>
               <p className="text-sm text-muted-foreground">{t('quiz.productRecommendation.productDescription')}</p>
-            </div>
-            
-            <div className="flex flex-col items-end gap-1">
-              <div className="flex items-center gap-1 bg-yellow-500/10 px-2 py-1 rounded-lg">
-                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                <span className="text-sm font-bold text-yellow-600">{t('quiz.productRecommendation.rating')}</span>
+              <div className="flex items-center gap-2 mt-2">
+                <div className="flex items-center gap-1 bg-yellow-500/10 px-2 py-1 rounded-lg">
+                  <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                  <span className="text-sm font-bold text-yellow-600">{t('quiz.productRecommendation.rating')}</span>
+                </div>
+                <span className="text-xs text-muted-foreground">{t('quiz.productRecommendation.reviewsCount')}</span>
               </div>
-              <span className="text-xs text-muted-foreground">{t('quiz.productRecommendation.reviewsCount')}</span>
             </div>
           </div>
 
