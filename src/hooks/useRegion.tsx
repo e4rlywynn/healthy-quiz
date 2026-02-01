@@ -11,6 +11,7 @@ import doctorPtImage from '@/assets/doctors/doctor-pt.png';
 import doctorDeImage from '@/assets/doctors/doctor-de.png';
 import doctorFrImage from '@/assets/doctors/doctor-fr.png';
 import doctorAsiaImage from '@/assets/doctors/doctor-asia.png';
+import shamanJorgeImage from '@/assets/doctors/shaman-jorge.png';
 
 export type RegionCode = 'ru' | 'en' | 'es' | 'br' | 'mx' | 'pt' | 'de' | 'fr' | 'asia';
 
@@ -130,7 +131,7 @@ const regionDoctors: Record<RegionCode, Omit<RegionalDoctor, 'region'>> = {
     title: 'Традиционный целитель и шаман',
     credentials: 'Специалист по народной медицине и восстановлению суставов',
     quote: 'Congelum объединяет древнюю мудрость с современной наукой. Охлаждающая формула с ментолом обеспечивает мгновенное облегчение и глубокое восстановление.',
-    image: doctorMxImage,
+    image: shamanJorgeImage,
   },
   en: {
     name: 'Dr. Mehmet Oz',
@@ -144,7 +145,7 @@ const regionDoctors: Record<RegionCode, Omit<RegionalDoctor, 'region'>> = {
     title: 'Médico y chamán tradicional',
     credentials: 'Especialista en medicina natural y recuperación articular',
     quote: 'Congelum combina la sabiduría ancestral con la ciencia moderna. La fórmula refrescante con mentol proporciona alivio instantáneo y recuperación profunda.',
-    image: doctorEsImage,
+    image: shamanJorgeImage,
   },
   br: {
     name: 'Dr. Drauzio Varella',
@@ -158,7 +159,7 @@ const regionDoctors: Record<RegionCode, Omit<RegionalDoctor, 'region'>> = {
     title: 'Médico y chamán tradicional',
     credentials: 'Especialista en medicina natural y recuperación articular',
     quote: 'Congelum combina la sabiduría ancestral con la ciencia moderna. La fórmula refrescante con mentol proporciona alivio instantáneo y recuperación profunda.',
-    image: doctorMxImage,
+    image: shamanJorgeImage,
   },
   pt: {
     name: 'Dra. Maria Santos',
