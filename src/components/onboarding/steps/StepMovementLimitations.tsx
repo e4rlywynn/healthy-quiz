@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
-import { Check } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepMovementLimitationsProps {
@@ -20,30 +21,47 @@ const StepMovementLimitations = ({ data, updateData }: StepMovementLimitationsPr
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
-        <h2 className="text-2xl font-bold text-foreground text-center mb-2">
+        <motion.h2 
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-2xl font-bold text-foreground text-center mb-2"
+        >
           {t('quiz.movementLimitations.title')}
-        </h2>
+        </motion.h2>
         
-        <p className="text-muted-foreground text-center mb-8">
+        <motion.p 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.1 }}
+          className="text-muted-foreground text-center mb-8"
+        >
           {t('quiz.movementLimitations.subtitle')}
-        </p>
+        </motion.p>
 
         <div className="space-y-3">
-          {LIMITATIONS.map((limitation) => {
+          {LIMITATIONS.map((limitation, index) => {
             const isSelected = data.movementLimitation === limitation.id;
             return (
-              <button
+              <motion.button
                 key={limitation.id}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.15 + index * 0.08, type: "spring", stiffness: 300, damping: 25 }}
+                whileHover={{ scale: 1.02, x: 4 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => updateData({ movementLimitation: limitation.id })}
                 className={cn(
-                  'w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all text-left',
-                  isSelected
-                    ? 'border-primary bg-primary/10 shadow-lg shadow-primary/20'
-                    : 'border-border/50 hover:border-primary/50 bg-card'
+                  'quiz-option w-full group',
+                  isSelected && 'quiz-option-selected'
                 )}
               >
-                <span className="text-3xl">{limitation.icon}</span>
-                <div className="flex-1">
+                <div className={cn(
+                  'quiz-option-icon',
+                  isSelected && 'quiz-option-icon-selected'
+                )}>
+                  <span className="text-2xl">{limitation.icon}</span>
+                </div>
+                <div className="flex-1 text-left">
                   <h3 className="font-semibold text-foreground">
                     {t(`quiz.movementLimitations.${limitation.translationKey}.label`)}
                   </h3>
@@ -51,12 +69,19 @@ const StepMovementLimitations = ({ data, updateData }: StepMovementLimitationsPr
                     {t(`quiz.movementLimitations.${limitation.translationKey}.description`)}
                   </p>
                 </div>
-                {isSelected && (
-                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                <div className={cn(
+                  'flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300',
+                  isSelected 
+                    ? 'bg-primary' 
+                    : 'bg-secondary group-hover:bg-primary/20'
+                )}>
+                  {isSelected ? (
                     <Check className="w-4 h-4 text-primary-foreground" />
-                  </div>
-                )}
-              </button>
+                  ) : (
+                    <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                  )}
+                </div>
+              </motion.button>
             );
           })}
         </div>

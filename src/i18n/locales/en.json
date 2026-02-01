@@ -1163,6 +1163,11 @@
     "shamanWelcome": {
       "title": "Get Your Personal Joint Recovery Plan",
       "subtitle": "{{doctorName}} will prepare personalized recommendations for you. Answer 5 questions to receive them.",
+      "selectGoalHint": "Select your main goal:",
+      "expertBadge": "Expert",
+      "doctorCredentials": "15+ years of joint recovery experience",
+      "secure": "Secure",
+      "usersCount": "47,000+ clients",
       "benefit1": "Personal recovery program",
       "benefit2": "Recommendations based on your symptoms",
       "benefit3": "Free specialist consultation",
