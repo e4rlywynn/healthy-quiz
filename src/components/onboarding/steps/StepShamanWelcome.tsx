@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
 import { useRegion } from '@/hooks/useRegion';
-import { Sparkles, Star, Volume2, VolumeX } from 'lucide-react';
+import { Sparkles, Star, Volume2, VolumeX, ArrowRight, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState, useRef } from 'react';
 
@@ -81,7 +81,7 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: videoSrc ? 0 : 0.2, duration: 0.5 }}
-          className="text-2xl md:text-3xl font-bold text-foreground mb-4 leading-tight"
+          className="text-2xl md:text-3xl font-bold text-foreground mb-3 leading-tight"
         >
           {t('quizSimplified.shamanWelcome.title')}
         </motion.h1>
@@ -104,7 +104,7 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
             transition={{ delay: 0.4, duration: 0.5 }}
             className="w-full max-w-sm space-y-3 mb-8"
           >
-            {['benefit1', 'benefit2', 'benefit3'].map((key) => (
+            {['benefit1', 'benefit2', 'benefit3'].map((key, index) => (
               <div 
                 key={key}
                 className="flex items-center gap-3 bg-card/50 rounded-xl p-3 border border-border/50"
@@ -130,13 +130,17 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
           <Button 
             onClick={onStart}
             size="lg"
-            className="w-full btn-premium h-14 text-lg"
+            className="w-full btn-premium h-14 text-lg group"
           >
             {t('quizSimplified.shamanWelcome.startQuiz')}
+            <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>
-          <p className="text-xs text-muted-foreground mt-3">
-            {t('quizSimplified.shamanWelcome.duration')}
-          </p>
+          <div className="flex items-center justify-center gap-2 mt-3 text-muted-foreground">
+            <Clock className="w-4 h-4" />
+            <p className="text-xs">
+              {t('quizSimplified.shamanWelcome.duration')}
+            </p>
+          </div>
         </motion.div>
       </div>
     </div>

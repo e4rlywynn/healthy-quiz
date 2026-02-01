@@ -617,6 +617,7 @@
     "jointGoals": {
       "title": "What goal do you want to achieve first?",
       "subtitle": "Choose what's most important to you right now",
+      "greeting": "Great! I'm {{doctorName}}, and I'll help you create a personalized plan. Let's begin!",
       "reduce_pain": {
         "label": "Reduce daily pain",
         "description": "Return to comfortable movements"
