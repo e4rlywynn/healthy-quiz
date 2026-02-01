@@ -9,7 +9,6 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
-import StepWelcome from './steps/StepWelcome';
 import StepGender from './steps/StepGender';
 import StepAgeRange from './steps/StepAgeRange';
 // StepName removed - not asking for name in quiz
@@ -112,7 +111,6 @@ const initialData: OnboardingData = {
 };
 
 const STEPS = [
-  'welcome',
   'gender',
   'ageRange',
   'body',
@@ -168,7 +166,7 @@ const OnboardingQuiz = () => {
   const isSingleSelectStep = () => {
     const step = STEPS[currentStep];
     const singleSelectSteps = [
-      'welcome', 'gender', 'ageRange', 'bodyType', 'jointGoals', 
+      'gender', 'ageRange', 'bodyType', 'jointGoals', 
       'movementLimitations', 'painTime', 'desiredResult', 'activity', 
       'workoutPreference', 'lifestyle', 'mealHabits', 'water', 'sleep',
       'energyLevel', 'stressLevel', 'motivation', 'timeline'
@@ -191,8 +189,6 @@ const OnboardingQuiz = () => {
   const canProceed = () => {
     const step = STEPS[currentStep];
     switch (step) {
-      case 'welcome':
-        return true;
       case 'gender':
         return data.gender !== '';
       case 'ageRange':
@@ -371,8 +367,6 @@ const OnboardingQuiz = () => {
     const autoAdvance = isSingleSelectStep() ? handleSingleSelect : updateData;
     
     switch (step) {
-      case 'welcome':
-        return <StepWelcome />;
       case 'gender':
         return <StepGender data={data} updateData={autoAdvance} />;
       case 'ageRange':
@@ -442,7 +436,7 @@ const OnboardingQuiz = () => {
       'body', 'problemAreas', 'symptoms', 'medical', 
       'obstacles', 'goals', 'targetWeight', 'diet', 'phone'
     ];
-    return needsNextButton.includes(step) || step === 'welcome';
+    return needsNextButton.includes(step);
   };
 
   const getButtonText = () => {
@@ -457,7 +451,7 @@ const OnboardingQuiz = () => {
   // Get section label for progress
   const getSectionLabel = () => {
     const step = STEPS[currentStep];
-    if (['welcome', 'gender', 'ageRange'].includes(step)) return t('quiz.sections.introduction');
+    if (['gender', 'ageRange'].includes(step)) return t('quiz.sections.introduction');
     if (['body', 'bodyType', 'problemAreas', 'targetWeight'].includes(step)) return t('quiz.sections.aboutBody');
     if (['jointGoals', 'movementLimitations', 'painTime', 'desiredResult'].includes(step)) return t('quiz.sections.jointHealth');
     if (['goals', 'activity', 'workoutPreference', 'lifestyle'].includes(step)) return t('quiz.sections.yourGoals');
