@@ -1083,6 +1083,14 @@
         "natural": "100% Natural",
         "gmp": "GMP Standard"
       },
+      "manager": {
+        "name": "Sarah Williams",
+        "title": "Personal Consultant",
+        "status": "Online",
+        "message": "Hello! I'll help you choose the optimal treatment course and answer all your questions.",
+        "chat": "Chat",
+        "call": "Call"
+      },
       "managerTitle": "Personal manager will contact you",
       "managerDescription": "After registration, our specialist will call you within 15 minutes, explain all the program details, answer your questions and help you start the course",
       "callTime": "Call within 15 minutes",
@@ -1094,7 +1102,7 @@
       "guaranteeTitle": "100% Result Guarantee",
       "guaranteeDescription": "Full refund if you don't see improvement in 30 days. No questions asked!",
       "cta": "Get Your Personal Program",
-      "stepsLeft": "3 steps left • Free consultation"
+      "ctaSubtext": "Free shipping • Pay on delivery"
     },
     "email": {
       "title": "Your personalized plan is ready!",
