@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 // Import simplified steps
 import StepShamanWelcome from './steps/StepShamanWelcome';
+import StepJointGoals from './steps/StepJointGoals';
 import StepMovementLimitations from './steps/StepMovementLimitations';
 import StepPainTime from './steps/StepPainTime';
 import StepPersonalResult from './steps/StepPersonalResult';
@@ -59,9 +60,11 @@ const initialData: OnboardingData = {
   skipName: false,
 };
 
-// Simplified quiz steps - welcome now includes jointGoals
+// Simplified quiz steps according to the spec
+// Added personalVideo step after loadingAnalysis, before productRecommendation
 const STEPS = [
-  'welcome',           // Приветственный экран с шаманом + выбор цели
+  'welcome',           // Приветственный экран с шаманом
+  'jointGoals',        // Вопрос 1: Цель (g1/g2/g3)
   'movementLimitations', // Вопрос 2: Барьер (b1/b2/b3)
   'painTime',          // Вопрос 3: Когда боль (p1/p2/p3)
   'personalResult',    // Вопрос 4: Желаемый результат (открытое поле)
@@ -109,6 +112,8 @@ const SimplifiedQuiz = () => {
     const step = STEPS[currentStep];
     switch (step) {
       case 'welcome':
+        return true;
+      case 'jointGoals':
         return data.jointGoal !== '';
       case 'movementLimitations':
         return data.movementLimitation !== '';
@@ -212,19 +217,14 @@ const SimplifiedQuiz = () => {
     }
   }, [currentStep]);
 
-  const handleWelcomeStart = useCallback((jointGoal: string) => {
-    setData((prev) => ({ ...prev, jointGoal }));
-    setTimeout(() => {
-      setCurrentStep((prev) => prev + 1);
-    }, 100);
-  }, []);
-
   const renderStep = () => {
     const step = STEPS[currentStep];
     
     switch (step) {
       case 'welcome':
-        return <StepShamanWelcome onStart={handleWelcomeStart} />;
+        return <StepShamanWelcome onStart={handleNext} />;
+      case 'jointGoals':
+        return <StepJointGoals data={data} updateData={handleSingleSelect} />;
       case 'movementLimitations':
         return <StepMovementLimitations data={data} updateData={handleSingleSelect} />;
       case 'painTime':
@@ -276,7 +276,7 @@ const SimplifiedQuiz = () => {
 
   const getQuestionNumber = () => {
     const step = STEPS[currentStep];
-    const questionSteps = ['welcome', 'movementLimitations', 'painTime', 'personalResult', 'userName'];
+    const questionSteps = ['jointGoals', 'movementLimitations', 'painTime', 'personalResult', 'userName'];
     const idx = questionSteps.indexOf(step);
     return idx >= 0 ? idx + 1 : null;
   };
