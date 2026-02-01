@@ -15,10 +15,19 @@ export function getViewportMetrics(): ViewportMetrics {
   }
 
   const vv = window.visualViewport;
+  const safeNumber = (value: unknown, fallback: number) => {
+    const n = typeof value === 'number' ? value : Number(value);
+    return Number.isFinite(n) && n > 0 ? n : fallback;
+  };
+  const safeOffset = (value: unknown) => {
+    const n = typeof value === 'number' ? value : Number(value);
+    return Number.isFinite(n) ? n : 0;
+  };
+
   return {
-    width: vv?.width ?? window.innerWidth,
-    height: vv?.height ?? window.innerHeight,
-    offsetTop: vv?.offsetTop ?? 0,
-    offsetLeft: vv?.offsetLeft ?? 0,
+    width: safeNumber(vv?.width, window.innerWidth),
+    height: safeNumber(vv?.height, window.innerHeight),
+    offsetTop: safeOffset(vv?.offsetTop),
+    offsetLeft: safeOffset(vv?.offsetLeft),
   };
 }
