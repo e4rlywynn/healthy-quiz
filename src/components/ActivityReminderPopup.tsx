@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Droplets, Footprints, Apple, Dumbbell, Clock, ArrowRight, Bell } from 'lucide-react';
+import { X, Droplets, Footprints, Apple, Dumbbell, Clock, ArrowRight, Bell, Pill, ClipboardList } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import type { ActivityType } from '@/hooks/useActivityTimer';
@@ -16,6 +16,7 @@ interface ActivityReminderPopupProps {
     description: string;
     action: string;
     icon: string;
+    route?: string;
   } | null;
 }
 
@@ -23,28 +24,36 @@ const activityIcons: Record<ActivityType, typeof Droplets> = {
   water: Droplets,
   walk: Footprints,
   calories: Apple,
-  exercise: Dumbbell
+  exercise: Dumbbell,
+  medication: Pill,
+  plan: ClipboardList
 };
 
 const activityColors: Record<ActivityType, string> = {
   water: 'from-blue-500 to-cyan-400',
   walk: 'from-green-500 to-emerald-400',
   calories: 'from-orange-500 to-amber-400',
-  exercise: 'from-purple-500 to-pink-400'
+  exercise: 'from-purple-500 to-pink-400',
+  medication: 'from-blue-600 to-indigo-500',
+  plan: 'from-primary to-accent'
 };
 
 const activityBgColors: Record<ActivityType, string> = {
   water: 'bg-blue-500/10',
   walk: 'bg-green-500/10',
   calories: 'bg-orange-500/10',
-  exercise: 'bg-purple-500/10'
+  exercise: 'bg-purple-500/10',
+  medication: 'bg-blue-600/10',
+  plan: 'bg-primary/10'
 };
 
 const activityRoutes: Record<ActivityType, string> = {
   water: '/activity',
   walk: '/activity',
   calories: '/activity',
-  exercise: '/exercises'
+  exercise: '/exercises',
+  medication: '/medicine',
+  plan: '/my-plan'
 };
 
 export function ActivityReminderPopup({ 
@@ -61,11 +70,11 @@ export function ActivityReminderPopup({
   const Icon = activityIcons[activity.type];
   const gradientColor = activityColors[activity.type];
   const bgColor = activityBgColors[activity.type];
-  const route = activityRoutes[activity.type];
+  const route = activity.route || activityRoutes[activity.type];
 
   const handleComplete = () => {
-    onComplete(route);
-    navigate(route);
+    const targetRoute = onComplete(route);
+    navigate(targetRoute || route);
   };
 
   return (

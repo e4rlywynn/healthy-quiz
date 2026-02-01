@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Clock, ChevronDown, Droplets, Footprints, Apple, Dumbbell, Bell, Calendar } from 'lucide-react';
-import { useActivityTimer } from '@/hooks/useActivityTimer';
+import { Clock, ChevronDown, Droplets, Footprints, Apple, Dumbbell, Bell, Calendar, Pill, ClipboardList } from 'lucide-react';
+import { useActivityTimer, ActivityType } from '@/hooks/useActivityTimer';
 import { ActivityReminderPopup } from '@/components/ActivityReminderPopup';
 import {
   Popover,
@@ -10,18 +10,22 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-const activityIcons = {
+const activityIcons: Record<ActivityType, typeof Droplets> = {
   water: Droplets,
   walk: Footprints,
   calories: Apple,
   exercise: Dumbbell,
+  medication: Pill,
+  plan: ClipboardList,
 };
 
-const activityColors = {
+const activityColors: Record<ActivityType, string> = {
   water: 'text-blue-500 bg-blue-500/10',
   walk: 'text-green-500 bg-green-500/10',
   calories: 'text-orange-500 bg-orange-500/10',
   exercise: 'text-purple-500 bg-purple-500/10',
+  medication: 'text-blue-600 bg-blue-600/10',
+  plan: 'text-primary bg-primary/10',
 };
 
 export function ActivityTimer() {
@@ -136,8 +140,8 @@ export function ActivityTimer() {
           <div className="p-2 space-y-1 max-h-80 overflow-y-auto">
             <AnimatePresence>
               {schedule.map((activity, index) => {
-                const IconComponent = activityIcons[activity.type];
-                const colorClass = activityColors[activity.type];
+                const IconComponent = activityIcons[activity.type] || ClipboardList;
+                const colorClass = activityColors[activity.type] || 'text-primary bg-primary/10';
                 
                 return (
                   <motion.div
