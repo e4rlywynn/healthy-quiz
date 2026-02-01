@@ -666,6 +666,13 @@
         "description": "Pain is present all the time"
       }
     },
+    "personalVideo": {
+      "title": "Your personal video analysis from Jorge Gonzales is ready",
+      "titleWithName": "{{name}}, your personal video analysis from Jorge Gonzales is ready",
+      "subtitle": "Watch it right now",
+      "skip": "Skip video",
+      "complete": "Analysis complete!"
+    },
     "desiredResult": {
       "title": "What result do you want to achieve in 30 days?",
       "subtitle": "Define your main goal for the next month",

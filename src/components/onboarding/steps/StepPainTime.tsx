@@ -8,11 +8,11 @@ interface StepPainTimeProps {
   updateData: (updates: Partial<OnboardingData>) => void;
 }
 
+// Only 3 options per TZ: p1=morning, p2=evening, p3=during_movement
 const PAIN_TIMES = [
   { id: 'morning', icon: '🌅', translationKey: 'morning' },
   { id: 'evening', icon: '🌙', translationKey: 'evening' },
   { id: 'during_movement', icon: '🚶‍♂️', translationKey: 'during_movement' },
-  { id: 'constant', icon: '⏰', translationKey: 'constant' },
 ];
 
 const StepPainTime = ({ data, updateData }: StepPainTimeProps) => {

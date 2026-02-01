@@ -18,6 +18,7 @@ import StepPainTime from './steps/StepPainTime';
 import StepPersonalResult from './steps/StepPersonalResult';
 import StepUserName from './steps/StepUserName';
 import StepLoadingAnalysis from './steps/StepLoadingAnalysis';
+import StepPersonalVideo from './steps/StepPersonalVideo';
 import StepProductRecommendation from './steps/StepProductRecommendation';
 import StepPhone from './steps/StepPhone';
 
@@ -59,16 +60,18 @@ const initialData: OnboardingData = {
   skipName: false,
 };
 
-// Simplified 5-question quiz steps according to the spec
+// Simplified quiz steps according to the spec
+// Added personalVideo step after loadingAnalysis, before productRecommendation
 const STEPS = [
   'welcome',           // Приветственный экран с шаманом
-  'jointGoals',        // Вопрос 1: Цель
-  'movementLimitations', // Вопрос 2: Барьер
-  'painTime',          // Вопрос 3: Когда боль
+  'jointGoals',        // Вопрос 1: Цель (g1/g2/g3)
+  'movementLimitations', // Вопрос 2: Барьер (b1/b2/b3)
+  'painTime',          // Вопрос 3: Когда боль (p1/p2/p3)
   'personalResult',    // Вопрос 4: Желаемый результат (открытое поле)
   'userName',          // Вопрос 5: Имя
   'loadingAnalysis',   // Экран загрузки
-  'productRecommendation', // Рекомендация продукта
+  'personalVideo',     // Персональное видео от Jorge (подстановка по ответам)
+  'productRecommendation', // Рекомендация продукта + VSL
   'phone',             // Регистрация
 ] as const;
 
@@ -239,6 +242,8 @@ const SimplifiedQuiz = () => {
         return <StepUserName data={data} updateData={updateData} />;
       case 'loadingAnalysis':
         return <StepLoadingAnalysis onComplete={handleNext} />;
+      case 'personalVideo':
+        return <StepPersonalVideo data={data} onContinue={handleNext} />;
       case 'productRecommendation':
         return <StepProductRecommendation onContinue={handleNext} />;
       case 'phone':
@@ -256,17 +261,17 @@ const SimplifiedQuiz = () => {
 
   const shouldShowBackButton = () => {
     const step = STEPS[currentStep];
-    return currentStep > 0 && !['welcome', 'loadingAnalysis'].includes(step);
+    return currentStep > 0 && !['welcome', 'loadingAnalysis', 'personalVideo'].includes(step);
   };
 
   const shouldHideNavigation = () => {
     const step = STEPS[currentStep];
-    return ['welcome', 'loadingAnalysis', 'productRecommendation', 'personalResult'].includes(step);
+    return ['welcome', 'loadingAnalysis', 'personalVideo', 'productRecommendation', 'personalResult'].includes(step);
   };
 
   const shouldShowProgress = () => {
     const step = STEPS[currentStep];
-    return !['welcome', 'loadingAnalysis'].includes(step);
+    return !['welcome', 'loadingAnalysis', 'personalVideo'].includes(step);
   };
 
   const getQuestionNumber = () => {
