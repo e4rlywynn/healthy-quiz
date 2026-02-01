@@ -1,0 +1,458 @@
+{
+  "common": {
+    "appName": "Saúde",
+    "loading": "Carregando...",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "back": "Voltar",
+    "next": "Próximo",
+    "done": "Concluído",
+    "start": "Iniciar",
+    "finish": "Finalizar",
+    "version": "Versão do app",
+    "skip": "Pular",
+    "createAccount": "Criar conta",
+    "selected": "Selecionado",
+    "zone": "zona",
+    "zones": "zonas",
+    "current": "Atual",
+    "goal": "Meta",
+    "goalLose": "Meta: perder {{value}} kg",
+    "goalGain": "Meta: ganhar {{value}} kg",
+    "goalMaintain": "Meta: manter o peso atual"
+  },
+  "landing": {
+    "title": "Seu Plano de Saúde Pessoal",
+    "subtitle": "Responda um breve questionário e criaremos um programa de bem-estar individual para você",
+    "feature1": "Medicamentos",
+    "feature2": "Atividade",
+    "feature3": "Bem-estar",
+    "startQuiz": "Iniciar Questionário",
+    "quizDuration": "Leva cerca de 2 minutos",
+    "alreadyHaveAccount": "Já tem uma conta? Entre"
+  },
+  "nav": {
+    "profile": "Perfil",
+    "settings": "Configurações",
+    "subscription": "Assinatura",
+    "help": "Ajuda e Suporte",
+    "terms": "Termos de Serviço",
+    "privacy": "Política de Privacidade",
+    "signIn": "Entrar / Cadastrar",
+    "signOut": "Sair",
+    "admin": "Painel Admin",
+    "notifications": "Notificações"
+  },
+  "home": {
+    "treatmentCourse": "Curso de Tratamento",
+    "daysLeft": "{{remaining}} dias para completar",
+    "daysOf": "{{current}} de {{total}} dias",
+    "activityDuringCourse": "Atividade Durante o Curso",
+    "averageActivity": "Atividade média: {{steps}} passos/dia",
+    "notStarted": "Não iniciado",
+    "addMedications": "Adicione medicamentos ao seu curso de tratamento",
+    "addActivity": "Adicione sua atividade de hoje",
+    "startHealthJourney": "Comece Sua Jornada de Saúde",
+    "takeQuizGetPlan": "Responda um breve questionário e receba um plano personalizado",
+    "startFree": "Começar Grátis"
+  },
+  "dailyTasks": {
+    "title": "Tarefas Diárias",
+    "answerCall": "Atender a ligação",
+    "managerPlan": "O gestor criará um plano",
+    "logActivity": "Registrar atividade",
+    "addSteps": "Adicione pelo menos 1000 passos",
+    "logWellbeing": "Registrar bem-estar",
+    "fillDiary": "Preencha seu diário de saúde",
+    "bookConsultation": "Agendar consulta",
+    "bookConsultationDesc": "Agende uma consulta com seu médico",
+    "taskCompleted": "Tarefa concluída! 🎉",
+    "allCompleted": "Todas as tarefas concluídas! 🏆",
+    "greatJob": "Ótimo trabalho! Você está no caminho para uma saúde melhor!"
+  },
+  "features": {
+    "medicine": {
+      "title": "Medicamentos",
+      "description": "Acompanhe o cronograma de medicação e nutrição"
+    },
+    "consultations": {
+      "title": "Consultas",
+      "description": "Assistência médica especializada online"
+    },
+    "activity": {
+      "title": "Rastreador de Atividade",
+      "description": "Análise de movimento e atividade física"
+    },
+    "wellbeing": {
+      "title": "Bem-estar",
+      "description": "Pesquisas e acompanhamento do estado de saúde"
+    },
+    "exercises": {
+      "title": "Exercícios",
+      "description": "Seleção personalizada de exercícios"
+    },
+    "community": {
+      "title": "Comunidade",
+      "description": "Comunicação e apoio mútuo"
+    }
+  },
+  "settings": {
+    "title": "Configurações",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
+    "notifications": "Notificações",
+    "pushNotifications": "Notificações push",
+    "medicineReminders": "Lembretes de medicamentos",
+    "activityReminders": "Lembretes de atividade",
+    "additional": "Adicional",
+    "language": "Idioma",
+    "privacy": "Privacidade",
+    "security": "Segurança",
+    "appPermissions": "Permissões do app"
+  },
+  "languages": {
+    "en": "Inglês",
+    "ru": "Russo",
+    "es": "Espanhol",
+    "de": "Alemão",
+    "fr": "Francês",
+    "pt": "Português",
+    "zh": "Chinês",
+    "ja": "Japonês",
+    "it": "Italiano",
+    "ko": "Coreano"
+  },
+  "quiz": {
+    "sections": {
+      "introduction": "Introdução",
+      "aboutBody": "Sobre Seu Corpo",
+      "jointHealth": "Saúde Articular",
+      "yourGoals": "Suas Metas",
+      "nutrition": "Nutrição",
+      "wellbeing": "Bem-estar",
+      "health": "Saúde",
+      "motivation": "Motivação",
+      "yourResult": "Seu Resultado",
+      "createAccount": "Criar Conta",
+      "quiz": "Questionário",
+      "question": "Pergunta {{number}}"
+    },
+    "welcome": {
+      "title": "Vamos Começar!",
+      "subtitle": "Responda um breve questionário para criarmos um plano de saúde personalizado",
+      "features": {
+        "personalized": {
+          "title": "Plano Pessoal",
+          "description": "Adaptado às suas metas"
+        },
+        "support": {
+          "title": "Suporte 24/7",
+          "description": "Gestor pessoal"
+        },
+        "results": {
+          "title": "Resultados Visíveis",
+          "description": "Desde a primeira semana"
+        }
+      },
+      "cta": "Iniciar Questionário",
+      "duration": "Leva cerca de 3 minutos"
+    },
+    "gender": {
+      "title": "Qual é o seu gênero?",
+      "subtitle": "Isso nos ajudará a criar recomendações personalizadas",
+      "male": "Masculino",
+      "female": "Feminino"
+    },
+    "name": {
+      "title": "Qual é o seu nome?",
+      "subtitle": "Vamos nos dirigir a você pelo nome",
+      "placeholder": "Digite seu nome"
+    },
+    "bodyType": {
+      "title": "Seu tipo de corpo",
+      "subtitle": "Isso ajudará a selecionar o programa ideal",
+      "slim": {
+        "label": "Magro",
+        "description": "Metabolismo rápido"
+      },
+      "average": {
+        "label": "Médio",
+        "description": "Equilibrado"
+      },
+      "athletic": {
+        "label": "Atlético",
+        "description": "Musculoso"
+      },
+      "curvy": {
+        "label": "Robusto",
+        "description": "Tendência a ganhar peso"
+      }
+    },
+    "jointGoals": {
+      "title": "Qual meta você quer alcançar primeiro?",
+      "subtitle": "Escolha o que é mais importante para você agora",
+      "greeting": "Excelente! Sou {{doctorName}}, e vou ajudá-lo a criar um plano personalizado. Vamos começar!",
+      "reduce_pain": {
+        "label": "Reduzir a dor diária",
+        "description": "Voltar a movimentos confortáveis"
+      },
+      "restore_mobility": {
+        "label": "Restaurar a mobilidade",
+        "description": "Andar, levantar e subir escadas mais facilmente"
+      },
+      "reduce_stiffness": {
+        "label": "Eliminar a rigidez",
+        "description": "Reduzir a inflamação nas articulações"
+      }
+    },
+    "goals": {
+      "title": "Quais são suas principais metas?",
+      "subtitle": "Selecione uma ou mais",
+      "lose_weight": "Perder peso",
+      "gain_muscle": "Ganhar músculo",
+      "improve_health": "Melhorar saúde",
+      "more_energy": "Mais energia",
+      "reduce_stress": "Reduzir estresse",
+      "better_sleep": "Dormir melhor",
+      "healthy_eating": "Alimentação saudável",
+      "flexibility": "Melhorar flexibilidade"
+    },
+    "activityLevel": {
+      "title": "Seu nível de atividade?",
+      "subtitle": "Avalie sua atividade física típica",
+      "sedentary": {
+        "label": "Estilo de vida sedentário",
+        "description": "Pouco movimento, trabalho de escritório"
+      },
+      "light": {
+        "label": "Atividade leve",
+        "description": "Caminhadas leves 1-2 vezes por semana"
+      },
+      "moderate": {
+        "label": "Atividade moderada",
+        "description": "Treinos 3-4 vezes por semana"
+      },
+      "active": {
+        "label": "Atividade alta",
+        "description": "Treinos diários ou trabalho físico"
+      }
+    },
+    "sleepQuality": {
+      "title": "Como você normalmente dorme?",
+      "subtitle": "A qualidade do sono afeta sua saúde",
+      "poor": {
+        "label": "Durmo mal",
+        "description": "Menos de 5 horas, despertares frequentes"
+      },
+      "average": {
+        "label": "Médio",
+        "description": "5-6 horas, às vezes problemas para dormir"
+      },
+      "good": {
+        "label": "Bem",
+        "description": "7-8 horas, acordo descansado"
+      },
+      "excellent": {
+        "label": "Excelente",
+        "description": "Mais de 8 horas, sono profundo"
+      }
+    },
+    "waterIntake": {
+      "title": "Quanta água você bebe por dia?",
+      "subtitle": "O equilíbrio hídrico é importante para a saúde",
+      "less_1l": {
+        "label": "Menos de 1 litro",
+        "description": "Bebo pouca água"
+      },
+      "1_2l": {
+        "label": "1-2 litros",
+        "description": "Tento beber o suficiente"
+      },
+      "2_3l": {
+        "label": "2-3 litros",
+        "description": "Monitoro o equilíbrio hídrico"
+      },
+      "more_3l": {
+        "label": "Mais de 3 litros",
+        "description": "Bebo muita água"
+      }
+    },
+    "productRecommendation": {
+      "badge": "Recomendação Personalizada",
+      "title": "Sua Solução Perfeita",
+      "subtitle": "Com base nas suas respostas, selecionamos o produto ideal para você",
+      "expertChoice": "#1 escolha dos especialistas",
+      "bestseller": "Mais vendido",
+      "productName": "Congelum",
+      "productDescription": "Gel refrescante para saúde articular",
+      "rating": "4.9",
+      "reviewsCount": "3.412 avaliações",
+      "liveViewers": "{{count}} pessoas visualizando agora",
+      "progressTitle": "Seu Progresso com Congelum",
+      "week": "Semana {{week}}",
+      "painLevel": "Nível de Dor",
+      "mobility": "Mobilidade",
+      "famousDoctor": {
+        "badge": "Recomendação de Especialista",
+        "name": "Dr. Drauzio Varella",
+        "title": "Médico Oncologista e Escritor",
+        "credentials": "Professor, autor de best-sellers sobre saúde, apresentador de TV",
+        "quote": "Congelum representa um avanço na saúde articular. A fórmula refrescante com mentol, canela e alecrim proporciona alívio instantâneo e recuperação profunda."
+      },
+      "benefits": {
+        "painReduction": "73% de redução da dor em 14 dias",
+        "cartilage": "Restauração do tecido cartilaginoso",
+        "natural": "Composição 100% natural",
+        "clinicallyProven": "Efeito refrescante de mentol",
+        "noSideEffects": "Absorção rápida",
+        "longLastingEffect": "Efeito duradouro até 8 horas"
+      },
+      "stats": {
+        "satisfied": "clientes satisfeitos",
+        "firstResults": "dias para primeiros resultados",
+        "successfulCourses": "cursos bem-sucedidos"
+      },
+      "limitedOffer": {
+        "title": "Oferta Especial",
+        "discount": "40% DE DESCONTO no seu primeiro pedido",
+        "expires": "Tempo restante:"
+      },
+      "socialProof": {
+        "recentPurchases": "23 pessoas compraram",
+        "inYourCity": "na última hora na sua região"
+      },
+      "reviews": {
+        "title": "Avaliações de Clientes",
+        "verified": "Compra Verificada",
+        "review1": {
+          "name": "Maria",
+          "age": "54 anos",
+          "text": "Depois de 2 semanas usando o gel, minha dor no joelho quase desapareceu. O efeito refrescante é incrível! Altamente recomendado!"
+        },
+        "review2": {
+          "name": "Carlos",
+          "age": "61 anos",
+          "text": "Experimentei muitos cremes, mas só o Congelum deu resultados reais. Já faz 3 meses que esqueci dos meus problemas nas costas."
+        },
+        "review3": {
+          "name": "Ana",
+          "age": "48 anos",
+          "text": "O gel absorve rápido, refresca agradavelmente e alivia a dor em minutos. Depois de um mês, me sinto 10 anos mais jovem!"
+        }
+      },
+      "badges": {
+        "certified": "Certificado",
+        "natural": "100% Natural",
+        "gmp": "Padrão GMP"
+      },
+      "manager": {
+        "name": "Carla Santos",
+        "title": "Consultora Pessoal",
+        "status": "Online",
+        "message": "Olá! Vou ajudá-lo a escolher o curso de tratamento ideal.",
+        "call": "Ligar"
+      },
+      "phoneModal": {
+        "title": "Deixe seu número de telefone",
+        "description": "Nosso consultor ligará para você em 15 minutos e ajudará a escolher o curso de tratamento ideal",
+        "placeholder": "+55 (___) _____-____",
+        "submit": "Me ligue",
+        "privacy": "Ao clicar, você concorda com a política de privacidade"
+      },
+      "managerTitle": "Um gerente pessoal entrará em contato com você",
+      "managerDescription": "Após o registro, nosso especialista ligará para você em 15 minutos, explicará todos os detalhes do programa e ajudará você a começar o curso",
+      "callTime": "Ligação em 15 minutos",
+      "free": "Consulta gratuita",
+      "freeGift": {
+        "title": "Presente grátis com o pedido de hoje",
+        "description": "Livro \"30 Exercícios para Articulações Saudáveis\" + tubo extra de gel"
+      },
+      "guaranteeTitle": "100% Garantia de Resultados",
+      "guaranteeDescription": "Reembolso total se você não ver melhora em 30 dias. Sem perguntas!",
+      "cta": "Obtenha Seu Programa Pessoal",
+      "ctaSubtext": "Frete grátis • Pagamento na entrega"
+    },
+    "email": {
+      "title": "Seu plano personalizado está pronto!",
+      "subtitle": "Digite seu email para salvar os resultados e acessar o plano",
+      "placeholder": "seu@email.com",
+      "benefits": {
+        "title": "O que você receberá:",
+        "plan": "Plano de tratamento personalizado",
+        "recommendations": "Recomendações de dieta e atividade",
+        "reminders": "Lembretes de medicamentos",
+        "consultations": "Acesso a consultas médicas"
+      }
+    },
+    "password": {
+      "title": "Crie uma senha",
+      "subtitle": "Ela protegerá seus dados",
+      "placeholder": "Digite a senha",
+      "requirements": {
+        "length": "Pelo menos 6 caracteres",
+        "hasNumber": "Contém um número",
+        "hasLetter": "Contém uma letra"
+      }
+    },
+    "phone": {
+      "title": "Seu número de telefone",
+      "subtitle": "O gerente entrará em contato para discutir o plano de tratamento",
+      "placeholder": "+55 (11) 98765-4321",
+      "callInfo": "Ligaremos em 15 minutos para discutir os detalhes",
+      "privacyNote": "Não compartilhamos seus dados com terceiros"
+    }
+  },
+  "auth": {
+    "userExists": "Usuário existe",
+    "userExistsDescription": "Este email já está registrado. Tente fazer login.",
+    "registrationError": "Erro de registro",
+    "error": "Erro",
+    "somethingWentWrong": "Algo deu errado. Por favor, tente novamente.",
+    "registrationSuccess": "Registro bem-sucedido!",
+    "checkEmailDescription": "Verifique seu email para confirmar sua conta"
+  },
+  "quizSimplified": {
+    "shamanWelcome": {
+      "title": "Obtenha Seu Plano Pessoal de Recuperação Articular",
+      "subtitle": "{{doctorName}} preparará recomendações personalizadas para você. Responda 5 perguntas para recebê-las.",
+      "selectGoalHint": "Selecione sua meta principal:",
+      "expertBadge": "Especialista",
+      "doctorCredentials": "15+ anos de experiência em recuperação articular",
+      "secure": "Seguro",
+      "usersCount": "47.000+ clientes",
+      "benefit1": "Programa de recuperação pessoal",
+      "benefit2": "Recomendações baseadas nos seus sintomas",
+      "benefit3": "Consulta gratuita com especialista",
+      "startQuiz": "Fazer o Questionário",
+      "duration": "Leva cerca de 2 minutos • Grátis"
+    },
+    "personalResult": {
+      "title": "Qual resultado você quer alcançar em 30 dias?",
+      "subtitle": "Escreva o mais breve e claro possível",
+      "placeholder": "Por exemplo: Quero andar sem dor, subir escadas facilmente...",
+      "hint": "Sua resposta ajudará a criar as recomendações mais precisas para alcançar o resultado desejado",
+      "continue": "Continuar",
+      "skip": "Pular pergunta"
+    },
+    "userName": {
+      "title": "Como devemos nos dirigir a você no seu plano pessoal?",
+      "subtitle": "Isso ajudará a personalizar suas recomendações",
+      "placeholder": "Por exemplo, Maria",
+      "skipOption": "Continuar sem nome",
+      "privacyNote": "Seus dados permanecerão confidenciais. Você não precisa fornecer seu nome — isso não afetará a qualidade das recomendações."
+    },
+    "loadingAnalysis": {
+      "title": "Quase pronto!",
+      "subtitle": "Analisando suas respostas...",
+      "steps": {
+        "collecting": "Coletando suas respostas",
+        "analyzing": "Analisando sintomas e metas",
+        "preparing": "Preparando recomendações personalizadas"
+      }
+    }
+  }
+}
