@@ -101,14 +101,18 @@ const Index = () => {
       {/* Daily Tasks Tour - shows after main tour completes */}
       <DailyTasksTour />
 
+      {/* Daily Tasks - Always visible at top */}
+      <div className="px-6 pt-4 pb-2">
+        <div className="max-w-lg mx-auto">
+          <DailyTasks />
+        </div>
+      </div>
+
       {/* Course Progress Section */}
-      <div className="px-6 pt-6 pb-4">
+      <div className="px-6 pb-4">
         <div className="max-w-lg mx-auto space-y-4">
           {/* Personalized Recommendations */}
           <PersonalizedRecommendations />
-
-          {/* Daily Tasks */}
-          <DailyTasks />
 
           {/* Medication Course Progress */}
           <div 
