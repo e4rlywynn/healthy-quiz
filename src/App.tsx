@@ -23,6 +23,7 @@ import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import Paywall from "./pages/Paywall";
 import Onboarding from "./pages/Onboarding";
+import MyPlan from "./pages/MyPlan";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -54,6 +55,7 @@ const App = () => (
               <Route path="/exercises" element={<Exercises />} />
               <Route path="/community" element={<Community />} />
               <Route path="/paywall" element={<Paywall />} />
+              <Route path="/my-plan" element={<MyPlan />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

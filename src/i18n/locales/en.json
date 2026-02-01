@@ -385,6 +385,7 @@
   },
   "recommendations": {
     "title": "Recommendations for you",
+    "personalPlan": "Personal Course",
     "planReady": "Your personalized plan is ready!",
     "planReadyName": "{{name}}, your plan is ready!",
     "timeline": {
