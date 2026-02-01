@@ -1,0 +1,1210 @@
+{
+  "common": {
+    "appName": "Santé",
+    "loading": "Chargement...",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "back": "Retour",
+    "next": "Suivant",
+    "done": "Terminé",
+    "start": "Commencer",
+    "finish": "Terminer",
+    "version": "Version de l'app",
+    "skip": "Passer",
+    "createAccount": "Créer un compte",
+    "selected": "Sélectionné",
+    "zone": "zone",
+    "zones": "zones",
+    "current": "Actuel",
+    "goal": "Objectif",
+    "goalLose": "Objectif: perdre {{value}} kg",
+    "goalGain": "Objectif: gagner {{value}} kg",
+    "goalMaintain": "Objectif: maintenir le poids actuel"
+  },
+  "landing": {
+    "title": "Votre Plan de Santé Personnel",
+    "subtitle": "Répondez à un court questionnaire et nous créerons un programme de bien-être individuel pour vous",
+    "feature1": "Médicaments",
+    "feature2": "Activité",
+    "feature3": "Bien-être",
+    "startQuiz": "Commencer le Quiz",
+    "quizDuration": "Prend environ 2 minutes",
+    "alreadyHaveAccount": "Vous avez déjà un compte? Connectez-vous"
+  },
+  "nav": {
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "subscription": "Abonnement",
+    "help": "Aide & Support",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "signIn": "Connexion / Inscription",
+    "signOut": "Déconnexion",
+    "admin": "Panneau Admin",
+    "notifications": "Notifications"
+  },
+  "home": {
+    "treatmentCourse": "Cours de Traitement",
+    "daysLeft": "{{remaining}} jours jusqu'à la fin",
+    "daysOf": "{{current}} sur {{total}} jours",
+    "activityDuringCourse": "Activité Pendant le Cours",
+    "averageActivity": "Activité moyenne: {{steps}} pas/jour",
+    "notStarted": "Non commencé",
+    "addMedications": "Ajoutez des médicaments à votre cours de traitement",
+    "addActivity": "Ajoutez votre activité du jour",
+    "startHealthJourney": "Commencez Votre Parcours Santé",
+    "takeQuizGetPlan": "Répondez à un court questionnaire et obtenez un plan personnalisé",
+    "startFree": "Commencer Gratuitement"
+  },
+  "dailyTasks": {
+    "title": "Tâches Quotidiennes",
+    "answerCall": "Répondre à l'appel",
+    "managerPlan": "Le gestionnaire créera un plan",
+    "logActivity": "Enregistrer l'activité",
+    "addSteps": "Ajoutez au moins 1000 pas",
+    "logWellbeing": "Enregistrer le bien-être",
+    "fillDiary": "Remplissez votre journal de santé",
+    "bookConsultation": "Réserver une consultation",
+    "bookConsultationDesc": "Réservez une consultation avec votre médecin",
+    "taskCompleted": "Tâche terminée! 🎉",
+    "allCompleted": "Toutes les tâches terminées! 🏆",
+    "greatJob": "Excellent travail! Vous êtes sur la voie d'une meilleure santé!"
+  },
+  "tour": {
+    "managerCall": "Appel du Gestionnaire",
+    "managerCallDesc": "Votre gestionnaire personnel vous contactera pour créer un plan de médication individuel",
+    "medicationControl": "Contrôle des Médicaments",
+    "medicationControlDesc": "Gérez votre cours de médication, recevez des rappels et suivez les progrès",
+    "doctorConsultations": "Consultations Médicales",
+    "doctorConsultationsDesc": "Réservez des consultations en ligne avec des spécialistes de divers domaines",
+    "activityTracker": "Suivi d'Activité",
+    "activityTrackerDesc": "Suivez les pas, les calories et l'activité physique pour un mode de vie sain",
+    "wellbeingDiary": "Journal de Bien-être",
+    "wellbeingDiaryDesc": "Tenez un journal d'humeur et de symptômes pour suivre votre santé",
+    "exercises": "Exercices",
+    "exercisesDesc": "Programmes d'entraînement personnalisés adaptés à vos objectifs",
+    "community": "Communauté",
+    "communityDesc": "Connectez-vous avec des personnes partageant les mêmes idées et recevez du soutien",
+    "dailyTour": {
+      "callTask": "Répondez à l'Appel!",
+      "callTaskDesc": "Assurez-vous de répondre — votre gestionnaire appellera bientôt.",
+      "activityTask": "Enregistrez Votre Activité",
+      "activityTaskDesc": "Cliquez ici pour ouvrir le suivi d'activité.",
+      "goalsSettings": "Définir Vos Objectifs",
+      "goalsSettingsDesc": "Ici, vous pouvez personnaliser vos objectifs quotidiens.",
+      "addActivity": "Ajouter Activité",
+      "addActivityDesc": "Cliquez sur ce bouton pour ajouter rapidement votre activité du jour."
+    },
+    "activityTour": {
+      "goalsSettings": "Paramètres des Objectifs",
+      "goalsSettingsDesc": "Cliquez sur ce bouton pour personnaliser vos objectifs quotidiens.",
+      "addActivity": "Ajouter Activité",
+      "addActivityDesc": "Cliquez ici pour ajouter votre plan d'activité pour aujourd'hui."
+    }
+  },
+  "features": {
+    "medicine": {
+      "title": "Médicaments",
+      "description": "Suivez le calendrier des médicaments et de la nutrition"
+    },
+    "consultations": {
+      "title": "Consultations",
+      "description": "Assistance médicale spécialisée en ligne"
+    },
+    "activity": {
+      "title": "Suivi d'Activité",
+      "description": "Analyse des mouvements et de l'activité physique"
+    },
+    "wellbeing": {
+      "title": "Bien-être",
+      "description": "Enquêtes et suivi de l'état de santé"
+    },
+    "exercises": {
+      "title": "Exercices",
+      "description": "Sélection personnalisée d'exercices"
+    },
+    "community": {
+      "title": "Communauté",
+      "description": "Communication et soutien mutuel"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "notifications": "Notifications",
+    "pushNotifications": "Notifications push",
+    "medicineReminders": "Rappels de médicaments",
+    "activityReminders": "Rappels d'activité",
+    "additional": "Supplémentaire",
+    "language": "Langue",
+    "privacy": "Confidentialité",
+    "security": "Sécurité",
+    "appPermissions": "Permissions de l'app"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "Pas de notifications",
+    "medicineReminder": "Rappel de médicament",
+    "activityGoal": "Objectif d'activité",
+    "appUpdate": "Mise à jour de l'app",
+    "timeAgo": {
+      "minutes": "il y a {{count}} min",
+      "hours": "il y a {{count}} h",
+      "hours_plural": "il y a {{count}} h",
+      "yesterday": "Hier"
+    }
+  },
+  "activityTimer": {
+    "nextActivity": "Prochaine activité:",
+    "now": "Maintenant!",
+    "timeForActivity": "C'est l'heure de l'activité!",
+    "improveHealth": "Améliorez votre santé",
+    "smallStepsBigResults": "Les petits pas mènent aux grands résultats",
+    "remindLater": "Rappeler plus tard",
+    "nextReminder": "Prochain rappel dans 60 minutes",
+    "schedule": {
+      "title": "Horaire d'Activité",
+      "description": "Rappels toutes les 60 minutes pour votre santé",
+      "next": "SUIV.",
+      "remaining": "restant",
+      "hoursMinutes": "{{hours}}h {{minutes}}min",
+      "minutes": "{{minutes}} min",
+      "cycleInfo": "Les rappels se répètent toutes les 4 heures"
+    },
+    "reminders": {
+      "water": {
+        "title": "C'est l'heure de boire de l'eau",
+        "description": "Buvez un verre d'eau pour votre santé",
+        "action": "Enregistrer l'eau"
+      },
+      "walk": {
+        "title": "C'est l'heure de marcher",
+        "description": "Faites une courte promenade",
+        "action": "Enregistrer les pas"
+      },
+      "calories": {
+        "title": "Planifiez votre nutrition",
+        "description": "Vérifiez vos objectifs de calories quotidiennes",
+        "action": "Suivre les calories"
+      },
+      "exercise": {
+        "title": "C'est l'heure de l'exercice",
+        "description": "Complétez un entraînement de votre plan",
+        "action": "Commencer l'entraînement"
+      }
+    }
+  },
+  "exercises": {
+    "title": "Exercices",
+    "categories": "Catégories",
+    "allExercises": "Tous les exercices",
+    "difficulty": {
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile"
+    },
+    "step": "Étape {{current}} sur {{total}}",
+    "complete": "Terminer",
+    "completed": "Exercice terminé!",
+    "caloriesBurned": "Calories brûlées",
+    "equivalent": "Équivalent à",
+    "equivalents": {
+      "apple": "une pomme",
+      "chocolate": "un morceau de chocolat",
+      "cookie": "un biscuit"
+    },
+    "duration": "{{minutes}} min",
+    "calories": "{{calories}} kcal"
+  },
+  "activity": {
+    "title": "Suivi d'Activité",
+    "addActivity": "Ajouter activité",
+    "recordActivity": "Enregistrer activité",
+    "steps": "Pas",
+    "calories": "Calories",
+    "activeMinutes": "Minutes actives",
+    "water": "Eau",
+    "of": "sur",
+    "kcal": "kcal",
+    "min": "min",
+    "ml": "ml",
+    "goalSettings": "Définir objectifs",
+    "dailyGoals": "Objectifs quotidiens",
+    "saveGoals": "Enregistrer objectifs",
+    "saveActivity": "Enregistrer activité",
+    "premiumRequired": "Abonnement premium requis pour enregistrer les données",
+    "progressToGoals": "Progression vers les objectifs"
+  },
+  "medicine": {
+    "title": "Médicaments",
+    "addMedication": "Ajouter médicament",
+    "addToCourse": "Ajouter médicament au cours",
+    "myCourse": "Mon cours de traitement",
+    "noMedications": "Pas de médicaments dans le cours",
+    "addMedicationHint": "Ajoutez un médicament pour suivre votre prise",
+    "medication": "Médicament",
+    "selectMedication": "Sélectionner médicament",
+    "dosage": "Dosage",
+    "dosageExample": "ex., 500 mg",
+    "frequency": "Fréquence",
+    "onceDaily": "Une fois par jour",
+    "twiceDaily": "Deux fois par jour",
+    "threeTimesDaily": "Trois fois par jour",
+    "asNeeded": "Selon besoin",
+    "courseStart": "Début du cours",
+    "courseEnd": "Fin du cours",
+    "addToCourseButton": "Ajouter au cours",
+    "courseTo": "Cours jusqu'au",
+    "availableMedications": "Médicaments disponibles",
+    "descriptionUnavailable": "Description non disponible",
+    "takenMark": "Pris",
+    "saved": "Enregistré",
+    "goalsUpdated": "Objectifs mis à jour",
+    "medicationAdded": "Médicament ajouté au cours",
+    "removed": "Supprimé",
+    "medicationRemoved": "Médicament supprimé du cours",
+    "error": "Erreur",
+    "signInRequired": "Veuillez vous connecter"
+  },
+  "wellbeing": {
+    "title": "Bien-être",
+    "howDoYouFeel": "Comment vous sentez-vous?",
+    "energyLevel": "Niveau d'énergie",
+    "stressLevel": "Niveau de stress",
+    "sleep": "Sommeil",
+    "hours": "heures",
+    "symptoms": "Symptômes",
+    "notes": "Notes",
+    "notesPlaceholder": "Comment vous sentez-vous? Qu'est-ce qui a affecté votre humeur?",
+    "saveEntry": "Enregistrer entrée",
+    "saving": "Enregistrement...",
+    "saved": "Enregistré!",
+    "dataSaved": "Données de bien-être enregistrées",
+    "moods": {
+      "bad": "Mauvais",
+      "okay": "Correct",
+      "normal": "Normal",
+      "good": "Bien",
+      "great": "Excellent"
+    },
+    "symptomsList": {
+      "headache": "Mal de tête",
+      "fatigue": "Fatigue",
+      "anxiety": "Anxiété",
+      "insomnia": "Insomnie",
+      "backPain": "Mal de dos",
+      "nausea": "Nausées",
+      "weakness": "Faiblesse",
+      "dizziness": "Vertiges"
+    }
+  },
+  "consultations": {
+    "title": "Consultations",
+    "doctor": "Médecin",
+    "back": "Retour",
+    "experience": "Expérience",
+    "years": "ans",
+    "reviews": "avis",
+    "about": "À propos du médecin",
+    "patientReviews": "Avis des patients",
+    "helpful": "Utile",
+    "bookConsultation": "Réserver consultation",
+    "bookAppointment": "Réserver rendez-vous",
+    "book": "Réserver",
+    "consultationTypes": {
+      "video": "Appel vidéo",
+      "chat": "Chat",
+      "phone": "Appel téléphonique"
+    },
+    "searchPlaceholder": "Rechercher médecin ou spécialité",
+    "specializations": "Spécialisations",
+    "allDoctors": "Tous les médecins",
+    "recommendedDoctors": "Médecins Recommandés",
+    "doctorsCount": "médecins",
+    "noDoctors": "Pas de médecins dans cette spécialité",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "status": "Statut",
+    "access": "Accès",
+    "premium": "Premium",
+    "subscriptionRequired": "Abonnement requis",
+    "booked": "Réservé!",
+    "bookedDescription": "Vous avez une consultation réservée",
+    "loginRequired": "Veuillez vous connecter pour réserver",
+    "error": "Erreur",
+    "videoCall": "Appel Vidéo",
+    "chat": "Chat",
+    "call": "Appeler"
+  },
+  "community": {
+    "title": "Communauté",
+    "groups": "Groupes",
+    "feed": "Fil",
+    "members": "membres",
+    "join": "Rejoindre",
+    "joined": "Rejoint",
+    "writePost": "Écrire une publication...",
+    "publish": "Publier",
+    "signInToPost": "Connectez-vous pour publier",
+    "noPostsYet": "Pas encore de publications",
+    "beFirstToPost": "Soyez le premier à partager quelque chose"
+  },
+  "profile": {
+    "title": "Profil",
+    "user": "Utilisateur",
+    "addInfo": "Ajoutez des informations sur vous",
+    "editProfile": "Modifier profil",
+    "email": "Email",
+    "phone": "Téléphone",
+    "birthday": "Date de naissance",
+    "notSpecified": "Non spécifié",
+    "medicalInfo": "Informations médicales",
+    "medicalInfoHint": "Ajoutez des informations de santé pour de meilleures recommandations",
+    "addInformation": "Ajouter informations"
+  },
+  "help": {
+    "title": "Aide & Support",
+    "chatSupport": "Support par chat",
+    "chatResponseTime": "Réponse en 5 minutes généralement",
+    "email": "Email",
+    "emailResponseTime": "Réponse sous 24 heures",
+    "write": "Écrire",
+    "faq": "FAQ",
+    "reportProblem": "Signaler un problème",
+    "suggestImprovement": "Suggérer une amélioration",
+    "helpCenter": "Centre d'aide"
+  },
+  "languages": {
+    "en": "Anglais",
+    "ru": "Russe",
+    "es": "Espagnol",
+    "de": "Allemand",
+    "fr": "Français",
+    "pt": "Portugais",
+    "zh": "Chinois",
+    "ja": "Japonais",
+    "it": "Italien",
+    "ko": "Coréen"
+  },
+  "recommendations": {
+    "title": "Recommandations pour vous",
+    "personalPlan": "Cours Personnel",
+    "planReady": "Votre plan personnalisé est prêt!",
+    "planReadyName": "{{name}}, votre plan est prêt!",
+    "timeline": {
+      "1_month": "Plan intensif de 30 jours",
+      "3_months": "Plan équilibré de 3 mois",
+      "6_months": "Changements durables de 6 mois",
+      "no_rush": "Changements progressifs à votre rythme"
+    },
+    "symptoms": {
+      "fatigue": {
+        "title": "Combattre la Fatigue",
+        "description": "Vérifiez votre niveau d'énergie et obtenez des recommandations"
+      },
+      "headache": {
+        "title": "Consultation Neurologique",
+        "description": "Prenez rendez-vous avec un spécialiste"
+      },
+      "stress": {
+        "title": "Réduction du Stress",
+        "description": "Exercices de respiration et méditation"
+      },
+      "sleep": {
+        "title": "Améliorer le Sommeil",
+        "description": "Suivez la qualité du sommeil et créez des habitudes"
+      },
+      "digestion": {
+        "title": "Santé Digestive",
+        "description": "Consultation gastro-entérologique"
+      },
+      "weight": {
+        "title": "Contrôle du Poids",
+        "description": "Suivez l'activité et les calories"
+      },
+      "skin": {
+        "title": "Santé de la Peau",
+        "description": "Prenez rendez-vous chez le dermatologue"
+      },
+      "immunity": {
+        "title": "Renforcer l'Immunité",
+        "description": "Vitamines et prévention"
+      },
+      "energy": {
+        "title": "Augmenter l'Énergie",
+        "description": "Activité physique et nutrition"
+      }
+    },
+    "goals": {
+      "lose_weight": {
+        "title": "Plan de Perte de Poids",
+        "description": "Entraînements et suivi des progrès"
+      },
+      "gain_muscle": {
+        "title": "Développer les Muscles",
+        "description": "Musculation et nutrition"
+      },
+      "improve_sleep": {
+        "title": "Sommeil de Qualité",
+        "description": "Suivi et recommandations de sommeil"
+      },
+      "reduce_stress": {
+        "title": "Programme Anti-stress",
+        "description": "Méditation et exercices de respiration"
+      },
+      "healthy_eating": {
+        "title": "Alimentation Saine",
+        "description": "Consultation diététique"
+      },
+      "mental_health": {
+        "title": "Santé Mentale",
+        "description": "Soutien psychologique"
+      },
+      "overall_health": {
+        "title": "Bilan Général",
+        "description": "Consultation thérapeute complète"
+      }
+    }
+  },
+  "paywall": {
+    "title": "Premium",
+    "hero": {
+      "title": "Débloquez Votre Parcours Santé",
+      "subtitle": "Accédez à toutes les fonctionnalités, insights personnalisés et consultations d'experts"
+    },
+    "featuresTitle": "Ce qui est inclus",
+    "features": {
+      "medications": {
+        "title": "Suivi Intelligent des Médicaments",
+        "description": "Ne manquez jamais une dose avec des rappels intelligents",
+        "stats": "jours complétés"
+      },
+      "activity": {
+        "title": "Analyse Avancée d'Activité",
+        "description": "Suivez pas, calories et objectifs quotidiens",
+        "stats": "pas aujourd'hui"
+      },
+      "consultations": {
+        "title": "Consultations d'Experts",
+        "description": "Connectez-vous avec des spécialistes à tout moment",
+        "specialty": "Médecin Généraliste"
+      },
+      "wellbeing": {
+        "title": "Insights Bien-être",
+        "description": "Suivez les patterns d'humeur et d'énergie"
+      },
+      "exercises": {
+        "title": "Entraînements Personnalisés",
+        "description": "Plans d'exercices sur mesure pour vous"
+      },
+      "community": {
+        "title": "Communauté de Soutien",
+        "description": "Connectez-vous avec des personnes partageant les mêmes idées"
+      }
+    },
+    "online": "En ligne",
+    "dayStreak": "jours consécutifs",
+    "members": "membres",
+    "benefits": {
+      "privacy": "Vos données sont sécurisées",
+      "reminders": "Rappels intelligents",
+      "analytics": "Analyses détaillées",
+      "personalized": "Insights alimentés par l'IA"
+    },
+    "choosePlan": "Choisissez votre plan",
+    "plans": {
+      "monthly": {
+        "period": "Mensuel"
+      },
+      "yearly": {
+        "period": "Annuel",
+        "savings": "Économisez 50%"
+      }
+    },
+    "month": "mois",
+    "year": "an",
+    "cta": "Commencer l'Essai Gratuit",
+    "skipTrial": "Continuer avec fonctionnalités limitées",
+    "terms": "Annulez à tout moment. En vous abonnant, vous acceptez nos Conditions et Politique de Confidentialité"
+  },
+  "quiz": {
+    "sections": {
+      "introduction": "Introduction",
+      "aboutBody": "À Propos de Votre Corps",
+      "jointHealth": "Santé Articulaire",
+      "yourGoals": "Vos Objectifs",
+      "nutrition": "Nutrition",
+      "wellbeing": "Bien-être",
+      "health": "Santé",
+      "motivation": "Motivation",
+      "yourResult": "Votre Résultat",
+      "createAccount": "Créer un Compte",
+      "quiz": "Quiz",
+      "question": "Question {{number}}"
+    },
+    "welcome": {
+      "title": "Commençons!",
+      "subtitle": "Répondez à un court questionnaire pour créer un plan de santé personnalisé",
+      "features": {
+        "personalized": {
+          "title": "Plan Personnel",
+          "description": "Adapté à vos objectifs"
+        },
+        "support": {
+          "title": "Support 24/7",
+          "description": "Gestionnaire personnel"
+        },
+        "results": {
+          "title": "Résultats Visibles",
+          "description": "Dès la première semaine"
+        }
+      },
+      "cta": "Commencer le Quiz",
+      "duration": "Prend environ 3 minutes"
+    },
+    "gender": {
+      "title": "Quel est votre genre?",
+      "subtitle": "Cela nous aidera à créer des recommandations personnalisées",
+      "male": "Masculin",
+      "female": "Féminin"
+    },
+    "ageRange": {
+      "title": "Quelle est votre tranche d'âge?",
+      "subtitle": "L'âge affecte le taux métabolique"
+    },
+    "name": {
+      "title": "Comment vous appelez-vous?",
+      "subtitle": "Nous vous appellerons par votre prénom",
+      "placeholder": "Entrez votre prénom"
+    },
+    "bodyMetrics": {
+      "title": "Parlez-nous de vous",
+      "subtitle": "Ces données aideront à sélectionner des recommandations personnalisées",
+      "age": "Âge",
+      "height": "Taille",
+      "weight": "Poids",
+      "years": "ans",
+      "cm": "cm",
+      "kg": "kg"
+    },
+    "bodyType": {
+      "title": "Votre type de corps",
+      "subtitle": "Cela aidera à sélectionner le programme optimal",
+      "slim": {
+        "label": "Mince",
+        "description": "Métabolisme rapide"
+      },
+      "average": {
+        "label": "Moyen",
+        "description": "Équilibré"
+      },
+      "athletic": {
+        "label": "Athlétique",
+        "description": "Musclé"
+      },
+      "curvy": {
+        "label": "Rond",
+        "description": "Tendance à prendre du poids"
+      }
+    },
+    "problemAreas": {
+      "title": "Quelles zones nécessitent de l'attention?",
+      "subtitle": "Sélectionnez les zones problématiques",
+      "arms": "Bras",
+      "chest": "Poitrine",
+      "belly": "Ventre",
+      "back": "Dos",
+      "hips": "Hanches",
+      "legs": "Jambes"
+    },
+    "jointGoals": {
+      "title": "Quel objectif voulez-vous atteindre en premier?",
+      "subtitle": "Choisissez ce qui est le plus important pour vous maintenant",
+      "greeting": "Excellent! Je suis {{doctorName}}, et je vais vous aider à créer un plan personnalisé. Commençons!",
+      "reduce_pain": {
+        "label": "Réduire la douleur quotidienne",
+        "description": "Retrouver des mouvements confortables"
+      },
+      "restore_mobility": {
+        "label": "Restaurer la mobilité",
+        "description": "Marcher, se lever et monter les escaliers plus facilement"
+      },
+      "reduce_stiffness": {
+        "label": "Éliminer la raideur",
+        "description": "Réduire l'inflammation dans les articulations"
+      }
+    },
+    "movementLimitations": {
+      "title": "Qu'est-ce qui limite le plus votre mouvement?",
+      "subtitle": "Votre réponse aidera à créer des recommandations adaptées",
+      "overweight_sedentary": {
+        "label": "Surpoids ou mode de vie sédentaire",
+        "description": "Le manque d'activité affecte les articulations"
+      },
+      "heavy_work": {
+        "label": "Stress constant ou travail physique lourd",
+        "description": "Les articulations souffrent de surcharge"
+      },
+      "injuries_arthritis": {
+        "label": "Blessures, arthrose/arthrite ou changements liés à l'âge",
+        "description": "Problèmes articulaires chroniques"
+      }
+    },
+    "painTime": {
+      "title": "Quand ressentez-vous le plus d'inconfort ou de douleur?",
+      "subtitle": "Choisissez l'option la plus pertinente pour vous",
+      "morning": {
+        "label": "Le matin",
+        "description": "Quand je me lève"
+      },
+      "evening": {
+        "label": "Le soir",
+        "description": "Après un effort"
+      },
+      "during_movement": {
+        "label": "Pendant le mouvement",
+        "description": "En marchant, montant les escaliers ou me penchant"
+      },
+      "constant": {
+        "label": "Constamment",
+        "description": "La douleur est présente tout le temps"
+      }
+    },
+    "personalVideo": {
+      "title": "Votre analyse vidéo personnelle de Jorge Gonzales est prête",
+      "titleWithName": "{{name}}, votre analyse vidéo personnelle de Jorge Gonzales est prête",
+      "subtitle": "Regardez-la maintenant",
+      "skip": "Passer la vidéo",
+      "complete": "Analyse terminée!"
+    },
+    "desiredResult": {
+      "title": "Quel résultat voulez-vous atteindre en 30 jours?",
+      "subtitle": "Définissez votre objectif principal pour le mois prochain",
+      "pain_free": {
+        "label": "Éliminer complètement la douleur",
+        "description": "Vivre sans inconfort constant"
+      },
+      "improve_mobility": {
+        "label": "Améliorer la mobilité",
+        "description": "Bouger librement sans restrictions"
+      },
+      "prevent_progression": {
+        "label": "Arrêter la progression",
+        "description": "Empêcher l'aggravation de l'état"
+      },
+      "return_activity": {
+        "label": "Retourner à la vie active",
+        "description": "Refaire mes activités préférées"
+      }
+    },
+    "goals": {
+      "title": "Quels sont vos principaux objectifs?",
+      "subtitle": "Sélectionnez un ou plusieurs",
+      "lose_weight": "Perdre du poids",
+      "gain_muscle": "Développer les muscles",
+      "improve_health": "Améliorer la santé",
+      "more_energy": "Plus d'énergie",
+      "reduce_stress": "Réduire le stress",
+      "better_sleep": "Mieux dormir",
+      "healthy_eating": "Alimentation saine",
+      "flexibility": "Améliorer la flexibilité"
+    },
+    "targetWeight": {
+      "title": "Quel poids voulez-vous atteindre?",
+      "subtitle": "Nous vous aiderons à créer un plan pour atteindre votre objectif"
+    },
+    "activityLevel": {
+      "title": "Votre niveau d'activité?",
+      "subtitle": "Évaluez votre activité physique typique",
+      "sedentary": {
+        "label": "Mode de vie sédentaire",
+        "description": "Peu de mouvement, travail de bureau"
+      },
+      "light": {
+        "label": "Activité légère",
+        "description": "Promenades légères 1-2 fois par semaine"
+      },
+      "moderate": {
+        "label": "Activité modérée",
+        "description": "Entraînements 3-4 fois par semaine"
+      },
+      "active": {
+        "label": "Activité élevée",
+        "description": "Entraînements quotidiens ou travail physique"
+      }
+    },
+    "workoutPreference": {
+      "title": "Où préférez-vous vous entraîner?",
+      "subtitle": "Nous sélectionnerons des exercices adaptés",
+      "home": {
+        "label": "À la maison",
+        "description": "Sans équipement"
+      },
+      "gym": {
+        "label": "À la salle",
+        "description": "Avec des machines"
+      },
+      "outdoor": {
+        "label": "En extérieur",
+        "description": "Course, marche, sport"
+      },
+      "mixed": {
+        "label": "Combinaison",
+        "description": "Différentes options"
+      }
+    },
+    "lifestyle": {
+      "title": "Votre mode de vie",
+      "subtitle": "Cela aidera à adapter les recommandations",
+      "office": {
+        "label": "Travail de bureau",
+        "description": "Assis la plupart du temps"
+      },
+      "active_work": {
+        "label": "Travail actif",
+        "description": "Beaucoup de mouvement au travail"
+      },
+      "remote": {
+        "label": "Télétravail",
+        "description": "Travail à domicile"
+      },
+      "student": {
+        "label": "Études",
+        "description": "Étudiant"
+      },
+      "parent": {
+        "label": "Parent",
+        "description": "Je m'occupe des enfants"
+      },
+      "retired": {
+        "label": "Retraité",
+        "description": "Temps libre"
+      }
+    },
+    "sleepQuality": {
+      "title": "Comment dormez-vous habituellement?",
+      "subtitle": "La qualité du sommeil affecte votre santé",
+      "poor": {
+        "label": "Je dors mal",
+        "description": "Moins de 5 heures, réveils fréquents"
+      },
+      "average": {
+        "label": "Moyen",
+        "description": "5-6 heures, parfois difficultés à s'endormir"
+      },
+      "good": {
+        "label": "Bien",
+        "description": "7-8 heures, je me réveille reposé"
+      },
+      "excellent": {
+        "label": "Excellent",
+        "description": "Plus de 8 heures, sommeil profond"
+      }
+    },
+    "waterIntake": {
+      "title": "Combien d'eau buvez-vous par jour?",
+      "subtitle": "L'équilibre hydrique est important pour la santé",
+      "less_1l": {
+        "label": "Moins de 1 litre",
+        "description": "Je bois peu d'eau"
+      },
+      "1_2l": {
+        "label": "1-2 litres",
+        "description": "J'essaie de boire suffisamment"
+      },
+      "2_3l": {
+        "label": "2-3 litres",
+        "description": "Je surveille l'équilibre hydrique"
+      },
+      "more_3l": {
+        "label": "Plus de 3 litres",
+        "description": "Je bois beaucoup d'eau"
+      }
+    },
+    "mealHabits": {
+      "title": "À quelle fréquence mangez-vous?",
+      "subtitle": "Nombre habituel de repas par jour",
+      "2_meals": {
+        "label": "2 fois par jour",
+        "description": "Petit-déjeuner et dîner"
+      },
+      "3_meals": {
+        "label": "3 fois par jour",
+        "description": "Horaire classique"
+      },
+      "4_plus_meals": {
+        "label": "4+ fois par jour",
+        "description": "Petits repas fréquents"
+      },
+      "irregular": {
+        "label": "Irrégulier",
+        "description": "Comme ça vient"
+      }
+    },
+    "energyLevel": {
+      "title": "Votre niveau d'énergie",
+      "subtitle": "Comment vous sentez-vous généralement pendant la journée?",
+      "very_low": {
+        "label": "Très bas",
+        "description": "Fatigue constante"
+      },
+      "low": {
+        "label": "Bas",
+        "description": "Souvent fatigué"
+      },
+      "medium": {
+        "label": "Moyen",
+        "description": "Variable"
+      },
+      "high": {
+        "label": "Élevé",
+        "description": "Généralement énergique"
+      },
+      "very_high": {
+        "label": "Très élevé",
+        "description": "Toujours plein d'énergie"
+      }
+    },
+    "stressLevel": {
+      "title": "Niveau de stress",
+      "subtitle": "À quel point êtes-vous sujet au stress?",
+      "very_low": {
+        "label": "Minimal",
+        "description": "Rarement stressé"
+      },
+      "low": {
+        "label": "Bas",
+        "description": "Parfois, mais je gère"
+      },
+      "medium": {
+        "label": "Modéré",
+        "description": "Périodiquement stressé"
+      },
+      "high": {
+        "label": "Élevé",
+        "description": "Souvent tendu"
+      },
+      "very_high": {
+        "label": "Très élevé",
+        "description": "Stress constant"
+      }
+    },
+    "symptoms": {
+      "title": "Qu'est-ce qui vous gêne?",
+      "subtitle": "Sélectionnez un ou plusieurs symptômes",
+      "fatigue": "Fatigue",
+      "headache": "Maux de tête",
+      "stress": "Stress et anxiété",
+      "sleep": "Problèmes de sommeil",
+      "digestion": "Problèmes digestifs",
+      "weight": "Excès de poids",
+      "skin": "Problèmes de peau",
+      "joints": "Douleurs articulaires",
+      "immunity": "Rhumes fréquents",
+      "energy": "Faible énergie",
+      "focus": "Problèmes de concentration",
+      "mood": "Sautes d'humeur"
+    },
+    "medicalConditions": {
+      "title": "Avez-vous des conditions médicales?",
+      "subtitle": "Cela aidera à éviter les contre-indications",
+      "diabetes": "Diabète",
+      "hypertension": "Hypertension",
+      "heart": "Maladie cardiaque",
+      "thyroid": "Problèmes thyroïdiens",
+      "arthritis": "Arthrite",
+      "allergies": "Allergies",
+      "back_pain": "Mal de dos",
+      "none": "Aucune condition"
+    },
+    "obstacles": {
+      "title": "Qu'est-ce qui vous empêche d'atteindre vos objectifs?",
+      "subtitle": "Sélectionnez tout ce qui s'applique",
+      "no_time": {
+        "label": "Pas de temps",
+        "description": "Occupé par le travail/les études"
+      },
+      "no_motivation": {
+        "label": "Pas de motivation",
+        "description": "Difficile de commencer et de ne pas abandonner"
+      },
+      "no_knowledge": {
+        "label": "Je ne sais pas comment",
+        "description": "J'ai besoin d'un plan et de soutien"
+      },
+      "health_issues": {
+        "label": "Problèmes de santé",
+        "description": "J'ai des limitations"
+      },
+      "stress_eating": {
+        "label": "Manger par stress",
+        "description": "Alimentation émotionnelle"
+      },
+      "tried_before": {
+        "label": "J'ai déjà essayé",
+        "description": "Rien n'a fonctionné"
+      }
+    },
+    "diet": {
+      "title": "Préférences alimentaires",
+      "subtitle": "Sélectionnez les options appropriées",
+      "regular": "Alimentation régulière",
+      "vegetarian": "Végétarien",
+      "vegan": "Végan",
+      "keto": "Keto",
+      "gluten_free": "Sans gluten",
+      "lactose_free": "Sans lactose",
+      "halal": "Halal",
+      "kosher": "Casher"
+    },
+    "motivation": {
+      "title": "Qu'est-ce qui vous motive?",
+      "subtitle": "Comprendre la motivation aide à ne pas abandonner",
+      "health": {
+        "label": "Améliorer ma santé",
+        "description": "Je veux me sentir mieux"
+      },
+      "appearance": {
+        "label": "Améliorer mon apparence",
+        "description": "Je veux m'aimer dans le miroir"
+      },
+      "energy": {
+        "label": "Plus d'énergie",
+        "description": "Je veux être actif toute la journée"
+      },
+      "sport": {
+        "label": "Objectifs sportifs",
+        "description": "Préparation pour une compétition ou marathon"
+      },
+      "doctor": {
+        "label": "Recommandations du médecin",
+        "description": "Le médecin a conseillé de changer de mode de vie"
+      }
+    },
+    "timeline": {
+      "title": "À quelle vitesse voulez-vous atteindre vos objectifs?",
+      "subtitle": "Cela nous aidera à créer un plan",
+      "1_month": {
+        "label": "1 mois",
+        "description": "Démarrage rapide"
+      },
+      "3_months": {
+        "label": "3 mois",
+        "description": "Délai optimal"
+      },
+      "6_months": {
+        "label": "6 mois",
+        "description": "Résultats durables"
+      },
+      "no_rush": {
+        "label": "Pas pressé",
+        "description": "À mon propre rythme"
+      }
+    },
+    "analysis": {
+      "title": "Analyse de vos réponses",
+      "titleComplete": "Analyse terminée!",
+      "subtitle": "Veuillez patienter, cela prendra quelques secondes...",
+      "subtitleComplete": "Nous avons trouvé la solution parfaite pour vous",
+      "steps": {
+        "lifestyle": "Analyse du mode de vie...",
+        "activity": "Évaluation de l'activité physique...",
+        "problemAreas": "Identification des zones problématiques...",
+        "program": "Sélection du programme personnalisé..."
+      }
+    },
+    "productRecommendation": {
+      "badge": "Recommandation Personnalisée",
+      "title": "Votre Solution Parfaite",
+      "subtitle": "Basé sur vos réponses, nous avons sélectionné le produit idéal pour vous",
+      "expertChoice": "#1 choix des experts",
+      "bestseller": "Meilleure vente",
+      "productName": "Congelum",
+      "productDescription": "Gel rafraîchissant pour la santé articulaire",
+      "rating": "4.9",
+      "reviewsCount": "3 412 avis",
+      "liveViewers": "{{count}} personnes regardent maintenant",
+      "progressTitle": "Votre Progrès avec Congelum",
+      "week": "Semaine {{week}}",
+      "painLevel": "Niveau de Douleur",
+      "mobility": "Mobilité",
+      "famousDoctor": {
+        "badge": "Recommandation d'Expert",
+        "name": "Dr. Pierre Martin",
+        "title": "Rhumatologue Senior",
+        "credentials": "25+ ans d'expérience, Professeur à l'Université de Paris",
+        "quote": "Congelum représente une percée dans la santé articulaire. La formule rafraîchissante au menthol, cannelle et romarin offre un soulagement instantané et une récupération profonde."
+      },
+      "benefits": {
+        "painReduction": "73% de réduction de la douleur en 14 jours",
+        "cartilage": "Restauration du tissu cartilagineux",
+        "natural": "Composition 100% naturelle",
+        "clinicallyProven": "Effet rafraîchissant au menthol",
+        "noSideEffects": "Absorption rapide",
+        "longLastingEffect": "Effet longue durée jusqu'à 8 heures"
+      },
+      "stats": {
+        "satisfied": "clients satisfaits",
+        "firstResults": "jours pour les premiers résultats",
+        "successfulCourses": "cours réussis"
+      },
+      "limitedOffer": {
+        "title": "Offre Spéciale",
+        "discount": "40% DE RÉDUCTION sur votre première commande",
+        "expires": "Temps restant:"
+      },
+      "socialProof": {
+        "recentPurchases": "23 personnes ont acheté",
+        "inYourCity": "dans la dernière heure dans votre région"
+      },
+      "reviews": {
+        "title": "Avis Clients",
+        "verified": "Achat Vérifié",
+        "review1": {
+          "name": "Sophie",
+          "age": "54 ans",
+          "text": "Après 2 semaines d'utilisation du gel, ma douleur au genou a presque disparu. L'effet rafraîchissant est incroyable! Je recommande vivement!"
+        },
+        "review2": {
+          "name": "Jean",
+          "age": "61 ans",
+          "text": "J'ai essayé beaucoup de crèmes, mais seul Congelum a donné de vrais résultats. Cela fait 3 mois que j'ai oublié mes problèmes de dos."
+        },
+        "review3": {
+          "name": "Marie",
+          "age": "48 ans",
+          "text": "Le gel s'absorbe rapidement, rafraîchit agréablement et soulage la douleur en minutes. Après un mois, je me sens 10 ans plus jeune!"
+        }
+      },
+      "doctorReviews": {
+        "title": "Opinions d'Experts",
+        "doctor1": {
+          "name": "Dr. François Dubois",
+          "specialty": "Rhumatologue Senior",
+          "experience": "25 ans d'expérience",
+          "text": "Congelum est l'un des meilleurs gels rafraîchissants avec une efficacité scientifiquement prouvée. Je le recommande à mes patients atteints de maladies articulaires."
+        },
+        "doctor2": {
+          "name": "Dr. Claire Bernard",
+          "specialty": "Spécialiste Orthopédique, MD",
+          "experience": "18 ans d'expérience",
+          "text": "La formule unique de Congelum au menthol et huile de romarin offre un effet profond sur les tissus articulaires. Les résultats de mes patients sont impressionnants."
+        }
+      },
+      "badges": {
+        "certified": "Certifié",
+        "natural": "100% Naturel",
+        "gmp": "Standard GMP"
+      },
+      "manager": {
+        "name": "Marie Dupont",
+        "title": "Consultante Personnelle",
+        "status": "En ligne",
+        "message": "Bonjour! Je vais vous aider à choisir le cours de traitement optimal.",
+        "call": "Appeler"
+      },
+      "phoneModal": {
+        "title": "Laissez votre numéro de téléphone",
+        "description": "Notre consultant vous rappellera dans les 15 minutes et vous aidera à choisir le cours de traitement optimal",
+        "placeholder": "+33 (___) ___-___",
+        "submit": "Appelez-moi",
+        "privacy": "En cliquant, vous acceptez la politique de confidentialité"
+      },
+      "managerTitle": "Un gestionnaire personnel vous contactera",
+      "managerDescription": "Après l'inscription, notre spécialiste vous appellera dans les 15 minutes, expliquera tous les détails du programme et vous aidera à commencer le cours",
+      "callTime": "Appel dans les 15 minutes",
+      "free": "Consultation gratuite",
+      "freeGift": {
+        "title": "Cadeau gratuit avec la commande du jour",
+        "description": "Livre \"30 Exercices pour des Articulations Saines\" + tube de gel supplémentaire"
+      },
+      "guaranteeTitle": "Garantie de Résultat 100%",
+      "guaranteeDescription": "Remboursement complet si vous ne voyez pas d'amélioration en 30 jours. Sans questions!",
+      "cta": "Obtenez Votre Programme Personnel",
+      "ctaSubtext": "Livraison gratuite • Paiement à la livraison"
+    },
+    "email": {
+      "title": "Votre plan personnalisé est prêt!",
+      "subtitle": "Entrez votre email pour sauvegarder les résultats et accéder au plan",
+      "placeholder": "votre@email.fr",
+      "benefits": {
+        "title": "Ce que vous obtiendrez:",
+        "plan": "Plan de traitement personnalisé",
+        "recommendations": "Recommandations de régime et d'activité",
+        "reminders": "Rappels de médicaments",
+        "consultations": "Accès aux consultations médicales"
+      }
+    },
+    "password": {
+      "title": "Créer un mot de passe",
+      "subtitle": "Il protégera vos données",
+      "placeholder": "Entrez le mot de passe",
+      "requirements": {
+        "length": "Au moins 6 caractères",
+        "hasNumber": "Contient un chiffre",
+        "hasLetter": "Contient une lettre"
+      }
+    },
+    "phone": {
+      "title": "Votre numéro de téléphone",
+      "subtitle": "Le gestionnaire vous contactera pour discuter du plan de traitement",
+      "placeholder": "+33 (234) 567-890",
+      "callInfo": "Nous vous appellerons dans les 15 minutes pour discuter des détails",
+      "privacyNote": "Nous ne partageons pas vos données avec des tiers"
+    }
+  },
+  "auth": {
+    "userExists": "L'utilisateur existe",
+    "userExistsDescription": "Cet email est déjà enregistré. Essayez de vous connecter.",
+    "registrationError": "Erreur d'inscription",
+    "error": "Erreur",
+    "somethingWentWrong": "Quelque chose s'est mal passé. Veuillez réessayer.",
+    "registrationSuccess": "Inscription réussie!",
+    "checkEmailDescription": "Vérifiez votre email pour confirmer votre compte"
+  },
+  "quizSimplified": {
+    "shamanWelcome": {
+      "title": "Obtenez Votre Plan Personnel de Récupération Articulaire",
+      "subtitle": "{{doctorName}} préparera des recommandations personnalisées pour vous. Répondez à 5 questions pour les recevoir.",
+      "selectGoalHint": "Sélectionnez votre objectif principal:",
+      "expertBadge": "Expert",
+      "doctorCredentials": "15+ ans d'expérience en récupération articulaire",
+      "secure": "Sécurisé",
+      "usersCount": "47 000+ clients",
+      "benefit1": "Programme de récupération personnel",
+      "benefit2": "Recommandations basées sur vos symptômes",
+      "benefit3": "Consultation gratuite avec un spécialiste",
+      "startQuiz": "Faire le Quiz",
+      "duration": "Prend environ 2 minutes • Gratuit"
+    },
+    "personalResult": {
+      "title": "Quel résultat voulez-vous atteindre en 30 jours?",
+      "subtitle": "Écrivez le plus brièvement et clairement possible",
+      "placeholder": "Par exemple: Je veux marcher sans douleur, monter les escaliers facilement...",
+      "hint": "Votre réponse aidera à créer les recommandations les plus précises pour atteindre le résultat souhaité",
+      "continue": "Continuer",
+      "skip": "Passer la question"
+    },
+    "userName": {
+      "title": "Comment devons-nous nous adresser à vous dans votre plan personnel?",
+      "subtitle": "Cela aidera à personnaliser vos recommandations",
+      "placeholder": "Par exemple, Marie",
+      "skipOption": "Continuer sans nom",
+      "privacyNote": "Vos données resteront confidentielles. Vous n'avez pas besoin de fournir votre nom — cela n'affectera pas la qualité des recommandations."
+    },
+    "loadingAnalysis": {
+      "title": "Presque prêt!",
+      "subtitle": "Analyse de vos réponses...",
+      "steps": {
+        "collecting": "Collecte de vos réponses",
+        "analyzing": "Analyse des symptômes et objectifs",
+        "preparing": "Préparation des recommandations personnalisées"
+      }
+    }
+  }
+}

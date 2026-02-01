@@ -381,7 +381,11 @@
   },
   "languages": {
     "en": "English",
-    "ru": "Russian"
+    "ru": "Russian",
+    "es": "Spanish",
+    "de": "German",
+    "fr": "French",
+    "pt": "Portuguese"
   },
   "recommendations": {
     "title": "Recommendations for you",
