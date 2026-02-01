@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Phone, Footprints, ArrowRight, Target, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { getViewportMetrics } from '@/lib/viewport';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -146,6 +147,10 @@ export function DailyTasksTour() {
 
     setHighlightRect(rect);
 
+    const viewport = getViewportMetrics();
+    const viewportWidth = Math.max(1, viewport.width);
+    const viewportHeight = Math.max(1, viewport.height);
+
     let top = 0;
     let left = 0;
     const tooltipWidth = 320;
@@ -171,17 +176,17 @@ export function DailyTasksTour() {
         break;
     }
 
-    left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
-    top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
+    left = Math.max(16, Math.min(left, viewportWidth - tooltipWidth - 16));
+    top = Math.max(16, Math.min(top, viewportHeight - tooltipHeight - 16));
 
-    if (top + tooltipHeight > window.innerHeight - 16) {
+    if (top + tooltipHeight > viewportHeight - 16) {
       top = rect.top - tooltipHeight - offset;
       top = Math.max(16, top);
     }
 
     if (top < 16) {
       top = rect.bottom + offset;
-      top = Math.min(top, window.innerHeight - tooltipHeight - 16);
+      top = Math.min(top, viewportHeight - tooltipHeight - 16);
     }
 
     setTooltipPosition({ top, left });
@@ -260,12 +265,19 @@ export function DailyTasksTour() {
     window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
     window.addEventListener('resize', handleScroll, { passive: true });
 
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', handleScroll);
+    vv?.addEventListener('scroll', handleScroll);
+
     return () => {
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }
       window.removeEventListener('scroll', handleScroll, true);
       window.removeEventListener('resize', handleScroll);
+
+      vv?.removeEventListener('resize', handleScroll);
+      vv?.removeEventListener('scroll', handleScroll);
     };
   }, [isActive, isReady, calculatePositions]);
 
@@ -341,7 +353,7 @@ export function DailyTasksTour() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed z-[102] w-[320px] bg-card rounded-2xl border border-border shadow-2xl p-4 relative"
+             className="fixed z-[102] w-[320px] max-w-[calc(100vw-32px)] bg-card rounded-2xl border border-border shadow-2xl p-4 relative"
             style={{
               top: tooltipPosition.top,
               left: tooltipPosition.left,
