@@ -85,6 +85,10 @@ const Notifications = () => {
           return <Apple className="w-5 h-5 text-orange-500" />;
         case 'exercise':
           return <Dumbbell className="w-5 h-5 text-purple-500" />;
+        case 'medication':
+          return <Pill className="w-5 h-5 text-blue-600" />;
+        case 'plan':
+          return <Bell className="w-5 h-5 text-primary" />;
       }
     }
 
@@ -93,6 +97,9 @@ const Notifications = () => {
         return <Pill className="w-5 h-5 text-health-medicine" />;
       case "activity":
         return <Activity className="w-5 h-5 text-health-activity" />;
+      case "plan":
+      case "plan_reminder":
+        return <Bell className="w-5 h-5 text-primary" />;
       default:
         return <Bell className="w-5 h-5 text-muted-foreground" />;
     }
@@ -109,6 +116,10 @@ const Notifications = () => {
           return "bg-orange-500/10";
         case 'exercise':
           return "bg-purple-500/10";
+        case 'medication':
+          return "bg-blue-600/10";
+        case 'plan':
+          return "bg-primary/10";
       }
     }
 
@@ -117,6 +128,9 @@ const Notifications = () => {
         return "bg-health-medicine-light";
       case "activity":
         return "bg-health-activity-light";
+      case "plan":
+      case "plan_reminder":
+        return "bg-primary/10";
       default:
         return "bg-muted";
     }

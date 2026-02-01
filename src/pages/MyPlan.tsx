@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
 import { useCelebration } from '@/components/CelebrationEffect';
+import { usePlanTasks, DAILY_TASKS, ONETIME_TASKS } from '@/hooks/usePlanTasks';
 import { 
   Pill, 
   Phone, 
@@ -23,7 +23,8 @@ import {
   ChevronRight,
   Sparkles,
   Target,
-  CalendarDays
+  CalendarDays,
+  TrendingUp
 } from "lucide-react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
@@ -50,19 +51,39 @@ const MyPlan = () => {
   const { t } = useTranslation();
   const { celebrate } = useCelebration();
   
+  const {
+    currentDay,
+    daysRemaining,
+    totalDays,
+    isTaskCompleted,
+    isOnetimeTaskCompleted,
+    completeTask,
+    completeOnetimeTask,
+    getProgress
+  } = usePlanTasks();
+
   const [completedTasks, setCompletedTasks] = useState<Set<string>>(() => {
     const today = format(new Date(), 'yyyy-MM-dd');
     const stored = localStorage.getItem(`plan_tasks_${today}`);
     return stored ? new Set(JSON.parse(stored)) : new Set();
   });
 
-  const [callAnswered] = useState(() => {
-    return localStorage.getItem('manager_call_answered') === 'true';
-  });
+  // Listen for task completions from timer
+  useEffect(() => {
+    const handleTaskCompleted = () => {
+      const today = format(new Date(), 'yyyy-MM-dd');
+      const stored = localStorage.getItem(`plan_tasks_${today}`);
+      setCompletedTasks(stored ? new Set(JSON.parse(stored)) : new Set());
+    };
 
-  const [consultationBooked] = useState(() => {
-    return localStorage.getItem('consultation_booked') === 'true';
-  });
+    window.addEventListener('plan-task-completed', handleTaskCompleted);
+    window.addEventListener('storage', handleTaskCompleted);
+
+    return () => {
+      window.removeEventListener('plan-task-completed', handleTaskCompleted);
+      window.removeEventListener('storage', handleTaskCompleted);
+    };
+  }, []);
 
   const saveCompletedTasks = (tasks: Set<string>) => {
     const today = format(new Date(), 'yyyy-MM-dd');
@@ -103,6 +124,8 @@ const MyPlan = () => {
   // Build the daily plan schedule
   const buildDailyPlan = (): PlanTask[] => {
     const tasks: PlanTask[] = [];
+    const callAnswered = isOnetimeTaskCompleted('call');
+    const consultationBooked = isOnetimeTaskCompleted('consultation');
 
     // Morning routine (7:00-9:00)
     if (!callAnswered) {
@@ -316,6 +339,28 @@ const MyPlan = () => {
                 3 раза в день · 30 дней
               </p>
             </div>
+          </div>
+        </Card>
+
+        {/* Course Progress (30 days) */}
+        <Card className="p-4 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border-green-500/20">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-green-500" />
+              <span className="font-medium text-foreground text-sm">Прогресс курса</span>
+            </div>
+            <Badge variant="outline" className="bg-green-500/10 text-green-600 border-green-500/30">
+              День {currentDay} из {totalDays}
+            </Badge>
+          </div>
+          <Progress value={(currentDay / totalDays) * 100} className="h-2 bg-green-500/20" />
+          <div className="flex items-center justify-between mt-2">
+            <p className="text-xs text-muted-foreground">
+              Осталось {daysRemaining} {daysRemaining === 1 ? 'день' : daysRemaining < 5 ? 'дня' : 'дней'}
+            </p>
+            <p className="text-xs font-medium text-green-600">
+              {Math.round((currentDay / totalDays) * 100)}% пройдено
+            </p>
           </div>
         </Card>
 
