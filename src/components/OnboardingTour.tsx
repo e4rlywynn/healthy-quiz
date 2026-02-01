@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -83,214 +83,159 @@ export function OnboardingTour() {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
   const [highlightRect, setHighlightRect] = useState<DOMRect | null>(null);
+  const [isReady, setIsReady] = useState(false);
+  const rafRef = useRef<number | null>(null);
+  const isInitialScrollRef = useRef(false);
 
   useEffect(() => {
     const tourCompleted = localStorage.getItem(TOUR_STORAGE_KEY);
     const paywallVisited = localStorage.getItem(PAYWALL_VISITED_KEY);
     
-    // Don't show tour if already completed or paywall was visited
     if (tourCompleted || paywallVisited === 'true') {
       return;
     }
     
-    // Check if new user or returning user who hasn't completed tour
     const isNewUser = localStorage.getItem(NEW_USER_KEY);
     
-    // Start tour immediately without delay
     if (isNewUser === 'true') {
       setIsActive(true);
       localStorage.removeItem(NEW_USER_KEY);
     } else {
-      // For returning users who haven't completed the tour
       setIsActive(true);
     }
   }, []);
 
-  // Helper function to check if element is in viewport
-  const isElementInViewport = (rect: DOMRect) => {
-    const padding = 100; // Extra padding to ensure visibility
-    return (
-      rect.top >= padding &&
-      rect.left >= 0 &&
-      rect.bottom <= window.innerHeight - padding &&
-      rect.right <= window.innerWidth
-    );
-  };
+  // Calculate positions synchronously
+  const calculatePositions = useCallback(() => {
+    const currentStep = TOUR_STEPS[currentStepIndex];
+    const targetElement = document.querySelector(currentStep.targetSelector);
 
-  // Helper function to scroll element into view and wait
-  const scrollToElementAndWait = (element: Element): Promise<void> => {
-    return new Promise((resolve) => {
-      const rect = element.getBoundingClientRect();
-      
-      // If already visible, resolve immediately
-      if (isElementInViewport(rect)) {
-        resolve();
-        return;
-      }
+    if (!targetElement) {
+      setHighlightRect(null);
+      return;
+    }
 
-      // Scroll into view
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const rect = targetElement.getBoundingClientRect();
+    
+    if (rect.width === 0 || rect.height === 0) {
+      return;
+    }
 
-      // Wait for scroll to complete
-      let scrollTimeout: NodeJS.Timeout;
-      let lastScrollY = window.scrollY;
-      let stableScrollCount = 0;
+    setHighlightRect(rect);
 
-      const checkScrollComplete = () => {
-        if (window.scrollY === lastScrollY) {
-          stableScrollCount++;
-          if (stableScrollCount >= 3) {
-            resolve();
-            return;
-          }
-        } else {
-          stableScrollCount = 0;
-          lastScrollY = window.scrollY;
-        }
-        scrollTimeout = setTimeout(checkScrollComplete, 50);
-      };
+    let top = 0;
+    let left = 0;
+    const tooltipWidth = 300;
+    const tooltipHeight = 160;
+    const offset = 16;
 
-      scrollTimeout = setTimeout(checkScrollComplete, 100);
+    switch (currentStep.position) {
+      case 'bottom':
+        top = rect.bottom + offset;
+        left = rect.left + rect.width / 2 - tooltipWidth / 2;
+        break;
+      case 'top':
+        top = rect.top - tooltipHeight - offset;
+        left = rect.left + rect.width / 2 - tooltipWidth / 2;
+        break;
+      case 'left':
+        top = rect.top + rect.height / 2 - tooltipHeight / 2;
+        left = rect.left - tooltipWidth - offset;
+        break;
+      case 'right':
+        top = rect.top + rect.height / 2 - tooltipHeight / 2;
+        left = rect.right + offset;
+        break;
+    }
 
-      // Fallback timeout
-      setTimeout(() => {
-        clearTimeout(scrollTimeout);
-        resolve();
-      }, 600);
-    });
-  };
+    // Ensure tooltip stays within viewport
+    left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
+    top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
 
+    // Adjust if tooltip goes off-screen
+    if (top + tooltipHeight > window.innerHeight - 16) {
+      top = rect.top - tooltipHeight - offset;
+      top = Math.max(16, top);
+    }
+
+    if (top < 16) {
+      top = rect.bottom + offset;
+      top = Math.min(top, window.innerHeight - tooltipHeight - 16);
+    }
+
+    setTooltipPosition({ top, left });
+  }, [currentStepIndex]);
+
+  // Scroll to element on step change
   useEffect(() => {
     if (!isActive) return;
 
-    let retryCount = 0;
-    const maxRetries = 20; // 2 seconds max wait
-    let retryTimeout: NodeJS.Timeout | null = null;
-    let lastRect: DOMRect | null = null;
-    let stableCount = 0;
-    let isScrolling = false;
+    setIsReady(false);
+    isInitialScrollRef.current = true;
 
-    const updatePositions = async () => {
-      const currentStep = TOUR_STEPS[currentStepIndex];
-      const targetElement = document.querySelector(currentStep.targetSelector);
+    const currentStep = TOUR_STEPS[currentStepIndex];
+    const targetElement = document.querySelector(currentStep.targetSelector);
 
-      if (!targetElement) {
-        // Element not found - retry with delay
-        if (retryCount < maxRetries) {
-          retryCount++;
-          retryTimeout = setTimeout(updatePositions, 100);
-        } else {
-          // Element doesn't exist after retries - skip this step
-          console.warn(`Tour target not found: ${currentStep.targetSelector}`);
-          setHighlightRect(null);
-        }
-        return;
-      }
-
-      // Reset retry count on success
-      retryCount = 0;
-
-      let rect = targetElement.getBoundingClientRect();
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
       
-      // Validate rect is visible
-      if (rect.width === 0 || rect.height === 0) {
-        if (retryCount < maxRetries) {
+      // Wait for scroll to complete, then mark as ready
+      const checkReady = () => {
+        calculatePositions();
+        setIsReady(true);
+        isInitialScrollRef.current = false;
+      };
+      
+      setTimeout(checkReady, 400);
+    } else {
+      // Retry finding element
+      let retryCount = 0;
+      const maxRetries = 20;
+      
+      const retry = () => {
+        const el = document.querySelector(currentStep.targetSelector);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => {
+            calculatePositions();
+            setIsReady(true);
+            isInitialScrollRef.current = false;
+          }, 400);
+        } else if (retryCount < maxRetries) {
           retryCount++;
-          retryTimeout = setTimeout(updatePositions, 100);
+          setTimeout(retry, 100);
         }
-        return;
-      }
+      };
+      retry();
+    }
+  }, [isActive, currentStepIndex, calculatePositions]);
 
-      // Check if element is in viewport, if not - scroll to it
-      if (!isElementInViewport(rect) && !isScrolling) {
-        isScrolling = true;
-        await scrollToElementAndWait(targetElement);
-        isScrolling = false;
-        // Get fresh rect after scroll
-        rect = targetElement.getBoundingClientRect();
-      }
+  // Synchronous scroll handler using RAF
+  useEffect(() => {
+    if (!isActive || !isReady) return;
 
-      // Check if element position is stable (animation finished)
-      if (lastRect && 
-          Math.abs(rect.left - lastRect.left) < 2 && 
-          Math.abs(rect.top - lastRect.top) < 2) {
-        stableCount++;
-      } else {
-        stableCount = 0;
-      }
-      lastRect = rect;
-
-      // Wait for position to be stable for at least 2 checks
-      if (stableCount < 2) {
-        retryTimeout = setTimeout(updatePositions, 50);
-        return;
-      }
-
-      setHighlightRect(rect);
-
-      let top = 0;
-      let left = 0;
-      const tooltipWidth = 300;
-      const tooltipHeight = 160;
-      const offset = 16;
-
-      switch (currentStep.position) {
-        case 'bottom':
-          top = rect.bottom + offset;
-          left = rect.left + rect.width / 2 - tooltipWidth / 2;
-          break;
-        case 'top':
-          top = rect.top - tooltipHeight - offset;
-          left = rect.left + rect.width / 2 - tooltipWidth / 2;
-          break;
-        case 'left':
-          top = rect.top + rect.height / 2 - tooltipHeight / 2;
-          left = rect.left - tooltipWidth - offset;
-          break;
-        case 'right':
-          top = rect.top + rect.height / 2 - tooltipHeight / 2;
-          left = rect.right + offset;
-          break;
-      }
-
-      // Ensure tooltip stays within viewport
-      left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
-      top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
-
-      // Additional check: if tooltip would be below viewport, position it above the element
-      if (top + tooltipHeight > window.innerHeight - 16) {
-        top = rect.top - tooltipHeight - offset;
-        top = Math.max(16, top);
-      }
-
-      // If tooltip would be above viewport, position it below
-      if (top < 16) {
-        top = rect.bottom + offset;
-        top = Math.min(top, window.innerHeight - tooltipHeight - 16);
-      }
-
-      setTooltipPosition({ top, left });
-    };
-
-    // Initial update
-    updatePositions();
-
-    // Handle scroll events - re-check visibility and reposition
     const handleScroll = () => {
-      if (!isScrolling) {
-        updatePositions();
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
       }
+      
+      rafRef.current = requestAnimationFrame(() => {
+        calculatePositions();
+      });
     };
 
-    window.addEventListener('resize', updatePositions);
-    window.addEventListener('scroll', handleScroll, true);
+    // Update on every frame during scroll for smooth following
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
 
     return () => {
-      if (retryTimeout) clearTimeout(retryTimeout);
-      window.removeEventListener('resize', updatePositions);
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+      }
       window.removeEventListener('scroll', handleScroll, true);
+      window.removeEventListener('resize', handleScroll);
     };
-  }, [isActive, currentStepIndex]);
+  }, [isActive, isReady, calculatePositions]);
 
   const handleNext = () => {
     if (currentStepIndex < TOUR_STEPS.length - 1) {

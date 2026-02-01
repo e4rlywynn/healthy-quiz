@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Phone, Footprints, ArrowRight, Target, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -29,6 +29,8 @@ export function DailyTasksTour() {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
   const [highlightRect, setHighlightRect] = useState<DOMRect | null>(null);
+  const [isReady, setIsReady] = useState(false);
+  const rafRef = useRef<number | null>(null);
 
   const TOUR_STEPS: DailyTourStep[] = [
     {
@@ -66,9 +68,7 @@ export function DailyTasksTour() {
       icon: <Plus className="w-5 h-5" />,
       position: 'bottom',
       route: '/activity',
-      action: () => {
-        // Final step - just complete the tour
-      },
+      action: () => {},
     },
   ];
 
@@ -76,12 +76,10 @@ export function DailyTasksTour() {
     const dailyTourCompleted = localStorage.getItem(DAILY_TOUR_STORAGE_KEY);
     const paywallVisited = localStorage.getItem(PAYWALL_VISITED_KEY);
     
-    // Don't show tour if already completed or paywall was visited
     if (dailyTourCompleted || paywallVisited === 'true') {
       return;
     }
 
-    // Start immediately when main tour completes - no delay
     const checkMainTourCompletion = () => {
       const mainTourCompleted = localStorage.getItem(MAIN_TOUR_COMPLETED_KEY);
       if (mainTourCompleted) {
@@ -89,17 +87,14 @@ export function DailyTasksTour() {
       }
     };
 
-    // Initial check
     checkMainTourCompletion();
     
-    // Also set up a storage event listener for when main tour completes
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === MAIN_TOUR_COMPLETED_KEY && e.newValue === 'true') {
         setIsActive(true);
       }
     };
 
-    // Also poll for changes (for same-tab updates) - no delay
     const pollInterval = setInterval(() => {
       const mainTourCompleted = localStorage.getItem(MAIN_TOUR_COMPLETED_KEY);
       const dailyTourDone = localStorage.getItem(DAILY_TOUR_STORAGE_KEY);
@@ -127,185 +122,143 @@ export function DailyTasksTour() {
     }
   }, [isActive, currentStepIndex, location.pathname, navigate]);
 
-  // Helper function to check if element is in viewport
-  const isElementInViewport = (rect: DOMRect) => {
-    const padding = 100;
-    return (
-      rect.top >= padding &&
-      rect.left >= 0 &&
-      rect.bottom <= window.innerHeight - padding &&
-      rect.right <= window.innerWidth
-    );
-  };
+  // Calculate positions synchronously
+  const calculatePositions = useCallback(() => {
+    const currentStep = TOUR_STEPS[currentStepIndex];
+    
+    if (currentStep.route && location.pathname !== currentStep.route) {
+      return;
+    }
 
-  // Helper function to scroll element into view and wait
-  const scrollToElementAndWait = (element: Element): Promise<void> => {
-    return new Promise((resolve) => {
-      const rect = element.getBoundingClientRect();
-      
-      if (isElementInViewport(rect)) {
-        resolve();
-        return;
-      }
+    const targetElement = document.querySelector(currentStep.targetSelector);
 
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!targetElement) {
+      setHighlightRect(null);
+      return;
+    }
 
-      let scrollTimeout: NodeJS.Timeout;
-      let lastScrollY = window.scrollY;
-      let stableScrollCount = 0;
+    const rect = targetElement.getBoundingClientRect();
+    
+    if (rect.width === 0 || rect.height === 0) {
+      return;
+    }
 
-      const checkScrollComplete = () => {
-        if (window.scrollY === lastScrollY) {
-          stableScrollCount++;
-          if (stableScrollCount >= 3) {
-            resolve();
-            return;
-          }
-        } else {
-          stableScrollCount = 0;
-          lastScrollY = window.scrollY;
-        }
-        scrollTimeout = setTimeout(checkScrollComplete, 50);
-      };
+    setHighlightRect(rect);
 
-      scrollTimeout = setTimeout(checkScrollComplete, 100);
+    let top = 0;
+    let left = 0;
+    const tooltipWidth = 320;
+    const tooltipHeight = 180;
+    const offset = 16;
 
-      setTimeout(() => {
-        clearTimeout(scrollTimeout);
-        resolve();
-      }, 600);
-    });
-  };
+    switch (currentStep.position) {
+      case 'bottom':
+        top = rect.bottom + offset;
+        left = rect.left + rect.width / 2 - tooltipWidth / 2;
+        break;
+      case 'top':
+        top = rect.top - tooltipHeight - offset;
+        left = rect.left + rect.width / 2 - tooltipWidth / 2;
+        break;
+      case 'left':
+        top = rect.top + rect.height / 2 - tooltipHeight / 2;
+        left = rect.left - tooltipWidth - offset;
+        break;
+      case 'right':
+        top = rect.top + rect.height / 2 - tooltipHeight / 2;
+        left = rect.right + offset;
+        break;
+    }
 
+    left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
+    top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
+
+    if (top + tooltipHeight > window.innerHeight - 16) {
+      top = rect.top - tooltipHeight - offset;
+      top = Math.max(16, top);
+    }
+
+    if (top < 16) {
+      top = rect.bottom + offset;
+      top = Math.min(top, window.innerHeight - tooltipHeight - 16);
+    }
+
+    setTooltipPosition({ top, left });
+  }, [currentStepIndex, location.pathname]);
+
+  // Scroll to element on step change
   useEffect(() => {
     if (!isActive) return;
 
     const currentStep = TOUR_STEPS[currentStepIndex];
     
-    // Check if we're on the correct route
     if (currentStep.route && location.pathname !== currentStep.route) {
       return;
     }
 
-    let retryCount = 0;
-    const maxRetries = 30; // 3 seconds max wait
-    let retryTimeout: NodeJS.Timeout | null = null;
-    let lastRect: DOMRect | null = null;
-    let stableCount = 0;
-    let isScrolling = false;
+    setIsReady(false);
 
-    const updatePositions = async () => {
+    const findAndScrollToElement = () => {
       const targetElement = document.querySelector(currentStep.targetSelector);
 
-      if (!targetElement) {
-        if (retryCount < maxRetries) {
-          retryCount++;
-          retryTimeout = setTimeout(updatePositions, 100);
-        } else {
-          console.warn(`Daily tour target not found: ${currentStep.targetSelector}`);
-          setHighlightRect(null);
-        }
-        return;
-      }
-
-      retryCount = 0;
-
-      let rect = targetElement.getBoundingClientRect();
-      
-      if (rect.width === 0 || rect.height === 0) {
-        if (retryCount < maxRetries) {
-          retryCount++;
-          retryTimeout = setTimeout(updatePositions, 100);
-        }
-        return;
-      }
-
-      // Check if element is in viewport, if not - scroll to it
-      if (!isElementInViewport(rect) && !isScrolling) {
-        isScrolling = true;
-        await scrollToElementAndWait(targetElement);
-        isScrolling = false;
-        rect = targetElement.getBoundingClientRect();
-      }
-
-      // Check if element position is stable (animation finished)
-      if (lastRect && 
-          Math.abs(rect.left - lastRect.left) < 2 && 
-          Math.abs(rect.top - lastRect.top) < 2) {
-        stableCount++;
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        setTimeout(() => {
+          calculatePositions();
+          setIsReady(true);
+        }, 400);
       } else {
-        stableCount = 0;
+        // Retry finding element
+        let retryCount = 0;
+        const maxRetries = 30;
+        
+        const retry = () => {
+          const el = document.querySelector(currentStep.targetSelector);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+              calculatePositions();
+              setIsReady(true);
+            }, 400);
+          } else if (retryCount < maxRetries) {
+            retryCount++;
+            setTimeout(retry, 100);
+          }
+        };
+        retry();
       }
-      lastRect = rect;
-
-      // Wait for position to be stable for at least 3 checks
-      if (stableCount < 3) {
-        retryTimeout = setTimeout(updatePositions, 50);
-        return;
-      }
-
-      setHighlightRect(rect);
-
-      let top = 0;
-      let left = 0;
-      const tooltipWidth = 320;
-      const tooltipHeight = 180;
-      const offset = 16;
-
-      switch (currentStep.position) {
-        case 'bottom':
-          top = rect.bottom + offset;
-          left = rect.left + rect.width / 2 - tooltipWidth / 2;
-          break;
-        case 'top':
-          top = rect.top - tooltipHeight - offset;
-          left = rect.left + rect.width / 2 - tooltipWidth / 2;
-          break;
-        case 'left':
-          top = rect.top + rect.height / 2 - tooltipHeight / 2;
-          left = rect.left - tooltipWidth - offset;
-          break;
-        case 'right':
-          top = rect.top + rect.height / 2 - tooltipHeight / 2;
-          left = rect.right + offset;
-          break;
-      }
-
-      left = Math.max(16, Math.min(left, window.innerWidth - tooltipWidth - 16));
-      top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
-
-      // Additional check: if tooltip would be below viewport, position it above
-      if (top + tooltipHeight > window.innerHeight - 16) {
-        top = rect.top - tooltipHeight - offset;
-        top = Math.max(16, top);
-      }
-
-      // If tooltip would be above viewport, position it below
-      if (top < 16) {
-        top = rect.bottom + offset;
-        top = Math.min(top, window.innerHeight - tooltipHeight - 16);
-      }
-
-      setTooltipPosition({ top, left });
     };
 
-    updatePositions();
+    // Small delay for route navigation
+    setTimeout(findAndScrollToElement, 100);
+  }, [isActive, currentStepIndex, location.pathname, calculatePositions]);
+
+  // Synchronous scroll handler using RAF
+  useEffect(() => {
+    if (!isActive || !isReady) return;
 
     const handleScroll = () => {
-      if (!isScrolling) {
-        updatePositions();
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
       }
+      
+      rafRef.current = requestAnimationFrame(() => {
+        calculatePositions();
+      });
     };
 
-    window.addEventListener('resize', updatePositions);
-    window.addEventListener('scroll', handleScroll, true);
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
 
     return () => {
-      if (retryTimeout) clearTimeout(retryTimeout);
-      window.removeEventListener('resize', updatePositions);
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+      }
       window.removeEventListener('scroll', handleScroll, true);
+      window.removeEventListener('resize', handleScroll);
     };
-  }, [isActive, currentStepIndex, location.pathname]);
+  }, [isActive, isReady, calculatePositions]);
 
   const handleNext = () => {
     const currentStep = TOUR_STEPS[currentStepIndex];
@@ -340,7 +293,6 @@ export function DailyTasksTour() {
 
   const currentStep = TOUR_STEPS[currentStepIndex];
   
-  // Don't render if we're on the wrong route
   if (currentStep.route && location.pathname !== currentStep.route) {
     return null;
   }
