@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { trackEvent } from '@/lib/analytics';
+import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
 import { 
   ArrowRight, 
   Shield, 
@@ -22,7 +23,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const LandingPage = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -204,9 +205,16 @@ const LandingPage = () => {
                 </div>
                 <p className="text-foreground text-sm leading-relaxed mb-3">"{t(testimonial.textKey)}"</p>
                 <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">{t(testimonial.nameKey)}</p>
-                    <p className="text-xs text-muted-foreground">{t(testimonial.locationKey)}</p>
+                  <div className="flex items-center gap-3">
+                    <img 
+                      src={getTestimonialAvatar(i18n.language, index)} 
+                      alt="" 
+                      className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                    />
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">{t(testimonial.nameKey)}</p>
+                      <p className="text-xs text-muted-foreground">{t(testimonial.locationKey)}</p>
+                    </div>
                   </div>
                   <span className="text-[10px] text-primary/70 bg-primary/10 px-2 py-0.5 rounded-full flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
