@@ -1,5 +1,7 @@
 import { Input } from '@/components/ui/input';
 import { Phone, Truck } from 'lucide-react';
+import { useRegion } from '@/hooks/useRegion';
+import { formatPhoneByRegion, getPhoneMask } from '@/lib/phoneMask';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepPhoneProps {
@@ -8,22 +10,11 @@ interface StepPhoneProps {
 }
 
 const StepPhone = ({ data, updateData }: StepPhoneProps) => {
-  const formatPhone = (value: string) => {
-    let digits = value.replace(/\D/g, '');
-    if (digits.length === 0) return '+7 ';
-    if (digits[0] === '8') digits = '7' + digits.slice(1);
-    if (digits[0] !== '7') digits = '7' + digits;
-    digits = digits.slice(0, 11);
-    
-    if (digits.length <= 1) return `+7 `;
-    if (digits.length <= 4) return `+7 (${digits.slice(1)}`;
-    if (digits.length <= 7) return `+7 (${digits.slice(1, 4)}) ${digits.slice(4)}`;
-    if (digits.length <= 9) return `+7 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
-    return `+7 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7, 9)}-${digits.slice(9, 11)}`;
-  };
+  const { region } = useRegion();
+  const mask = getPhoneMask(region);
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = formatPhone(e.target.value);
+    const formatted = formatPhoneByRegion(e.target.value, region);
     updateData({ phone: formatted });
   };
 
@@ -47,7 +38,7 @@ const StepPhone = ({ data, updateData }: StepPhoneProps) => {
             <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
               type="tel"
-              placeholder="+7 (999) 123-45-67"
+              placeholder={mask.placeholder}
               value={data.phone}
               onChange={handlePhoneChange}
               className="text-lg h-14 pl-12"

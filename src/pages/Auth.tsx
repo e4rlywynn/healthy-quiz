@@ -8,9 +8,13 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Heart, Phone, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useRegion } from '@/hooks/useRegion';
+import { formatPhoneByRegion, getPhoneMask, isPhoneValid } from '@/lib/phoneMask';
 
 const Auth = () => {
-  const [phone, setPhone] = useState('+7 ');
+  const { region } = useRegion();
+  const mask = getPhoneMask(region);
+  const [phone, setPhone] = useState(`+${mask.code} `);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
@@ -18,25 +22,8 @@ const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Format phone number with Russian mask +7 (XXX) XXX-XX-XX
-  const formatPhone = (value: string) => {
-    let digits = value.replace(/\D/g, '');
-    // Ensure starts with 7
-    if (digits.length === 0) return '+7 ';
-    if (digits[0] === '8') digits = '7' + digits.slice(1);
-    if (digits[0] !== '7') digits = '7' + digits;
-    // Limit to 11 digits
-    digits = digits.slice(0, 11);
-    
-    if (digits.length <= 1) return `+7 `;
-    if (digits.length <= 4) return `+7 (${digits.slice(1)}`;
-    if (digits.length <= 7) return `+7 (${digits.slice(1, 4)}) ${digits.slice(4)}`;
-    if (digits.length <= 9) return `+7 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
-    return `+7 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7, 9)}-${digits.slice(9, 11)}`;
-  };
-
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = formatPhone(e.target.value);
+    const formatted = formatPhoneByRegion(e.target.value, region);
     setPhone(formatted);
     setError(null);
   };
@@ -95,8 +82,7 @@ const Auth = () => {
   }, [user, navigate]);
 
   const validatePhone = () => {
-    const phoneDigits = phone.replace(/\D/g, '');
-    if (phoneDigits.length < 11) {
+    if (!isPhoneValid(phone, region)) {
       setError('Введите корректный номер телефона');
       return false;
     }
@@ -196,7 +182,7 @@ const Auth = () => {
                 <Input
                   id="phone"
                   type="tel"
-                  placeholder="+7 (999) 123-45-67"
+                  placeholder={mask.placeholder}
                   value={phone}
                   onChange={handlePhoneChange}
                   className="pl-10 h-12 text-lg"

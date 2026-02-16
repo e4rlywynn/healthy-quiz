@@ -31,6 +31,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
 import { useRegion } from '@/hooks/useRegion';
+import { formatPhoneByRegion, getPhoneMask, isPhoneValid } from '@/lib/phoneMask';
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, ReferenceLine } from 'recharts';
 import congelumProduct from '@/assets/products/congelum-product.png';
 import congelumHero from '@/assets/products/congelum-hero.png';
@@ -46,6 +47,12 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
   const [progressWeek, setProgressWeek] = useState(0);
   const [showPhoneModal, setShowPhoneModal] = useState(false);
   const [phone, setPhone] = useState('');
+  
+  // Phone mask based on region
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formatted = formatPhoneByRegion(e.target.value, region);
+    setPhone(formatted);
+  };
   
   // Use regional doctor
   const { doctor: famousDoctor, region } = useRegion();
@@ -621,15 +628,15 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
               <div className="space-y-4">
                 <Input
                   type="tel"
-                  placeholder={t('quiz.productRecommendation.phoneModal.placeholder')}
+                  placeholder={getPhoneMask(region).placeholder}
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={handlePhoneChange}
                   className="h-12 text-lg"
                 />
                 
                 <Button 
                   onClick={onContinue}
-                  disabled={!phone || phone.length < 10}
+                  disabled={!isPhoneValid(phone, region)}
                   className="w-full h-12 text-base font-semibold"
                 >
                   <Phone className="w-4 h-4 mr-2" />
