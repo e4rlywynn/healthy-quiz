@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
 import { useNavigate } from 'react-router-dom';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
@@ -145,104 +146,121 @@ const getDoctorPhoto = (name: string, index: number, region: RegionCode): string
 };
 
 // Regional reviews by category
-const getRegionalReviews = (region: RegionCode, category: string): Review[] => {
-  const reviewTemplates: Record<RegionCode, Record<string, Review[]>> = {
-    ru: {
-      cardiology: [
-        { id: '1', author: 'Сергей Н.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: '3 дня назад', text: 'После обследования выявили проблему с давлением, которую не замечали другие врачи. Назначенное лечение помогло уже через неделю.', helpful: 18 },
-        { id: '2', author: 'Людмила В.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 неделю назад', text: 'Очень внимательный кардиолог. Прошла полное обследование сердца, все объяснили понятным языком.', helpful: 14 },
-        { id: '3', author: 'Павел К.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face', rating: 4, date: '2 недели назад', text: 'Хороший специалист, помог разобраться с аритмией. Единственное — долго ждал результаты ЭКГ.', helpful: 7 },
-      ],
-      neurology: [
-        { id: '1', author: 'Ирина С.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face', rating: 5, date: '2 дня назад', text: 'Мучилась мигренями годами, этот невролог наконец-то поставил правильный диагноз и подобрал лечение!', helpful: 25 },
-        { id: '2', author: 'Андрей М.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: '5 дней назад', text: 'Обратился с болями в шее. Врач нашёл защемление нерва и назначил эффективную терапию.', helpful: 16 },
-      ],
-      general: [
-        { id: '1', author: 'Мария И.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 день назад', text: 'Замечательный врач! Очень внимательно выслушала, назначила все необходимые анализы.', helpful: 14 },
-        { id: '2', author: 'Николай К.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: '4 дня назад', text: 'Обратился с простудой, врач назначил эффективное лечение. Уже через 3 дня чувствовал себя отлично!', helpful: 11 },
-      ],
-    },
-    en: {
-      cardiology: [
-        { id: '1', author: 'John S.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: '3 days ago', text: 'Found a blood pressure issue that other doctors missed. The treatment worked within a week.', helpful: 18 },
-        { id: '2', author: 'Sarah M.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 week ago', text: 'Very attentive cardiologist. Complete heart exam, everything explained clearly.', helpful: 14 },
-      ],
-      neurology: [
-        { id: '1', author: 'Emily K.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face', rating: 5, date: '2 days ago', text: 'Suffered from migraines for years, this neurologist finally gave me the right diagnosis and treatment!', helpful: 25 },
-      ],
-      general: [
-        { id: '1', author: 'Michael R.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 day ago', text: 'Wonderful doctor! Very attentive, ordered all necessary tests.', helpful: 14 },
-      ],
-    },
-    es: {
-      cardiology: [
-        { id: '1', author: 'Carlos G.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'hace 3 días', text: 'Encontró un problema de presión que otros médicos no detectaron. El tratamiento funcionó en una semana.', helpful: 18 },
-        { id: '2', author: 'María L.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'hace 1 semana', text: 'Cardiólogo muy atento. Examen cardíaco completo, todo explicado claramente.', helpful: 14 },
-      ],
-      general: [
-        { id: '1', author: 'Antonio R.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'hace 1 día', text: '¡Médico maravilloso! Muy atento, ordenó todas las pruebas necesarias.', helpful: 14 },
-      ],
-    },
-    br: {
-      cardiology: [
-        { id: '1', author: 'João P.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'há 3 dias', text: 'Encontrou um problema de pressão que outros médicos não detectaram. O tratamento funcionou em uma semana.', helpful: 18 },
-      ],
-      general: [
-        { id: '1', author: 'Ana C.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'há 1 dia', text: 'Médico maravilhoso! Muito atencioso, solicitou todos os exames necessários.', helpful: 14 },
-      ],
-    },
-    mx: {
-      cardiology: [
-        { id: '1', author: 'Miguel Á.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'hace 3 días', text: 'Encontró un problema de presión que otros médicos no detectaron. ¡Excelente servicio!', helpful: 18 },
-      ],
-      general: [
-        { id: '1', author: 'Guadalupe H.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'hace 1 día', text: '¡Médico increíble! Muy profesional y amable.', helpful: 14 },
-      ],
-    },
-    pt: {
-      cardiology: [
-        { id: '1', author: 'Manuel S.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'há 3 dias', text: 'Encontrou um problema de pressão que outros médicos não detectaram. Excelente serviço!', helpful: 18 },
-      ],
-      general: [
-        { id: '1', author: 'Teresa L.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'há 1 dia', text: 'Médico maravilhoso! Muito profissional e atencioso.', helpful: 14 },
-      ],
-    },
-    de: {
-      cardiology: [
-        { id: '1', author: 'Thomas M.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'vor 3 Tagen', text: 'Ein Blutdruckproblem gefunden, das andere Ärzte übersehen haben. Exzellenter Service!', helpful: 18 },
-      ],
-      general: [
-        { id: '1', author: 'Sabine K.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'vor 1 Tag', text: 'Wunderbarer Arzt! Sehr professionell und aufmerksam.', helpful: 14 },
-      ],
-    },
-    fr: {
-      cardiology: [
-        { id: '1', author: 'Pierre D.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'il y a 3 jours', text: 'A trouvé un problème de tension que d\'autres médecins avaient manqué. Excellent service!', helpful: 18 },
-      ],
-      general: [
-        { id: '1', author: 'Marie C.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: 'il y a 1 jour', text: 'Médecin merveilleux! Très professionnel et attentif.', helpful: 14 },
-      ],
-    },
-    asia: {
-      cardiology: [
-        { id: '1', author: 'Kenji T.', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face', rating: 5, date: '3 days ago', text: 'Found a blood pressure issue that other doctors missed. Excellent service!', helpful: 18 },
-      ],
-      general: [
-        { id: '1', author: 'Yuki S.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face', rating: 5, date: '1 day ago', text: 'Wonderful doctor! Very professional and attentive.', helpful: 14 },
-      ],
-    },
-  };
+// Map region to locale key for testimonial avatars
+const regionToLocale: Record<RegionCode, string> = {
+  ru: 'ru', en: 'en', es: 'es', br: 'pt', mx: 'es', pt: 'pt', de: 'de', fr: 'fr', asia: 'en',
+};
 
-  const regionReviews = reviewTemplates[region] || reviewTemplates.en;
-  return regionReviews[category] || regionReviews.general || [];
+// Review text templates per region and category
+const reviewTexts: Record<RegionCode, Record<string, { text: string; date: string; rating: number; helpful: number }[]>> = {
+  ru: {
+    cardiology: [
+      { text: 'После обследования выявили проблему с давлением, которую не замечали другие врачи. Назначенное лечение помогло уже через неделю.', date: '3 дня назад', rating: 5, helpful: 18 },
+      { text: 'Очень внимательный кардиолог. Прошла полное обследование сердца, все объяснили понятным языком.', date: '1 неделю назад', rating: 5, helpful: 14 },
+      { text: 'Хороший специалист, помог разобраться с аритмией. Единственное — долго ждал результаты ЭКГ.', date: '2 недели назад', rating: 4, helpful: 7 },
+    ],
+    neurology: [
+      { text: 'Мучилась мигренями годами, этот невролог наконец-то поставил правильный диагноз и подобрал лечение!', date: '2 дня назад', rating: 5, helpful: 25 },
+      { text: 'Обратился с болями в шее. Врач нашёл защемление нерва и назначил эффективную терапию.', date: '5 дней назад', rating: 5, helpful: 16 },
+    ],
+    general: [
+      { text: 'Замечательный врач! Очень внимательно выслушала, назначила все необходимые анализы.', date: '1 день назад', rating: 5, helpful: 14 },
+      { text: 'Обратился с простудой, врач назначил эффективное лечение. Уже через 3 дня чувствовал себя отлично!', date: '4 дня назад', rating: 5, helpful: 11 },
+    ],
+  },
+  en: {
+    cardiology: [
+      { text: 'Found a blood pressure issue that other doctors missed. The treatment worked within a week.', date: '3 days ago', rating: 5, helpful: 18 },
+      { text: 'Very attentive cardiologist. Complete heart exam, everything explained clearly.', date: '1 week ago', rating: 5, helpful: 14 },
+    ],
+    neurology: [
+      { text: 'Suffered from migraines for years, this neurologist finally gave me the right diagnosis and treatment!', date: '2 days ago', rating: 5, helpful: 25 },
+    ],
+    general: [
+      { text: 'Wonderful doctor! Very attentive, ordered all necessary tests.', date: '1 day ago', rating: 5, helpful: 14 },
+    ],
+  },
+  es: {
+    cardiology: [
+      { text: 'Encontró un problema de presión que otros médicos no detectaron. El tratamiento funcionó en una semana.', date: 'hace 3 días', rating: 5, helpful: 18 },
+      { text: 'Cardiólogo muy atento. Examen cardíaco completo, todo explicado claramente.', date: 'hace 1 semana', rating: 5, helpful: 14 },
+    ],
+    general: [
+      { text: '¡Médico maravilloso! Muy atento, ordenó todas las pruebas necesarias.', date: 'hace 1 día', rating: 5, helpful: 14 },
+    ],
+  },
+  br: {
+    cardiology: [
+      { text: 'Encontrou um problema de pressão que outros médicos não detectaram. O tratamento funcionou em uma semana.', date: 'há 3 dias', rating: 5, helpful: 18 },
+    ],
+    general: [
+      { text: 'Médico maravilhoso! Muito atencioso, solicitou todos os exames necessários.', date: 'há 1 dia', rating: 5, helpful: 14 },
+    ],
+  },
+  mx: {
+    cardiology: [
+      { text: 'Encontró un problema de presión que otros médicos no detectaron. ¡Excelente servicio!', date: 'hace 3 días', rating: 5, helpful: 18 },
+    ],
+    general: [
+      { text: '¡Médico increíble! Muy profesional y amable.', date: 'hace 1 día', rating: 5, helpful: 14 },
+    ],
+  },
+  pt: {
+    cardiology: [
+      { text: 'Encontrou um problema de pressão que outros médicos não detectaram. Excelente serviço!', date: 'há 3 dias', rating: 5, helpful: 18 },
+    ],
+    general: [
+      { text: 'Médico maravilhoso! Muito profissional e atencioso.', date: 'há 1 dia', rating: 5, helpful: 14 },
+    ],
+  },
+  de: {
+    cardiology: [
+      { text: 'Ein Blutdruckproblem gefunden, das andere Ärzte übersehen haben. Exzellenter Service!', date: 'vor 3 Tagen', rating: 5, helpful: 18 },
+    ],
+    general: [
+      { text: 'Wunderbarer Arzt! Sehr professionell und aufmerksam.', date: 'vor 1 Tag', rating: 5, helpful: 14 },
+    ],
+  },
+  fr: {
+    cardiology: [
+      { text: 'A trouvé un problème de tension que d\'autres médecins avaient manqué. Excellent service!', date: 'il y a 3 jours', rating: 5, helpful: 18 },
+    ],
+    general: [
+      { text: 'Médecin merveilleux! Très professionnel et attentif.', date: 'il y a 1 jour', rating: 5, helpful: 14 },
+    ],
+  },
+  asia: {
+    cardiology: [
+      { text: 'Found a blood pressure issue that other doctors missed. Excellent service!', date: '3 days ago', rating: 5, helpful: 18 },
+    ],
+    general: [
+      { text: 'Wonderful doctor! Very professional and attentive.', date: '1 day ago', rating: 5, helpful: 14 },
+    ],
+  },
+};
+
+const getRegionalReviews = (region: RegionCode, category: string, reviewers: { name: string; avatar: string }[]): Review[] => {
+  const texts = reviewTexts[region] || reviewTexts.en;
+  const categoryTexts = texts[category] || texts.general || [];
+  const locale = regionToLocale[region] || 'en';
+
+  return categoryTexts.map((t, i) => ({
+    id: String(i + 1),
+    author: reviewers[i % reviewers.length]?.name || 'User',
+    avatar: getTestimonialAvatar(locale, i),
+    rating: t.rating,
+    date: t.date,
+    text: t.text,
+    helpful: t.helpful,
+  }));
 };
 
 // Get reviews based on doctor's specialization
-const getReviewsForDoctor = (specName: string, region: RegionCode): Review[] => {
+const getReviewsForDoctor = (specName: string, region: RegionCode, reviewers: { name: string; avatar: string }[]): Review[] => {
   const name = specName.toLowerCase();
-  if (name.includes('кардио') || name.includes('cardio')) return getRegionalReviews(region, 'cardiology');
-  if (name.includes('невро') || name.includes('neuro')) return getRegionalReviews(region, 'neurology');
-  return getRegionalReviews(region, 'general');
+  if (name.includes('кардио') || name.includes('cardio')) return getRegionalReviews(region, 'cardiology', reviewers);
+  if (name.includes('невро') || name.includes('neuro')) return getRegionalReviews(region, 'neurology', reviewers);
+  return getRegionalReviews(region, 'general', reviewers);
 };
 
 const Consultations = () => {
@@ -441,7 +459,7 @@ const Consultations = () => {
             </div>
             
             <div className="space-y-3">
-              {getReviewsForDoctor(getSpecName(selectedDoctor.specialization_id), region).map((review) => (
+              {getReviewsForDoctor(getSpecName(selectedDoctor.specialization_id), region, reviewers).map((review) => (
                 <Card key={review.id} className="p-4">
                   <div className="flex items-start gap-3 mb-3">
                     <Avatar className="w-10 h-10">
