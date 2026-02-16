@@ -257,6 +257,12 @@ const LandingPage = () => {
               Начать бесплатный тест
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
+            <p className="text-xs text-muted-foreground mt-3">
+              ⏱️ Займёт всего 2 минуты • 100% бесплатно
+            </p>
+            <p className="text-xs text-primary/70 mt-1 font-medium">
+              🎬 Видео с рекомендацией появится сразу после теста
+            </p>
           </div>
         </motion.div>
 
