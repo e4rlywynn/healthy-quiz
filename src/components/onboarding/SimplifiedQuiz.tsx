@@ -176,6 +176,14 @@ const SimplifiedQuiz = () => {
       }));
       localStorage.setItem('is_new_user', 'true');
       
+      // Map jointGoal to goals and symptoms for PersonalizedRecommendations
+      const goalMap: Record<string, { goals: string[]; symptoms: string[] }> = {
+        reduce_pain: { goals: ['reduce_stress', 'overall_health'], symptoms: ['stress', 'fatigue'] },
+        restore_mobility: { goals: ['overall_health', 'lose_weight'], symptoms: ['weight', 'energy'] },
+        reduce_stiffness: { goals: ['improve_sleep', 'reduce_stress'], symptoms: ['sleep', 'digestion'] },
+      };
+      const mapped = goalMap[data.jointGoal] || { goals: ['overall_health'], symptoms: ['fatigue'] };
+
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
         await supabase.from('onboarding_data').upsert({
@@ -187,6 +195,8 @@ const SimplifiedQuiz = () => {
           desired_result: data.personalResult,
           email: generatedEmail,
           phone: data.phone,
+          goals: mapped.goals,
+          symptoms: mapped.symptoms,
         });
         localStorage.removeItem('onboardingData');
       }
