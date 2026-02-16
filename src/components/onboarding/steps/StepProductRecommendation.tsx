@@ -668,9 +668,6 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
             <ArrowRight className="w-5 h-5" />
           </span>
         </Button>
-        <p className="text-center text-xs text-muted-foreground mt-2">
-          {t('quiz.productRecommendation.ctaSubtext')}
-        </p>
       </motion.div>
     </div>
   );
