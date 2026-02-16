@@ -194,9 +194,11 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
               <span>{t('quizSimplified.shamanWelcome.usersCount', '47 000+ клиентов')}</span>
             </div>
           </div>
-          
           <p className="text-xs text-muted-foreground text-center mt-3">
             {t('quizSimplified.shamanWelcome.duration')}
+          </p>
+          <p className="text-xs text-primary/60 text-center mt-1 font-medium">
+            🎬 Видео с рекомендацией появится сразу после теста
           </p>
         </motion.div>
       </div>
