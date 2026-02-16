@@ -53,13 +53,12 @@ const StepPersonalResult = ({ data, updateData, onContinue, onSkip }: StepPerson
           <Button
             variant="outline"
             onClick={onSkip}
-            className="flex-1 h-12"
+            className="flex-1 h-12 border-2 border-primary/30 text-primary font-semibold"
           >
             {t('quizSimplified.personalResult.skip')}
           </Button>
           <Button
             onClick={onContinue}
-            disabled={!data.personalResult?.trim()}
             className="flex-1 btn-premium h-12"
           >
             {t('quizSimplified.personalResult.continue')}
