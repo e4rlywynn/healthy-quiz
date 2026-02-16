@@ -5,12 +5,13 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/hooks/useAuth';
-import { Pill, Stethoscope, Users, MessageSquare, Shield, BarChart3 } from 'lucide-react';
+import { Pill, Stethoscope, Users, MessageSquare, Shield, BarChart3, ClipboardList } from 'lucide-react';
 import { AdminMedications } from '@/components/admin/AdminMedications';
 import { AdminDoctors } from '@/components/admin/AdminDoctors';
 import { AdminGroups } from '@/components/admin/AdminGroups';
 import { AdminModeration } from '@/components/admin/AdminModeration';
 import { AdminStatistics } from '@/components/admin/AdminStatistics';
+import { AdminQuiz } from '@/components/admin/AdminQuiz';
 
 const Admin = () => {
   const { isAdmin, loading, user } = useAuth();
@@ -55,10 +56,14 @@ const Admin = () => {
         </Card>
 
         <Tabs defaultValue="statistics" className="w-full">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="statistics" className="text-xs">
               <BarChart3 className="w-4 h-4 mr-1" />
               Стат
+            </TabsTrigger>
+            <TabsTrigger value="quiz" className="text-xs">
+              <ClipboardList className="w-4 h-4 mr-1" />
+              Квиз
             </TabsTrigger>
             <TabsTrigger value="medications" className="text-xs">
               <Pill className="w-4 h-4 mr-1" />
@@ -80,6 +85,10 @@ const Admin = () => {
 
           <TabsContent value="statistics" className="mt-4">
             <AdminStatistics />
+          </TabsContent>
+
+          <TabsContent value="quiz" className="mt-4">
+            <AdminQuiz />
           </TabsContent>
 
           <TabsContent value="medications" className="mt-4">
