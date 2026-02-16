@@ -609,6 +609,52 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
         </Button>
       </motion.div>
 
+      {/* Customer Testimonials */}
+      <motion.div
+        className="space-y-3 mb-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.6 }}
+      >
+        <h3 className="text-base font-bold text-foreground text-center mb-3">
+          {t('landing.testimonialsTitle')}
+        </h3>
+        {[
+          { nameKey: 'landing.testimonial1Name', locationKey: 'landing.testimonial1Location', textKey: 'landing.testimonial1Text', daysAgo: 3 },
+          { nameKey: 'landing.testimonial2Name', locationKey: 'landing.testimonial2Location', textKey: 'landing.testimonial2Text', daysAgo: 7 },
+          { nameKey: 'landing.testimonial3Name', locationKey: 'landing.testimonial3Location', textKey: 'landing.testimonial3Text', daysAgo: 12 },
+          { nameKey: 'landing.testimonial4Name', locationKey: 'landing.testimonial4Location', textKey: 'landing.testimonial4Text', daysAgo: 5 },
+        ].map((testimonial, index) => (
+          <motion.div
+            key={index}
+            className="rounded-xl bg-card border border-border p-4"
+            initial={{ opacity: 0, x: -15 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 1.7 + index * 0.1 }}
+          >
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <span className="text-[10px] text-muted-foreground/60">{testimonial.daysAgo}d ago</span>
+            </div>
+            <p className="text-sm text-foreground leading-relaxed mb-2">"{t(testimonial.textKey)}"</p>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-xs font-semibold text-foreground">{t(testimonial.nameKey)}</p>
+                <p className="text-[11px] text-muted-foreground">{t(testimonial.locationKey)}</p>
+              </div>
+              <span className="text-[10px] text-primary/70 bg-primary/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3" />
+                {t('landing.verifiedBuyer')}
+              </span>
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
+
       {/* Phone Registration Modal */}
       <AnimatePresence>
         {showPhoneModal && (
