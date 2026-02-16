@@ -20,6 +20,7 @@ export interface OnboardingData {
   timeline: string | null;
   email: string | null;
   phone: string | null;
+  jointGoal: string | null;
 }
 
 export const useOnboardingData = () => {
@@ -61,6 +62,7 @@ export const useOnboardingData = () => {
             timeline: onboardingData.timeline,
             email: onboardingData.email,
             phone: onboardingData.phone,
+            jointGoal: onboardingData.joint_goal,
           });
         }
       } catch (error) {

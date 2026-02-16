@@ -195,6 +195,13 @@ const GOAL_RECOMMENDATIONS: Record<string, Recommendation> = {
   },
 };
 
+// Fallback mapping from jointGoal to goals/symptoms when arrays are empty
+const JOINT_GOAL_FALLBACK: Record<string, { goals: string[]; symptoms: string[] }> = {
+  reduce_pain: { goals: ['reduce_stress', 'overall_health'], symptoms: ['stress', 'fatigue'] },
+  restore_mobility: { goals: ['overall_health', 'lose_weight'], symptoms: ['weight', 'energy'] },
+  reduce_stiffness: { goals: ['improve_sleep', 'reduce_stress'], symptoms: ['sleep', 'digestion'] },
+};
+
 export const PersonalizedRecommendations = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -204,10 +211,22 @@ export const PersonalizedRecommendations = () => {
   const recommendations = useMemo(() => {
     if (!onboardingData) return [];
 
+    // Use stored arrays, but fall back to jointGoal mapping if empty
+    let symptoms = onboardingData.symptoms;
+    let goals = onboardingData.goals;
+
+    if ((!symptoms.length || !goals.length) && onboardingData.jointGoal) {
+      const fallback = JOINT_GOAL_FALLBACK[onboardingData.jointGoal];
+      if (fallback) {
+        if (!symptoms.length) symptoms = fallback.symptoms;
+        if (!goals.length) goals = fallback.goals;
+      }
+    }
+
     const allRecs: Recommendation[] = [];
     const seenIds = new Set<string>();
 
-    onboardingData.symptoms.forEach((symptom) => {
+    symptoms.forEach((symptom) => {
       const rec = SYMPTOM_RECOMMENDATIONS[symptom];
       if (rec && !seenIds.has(rec.id)) {
         allRecs.push(rec);
@@ -215,7 +234,7 @@ export const PersonalizedRecommendations = () => {
       }
     });
 
-    onboardingData.goals.forEach((goal) => {
+    goals.forEach((goal) => {
       const rec = GOAL_RECOMMENDATIONS[goal];
       if (rec && !seenIds.has(rec.id)) {
         allRecs.push(rec);
