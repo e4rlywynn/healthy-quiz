@@ -160,18 +160,18 @@ const Paywall = () => {
               </div>
               <h3 className="text-xl font-bold text-foreground">Подождите! 🎁</h3>
               <p className="text-muted-foreground mt-2">
-                Специально для вас — дополнительная скидка <span className="text-primary font-bold">20%</span> на первый месяц!
+                Специально для вас — дополнительная скидка <span className="text-primary font-bold">{pricing.discount.percent}%</span> на первый месяц!
               </p>
             </div>
             <div className="bg-primary/10 rounded-xl p-4 text-center">
-              <p className="text-sm text-muted-foreground line-through">990₽/мес</p>
-              <p className="text-3xl font-bold text-primary">790₽<span className="text-base font-normal text-muted-foreground">/мес</span></p>
+              <p className="text-sm text-muted-foreground line-through">{fmt(pricing.monthly.price)}/мес</p>
+              <p className="text-3xl font-bold text-primary">{fmt(pricing.discount.monthlyPrice)}<span className="text-base font-normal text-muted-foreground">/мес</span></p>
             </div>
             <Button 
               onClick={handleSubscribe} 
               className="w-full h-12 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
             >
-              Получить скидку 20%
+              Получить скидку {pricing.discount.percent}%
             </Button>
             <button 
               onClick={() => { trackEvent('paywall_dismiss'); navigate("/"); }}
