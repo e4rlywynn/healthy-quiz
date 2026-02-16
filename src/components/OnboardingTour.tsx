@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 import { Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -88,6 +89,7 @@ const NEW_USER_KEY = 'is_new_user';
 
 export function OnboardingTour() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [isActive, setIsActive] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
 
@@ -136,15 +138,23 @@ export function OnboardingTour() {
     }
   }, [currentStepIndex]);
 
+  const navigateToPaywall = useCallback(() => {
+    setTimeout(() => {
+      navigate('/paywall');
+    }, 5000);
+  }, [navigate]);
+
   const completeTour = useCallback(() => {
     localStorage.setItem(TOUR_STORAGE_KEY, 'true');
     setIsActive(false);
-  }, []);
+    navigateToPaywall();
+  }, [navigateToPaywall]);
 
   const dismissTour = useCallback(() => {
     localStorage.setItem(TOUR_STORAGE_KEY, 'true');
     setIsActive(false);
-  }, []);
+    navigateToPaywall();
+  }, [navigateToPaywall]);
 
   if (!isActive || typeof document === 'undefined') return null;
 
