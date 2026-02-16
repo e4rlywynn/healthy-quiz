@@ -1,5 +1,5 @@
 import { Input } from '@/components/ui/input';
-import { Phone, Truck } from 'lucide-react';
+import { Phone, UserCheck } from 'lucide-react';
 import { useRegion } from '@/hooks/useRegion';
 import { formatPhoneByRegion, getPhoneMask } from '@/lib/phoneMask';
 import type { OnboardingData } from '../OnboardingQuiz';
@@ -21,12 +21,12 @@ const StepPhone = ({ data, updateData }: StepPhoneProps) => {
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 flex flex-col justify-center">
-        <div className="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
-          <Truck className="w-8 h-8 text-emerald-500" />
+        <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+          <UserCheck className="w-8 h-8 text-primary" />
         </div>
 
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Бесплатная доставка
+          Получите персональный курс
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
@@ -45,20 +45,20 @@ const StepPhone = ({ data, updateData }: StepPhoneProps) => {
             />
           </div>
 
-          <div className="bg-emerald-500/5 rounded-xl p-4 border border-emerald-500/20">
+          <div className="bg-primary/5 rounded-xl p-4 border border-primary/20">
             <div className="flex items-start gap-3">
-              <Truck className="w-5 h-5 text-emerald-500 mt-0.5" />
+              <UserCheck className="w-5 h-5 text-primary mt-0.5" />
               <div>
-                <h4 className="font-medium text-foreground text-sm">Бесплатная доставка</h4>
+                <h4 className="font-medium text-foreground text-sm">Персональный менеджер</h4>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Курьер свяжется с вами для уточнения адреса и удобного времени доставки
+                  Свяжется с вами для уточнения деталей и проведения личной консультации
                 </p>
               </div>
             </div>
           </div>
 
           <p className="text-xs text-center text-muted-foreground">
-            Мы не передаём данные третьим лицам и используем их только для доставки
+            Мы не передаём данные третьим лицам
           </p>
         </div>
       </div>
