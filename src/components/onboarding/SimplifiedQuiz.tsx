@@ -187,7 +187,9 @@ const SimplifiedQuiz = () => {
         description: 'Ваш аккаунт создан!'
       });
       
-      navigate('/');
+      setTimeout(() => {
+        navigate('/paywall');
+      }, 5000);
     } catch (error) {
       toast({
         title: t('auth.error'),
