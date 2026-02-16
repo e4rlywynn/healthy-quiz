@@ -31,7 +31,21 @@
     "feature3": "Bem-estar",
     "startQuiz": "Iniciar Questionário",
     "quizDuration": "Leva cerca de 2 minutos",
-    "alreadyHaveAccount": "Já tem uma conta? Entre"
+    "alreadyHaveAccount": "Já tem uma conta? Entre",
+    "testimonialsTitle": "Histórias reais dos nossos clientes",
+    "testimonial1Name": "Ana K., 54 anos",
+    "testimonial1Location": "São Paulo",
+    "testimonial1Text": "Meus joelhos doíam há 8 anos, toda manhã acordava rígida. Após 3 semanas com Congelum comecei a subir escadas sem dor. Parei de tomar analgésicos!",
+    "testimonial2Name": "Miguel R., 61 anos",
+    "testimonial2Location": "Lisboa",
+    "testimonial2Text": "Após uma lesão no joelho há 5 anos, não conseguia andar direito. Em um mês voltei às minhas caminhadas matinais. Minha esposa diz que rejuvenesci 10 anos.",
+    "testimonial3Name": "Helena S., 47 anos",
+    "testimonial3Location": "Rio de Janeiro",
+    "testimonial3Text": "A rigidez matinal nas articulações arruinava minha vida. Agora levanto e me movo livremente. Meu sono é profundo — a dor não me acorda mais à noite.",
+    "testimonial4Name": "Victor D., 58 anos",
+    "testimonial4Location": "Porto",
+    "testimonial4Text": "A artrite era insuportável, minhas mãos não obedeciam. Em 2 semanas o gel restaurou a mobilidade dos dedos. Posso trabalhar no jardim e brincar com meus netos novamente.",
+    "verifiedBuyer": "Comprador verificado"
   },
   "nav": {
     "profile": "Perfil",

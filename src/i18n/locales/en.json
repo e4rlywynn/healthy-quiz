@@ -31,7 +31,21 @@
     "feature3": "Wellbeing",
     "startQuiz": "Start Quiz",
     "quizDuration": "Takes about 2 minutes",
-    "alreadyHaveAccount": "Already have an account? Sign in"
+    "alreadyHaveAccount": "Already have an account? Sign in",
+    "testimonialsTitle": "Real Stories from Our Customers",
+    "testimonial1Name": "Anna K., 54",
+    "testimonial1Location": "New York",
+    "testimonial1Text": "My knees hurt for 8 years, every morning I woke up stiff. After 3 weeks with Congelum I started climbing stairs without pain. I stopped taking painkillers!",
+    "testimonial2Name": "Michael R., 61",
+    "testimonial2Location": "Los Angeles",
+    "testimonial2Text": "After a knee injury 5 years ago I couldn't walk properly. A month into the program I was back to my morning walks. My wife says I look 10 years younger.",
+    "testimonial3Name": "Elena S., 47",
+    "testimonial3Location": "Chicago",
+    "testimonial3Text": "Morning joint stiffness was ruining my life. Now I get up and move freely right away. My sleep is deep — pain no longer wakes me at night.",
+    "testimonial4Name": "Victor D., 58",
+    "testimonial4Location": "Houston",
+    "testimonial4Text": "Arthritis was unbearable, my hands wouldn't cooperate. In 2 weeks the gel restored finger mobility. I can garden and play with my grandkids again.",
+    "verifiedBuyer": "Verified buyer"
   },
   "nav": {
     "profile": "Profile",
