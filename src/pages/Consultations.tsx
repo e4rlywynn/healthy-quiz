@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getConsultationAvatar, getConsultationReviewerName } from '@/lib/consultationAvatars';
+import { getRegionalDoctorPhoto } from '@/lib/doctorPhotos';
 import { useNavigate } from 'react-router-dom';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
@@ -99,50 +100,22 @@ interface Review {
   helpful: number;
 }
 
-// Male doctor photos from Unsplash
-const malePhotos = [
-  'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face',
-  'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face',
-  'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&h=200&fit=crop&crop=face',
-  'https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=200&h=200&fit=crop&crop=face',
-  'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=200&h=200&fit=crop&crop=face',
-];
-
-// Female doctor photos from Unsplash
-const femalePhotos = [
-  'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face',
-  'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face',
-  'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=200&h=200&fit=crop&crop=face',
-  'https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=200&h=200&fit=crop&crop=face',
-  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face',
-];
-
 // Check if name is female based on ending and region patterns
 const isFemale = (name: string, region: RegionCode): boolean => {
   const firstName = name.split(' ')[0].replace('Dr.', '').replace('Dra.', '').trim();
-  
-  // Spanish/Portuguese: Dra. prefix indicates female
   if (name.includes('Dra.')) return true;
-  
-  // Russian names ending with а/я are typically female
   if (region === 'ru') {
     return firstName.endsWith('а') || firstName.endsWith('я');
   }
-  
-  // Common female names patterns
   const femalePatterns = ['María', 'Maria', 'Ana', 'Carmen', 'Isabel', 'Laura', 'Rosa', 'Patricia', 
     'Guadalupe', 'Teresa', 'Catarina', 'Inês', 'Sofia', 'Sabine', 'Andrea', 'Monika', 'Claudia', 
     'Petra', 'Marie', 'Sophie', 'Isabelle', 'Claire', 'Nathalie', 'Sarah', 'Emily', 'Jessica', 
     'Amanda', 'Rachel', 'Juliana', 'Fernanda', 'Camila', 'Beatriz', 'Yuki', 'Sakura', 'Mei', 'Min-Ji', 'Haruka'];
-  
   return femalePatterns.some(pattern => firstName.includes(pattern));
 };
 
 const getDoctorPhoto = (name: string, index: number, region: RegionCode): string => {
-  if (isFemale(name, region)) {
-    return femalePhotos[index % femalePhotos.length];
-  }
-  return malePhotos[index % malePhotos.length];
+  return getRegionalDoctorPhoto(region, isFemale(name, region), index);
 };
 
 // Regional reviews by category
