@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '@/lib/analytics';
 
 // Import simplified steps
 import StepShamanWelcome from './steps/StepShamanWelcome';
@@ -83,6 +84,13 @@ const SimplifiedQuiz = () => {
   const [data, setData] = useState<OnboardingData>(initialData);
   const [isRegistering, setIsRegistering] = useState(false);
 
+  // Track phone form view when step changes to phone
+  useEffect(() => {
+    if (STEPS[currentStep] === 'phone') {
+      trackEvent('phone_form_view');
+    }
+  }, [currentStep]);
+
   // Progress excluding welcome and loading screens
   const progressSteps = STEPS.filter(s => !['welcome', 'loadingAnalysis'].includes(s));
   const currentProgressStep = progressSteps.indexOf(STEPS[currentStep]);
@@ -131,6 +139,7 @@ const SimplifiedQuiz = () => {
 
   const handleRegistration = async () => {
     setIsRegistering(true);
+    trackEvent('phone_entered', { phone: data.phone });
     
     try {
       const phoneDigits = data.phone.replace(/\D/g, '');
@@ -181,6 +190,8 @@ const SimplifiedQuiz = () => {
         });
         localStorage.removeItem('onboardingData');
       }
+
+      trackEvent('registration');
 
       toast({
         title: t('auth.registrationSuccess'),

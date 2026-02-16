@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { trackEvent } from '@/lib/analytics';
 import { useNavigate } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,10 @@ const Auth = () => {
     setPhone(formatted);
     setError(null);
   };
+
+  useEffect(() => {
+    trackEvent('phone_form_view', { page: 'auth' });
+  }, []);
 
   useEffect(() => {
     if (user) {
@@ -106,6 +111,7 @@ const Auth = () => {
     
     setIsLoading(true);
     setError(null);
+    trackEvent('phone_entered', { page: 'auth' });
 
     try {
       const phoneDigits = phone.replace(/\D/g, '');
