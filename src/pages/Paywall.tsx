@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { trackEvent } from '@/lib/analytics';
 import { 
   Pill, 
   Stethoscope, 
@@ -41,8 +42,8 @@ const Paywall = () => {
   // Trigger animations on mount and mark paywall as visited
   useEffect(() => {
     setIsVisible(true);
-    // Mark that user has visited the paywall - stops all tours
     localStorage.setItem('paywall_visited', 'true');
+    trackEvent('paywall_view');
   }, []);
 
   // Countdown timer for urgency
@@ -132,6 +133,7 @@ const Paywall = () => {
   };
 
   const handleSubscribe = () => {
+    trackEvent('paywall_subscribe');
     navigate("/subscription");
   };
 
@@ -167,7 +169,7 @@ const Paywall = () => {
               Получить скидку 20%
             </Button>
             <button 
-              onClick={() => navigate("/")}
+              onClick={() => { trackEvent('paywall_dismiss'); navigate("/"); }}
               className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
             >
               Нет, спасибо

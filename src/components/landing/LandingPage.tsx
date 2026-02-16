@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { trackEvent } from '@/lib/analytics';
 import { 
   ArrowRight, 
   Shield, 
@@ -20,6 +22,10 @@ import { useToast } from '@/hooks/use-toast';
 const LandingPage = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  useEffect(() => {
+    trackEvent('page_visit', { page: 'landing' });
+  }, []);
 
   const benefits = [
     {
