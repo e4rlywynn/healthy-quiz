@@ -65,12 +65,7 @@ const LandingPage = () => {
         <Button 
           variant="ghost" 
           size="sm" 
-          onClick={() => {
-            toast({
-              title: 'Спасибо!',
-              description: 'Ваш аккаунт создан',
-            });
-          }}
+          onClick={() => navigate('/auth')}
           className="text-muted-foreground"
         >
           Войти
