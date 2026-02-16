@@ -407,13 +407,6 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           <div className="absolute top-4 right-4 w-32 h-32 bg-cyan-400/20 rounded-full blur-3xl" />
           <div className="absolute bottom-4 left-4 w-24 h-24 bg-blue-400/20 rounded-full blur-2xl" />
           
-          {/* Badge */}
-          <div className="flex justify-center mb-3">
-            <span className="text-xs font-bold text-white bg-white/20 backdrop-blur px-3 py-1.5 rounded-full flex items-center gap-1.5 uppercase tracking-wider">
-              <Flame className="w-3.5 h-3.5 text-orange-300" />
-              {t('quiz.productRecommendation.bestseller')}
-            </span>
-          </div>
 
           {/* Product image */}
           <motion.div
