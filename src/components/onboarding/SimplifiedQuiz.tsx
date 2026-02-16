@@ -339,8 +339,8 @@ const SimplifiedQuiz = () => {
 
         {/* Video hint on quiz screens */}
         {shouldShowProgress() && (
-          <p className="text-xs text-primary/60 text-center mt-4 font-medium">
-            🎬 Видео с рекомендацией появится сразу после теста
+          <p className="text-[11px] text-muted-foreground/50 text-center mt-4">
+            🎬 Видео сразу после теста
           </p>
         )}
 

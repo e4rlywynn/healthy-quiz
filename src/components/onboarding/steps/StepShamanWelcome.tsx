@@ -182,23 +182,21 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mt-6 pb-4"
+          className="mt-6 pb-4 space-y-2"
         >
-          <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground">
-            <div className="flex items-center gap-1.5">
-              <Shield className="w-4 h-4 text-primary" />
-              <span>{t('quizSimplified.shamanWelcome.secure', 'Безопасно')}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-primary" />
-              <span>{t('quizSimplified.shamanWelcome.usersCount', '47 000+ клиентов')}</span>
-            </div>
+          <div className="flex items-center justify-center gap-4 text-[11px] text-muted-foreground/80">
+            <span className="flex items-center gap-1">
+              <Shield className="w-3.5 h-3.5 text-primary/60" />
+              {t('quizSimplified.shamanWelcome.secure', 'Безопасно')}
+            </span>
+            <span className="text-border">•</span>
+            <span className="flex items-center gap-1">
+              <Users className="w-3.5 h-3.5 text-primary/60" />
+              {t('quizSimplified.shamanWelcome.usersCount', '47 000+ клиентов')}
+            </span>
           </div>
-          <p className="text-xs text-muted-foreground text-center mt-3">
-            {t('quizSimplified.shamanWelcome.duration')}
-          </p>
-          <p className="text-xs text-primary/60 text-center mt-1 font-medium">
-            🎬 Видео с рекомендацией появится сразу после теста
+          <p className="text-[11px] text-muted-foreground/60 text-center">
+            {t('quizSimplified.shamanWelcome.duration')} · 🎬 Видео сразу после теста
           </p>
         </motion.div>
       </div>
