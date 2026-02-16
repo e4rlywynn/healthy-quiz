@@ -33,8 +33,7 @@ import { Progress } from '@/components/ui/progress';
 import { useRegion } from '@/hooks/useRegion';
 import { formatPhoneByRegion, getPhoneMask, isPhoneValid } from '@/lib/phoneMask';
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, ReferenceLine } from 'recharts';
-import congelumProduct from '@/assets/products/congelum-product.png';
-import congelumHero from '@/assets/products/congelum-hero.png';
+import congelumBoxTube from '@/assets/products/congelum-box-tube.png';
 
 interface StepProductRecommendationProps {
   onContinue: () => void;
@@ -395,28 +394,53 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
         </motion.p>
       </motion.div>
 
-      {/* Product Hero Image */}
+      {/* Product Hero Image - Premium Marketing Block */}
       <motion.div 
-        className="relative rounded-2xl overflow-hidden mb-4"
+        className="relative rounded-3xl overflow-hidden mb-4"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.85 }}
       >
-        <img 
-          src={congelumHero} 
-          alt="Congelum Joint Cooling Gel"
-          className="w-full h-48 object-cover rounded-2xl"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-        <div className="absolute bottom-3 left-3 right-3">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-white bg-primary/80 backdrop-blur px-2 py-1 rounded-full">
-              {t('quiz.productRecommendation.expertChoice')}
-            </span>
-            <span className="text-xs font-medium text-white bg-green-500/80 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1">
-              <Flame className="w-3 h-3" />
+        {/* Gradient background */}
+        <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-cyan-700 p-6">
+          {/* Floating glow effects */}
+          <div className="absolute top-4 right-4 w-32 h-32 bg-cyan-400/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-4 left-4 w-24 h-24 bg-blue-400/20 rounded-full blur-2xl" />
+          
+          {/* Badge */}
+          <div className="flex justify-center mb-3">
+            <span className="text-xs font-bold text-white bg-white/20 backdrop-blur px-3 py-1.5 rounded-full flex items-center gap-1.5 uppercase tracking-wider">
+              <Flame className="w-3.5 h-3.5 text-orange-300" />
               {t('quiz.productRecommendation.bestseller')}
             </span>
+          </div>
+
+          {/* Product image */}
+          <motion.div
+            className="flex justify-center my-4"
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 1, type: "spring", stiffness: 150 }}
+          >
+            <img 
+              src={congelumBoxTube} 
+              alt="Congelum Gel Corporal Activo"
+              className="h-52 object-contain drop-shadow-[0_20px_40px_rgba(0,200,255,0.3)]"
+            />
+          </motion.div>
+
+          {/* Product name and tagline */}
+          <div className="text-center">
+            <h3 className="text-2xl font-extrabold text-white tracking-tight">CONGELUM</h3>
+            <p className="text-sm text-cyan-200 font-medium mt-1">Gel Corporal Activo · Efecto Hielo</p>
+            <div className="flex items-center justify-center gap-3 mt-3">
+              <span className="text-xs text-white/80 bg-white/10 px-2.5 py-1 rounded-full flex items-center gap-1">
+                <BadgeCheck className="w-3 h-3" /> GMP Certified
+              </span>
+              <span className="text-xs text-white/80 bg-white/10 px-2.5 py-1 rounded-full flex items-center gap-1">
+                <Shield className="w-3 h-3" /> 3rd Party Tested
+              </span>
+            </div>
           </div>
         </div>
       </motion.div>
@@ -442,7 +466,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
             >
               <div className="w-20 h-24 rounded-xl overflow-hidden border-2 border-primary/20 shadow-lg bg-white">
                 <img 
-                  src={congelumProduct} 
+                  src={congelumBoxTube} 
                   alt="Congelum"
                   className="w-full h-full object-contain p-1"
                 />
