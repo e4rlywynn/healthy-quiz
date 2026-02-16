@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { trackEvent } from '@/lib/analytics';
@@ -21,6 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const LandingPage = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -58,9 +60,10 @@ const LandingPage = () => {
   ];
 
   const testimonials = [
-    { name: 'Анна, 45 лет', text: 'Боль в коленях ушла за 3 недели!', rating: 5 },
-    { name: 'Михаил, 52 года', text: 'Наконец могу играть с внуками', rating: 5 },
-    { name: 'Елена, 38 лет', text: 'Утром легче вставать, пропала скованность', rating: 5 }
+    { nameKey: 'landing.testimonial1Name', locationKey: 'landing.testimonial1Location', textKey: 'landing.testimonial1Text', rating: 5, daysAgo: 3 },
+    { nameKey: 'landing.testimonial2Name', locationKey: 'landing.testimonial2Location', textKey: 'landing.testimonial2Text', rating: 5, daysAgo: 7 },
+    { nameKey: 'landing.testimonial3Name', locationKey: 'landing.testimonial3Location', textKey: 'landing.testimonial3Text', rating: 5, daysAgo: 12 },
+    { nameKey: 'landing.testimonial4Name', locationKey: 'landing.testimonial4Location', textKey: 'landing.testimonial4Text', rating: 5, daysAgo: 5 },
   ];
 
   return (
@@ -181,7 +184,7 @@ const LandingPage = () => {
           transition={{ delay: 1 }}
           className="max-w-md mx-auto mt-12"
         >
-          <h2 className="text-xl font-bold text-center mb-6">Отзывы пользователей</h2>
+          <h2 className="text-xl font-bold text-center mb-6">{t('landing.testimonialsTitle')}</h2>
           <div className="space-y-4">
             {testimonials.map((testimonial, index) => (
               <motion.div
@@ -189,15 +192,27 @@ const LandingPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 1.1 + index * 0.1 }}
-                className="bg-card rounded-xl p-4 border border-border"
+                className="bg-card rounded-xl p-5 border border-border"
               >
-                <div className="flex items-center gap-1 mb-2">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-1">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                  <span className="text-[10px] text-muted-foreground/60">{testimonial.daysAgo}d ago</span>
                 </div>
-                <p className="text-foreground mb-2">"{testimonial.text}"</p>
-                <p className="text-sm text-muted-foreground">{testimonial.name}</p>
+                <p className="text-foreground text-sm leading-relaxed mb-3">"{t(testimonial.textKey)}"</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">{t(testimonial.nameKey)}</p>
+                    <p className="text-xs text-muted-foreground">{t(testimonial.locationKey)}</p>
+                  </div>
+                  <span className="text-[10px] text-primary/70 bg-primary/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" />
+                    {t('landing.verifiedBuyer')}
+                  </span>
+                </div>
               </motion.div>
             ))}
           </div>

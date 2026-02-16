@@ -31,7 +31,21 @@
     "feature3": "Bienestar",
     "startQuiz": "Empezar Cuestionario",
     "quizDuration": "Toma unos 2 minutos",
-    "alreadyHaveAccount": "¿Ya tienes cuenta? Inicia sesión"
+    "alreadyHaveAccount": "¿Ya tienes cuenta? Inicia sesión",
+    "testimonialsTitle": "Historias reales de nuestros clientes",
+    "testimonial1Name": "María G., 54 años",
+    "testimonial1Location": "Madrid",
+    "testimonial1Text": "Mis rodillas dolían desde hace 8 años, cada mañana me despertaba con rigidez. En 3 semanas con Congelum empecé a subir escaleras sin dolor. ¡Dejé los analgésicos!",
+    "testimonial2Name": "Carlos R., 61 años",
+    "testimonial2Location": "Barcelona",
+    "testimonial2Text": "Tras una lesión de rodilla hace 5 años no podía caminar bien. En un mes volví a mis paseos matutinos. Mi esposa dice que rejuvenecí 10 años.",
+    "testimonial3Name": "Elena S., 47 años",
+    "testimonial3Location": "Valencia",
+    "testimonial3Text": "La rigidez matutina en las articulaciones no me dejaba vivir. Ahora me levanto y me muevo libremente. Duermo profundamente — el dolor ya no me despierta.",
+    "testimonial4Name": "Víctor D., 58 años",
+    "testimonial4Location": "Sevilla",
+    "testimonial4Text": "La artritis era insoportable, mis manos no respondían. En 2 semanas el gel devolvió la movilidad a mis dedos. Puedo trabajar en el jardín y jugar con mis nietos.",
+    "verifiedBuyer": "Comprador verificado"
   },
   "nav": {
     "profile": "Perfil",

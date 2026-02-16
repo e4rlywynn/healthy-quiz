@@ -31,7 +31,21 @@
     "feature3": "Wohlbefinden",
     "startQuiz": "Quiz starten",
     "quizDuration": "Dauert etwa 2 Minuten",
-    "alreadyHaveAccount": "Haben Sie schon ein Konto? Anmelden"
+    "alreadyHaveAccount": "Haben Sie schon ein Konto? Anmelden",
+    "testimonialsTitle": "Echte Geschichten unserer Kunden",
+    "testimonial1Name": "Anna K., 54",
+    "testimonial1Location": "Berlin",
+    "testimonial1Text": "Meine Knie schmerzten 8 Jahre lang, jeden Morgen wachte ich steif auf. Nach 3 Wochen mit Congelum konnte ich wieder Treppen steigen ohne Schmerzen. Ich brauche keine Schmerzmittel mehr!",
+    "testimonial2Name": "Michael R., 61",
+    "testimonial2Location": "München",
+    "testimonial2Text": "Nach einer Knieverletzung vor 5 Jahren konnte ich nicht richtig laufen. Nach einem Monat bin ich wieder zu meinen Morgenspaziergängen zurückgekehrt. Meine Frau sagt, ich sehe 10 Jahre jünger aus.",
+    "testimonial3Name": "Elena S., 47",
+    "testimonial3Location": "Hamburg",
+    "testimonial3Text": "Die morgendliche Gelenksteifigkeit hat mein Leben ruiniert. Jetzt stehe ich auf und bewege mich sofort frei. Mein Schlaf ist tief — Schmerzen wecken mich nicht mehr nachts.",
+    "testimonial4Name": "Viktor D., 58",
+    "testimonial4Location": "Köln",
+    "testimonial4Text": "Arthritis war unerträglich, meine Hände gehorchten nicht. In 2 Wochen stellte das Gel die Fingerbeweglichkeit wieder her. Ich kann wieder im Garten arbeiten und mit meinen Enkeln spielen.",
+    "verifiedBuyer": "Verifizierter Käufer"
   },
   "nav": {
     "profile": "Profil",

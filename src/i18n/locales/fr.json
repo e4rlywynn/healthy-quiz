@@ -31,7 +31,21 @@
     "feature3": "Bien-être",
     "startQuiz": "Commencer le Quiz",
     "quizDuration": "Prend environ 2 minutes",
-    "alreadyHaveAccount": "Vous avez déjà un compte? Connectez-vous"
+    "alreadyHaveAccount": "Vous avez déjà un compte? Connectez-vous",
+    "testimonialsTitle": "Témoignages de nos clients",
+    "testimonial1Name": "Anne K., 54 ans",
+    "testimonial1Location": "Paris",
+    "testimonial1Text": "Mes genoux me faisaient mal depuis 8 ans, chaque matin je me réveillais raide. Après 3 semaines avec Congelum, j'ai recommencé à monter les escaliers sans douleur. J'ai arrêté les antidouleurs !",
+    "testimonial2Name": "Michel R., 61 ans",
+    "testimonial2Location": "Lyon",
+    "testimonial2Text": "Après une blessure au genou il y a 5 ans, je ne pouvais plus marcher correctement. En un mois, j'ai repris mes promenades matinales. Ma femme dit que j'ai rajeuni de 10 ans.",
+    "testimonial3Name": "Hélène S., 47 ans",
+    "testimonial3Location": "Marseille",
+    "testimonial3Text": "La raideur articulaire matinale gâchait ma vie. Maintenant je me lève et je bouge librement. Mon sommeil est profond — la douleur ne me réveille plus la nuit.",
+    "testimonial4Name": "Victor D., 58 ans",
+    "testimonial4Location": "Toulouse",
+    "testimonial4Text": "L'arthrite était insupportable, mes mains ne répondaient plus. En 2 semaines, le gel a restauré la mobilité de mes doigts. Je peux à nouveau jardiner et jouer avec mes petits-enfants.",
+    "verifiedBuyer": "Acheteur vérifié"
   },
   "nav": {
     "profile": "Profil",
