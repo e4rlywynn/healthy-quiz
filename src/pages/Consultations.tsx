@@ -115,7 +115,7 @@ const isFemale = (name: string, region: RegionCode): boolean => {
 };
 
 const getDoctorPhoto = (name: string, index: number, region: RegionCode): string => {
-  return getRegionalDoctorPhoto(region, isFemale(name, region), index);
+  return getRegionalDoctorPhoto(region, isFemale(name, region), index, name);
 };
 
 // Regional reviews by category
