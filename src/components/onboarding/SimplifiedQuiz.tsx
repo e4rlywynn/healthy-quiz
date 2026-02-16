@@ -361,7 +361,7 @@ const SimplifiedQuiz = () => {
         {/* Video hint on quiz screens */}
         {shouldShowProgress() && STEPS[currentStep] !== 'phone' && (
           <p className="text-[11px] text-muted-foreground/50 text-center mt-4">
-            🎬 Видео сразу после теста
+            🎬 {t('quizSimplified.videoHint')}
           </p>
         )}
 

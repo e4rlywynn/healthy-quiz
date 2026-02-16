@@ -1122,7 +1122,17 @@
       "guaranteeTitle": "100% Result Guarantee",
       "guaranteeDescription": "Full refund if you don't see improvement in 30 days. No questions asked!",
       "cta": "Get Your Personal Program",
-      "ctaSubtext": "Free shipping • Pay on delivery"
+      "ctaSubtext": "Free shipping • Pay on delivery",
+      "progressSubtitle": "Clinical results over 30 days",
+      "chartLabels": {
+        "start": "Start",
+        "day30": "Day 30",
+        "daySuffix": "d"
+      },
+      "painReductionLabel": "Pain reduction",
+      "mobilityIncrease": "Mobility increase",
+      "in30Days": "in 30 days",
+      "clinicalNote": "* Clinical study results, n=1,247 patients"
     },
     "email": {
       "title": "Your personalized plan is ready!",
@@ -1201,6 +1211,14 @@
         "analyzing": "Analyzing symptoms and goals",
         "preparing": "Preparing personalized recommendations"
       }
+    },
+    "videoHint": "Video right after the quiz",
+    "phone": {
+      "title": "Get Your Personal Course",
+      "subtitle": "Enter your phone number for registration and manager contact",
+      "managerTitle": "Personal Manager",
+      "managerDescription": "Will contact you to discuss details and provide a personal consultation",
+      "privacy": "We don't share your data with third parties"
     }
   }
 }

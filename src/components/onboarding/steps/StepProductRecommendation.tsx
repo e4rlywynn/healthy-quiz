@@ -111,11 +111,11 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
 
   // Data for the professional line chart
   const chartData = [
-    { day: 0, pain: 90, mobility: 15, label: t('quiz.productRecommendation.chartLabels.start', 'Старт') },
+    { day: 0, pain: 90, mobility: 15, label: t('quiz.productRecommendation.chartLabels.start') },
     { day: 7, pain: 75, mobility: 30, label: '' },
     { day: 14, pain: 50, mobility: 55, label: '' },
     { day: 21, pain: 25, mobility: 80, label: '' },
-    { day: 30, pain: 8, mobility: 95, label: t('quiz.productRecommendation.chartLabels.day30', 'День 30') },
+    { day: 30, pain: 8, mobility: 95, label: t('quiz.productRecommendation.chartLabels.day30') },
   ];
 
   const stats = [
@@ -276,7 +276,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
             </div>
             <div>
               <h3 className="font-bold text-foreground">{t('quiz.productRecommendation.progressTitle')}</h3>
-              <p className="text-xs text-muted-foreground">{t('quiz.productRecommendation.progressSubtitle', 'Клинические результаты за 30 дней')}</p>
+              <p className="text-xs text-muted-foreground">{t('quiz.productRecommendation.progressSubtitle')}</p>
             </div>
           </div>
         </div>
@@ -317,7 +317,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
                 axisLine={false}
                 tickLine={false}
                 tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-                tickFormatter={(value) => value === 0 ? t('quiz.productRecommendation.chartLabels.start', 'Старт') : `${value}д`}
+                tickFormatter={(value) => value === 0 ? t('quiz.productRecommendation.chartLabels.start') : `${value}${t('quiz.productRecommendation.chartLabels.daySuffix')}`}
               />
               <YAxis 
                 axisLine={false}
@@ -359,11 +359,11 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           >
             <div className="flex items-center gap-2 mb-1">
               <TrendingDown className="w-4 h-4 text-red-500" />
-              <span className="text-xs font-medium text-red-600">{t('quiz.productRecommendation.painReduction', 'Снижение боли')}</span>
+              <span className="text-xs font-medium text-red-600">{t('quiz.productRecommendation.painReductionLabel')}</span>
             </div>
             <div className="flex items-baseline gap-1">
               <span className="text-2xl font-bold text-red-500">-91%</span>
-              <span className="text-xs text-muted-foreground">{t('quiz.productRecommendation.in30Days', 'за 30 дней')}</span>
+              <span className="text-xs text-muted-foreground">{t('quiz.productRecommendation.in30Days')}</span>
             </div>
           </motion.div>
           
@@ -375,11 +375,11 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           >
             <div className="flex items-center gap-2 mb-1">
               <TrendingUp className="w-4 h-4 text-emerald-500" />
-              <span className="text-xs font-medium text-emerald-600">{t('quiz.productRecommendation.mobilityIncrease', 'Рост подвижности')}</span>
+              <span className="text-xs font-medium text-emerald-600">{t('quiz.productRecommendation.mobilityIncrease')}</span>
             </div>
             <div className="flex items-baseline gap-1">
               <span className="text-2xl font-bold text-emerald-500">+533%</span>
-              <span className="text-xs text-muted-foreground">{t('quiz.productRecommendation.in30Days', 'за 30 дней')}</span>
+              <span className="text-xs text-muted-foreground">{t('quiz.productRecommendation.in30Days')}</span>
             </div>
           </motion.div>
         </div>
@@ -391,7 +391,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
           animate={{ opacity: 1 }}
           transition={{ delay: 1.3 }}
         >
-          {t('quiz.productRecommendation.clinicalNote', '* Результаты клинических исследований, n=1,247 пациентов')}
+          {t('quiz.productRecommendation.clinicalNote')}
         </motion.p>
       </motion.div>
 

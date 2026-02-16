@@ -1,6 +1,7 @@
 import { Input } from '@/components/ui/input';
 import { Phone, UserCheck } from 'lucide-react';
 import { useRegion } from '@/hooks/useRegion';
+import { useTranslation } from 'react-i18next';
 import { formatPhoneByRegion, getPhoneMask } from '@/lib/phoneMask';
 import type { OnboardingData } from '../OnboardingQuiz';
 
@@ -11,6 +12,7 @@ interface StepPhoneProps {
 
 const StepPhone = ({ data, updateData }: StepPhoneProps) => {
   const { region } = useRegion();
+  const { t } = useTranslation();
   const mask = getPhoneMask(region);
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -26,11 +28,11 @@ const StepPhone = ({ data, updateData }: StepPhoneProps) => {
         </div>
 
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">
-          Получите персональный курс
+          {t('quizSimplified.phone.title')}
         </h2>
         
         <p className="text-muted-foreground text-center mb-8">
-          Укажите номер телефона для регистрации и связи с менеджером
+          {t('quizSimplified.phone.subtitle')}
         </p>
 
         <div className="space-y-4">
@@ -49,16 +51,16 @@ const StepPhone = ({ data, updateData }: StepPhoneProps) => {
             <div className="flex items-start gap-3">
               <UserCheck className="w-5 h-5 text-primary mt-0.5" />
               <div>
-                <h4 className="font-medium text-foreground text-sm">Персональный менеджер</h4>
+                <h4 className="font-medium text-foreground text-sm">{t('quizSimplified.phone.managerTitle')}</h4>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Свяжется с вами для уточнения деталей и проведения личной консультации
+                  {t('quizSimplified.phone.managerDescription')}
                 </p>
               </div>
             </div>
           </div>
 
           <p className="text-xs text-center text-muted-foreground">
-            Мы не передаём данные третьим лицам
+            {t('quizSimplified.phone.privacy')}
           </p>
         </div>
       </div>
