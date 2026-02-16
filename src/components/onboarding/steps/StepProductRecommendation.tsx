@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
+import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useTranslation } from 'react-i18next';
@@ -40,7 +41,7 @@ interface StepProductRecommendationProps {
 }
 
 export default function StepProductRecommendation({ onContinue }: StepProductRecommendationProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [timeLeft, setTimeLeft] = useState({ minutes: 14, seconds: 59 });
   const [viewersCount, setViewersCount] = useState(127);
   const [progressWeek, setProgressWeek] = useState(0);
@@ -642,9 +643,16 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
             </div>
             <p className="text-sm text-foreground leading-relaxed mb-2">"{t(testimonial.textKey)}"</p>
             <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-semibold text-foreground">{t(testimonial.nameKey)}</p>
-                <p className="text-[11px] text-muted-foreground">{t(testimonial.locationKey)}</p>
+              <div className="flex items-center gap-2">
+                <img 
+                  src={getTestimonialAvatar(i18n.language, index)} 
+                  alt="" 
+                  className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+                />
+                <div>
+                  <p className="text-xs font-semibold text-foreground">{t(testimonial.nameKey)}</p>
+                  <p className="text-[11px] text-muted-foreground">{t(testimonial.locationKey)}</p>
+                </div>
               </div>
               <span className="text-[10px] text-primary/70 bg-primary/10 px-2 py-0.5 rounded-full flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3" />
