@@ -338,7 +338,7 @@ const SimplifiedQuiz = () => {
         </AnimatePresence>
 
         {/* Video hint on quiz screens */}
-        {shouldShowProgress() && (
+        {shouldShowProgress() && STEPS[currentStep] !== 'phone' && (
           <p className="text-[11px] text-muted-foreground/50 text-center mt-4">
             🎬 Видео сразу после теста
           </p>
