@@ -196,7 +196,7 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
             </span>
           </div>
           <p className="text-[11px] text-muted-foreground/60 text-center">
-            {t('quizSimplified.shamanWelcome.duration')} · 🎬 Видео сразу после теста
+            {t('quizSimplified.shamanWelcome.duration')} · 🎬 {t('quizSimplified.videoHint')}
           </p>
         </motion.div>
       </div>

@@ -1122,7 +1122,17 @@
       "guaranteeTitle": "100% Garantia de Resultados",
       "guaranteeDescription": "Reembolso total se você não ver melhora em 30 dias. Sem perguntas!",
       "cta": "Obtenha Seu Programa Pessoal",
-      "ctaSubtext": "Frete grátis • Pagamento na entrega"
+      "ctaSubtext": "Frete grátis • Pagamento na entrega",
+      "progressSubtitle": "Resultados clínicos em 30 dias",
+      "chartLabels": {
+        "start": "Início",
+        "day30": "Dia 30",
+        "daySuffix": "d"
+      },
+      "painReductionLabel": "Redução da dor",
+      "mobilityIncrease": "Aumento da mobilidade",
+      "in30Days": "em 30 dias",
+      "clinicalNote": "* Resultados de estudos clínicos, n=1.247 pacientes"
     },
     "email": {
       "title": "Seu plano personalizado está pronto!",
@@ -1201,6 +1211,14 @@
         "analyzing": "Analisando sintomas e metas",
         "preparing": "Preparando recomendações personalizadas"
       }
+    },
+    "videoHint": "Vídeo logo após o teste",
+    "phone": {
+      "title": "Obtenha seu curso pessoal",
+      "subtitle": "Informe seu número de telefone para registro e contato com o gerente",
+      "managerTitle": "Gerente pessoal",
+      "managerDescription": "Entrará em contato para esclarecer detalhes e realizar uma consulta pessoal",
+      "privacy": "Não compartilhamos dados com terceiros"
     }
   }
 }
