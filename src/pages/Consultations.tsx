@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
+import { getConsultationAvatar, getConsultationReviewerName } from '@/lib/consultationAvatars';
 import { useNavigate } from 'react-router-dom';
 import { PageLayout } from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
@@ -239,15 +239,15 @@ const reviewTexts: Record<RegionCode, Record<string, { text: string; date: strin
   },
 };
 
-const getRegionalReviews = (region: RegionCode, category: string, reviewers: { name: string; avatar: string }[]): Review[] => {
+const getRegionalReviews = (region: RegionCode, category: string): Review[] => {
   const texts = reviewTexts[region] || reviewTexts.en;
   const categoryTexts = texts[category] || texts.general || [];
   const locale = regionToLocale[region] || 'en';
 
   return categoryTexts.map((t, i) => ({
     id: String(i + 1),
-    author: reviewers[i % reviewers.length]?.name || 'User',
-    avatar: getTestimonialAvatar(locale, i),
+    author: getConsultationReviewerName(locale, i),
+    avatar: getConsultationAvatar(locale, i),
     rating: t.rating,
     date: t.date,
     text: t.text,
@@ -256,11 +256,11 @@ const getRegionalReviews = (region: RegionCode, category: string, reviewers: { n
 };
 
 // Get reviews based on doctor's specialization
-const getReviewsForDoctor = (specName: string, region: RegionCode, reviewers: { name: string; avatar: string }[]): Review[] => {
+const getReviewsForDoctor = (specName: string, region: RegionCode): Review[] => {
   const name = specName.toLowerCase();
-  if (name.includes('кардио') || name.includes('cardio')) return getRegionalReviews(region, 'cardiology', reviewers);
-  if (name.includes('невро') || name.includes('neuro')) return getRegionalReviews(region, 'neurology', reviewers);
-  return getRegionalReviews(region, 'general', reviewers);
+  if (name.includes('кардио') || name.includes('cardio')) return getRegionalReviews(region, 'cardiology');
+  if (name.includes('невро') || name.includes('neuro')) return getRegionalReviews(region, 'neurology');
+  return getRegionalReviews(region, 'general');
 };
 
 const Consultations = () => {
@@ -459,7 +459,7 @@ const Consultations = () => {
             </div>
             
             <div className="space-y-3">
-              {getReviewsForDoctor(getSpecName(selectedDoctor.specialization_id), region, reviewers).map((review) => (
+              {getReviewsForDoctor(getSpecName(selectedDoctor.specialization_id), region).map((review) => (
                 <Card key={review.id} className="p-4">
                   <div className="flex items-start gap-3 mb-3">
                     <Avatar className="w-10 h-10">
