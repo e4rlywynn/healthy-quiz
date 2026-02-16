@@ -15,9 +15,11 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/AppLogo';
+import { useToast } from '@/hooks/use-toast';
 
 const LandingPage = () => {
   const navigate = useNavigate();
+  const { toast } = useToast();
 
   const benefits = [
     {
@@ -45,14 +47,14 @@ const LandingPage = () => {
   const features = [
     'Снижение боли в суставах на 67%',
     'Улучшение подвижности на 84%',
-    'Нормализация веса без диет',
-    'Повышение энергии и качества сна'
+    'Отказ от приема обезболивающих',
+    'Восстановление сна без боли'
   ];
 
   const testimonials = [
     { name: 'Анна, 45 лет', text: 'Боль в коленях ушла за 3 недели!', rating: 5 },
     { name: 'Михаил, 52 года', text: 'Наконец могу играть с внуками', rating: 5 },
-    { name: 'Елена, 38 лет', text: 'Похудела на 8 кг без голодания', rating: 5 }
+    { name: 'Елена, 38 лет', text: 'Утром легче вставать, пропала скованность', rating: 5 }
   ];
 
   return (
@@ -63,7 +65,12 @@ const LandingPage = () => {
         <Button 
           variant="ghost" 
           size="sm" 
-          onClick={() => navigate('/auth')}
+          onClick={() => {
+            toast({
+              title: 'Спасибо!',
+              description: 'Ваш аккаунт создан',
+            });
+          }}
           className="text-muted-foreground"
         >
           Войти
@@ -132,6 +139,9 @@ const LandingPage = () => {
             </Button>
             <p className="text-xs text-muted-foreground mt-3">
               ⏱️ Займёт всего 2 минуты • 100% бесплатно
+            </p>
+            <p className="text-xs text-primary/70 mt-1 font-medium">
+              Видео с рекомендацией появится сразу после теста
             </p>
           </motion.div>
         </motion.div>

@@ -117,14 +117,13 @@ const SimplifiedQuiz = () => {
       case 'personalResult':
         return true; // Can skip
       case 'userName':
-        return data.name.trim() !== '' || data.skipName;
+        return true; // Always allow proceeding for elderly UX
       case 'loadingAnalysis':
         return true;
       case 'productRecommendation':
         return true;
       case 'phone':
-        const phoneDigits = data.phone.replace(/\D/g, '');
-        return phoneDigits.length >= 11;
+        return true; // Always allow proceeding for elderly UX
       default:
         return false;
     }
@@ -291,15 +290,25 @@ const SimplifiedQuiz = () => {
         <div className="absolute top-1/2 -left-48 w-80 h-80 rounded-full bg-accent/10 blur-3xl animate-float" style={{ animationDelay: '2s' }} />
       </div>
 
-      {/* Progress bar */}
+      {/* Top bar with back button and progress */}
       {shouldShowProgress() && (
         <div className="relative z-10 p-4 pt-safe">
           <div className="flex items-center justify-between mb-3">
-            {getQuestionNumber() && (
-              <span className="text-sm font-semibold text-primary">
-                {t('quiz.sections.question', { number: getQuestionNumber() })}
-              </span>
-            )}
+            <div className="flex items-center gap-3">
+              {shouldShowBackButton() && (
+                <button
+                  onClick={handleBack}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </button>
+              )}
+              {getQuestionNumber() && (
+                <span className="text-sm font-semibold text-primary">
+                  {t('quiz.sections.question', { number: getQuestionNumber() })}
+                </span>
+              )}
+            </div>
             <span className="text-sm text-muted-foreground font-medium ml-auto">
               {Math.round(progress)}%
             </span>
@@ -328,29 +337,22 @@ const SimplifiedQuiz = () => {
           </motion.div>
         </AnimatePresence>
 
+        {/* Video hint on quiz screens */}
+        {shouldShowProgress() && (
+          <p className="text-xs text-primary/60 text-center mt-4 font-medium">
+            🎬 Видео с рекомендацией появится сразу после теста
+          </p>
+        )}
+
         {/* Navigation */}
         {!shouldHideNavigation() && (
-          <div className="flex gap-3 mt-6 pb-8 mb-4">
-            {shouldShowBackButton() && (
-              <Button
-                variant="outline"
-                onClick={handleBack}
-                size="lg"
-                className={cn(
-                  "border-2 font-semibold transition-all h-14",
-                  shouldShowNextButton() ? "flex-1" : "w-full"
-                )}
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                {t('common.back')}
-              </Button>
-            )}
+          <div className="flex gap-3 mt-4 pb-8 mb-4">
             {shouldShowNextButton() && (
               <Button
                 onClick={isLastStep ? handleRegistration : handleNext}
-                disabled={!canProceed() || isRegistering}
+                disabled={isRegistering}
                 size="lg"
-                className="flex-1 btn-premium h-14"
+                className="w-full btn-premium h-14"
               >
                 {isRegistering ? (
                   <>
