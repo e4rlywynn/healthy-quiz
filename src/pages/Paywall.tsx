@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from '@/lib/analytics';
+import { useRegion } from '@/hooks/useRegion';
+import { getRegionalPricing, formatPrice } from '@/lib/regionalPricing';
 import { 
   Pill, 
   Stethoscope, 
@@ -34,6 +36,9 @@ import { Progress } from "@/components/ui/progress";
 
 const Paywall = () => {
   const navigate = useNavigate();
+  const { region } = useRegion();
+  const pricing = getRegionalPricing(region);
+  const fmt = (v: number) => formatPrice(v, pricing.currencySymbol, pricing.currency);
   const [selectedPlan, setSelectedPlan] = useState<"monthly" | "yearly">("yearly");
   const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 47, seconds: 33 });
   const [showExitIntent, setShowExitIntent] = useState(false);
@@ -112,18 +117,18 @@ const Paywall = () => {
 
   const plans = {
     monthly: {
-      price: 990,
-      originalPrice: 1490,
+      price: pricing.monthly.price,
+      originalPrice: pricing.monthly.originalPrice,
       period: "в месяц",
-      perDay: "33₽/день",
+      perDay: pricing.monthly.perDay,
       savings: null
     },
     yearly: {
-      price: 4990,
-      originalPrice: 11880,
+      price: pricing.yearly.price,
+      originalPrice: pricing.yearly.originalPrice,
       period: "в год",
-      perDay: "14₽/день",
-      savings: "Экономия 6 890₽",
+      perDay: pricing.yearly.perDay,
+      savings: `Экономия ${fmt(pricing.yearly.savings)}`,
       popular: true
     }
   };
@@ -545,8 +550,8 @@ const Paywall = () => {
                 <div>
                   <span className="text-sm text-muted-foreground">Годовой план</span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-3xl font-bold text-foreground">{plans.yearly.price}₽</span>
-                    <span className="text-sm text-muted-foreground line-through">{plans.yearly.originalPrice}₽</span>
+                    <span className="text-3xl font-bold text-foreground">{fmt(plans.yearly.price)}</span>
+                    <span className="text-sm text-muted-foreground line-through">{fmt(plans.yearly.originalPrice)}</span>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
                     <Badge variant="secondary" className="bg-green-500/10 text-green-600 border-0 text-xs">
@@ -576,8 +581,8 @@ const Paywall = () => {
                 <div>
                   <span className="text-sm text-muted-foreground">Ежемесячно</span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-2xl font-bold text-foreground">{plans.monthly.price}₽</span>
-                    <span className="text-sm text-muted-foreground line-through">{plans.monthly.originalPrice}₽</span>
+                    <span className="text-2xl font-bold text-foreground">{fmt(plans.monthly.price)}</span>
+                    <span className="text-sm text-muted-foreground line-through">{fmt(plans.monthly.originalPrice)}</span>
                   </div>
                   <span className="text-xs text-muted-foreground">{plans.monthly.perDay}</span>
                 </div>
