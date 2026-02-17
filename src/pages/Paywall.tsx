@@ -365,9 +365,6 @@ const Paywall = () => {
                     </div>
                     <p className="text-xs text-muted-foreground">{t('paywall.original.doctorSpec', 'Кардиолог • 15 лет опыта')}</p>
                   </div>
-                  <Button size="sm" className="bg-primary transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                    {t('paywall.original.writeDoctor', 'Написать врачу')}
-                  </Button>
                 </div>
               </div>
               <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground">
