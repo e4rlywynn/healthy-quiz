@@ -88,6 +88,19 @@ const STEPS = [
 
 const TOTAL_STEPS = STEPS.length;
 
+const congelumVariantMap: Record<string, React.ComponentType<{ onContinue: () => void }>> = {
+  scientific: CongelumScientific,
+  emotional: CongelumEmotional,
+  premium: CongelumPremium,
+  before_after: CongelumBeforeAfter,
+  doctor_endorsed: CongelumDoctorEndorsed,
+  ingredients: CongelumIngredients,
+  bundle: CongelumBundle,
+  testimonial_wall: CongelumTestimonialWall,
+  clinical: CongelumClinical,
+  minimalist: CongelumMinimalist,
+};
+
 const SimplifiedQuiz = () => {
   const navigate = useNavigate();
   const { signUp } = useAuth();
@@ -96,6 +109,7 @@ const SimplifiedQuiz = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [data, setData] = useState<OnboardingData>(initialData);
   const [isRegistering, setIsRegistering] = useState(false);
+  const { variant: congelumVariant } = useABTest('congelum');
 
   // Track quiz step views
   useEffect(() => {
@@ -282,7 +296,10 @@ const SimplifiedQuiz = () => {
       case 'personalVideo':
         return <StepPersonalVideo data={data} onContinue={handleNext} />;
       case 'productRecommendation':
-        return <StepProductRecommendation onContinue={handleNext} />;
+        const CongelumComponent = congelumVariantMap[congelumVariant];
+        return CongelumComponent 
+          ? <CongelumComponent onContinue={handleNext} />
+          : <StepProductRecommendation onContinue={handleNext} />;
       case 'phone':
         return <StepPhone data={data} updateData={updateData} />;
       default:
