@@ -508,7 +508,31 @@
     "yourQuestion": "Describa su pregunta...",
     "questionSent": "Su solicitud ha sido recibida, espere una respuesta durante el día laboral",
     "myQuestions": "Mis consultas",
-    "noQuestions": "Aún no tiene consultas"
+    "noQuestions": "Aún no tiene consultas",
+    "specs": {
+      "Кардиолог": "Cardiólogo",
+      "Невролог": "Neurólogo",
+      "Гастроэнтеролог": "Gastroenterólogo",
+      "Ортопед": "Ortopedista",
+      "Терапевт": "Médico General",
+      "Дерматолог": "Dermatólogo",
+      "Диетолог": "Nutricionista",
+      "Эндокринолог": "Endocrinólogo",
+      "Офтальмолог": "Oftalmólogo",
+      "Психолог": "Psicólogo"
+    },
+    "specDesc": {
+      "Заболевания сердца и сосудов": "Enfermedades del corazón y vasos sanguíneos",
+      "Заболевания нервной системы": "Enfermedades del sistema nervioso",
+      "Заболевания ЖКТ": "Enfermedades gastrointestinales",
+      "Заболевания опорно-двигательного аппарата": "Enfermedades del aparato locomotor",
+      "Общая диагностика и лечение": "Diagnóstico y tratamiento general",
+      "Заболевания кожи": "Enfermedades de la piel",
+      "Питание и диеты": "Nutrición y dietas",
+      "Гормональные нарушения": "Trastornos hormonales",
+      "Заболевания глаз": "Enfermedades oculares",
+      "Психологическая помощь": "Apoyo psicológico"
+    }
   },
   "community": {
     "title": "Comunidad",
