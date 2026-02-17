@@ -45,7 +45,68 @@
     "testimonial4Name": "Victor D., 58",
     "testimonial4Location": "Houston",
     "testimonial4Text": "Arthritis was unbearable, my hands wouldn't cooperate. In 2 weeks the gel restored finger mobility. I can garden and play with my grandkids again.",
-    "verifiedBuyer": "Verified buyer"
+    "verifiedBuyer": "Verified buyer",
+    "signIn": "Sign In",
+    "freeBadge": "Free health analysis",
+    "heroTitle": "Get rid of joint pain",
+    "heroHighlight": "in 30 days",
+    "heroSubtitle": "Take a short test and get a personalized recovery program created by an expert just for you",
+    "featuresList": {
+      "painReduction": "67% reduction in joint pain",
+      "mobilityImprovement": "84% improvement in mobility",
+      "noPainkillers": "No more painkillers",
+      "sleepWithoutPain": "Sleep without pain"
+    },
+    "benefitsTitle": "Why does it work?",
+    "benefitsList": {
+      "personalPlan": { "title": "Personalized plan", "description": "Expert analyzes your symptoms and goals" },
+      "result30Days": { "title": "Results in 30 days", "description": "Visible improvements from the first week" },
+      "scientificApproach": { "title": "Scientific approach", "description": "Methods approved by doctors" },
+      "clients47k": { "title": "47,000+ clients", "description": "Have already improved their health" }
+    },
+    "howItWorksTitle": "How does it work?",
+    "howItWorks": {
+      "step1": { "title": "Take the test", "description": "Answer 5 questions about your health" },
+      "step2": { "title": "Get your plan", "description": "An expert will create a personal program" },
+      "step3": { "title": "Follow recommendations", "description": "See results within a week" }
+    },
+    "bottomCtaTitle": "Start free right now",
+    "bottomCtaSubtitle": "Join 47,000+ people who have already changed their lives",
+    "ctaButton": "Take the free test",
+    "ctaDuration": "⏱️ Only takes 2 minutes • 100% free",
+    "ctaVideoHint": "Video recommendation right after the test",
+    "ctaVideoHintEmoji": "🎬 Video recommendation right after the test",
+    "trustText": "🔒 Your data is protected and not shared with third parties",
+    "minimalist": {
+      "title": "Health without pain",
+      "subtitle": "Personal joint recovery program. Free 2-minute test.",
+      "feature1": "Scientific approach",
+      "feature2": "Results in 30 days",
+      "feature3": "No medications",
+      "cta": "Start test",
+      "free": "100% free • No registration"
+    },
+    "videoFocus": {
+      "videoCaption": "Watch a recovery story",
+      "title": "\"I forgot about joint pain in 3 weeks\"",
+      "subtitle": "Find out your personal recovery plan — take the free test",
+      "statClients": "clients",
+      "statRating": "rating",
+      "statResult": "result",
+      "cta": "Take the free test",
+      "ctaHint": "⏱️ 2 minutes • 🎬 Video recommendation after the test"
+    },
+    "socialProof": {
+      "badge": "47,000+ satisfied clients",
+      "title": "Join those who already",
+      "titleHighlight": "live without pain",
+      "cta": "Get your plan",
+      "ctaHint": "Free 2-minute test",
+      "result1": "-67% pain",
+      "result2": "+84% mobility",
+      "result3": "No pills",
+      "result4": "Sleep without pain"
+    }
   },
   "nav": {
     "profile": "Profile",
@@ -1176,6 +1237,63 @@
       "placeholder": "+1 (234) 567-8900",
       "callInfo": "We'll call within 15 minutes to discuss the details",
       "privacyNote": "We don't share your data with third parties"
+    }
+  },
+  "congelum": {
+    "scientific": {
+      "badge": "Clinically Proven",
+      "title": "Scientific approach to joint health",
+      "subtitle": "Results of a double-blind placebo-controlled study",
+      "chartTitle": "Congelum vs Placebo",
+      "chartSubtitle": "Pain level (VAS scale), n=340",
+      "chartStart": "Start",
+      "chartDaySuffix": "d",
+      "painReduction": "pain reduction",
+      "significance": "statistical significance",
+      "ingredientsTitle": "Active Ingredients",
+      "ingredients": {
+        "glucosamine": "Cartilage tissue restoration",
+        "chondroitin": "Joint protection",
+        "msm": "Anti-inflammatory effect",
+        "menthol": "Instant cooling"
+      },
+      "cta": "Get Congelum"
+    },
+    "emotional": {
+      "title": "Imagine life without pain",
+      "subtitle": "Every day is a chance to move freely, enjoy moments with loved ones and feel young",
+      "productQuote": "Regain your freedom of movement",
+      "walk": "Pain-free walks",
+      "morning": "Easy mornings",
+      "outdoor": "Active recreation",
+      "joy": "Joy of movement",
+      "storiesTitle": "Our customers' stories",
+      "story1": { "name": "Maria K.", "age": 62, "text": "I can play with my grandchildren in the park again. Every step used to hurt — now I live a full life." },
+      "story2": { "name": "Andrew V.", "age": 55, "text": "I returned to morning runs in 3 weeks. I didn't believe it was possible without surgery." },
+      "story3": { "name": "Elena D.", "age": 48, "text": "I finally sleep through the night without pain. I wake up smiling — that's priceless." },
+      "stat": "50,000+",
+      "statLabel": "people have regained the joy of movement",
+      "cta": "Start without pain",
+      "ageYears": "years old"
+    },
+    "premium": {
+      "badge": "Premium Formula",
+      "subtitle": "Professional joint gel",
+      "recommends": "Recommends",
+      "instant": "Effect from first use",
+      "instantSub": "Instant cooling and pain relief",
+      "restoration": "Cartilage restoration",
+      "restorationSub": "Premium glucosamine + chondroitin",
+      "natural": "100% natural composition",
+      "naturalSub": "No parabens, steroids or dyes",
+      "certified": "International certificates",
+      "certifiedSub": "GMP, ISO 9001, FDA Registered",
+      "clients": "clients",
+      "satisfied": "satisfied",
+      "daysResult": "days to result",
+      "guaranteeTitle": "Result guarantee",
+      "guaranteeDesc": "100% refund if it doesn't suit you",
+      "cta": "Order Congelum"
     }
   },
   "auth": {

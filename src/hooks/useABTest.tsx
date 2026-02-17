@@ -28,7 +28,7 @@ export const useABTest = (page: 'landing' | 'paywall' | 'congelum') => {
           .select('id')
           .eq('page', page)
           .eq('is_active', true)
-          .single();
+          .maybeSingle();
 
         if (!tests?.id) { setLoading(false); return; }
 
