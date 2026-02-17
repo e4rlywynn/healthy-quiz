@@ -58,40 +58,50 @@ const Admin = () => {
         </Card>
 
         <Tabs defaultValue="users" className="w-full">
-          <TabsList className="grid w-full grid-cols-8">
-            <TabsTrigger value="users" className="text-xs">
-              <UserCog className="w-4 h-4 mr-1" />
-              Юзеры
-            </TabsTrigger>
-            <TabsTrigger value="abtests" className="text-xs">
-              <FlaskConical className="w-4 h-4 mr-1" />
-              A/B
-            </TabsTrigger>
-            <TabsTrigger value="analytics" className="text-xs">
-              <BarChart3 className="w-4 h-4 mr-1" />
-              Анал.
-            </TabsTrigger>
-            <TabsTrigger value="quiz" className="text-xs">
-              <ClipboardList className="w-4 h-4 mr-1" />
-              Квиз
-            </TabsTrigger>
-            <TabsTrigger value="medications" className="text-xs">
-              <Pill className="w-4 h-4 mr-1" />
-              Лек.
-            </TabsTrigger>
-            <TabsTrigger value="doctors" className="text-xs">
-              <Stethoscope className="w-4 h-4 mr-1" />
-              Врачи
-            </TabsTrigger>
-            <TabsTrigger value="groups" className="text-xs">
-              <Users className="w-4 h-4 mr-1" />
-              Группы
-            </TabsTrigger>
-            <TabsTrigger value="moderation" className="text-xs">
-              <MessageSquare className="w-4 h-4 mr-1" />
-              Посты
-            </TabsTrigger>
-          </TabsList>
+          {/* Row 1: Statistics */}
+          <div className="mb-1">
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1 px-1">Статистика</p>
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="abtests" className="text-xs">
+                <FlaskConical className="w-4 h-4 mr-1" />
+                A/B тесты
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="text-xs">
+                <BarChart3 className="w-4 h-4 mr-1" />
+                Аналитика
+              </TabsTrigger>
+            </TabsList>
+          </div>
+          {/* Row 2: Management */}
+          <div>
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1 px-1">Управление</p>
+            <TabsList className="grid w-full grid-cols-6">
+              <TabsTrigger value="users" className="text-xs">
+                <UserCog className="w-4 h-4 mr-1" />
+                Юзеры
+              </TabsTrigger>
+              <TabsTrigger value="quiz" className="text-xs">
+                <ClipboardList className="w-4 h-4 mr-1" />
+                Квиз
+              </TabsTrigger>
+              <TabsTrigger value="medications" className="text-xs">
+                <Pill className="w-4 h-4 mr-1" />
+                Лек.
+              </TabsTrigger>
+              <TabsTrigger value="doctors" className="text-xs">
+                <Stethoscope className="w-4 h-4 mr-1" />
+                Врачи
+              </TabsTrigger>
+              <TabsTrigger value="groups" className="text-xs">
+                <Users className="w-4 h-4 mr-1" />
+                Группы
+              </TabsTrigger>
+              <TabsTrigger value="moderation" className="text-xs">
+                <MessageSquare className="w-4 h-4 mr-1" />
+                Посты
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
           <TabsContent value="users" className="mt-4">
             <AdminUsers />
