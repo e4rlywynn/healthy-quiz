@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '@/lib/analytics';
+import { useABTest } from '@/hooks/useABTest';
 
 // Import simplified steps
 import StepShamanWelcome from './steps/StepShamanWelcome';
@@ -21,6 +22,18 @@ import StepLoadingAnalysis from './steps/StepLoadingAnalysis';
 import StepPersonalVideo from './steps/StepPersonalVideo';
 import StepProductRecommendation from './steps/StepProductRecommendation';
 import StepPhone from './steps/StepPhone';
+
+// Congelum A/B variants
+import CongelumScientific from './steps/CongelumScientific';
+import CongelumEmotional from './steps/CongelumEmotional';
+import CongelumPremium from './steps/CongelumPremium';
+import CongelumBeforeAfter from './steps/CongelumBeforeAfter';
+import CongelumDoctorEndorsed from './steps/CongelumDoctorEndorsed';
+import CongelumIngredients from './steps/CongelumIngredients';
+import CongelumBundle from './steps/CongelumBundle';
+import CongelumTestimonialWall from './steps/CongelumTestimonialWall';
+import CongelumClinical from './steps/CongelumClinical';
+import CongelumMinimalist from './steps/CongelumMinimalist';
 
 import type { OnboardingData } from './OnboardingQuiz';
 
@@ -84,8 +97,9 @@ const SimplifiedQuiz = () => {
   const [data, setData] = useState<OnboardingData>(initialData);
   const [isRegistering, setIsRegistering] = useState(false);
 
-  // Track phone form view when step changes to phone
+  // Track quiz step views
   useEffect(() => {
+    trackEvent('quiz_step_view', { step: STEPS[currentStep] });
     if (STEPS[currentStep] === 'phone') {
       trackEvent('phone_form_view');
     }
