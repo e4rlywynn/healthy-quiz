@@ -298,25 +298,48 @@ export const AdminABTests = () => {
 
           <div className="space-y-3 pt-2 border-t border-border">
             <p className="text-sm font-medium text-muted-foreground flex items-center gap-1"><BarChart3 className="w-4 h-4" /> Статистика конверсий</p>
-            {stats[test.id]?.map((vs) => {
+          {(() => {
+              const sorted = [...(stats[test.id] || [])].sort((a, b) => {
+                const rA = parseFloat(a.rate) || 0;
+                const rB = parseFloat(b.rate) || 0;
+                return rB - rA;
+              });
+              const rankMap = new Map<string, number>();
+              sorted.forEach((s, i) => rankMap.set(s.variant_key, i));
+              const rankColor = (key: string) => {
+                const r = rankMap.get(key) ?? 99;
+                if (r === 0) return 'border-l-4 border-l-green-500 bg-green-500/10';
+                if (r === 1) return 'border-l-4 border-l-lime-500 bg-lime-500/10';
+                if (r === 2) return 'border-l-4 border-l-yellow-500 bg-yellow-500/10';
+                if (r === 3) return 'border-l-4 border-l-orange-500 bg-orange-500/10';
+                return 'border-l-4 border-l-red-500 bg-red-500/10';
+              };
+              const rankBadge = (key: string) => {
+                const r = rankMap.get(key) ?? 99;
+                if (r === 0) return 'bg-green-500 text-white';
+                if (r === 1) return 'bg-lime-500 text-white';
+                if (r === 2) return 'bg-yellow-500 text-black';
+                if (r === 3) return 'bg-orange-500 text-white';
+                return 'bg-red-500 text-white';
+              };
               const maxImp = Math.max(...(stats[test.id]?.map(s => s.impressions) || [1]));
-              return (
-                <div key={vs.variant_key} className="space-y-1">
+              return stats[test.id]?.map((vs) => (
+                <div key={vs.variant_key} className={`space-y-1 rounded-lg px-3 py-2 transition-all ${rankColor(vs.variant_key)}`}>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-foreground">{test.variants.find(v => v.variant_key === vs.variant_key)?.variant_name || vs.variant_key}</span>
                     <div className="flex items-center gap-3">
                       <span className="text-muted-foreground">{vs.impressions} показов</span>
                       <ArrowRight className="w-3 h-3 text-muted-foreground" />
                       <span className="text-foreground font-medium">{vs.conversions} конверсий</span>
-                      <Badge variant="secondary" className="text-[10px]"><TrendingUp className="w-3 h-3 mr-1" />{vs.rate}</Badge>
+                      <Badge className={`text-[10px] border-0 ${rankBadge(vs.variant_key)}`}><TrendingUp className="w-3 h-3 mr-1" />{vs.rate}</Badge>
                     </div>
                   </div>
                   <div className="h-1.5 bg-muted rounded-full overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-primary to-primary/60 rounded-full transition-all" style={{ width: `${maxImp > 0 ? (vs.impressions / maxImp) * 100 : 0}%` }} />
                   </div>
                 </div>
-              );
-            })}
+              ));
+            })()}
           </div>
         </Card>
       ))
