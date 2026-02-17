@@ -189,15 +189,18 @@ export const AdminABTests = () => {
   }, []);
 
   const fetchStats = async (testsData: TestData[]) => {
-    // Fetch general funnel
+    // Fetch general funnel — all in parallel
     const eventTypes = ['page_visit', 'registration', 'phone_entered', 'paywall_view', 'paywall_subscribe', 'paywall_dismiss'] as const;
+    const funnelResults = await Promise.all(
+      eventTypes.map(type =>
+        (supabase.from('analytics_events') as any)
+          .select('id', { count: 'exact', head: true })
+          .eq('event_type', type)
+          .then((r: any) => ({ type, count: r.count ?? 0 }))
+      )
+    );
     const counts: Record<string, number> = {};
-    for (const type of eventTypes) {
-      const { count } = await (supabase.from('analytics_events') as any)
-        .select('id', { count: 'exact', head: true })
-        .eq('event_type', type);
-      counts[type] = count ?? 0;
-    }
+    funnelResults.forEach(r => { counts[r.type] = r.count; });
     const pv = counts.page_visit || 1;
     setFunnel([
       { label: 'Посетители', value: counts.page_visit, icon: Users, color: 'text-blue-600', rate: '100%' },
@@ -208,26 +211,42 @@ export const AdminABTests = () => {
       { label: 'Отказы', value: counts.paywall_dismiss, icon: XCircle, color: 'text-red-600', rate: `${Math.round((counts.paywall_dismiss / pv) * 100)}%` },
     ]);
 
-    // Fetch per-variant stats
-    const newStats: Record<string, VariantStats[]> = {};
+    // Fetch per-variant stats — all in parallel
+    const allRequests: Array<{ testId: string; variantKey: string; field: 'impressions' | 'conversions'; promise: Promise<number> }> = [];
     for (const t of testsData) {
-      const variantStats: VariantStats[] = [];
       const conversionEvent = t.page === 'paywall' ? 'paywall_subscribe' : t.page === 'congelum' ? 'phone_entered' : 'registration';
       for (const v of t.variants) {
-        const { count: impressions } = await (supabase.from('analytics_events') as any)
-          .select('id', { count: 'exact', head: true })
-          .eq('event_type', 'page_visit')
-          .contains('metadata', { ab_variant: v.variant_key, page: t.page });
-        const { count: conversions } = await (supabase.from('analytics_events') as any)
-          .select('id', { count: 'exact', head: true })
-          .eq('event_type', conversionEvent)
-          .contains('metadata', { ab_variant: v.variant_key });
-        const imp = impressions ?? 0;
-        const conv = conversions ?? 0;
-        const rate = imp > 0 ? `${((conv / imp) * 100).toFixed(1)}%` : '0%';
-        variantStats.push({ variant_key: v.variant_key, impressions: imp, conversions: conv, rate });
+        allRequests.push({
+          testId: t.id, variantKey: v.variant_key, field: 'impressions',
+          promise: (supabase.from('analytics_events') as any)
+            .select('id', { count: 'exact', head: true })
+            .eq('event_type', 'page_visit')
+            .contains('metadata', { ab_variant: v.variant_key, page: t.page })
+            .then((r: any) => r.count ?? 0),
+        });
+        allRequests.push({
+          testId: t.id, variantKey: v.variant_key, field: 'conversions',
+          promise: (supabase.from('analytics_events') as any)
+            .select('id', { count: 'exact', head: true })
+            .eq('event_type', conversionEvent)
+            .contains('metadata', { ab_variant: v.variant_key })
+            .then((r: any) => r.count ?? 0),
+        });
       }
-      newStats[t.id] = variantStats;
+    }
+    const results = await Promise.all(allRequests.map(r => r.promise));
+    const newStats: Record<string, VariantStats[]> = {};
+    const tempMap: Record<string, Record<string, { impressions: number; conversions: number }>> = {};
+    allRequests.forEach((req, i) => {
+      if (!tempMap[req.testId]) tempMap[req.testId] = {};
+      if (!tempMap[req.testId][req.variantKey]) tempMap[req.testId][req.variantKey] = { impressions: 0, conversions: 0 };
+      tempMap[req.testId][req.variantKey][req.field] = results[i];
+    });
+    for (const [testId, variants] of Object.entries(tempMap)) {
+      newStats[testId] = Object.entries(variants).map(([key, data]) => {
+        const rate = data.impressions > 0 ? `${((data.conversions / data.impressions) * 100).toFixed(1)}%` : '0%';
+        return { variant_key: key, impressions: data.impressions, conversions: data.conversions, rate };
+      });
     }
     setStats(newStats);
   };
