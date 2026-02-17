@@ -24,28 +24,26 @@ export const useABTest = (page: 'landing' | 'paywall' | 'congelum') => {
 
     const pickVariant = async () => {
       try {
-        const { data: tests } = await (supabase.from('ab_tests') as any)
-          .select('id')
+        // Single query with join instead of 2 sequential queries
+        const { data: tests } = await supabase
+          .from('ab_tests')
+          .select('id, ab_test_variants(variant_key, variant_name, traffic_percent, is_active)')
           .eq('page', page)
           .eq('is_active', true)
           .maybeSingle();
 
         if (!tests?.id) { setLoading(false); return; }
 
-        const { data: variants } = await (supabase.from('ab_test_variants') as any)
-          .select('variant_key, variant_name, traffic_percent, is_active')
-          .eq('test_id', tests.id)
-          .eq('is_active', true);
-
+        const variants = (tests.ab_test_variants as unknown as ABVariant[])?.filter(v => v.is_active);
         if (!variants?.length) { setLoading(false); return; }
 
         // Weighted random selection
-        const totalWeight = variants.reduce((s: number, v: ABVariant) => s + v.traffic_percent, 0);
+        const totalWeight = variants.reduce((s, v) => s + v.traffic_percent, 0);
         const rand = Math.random() * totalWeight;
         let cumulative = 0;
         let selected = 'original';
 
-        for (const v of variants as ABVariant[]) {
+        for (const v of variants) {
           cumulative += v.traffic_percent;
           if (rand <= cumulative) {
             selected = v.variant_key;

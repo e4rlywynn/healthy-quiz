@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getConsultationAvatar, getConsultationReviewerName } from '@/lib/consultationAvatars';
+import { useSubscription } from '@/hooks/useSubscription';
 import { getRegionalDoctorPhoto } from '@/lib/doctorPhotos';
 import { useNavigate } from 'react-router-dom';
 import { PageLayout } from "@/components/PageLayout";
@@ -250,7 +251,7 @@ const Consultations = () => {
   const [selectedSpec, setSelectedSpec] = useState<Specialization | null>(null);
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [hasSubscription, setHasSubscription] = useState(false);
+  const { hasSubscription } = useSubscription();
   const [questionText, setQuestionText] = useState('');
   const [showMyQuestions, setShowMyQuestions] = useState(false);
   const [myQuestions, setMyQuestions] = useState<{id: string; doctor_name: string; question: string; created_at: string; answer: string | null}[]>([]);
@@ -282,30 +283,13 @@ const Consultations = () => {
     setLoading(false);
   };
 
-  const checkSubscription = async () => {
-    if (!user) {
-      setHasSubscription(false);
-      return;
-    }
-    
-    const { data } = await supabase
-      .from('subscriptions')
-      .select('*')
-      .eq('user_id', user.id)
-      .eq('status', 'active')
-      .gt('expires_at', new Date().toISOString())
-      .maybeSingle();
-    
-    setHasSubscription(!!data);
-  };
+  // Subscription check removed — now using useSubscription hook
 
   useEffect(() => {
     fetchData();
   }, []);
 
-  useEffect(() => {
-    checkSubscription();
-  }, [user]);
+  // Subscription is now handled by useSubscription hook
 
   const handleSendQuestion = async (doctorId: string) => {
     if (!user) {
@@ -364,37 +348,34 @@ const Consultations = () => {
   // Load user tickets from DB
   const loadMyTickets = async () => {
     if (!user) return;
+    // Single query with joined messages instead of N+1
     const { data: tickets } = await supabase
       .from('tickets')
-      .select('id, doctor_id, status, created_at, updated_at')
+      .select('id, doctor_id, status, created_at, updated_at, ticket_messages(content, sender_role, created_at)')
       .eq('user_id', user.id)
       .order('updated_at', { ascending: false });
 
     if (!tickets) return;
 
-    const ticketList: typeof myQuestions = [];
-    for (const ticket of tickets) {
+    const ticketList: typeof myQuestions = tickets.map((ticket: any) => {
       const doctor = doctors.find(d => d.id === ticket.doctor_id);
       const doctorIndex = doctors.indexOf(doctor!);
       const displayName = doctor ? getRegionalDoctorName(doctor.name, doctorIndex) : 'Врач';
 
-      const { data: messages } = await supabase
-        .from('ticket_messages')
-        .select('content, sender_role, created_at')
-        .eq('ticket_id', ticket.id)
-        .order('created_at', { ascending: true });
+      const messages = (ticket.ticket_messages || []).sort(
+        (a: any, b: any) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+      );
+      const userMsg = messages.find((m: any) => m.sender_role === 'user');
+      const doctorMsg = [...messages].reverse().find((m: any) => m.sender_role === 'doctor');
 
-      const userMsg = messages?.find(m => m.sender_role === 'user');
-      const doctorMsg = messages?.filter(m => m.sender_role === 'doctor').pop();
-
-      ticketList.push({
+      return {
         id: ticket.id,
         doctor_name: displayName,
         question: userMsg?.content || '',
         created_at: ticket.created_at,
         answer: doctorMsg?.content || null,
-      });
-    }
+      };
+    });
     setMyQuestions(ticketList);
   };
 

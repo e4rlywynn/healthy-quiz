@@ -10,15 +10,37 @@ const getSessionId = (): string => {
   return sessionId;
 };
 
+// Cache user ID to avoid calling getUser() on every event
+let cachedUserId: string | null = null;
+let userIdResolved = false;
+
+const getCachedUserId = async (): Promise<string | null> => {
+  if (userIdResolved) return cachedUserId;
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    cachedUserId = session?.user?.id ?? null;
+    userIdResolved = true;
+  } catch {
+    cachedUserId = null;
+  }
+  return cachedUserId;
+};
+
+// Listen for auth changes to update cache
+supabase.auth.onAuthStateChange((_event, session) => {
+  cachedUserId = session?.user?.id ?? null;
+  userIdResolved = true;
+});
+
 export type AnalyticsEvent =
-  | 'page_visit'           // Посещение приложения
-  | 'registration'         // Регистрация
-  | 'phone_form_view'      // Просмотр формы с номером телефона
-  | 'phone_entered'        // Номер телефона введён
-  | 'paywall_view'         // Просмотр пейволла
-  | 'paywall_subscribe'    // Подписка после пейволла
-  | 'paywall_dismiss'      // Отказ от пейволла
-  | 'quiz_step_view';      // Просмотр шага квиза
+  | 'page_visit'
+  | 'registration'
+  | 'phone_form_view'
+  | 'phone_entered'
+  | 'paywall_view'
+  | 'paywall_subscribe'
+  | 'paywall_dismiss'
+  | 'quiz_step_view';
 
 export const trackEvent = async (
   eventType: AnalyticsEvent,
@@ -26,12 +48,12 @@ export const trackEvent = async (
 ) => {
   try {
     const sessionId = getSessionId();
-    const { data: { user } } = await supabase.auth.getUser();
+    const userId = await getCachedUserId();
 
     await (supabase.from('analytics_events') as any).insert({
       event_type: eventType,
       session_id: sessionId,
-      user_id: user?.id || null,
+      user_id: userId,
       metadata,
     });
   } catch (e) {
