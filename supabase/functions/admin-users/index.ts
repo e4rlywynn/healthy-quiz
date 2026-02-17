@@ -155,11 +155,11 @@ Deno.serve(async (req) => {
       if (operation === "activate") {
         const expiresAt = new Date();
         expiresAt.setDate(expiresAt.getDate() + (days || 30));
-        await supabaseAdmin.from("subscriptions").update({ status: "cancelled" }).eq("user_id", userId).eq("status", "active");
-        const { error } = await supabaseAdmin.from("subscriptions").insert({
+        // Upsert: update existing row or insert new one (unique constraint on user_id)
+        const { error } = await supabaseAdmin.from("subscriptions").upsert({
           user_id: userId, plan: plan || "monthly", status: "active",
           started_at: new Date().toISOString(), expires_at: expiresAt.toISOString(),
-        });
+        }, { onConflict: "user_id" });
         if (error) throw error;
         return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }
