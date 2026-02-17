@@ -5,12 +5,12 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/hooks/useAuth';
-import { Pill, Stethoscope, Users, MessageSquare, Shield, BarChart3, ClipboardList, FlaskConical } from 'lucide-react';
+import { Pill, Stethoscope, Users, MessageSquare, Shield, ClipboardList, FlaskConical } from 'lucide-react';
 import { AdminMedications } from '@/components/admin/AdminMedications';
 import { AdminDoctors } from '@/components/admin/AdminDoctors';
 import { AdminGroups } from '@/components/admin/AdminGroups';
 import { AdminModeration } from '@/components/admin/AdminModeration';
-import { AdminStatistics } from '@/components/admin/AdminStatistics';
+
 import { AdminQuiz } from '@/components/admin/AdminQuiz';
 import { AdminABTests } from '@/components/admin/AdminABTests';
 
@@ -56,12 +56,8 @@ const Admin = () => {
           </div>
         </Card>
 
-        <Tabs defaultValue="statistics" className="w-full">
-          <TabsList className="grid w-full grid-cols-7">
-            <TabsTrigger value="statistics" className="text-xs">
-              <BarChart3 className="w-4 h-4 mr-1" />
-              Стат
-            </TabsTrigger>
+        <Tabs defaultValue="abtests" className="w-full">
+          <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="abtests" className="text-xs">
               <FlaskConical className="w-4 h-4 mr-1" />
               A/B
@@ -87,10 +83,6 @@ const Admin = () => {
               Посты
             </TabsTrigger>
           </TabsList>
-
-          <TabsContent value="statistics" className="mt-4">
-            <AdminStatistics />
-          </TabsContent>
 
           <TabsContent value="abtests" className="mt-4">
             <AdminABTests />
