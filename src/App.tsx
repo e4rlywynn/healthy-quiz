@@ -30,6 +30,7 @@ const Onboarding = lazy(() => import("./pages/Onboarding"));
 const OnboardingSimplified = lazy(() => import("./pages/OnboardingSimplified"));
 const MyPlan = lazy(() => import("./pages/MyPlan"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Achievements = lazy(() => import("./pages/Achievements"));
 
 const queryClient = new QueryClient();
 
@@ -70,6 +71,7 @@ const App = () => (
                   <Route path="/community" element={<Community />} />
                   <Route path="/paywall" element={<PaywallRouter />} />
                   <Route path="/my-plan" element={<MyPlan />} />
+                  <Route path="/achievements" element={<Achievements />} />
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />
                 </Routes>

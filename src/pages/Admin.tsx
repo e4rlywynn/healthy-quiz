@@ -5,12 +5,12 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/hooks/useAuth';
-import { Pill, Stethoscope, Users, MessageSquare, Shield, ClipboardList, FlaskConical } from 'lucide-react';
+import { Pill, Stethoscope, Users, MessageSquare, Shield, ClipboardList, FlaskConical, BarChart3 } from 'lucide-react';
 import { AdminMedications } from '@/components/admin/AdminMedications';
 import { AdminDoctors } from '@/components/admin/AdminDoctors';
 import { AdminGroups } from '@/components/admin/AdminGroups';
 import { AdminModeration } from '@/components/admin/AdminModeration';
-
+import { AdminStatistics } from '@/components/admin/AdminStatistics';
 import { AdminQuiz } from '@/components/admin/AdminQuiz';
 import { AdminABTests } from '@/components/admin/AdminABTests';
 
@@ -57,10 +57,14 @@ const Admin = () => {
         </Card>
 
         <Tabs defaultValue="abtests" className="w-full">
-          <TabsList className="grid w-full grid-cols-6">
+          <TabsList className="grid w-full grid-cols-7">
             <TabsTrigger value="abtests" className="text-xs">
               <FlaskConical className="w-4 h-4 mr-1" />
               A/B
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="text-xs">
+              <BarChart3 className="w-4 h-4 mr-1" />
+              Анал.
             </TabsTrigger>
             <TabsTrigger value="quiz" className="text-xs">
               <ClipboardList className="w-4 h-4 mr-1" />
@@ -68,7 +72,7 @@ const Admin = () => {
             </TabsTrigger>
             <TabsTrigger value="medications" className="text-xs">
               <Pill className="w-4 h-4 mr-1" />
-              Лекарства
+              Лек.
             </TabsTrigger>
             <TabsTrigger value="doctors" className="text-xs">
               <Stethoscope className="w-4 h-4 mr-1" />
@@ -86,6 +90,10 @@ const Admin = () => {
 
           <TabsContent value="abtests" className="mt-4">
             <AdminABTests />
+          </TabsContent>
+
+          <TabsContent value="analytics" className="mt-4">
+            <AdminStatistics />
           </TabsContent>
 
           <TabsContent value="quiz" className="mt-4">

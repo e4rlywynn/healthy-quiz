@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -163,6 +163,13 @@ const OnboardingQuiz = () => {
   const [isRegistering, setIsRegistering] = useState(false);
 
   const progress = ((currentStep + 1) / TOTAL_STEPS) * 100;
+
+  // Track quiz step views
+  useEffect(() => {
+    import('@/lib/analytics').then(({ trackEvent }) => {
+      trackEvent('quiz_step_view', { step: STEPS[currentStep] });
+    });
+  }, [currentStep]);
 
   const updateData = (updates: Partial<OnboardingData>) => {
     setData((prev) => ({ ...prev, ...updates }));
