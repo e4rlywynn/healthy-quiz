@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -61,12 +61,17 @@ type SortField = 'created_at' | 'email' | 'display_name';
 type SortDir = 'asc' | 'desc';
 type FilterPremium = 'all' | 'premium' | 'free';
 
+// Simple cache
+const usersCache = { data: [] as AppUser[], total: 0, key: '', ts: 0 };
+const CACHE_TTL = 60_000; // 1 min
+
 export const AdminUsers = () => {
   const [users, setUsers] = useState<AppUser[]>([]);
   const [doctors, setDoctors] = useState<DoctorInfo[]>([]);
   const [specializations, setSpecializations] = useState<{ id: string; name: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [sortField, setSortField] = useState<SortField>('created_at');
@@ -90,9 +95,26 @@ export const AdminUsers = () => {
   const [activeTicketId, setActiveTicketId] = useState<string | null>(null);
   const [sendingReply, setSendingReply] = useState(false);
 
-  const perPage = 50;
+  const perPage = 20;
+  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
 
-  const fetchUsers = useCallback(async () => {
+  // Debounce search
+  useEffect(() => {
+    debounceRef.current = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1);
+    }, 400);
+    return () => clearTimeout(debounceRef.current);
+  }, [search]);
+
+  const fetchUsers = useCallback(async (skipCache = false) => {
+    const cacheKey = `${page}-${debouncedSearch}`;
+    if (!skipCache && usersCache.key === cacheKey && Date.now() - usersCache.ts < CACHE_TTL) {
+      setUsers(usersCache.data);
+      setTotal(usersCache.total);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -102,7 +124,7 @@ export const AdminUsers = () => {
         action: 'list',
         page: page.toString(),
         perPage: perPage.toString(),
-        search,
+        search: debouncedSearch,
       });
 
       const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-users?${params}`;
@@ -116,14 +138,20 @@ export const AdminUsers = () => {
       const result = await response.json();
       if (result.error) throw new Error(result.error);
 
-      setUsers(result.users || []);
-      setTotal(result.total || 0);
+      const data = result.users || [];
+      const total = result.total || 0;
+      setUsers(data);
+      setTotal(total);
+      usersCache.data = data;
+      usersCache.total = total;
+      usersCache.key = cacheKey;
+      usersCache.ts = Date.now();
     } catch (e: any) {
       console.error(e);
       toast({ title: 'Ошибка', description: e.message, variant: 'destructive' });
     }
     setLoading(false);
-  }, [page, search]);
+  }, [page, debouncedSearch]);
 
   const fetchDoctors = async () => {
     const [docsRes, specsRes] = await Promise.all([
@@ -168,7 +196,7 @@ export const AdminUsers = () => {
     if (!editUser) return;
     callAction('update', { userId: editUser.id, displayName: editName, email: editEmail }).then(() => {
       toast({ title: 'Готово' });
-      fetchUsers();
+      fetchUsers(true);
     });
     setEditUser(null);
   };
@@ -177,7 +205,7 @@ export const AdminUsers = () => {
     if (!deleteUser) return;
     callAction('delete', { userId: deleteUser.id }).then(() => {
       toast({ title: 'Готово' });
-      fetchUsers();
+      fetchUsers(true);
     });
     setDeleteUser(null);
   };
@@ -186,7 +214,7 @@ export const AdminUsers = () => {
     if (!subUser) return;
     callAction('subscription', { userId: subUser.id, operation: 'activate', plan: subPlan, days: parseInt(subDays) }).then(() => {
       toast({ title: 'Готово' });
-      fetchUsers();
+      fetchUsers(true);
     });
     setSubUser(null);
   };
@@ -194,7 +222,7 @@ export const AdminUsers = () => {
   const handleDeactivateSub = (user: AppUser) => {
     callAction('subscription', { userId: user.id, operation: 'deactivate' }).then(() => {
       toast({ title: 'Готово' });
-      fetchUsers();
+      fetchUsers(true);
     });
   };
 
@@ -250,7 +278,7 @@ export const AdminUsers = () => {
   const handleCloseTicket = async (ticketId: string) => {
     await callAction('close-ticket', { ticketId });
     toast({ title: 'Тикет закрыт' });
-    fetchUsers();
+    fetchUsers(true);
     setChatUser(null);
   };
 
@@ -301,7 +329,7 @@ export const AdminUsers = () => {
           <Users className="w-5 h-5" /> Пользователи
           <Badge variant="secondary" className="text-xs">{total}</Badge>
         </h2>
-        <Button variant="ghost" size="sm" onClick={() => fetchUsers()}>
+        <Button variant="ghost" size="sm" onClick={() => fetchUsers(true)}>
           <RefreshCw className="w-4 h-4" />
         </Button>
       </div>
@@ -313,7 +341,7 @@ export const AdminUsers = () => {
           <Input
             placeholder="Поиск по email, имени, телефону..."
             value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            onChange={(e) => setSearch(e.target.value)}
             className="pl-9 h-9 text-sm"
           />
         </div>
