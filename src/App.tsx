@@ -25,7 +25,7 @@ const Exercises = lazy(() => import("./pages/Exercises"));
 const Community = lazy(() => import("./pages/Community"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Admin = lazy(() => import("./pages/Admin"));
-const Paywall = lazy(() => import("./pages/Paywall"));
+const PaywallRouter = lazy(() => import("./components/paywall/PaywallRouter"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
 const OnboardingSimplified = lazy(() => import("./pages/OnboardingSimplified"));
 const MyPlan = lazy(() => import("./pages/MyPlan"));
@@ -68,7 +68,7 @@ const App = () => (
                   <Route path="/wellbeing" element={<Wellbeing />} />
                   <Route path="/exercises" element={<Exercises />} />
                   <Route path="/community" element={<Community />} />
-                  <Route path="/paywall" element={<Paywall />} />
+                  <Route path="/paywall" element={<PaywallRouter />} />
                   <Route path="/my-plan" element={<MyPlan />} />
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />

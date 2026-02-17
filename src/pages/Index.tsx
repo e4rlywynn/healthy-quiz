@@ -33,7 +33,7 @@ import { useRegion } from "@/hooks/useRegion";
 import { useHomeLayout } from "@/hooks/useHomeLayout";
 import { getRegionalPricing, formatPrice } from "@/lib/regionalPricing";
 import { supabase } from "@/integrations/supabase/client";
-import LandingPage from "@/components/landing/LandingPage";
+import LandingRouter from "@/components/landing/LandingRouter";
 
 /* ── Classic Layout (original) ── */
 function ClassicHome({ hasSubscription }: { hasSubscription: boolean | null }) {
@@ -228,7 +228,7 @@ const Index = () => {
   }
 
   if (!user) {
-    return <LandingPage />;
+    return <LandingRouter />;
   }
 
   return (

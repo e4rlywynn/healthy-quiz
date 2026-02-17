@@ -14,6 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
+      ab_test_variants: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          test_id: string
+          traffic_percent: number
+          variant_key: string
+          variant_name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          test_id: string
+          traffic_percent?: number
+          variant_key: string
+          variant_name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          test_id?: string
+          traffic_percent?: number
+          variant_key?: string
+          variant_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ab_test_variants_test_id_fkey"
+            columns: ["test_id"]
+            isOneToOne: false
+            referencedRelation: "ab_tests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ab_tests: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          page: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          page: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          page?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       activity_goals: {
         Row: {
           created_at: string
