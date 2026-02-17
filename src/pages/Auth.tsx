@@ -10,9 +10,11 @@ import { supabase } from '@/integrations/supabase/client';
 import { Heart, Phone, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRegion } from '@/hooks/useRegion';
+import { useTranslation } from 'react-i18next';
 import { formatPhoneByRegion, getPhoneMask, isPhoneValid } from '@/lib/phoneMask';
 
 const Auth = () => {
+  const { t } = useTranslation();
   const { region } = useRegion();
   const mask = getPhoneMask(region);
   const [phone, setPhone] = useState(`+${mask.code} `);
@@ -35,7 +37,6 @@ const Auth = () => {
 
   useEffect(() => {
     if (user) {
-      // Save onboarding data to database if exists
       const saveOnboardingData = async () => {
         const onboardingData = localStorage.getItem('onboardingData');
         if (onboardingData) {
@@ -88,16 +89,13 @@ const Auth = () => {
 
   const validatePhone = () => {
     if (!isPhoneValid(phone, region)) {
-      setError('Введите корректный номер телефона');
+      setError(t('authPage.invalidPhone', 'Введите корректный номер телефона'));
       return false;
     }
     return true;
   };
 
-  // Generate a deterministic password from phone number
   const generatePasswordFromPhone = (phoneDigits: string) => {
-    // Use phone digits to create a consistent password
-    // This allows the same phone to always generate the same password
     const hash = phoneDigits.split('').reduce((acc, digit, idx) => {
       return acc + parseInt(digit) * (idx + 1);
     }, 0);
@@ -118,24 +116,22 @@ const Auth = () => {
       const emailFromPhone = `${phoneDigits}@phone.local`;
       const password = generatePasswordFromPhone(phoneDigits);
 
-      // Try to sign in first
       const { error: signInError } = await signIn(emailFromPhone, password);
       
       if (signInError) {
-        // If login fails, try to register
         if (signInError.message.includes('Invalid login credentials')) {
           const { error: signUpError } = await signUp(emailFromPhone, password);
           
           if (signUpError) {
             if (signUpError.message.includes('already registered')) {
-              setError('Ошибка входа. Попробуйте еще раз.');
+              setError(t('authPage.loginError', 'Ошибка входа. Попробуйте еще раз.'));
             } else {
               setError(signUpError.message);
             }
           } else {
             toast({
-              title: 'Добро пожаловать!',
-              description: 'Ваш аккаунт создан. Добро пожаловать!'
+              title: t('authPage.welcomeNew', 'Добро пожаловать!'),
+              description: t('authPage.accountCreated', 'Ваш аккаунт создан!')
             });
             localStorage.setItem('is_new_user', 'true');
             navigate('/');
@@ -145,8 +141,8 @@ const Auth = () => {
         }
       } else {
         toast({
-          title: 'Добро пожаловать!',
-          description: 'Вы успешно вошли в систему'
+          title: t('authPage.welcomeBack', 'Добро пожаловать!'),
+          description: t('authPage.loginSuccess', 'Вы успешно вошли в систему')
         });
         navigate('/');
       }
@@ -163,7 +159,7 @@ const Auth = () => {
         onClick={() => navigate('/')}
       >
         <ArrowLeft className="w-4 h-4 mr-2" />
-        Назад
+        {t('common.back', 'Назад')}
       </Button>
 
       <div className="w-full max-w-md">
@@ -172,17 +168,17 @@ const Auth = () => {
             <Heart className="w-8 h-8 text-primary" />
           </div>
           <h1 className="text-2xl font-bold text-foreground">
-            Вход в аккаунт
+            {t('authPage.title', 'Вход в аккаунт')}
           </h1>
           <p className="text-muted-foreground mt-2">
-            Введите номер телефона для входа
+            {t('authPage.subtitle', 'Введите номер телефона для входа')}
           </p>
         </div>
 
         <Card className="p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="phone">Номер телефона</Label>
+              <Label htmlFor="phone">{t('authPage.phoneLabel', 'Номер телефона')}</Label>
               <div className="relative">
                 <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
@@ -202,12 +198,12 @@ const Auth = () => {
             </div>
 
             <Button type="submit" className="w-full h-12 text-base" disabled={isLoading}>
-              {isLoading ? 'Загрузка...' : 'Войти'}
+              {isLoading ? t('common.loading', 'Загрузка...') : t('authPage.signIn', 'Войти')}
             </Button>
           </form>
 
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            Если у вас нет аккаунта, он будет создан автоматически
+            {t('authPage.autoCreate', 'Если у вас нет аккаунта, он будет создан автоматически')}
           </p>
         </Card>
       </div>

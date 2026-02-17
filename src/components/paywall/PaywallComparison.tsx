@@ -8,22 +8,27 @@ import { ArrowRight, Check, X, Crown, Shield, Star, Video, Activity, Heart, Brai
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 
-const features = [
-  { name: 'Персональный план восстановления', free: false, premium: true },
-  { name: 'Видео-анализ от эксперта', free: false, premium: true },
-  { name: 'Базовые упражнения (5 шт)', free: true, premium: true, premiumNote: '50+ упражнений' },
-  { name: 'Консультации со специалистами', free: false, premium: true },
-  { name: 'Контроль лекарств', free: false, premium: true },
-  { name: 'Аналитика прогресса', free: 'limited', premium: true },
-  { name: 'Рекомендации по питанию', free: false, premium: true },
-  { name: 'Сообщество поддержки', free: 'limited', premium: true },
-];
+const useFeatures = () => {
+  const { t } = useTranslation();
+  return [
+    { name: t('paywall.comparison.feat1', 'Personal recovery plan'), free: false, premium: true },
+    { name: t('paywall.comparison.feat2', 'Expert video analysis'), free: false, premium: true },
+    { name: t('paywall.comparison.feat3', 'Basic exercises (5)'), free: true, premium: true },
+    { name: t('paywall.comparison.feat4', 'Specialist consultations'), free: false, premium: true },
+    { name: t('paywall.comparison.feat5', 'Medication control'), free: false, premium: true },
+    { name: t('paywall.comparison.feat6', 'Progress analytics'), free: 'limited' as const, premium: true },
+    { name: t('paywall.comparison.feat7', 'Nutrition recommendations'), free: false, premium: true },
+    { name: t('paywall.comparison.feat8', 'Support community'), free: 'limited' as const, premium: true },
+  ];
+};
 
 const PaywallComparison = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { region } = useRegion();
   const pricing = getRegionalPricing(region);
+
+  const features = useFeatures();
 
   useEffect(() => { trackEvent('paywall_view', { ab_variant: 'comparison' }); localStorage.setItem('paywall_visited', 'true'); }, []);
 
@@ -43,7 +48,7 @@ const PaywallComparison = () => {
         </div>
         {features.map((f, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }} className="grid grid-cols-[1fr_70px_70px] p-3 border-t border-border items-center">
-            <span className="text-xs text-foreground">{t(`paywall.comparison.feat${i + 1}`, f.name)}</span>
+            <span className="text-xs text-foreground">{f.name}</span>
             <div className="flex justify-center">
               {f.free === true ? <Check className="w-4 h-4 text-muted-foreground/40" /> : f.free === 'limited' ? <span className="text-[10px] text-muted-foreground">~</span> : <X className="w-4 h-4 text-muted-foreground/20" />}
             </div>
