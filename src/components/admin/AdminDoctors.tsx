@@ -9,12 +9,52 @@ import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Plus, Pencil, Trash2, User, Globe, Upload, X } from 'lucide-react';
+import { getRegionalDoctorPhoto } from '@/lib/doctorPhotos';
+import type { RegionCode } from '@/hooks/useRegion';
 
 const LOCALES = ['ru', 'en', 'es', 'de', 'fr', 'pt'] as const;
 type Locale = typeof LOCALES[number];
 
 const LOCALE_LABELS: Record<Locale, string> = {
   ru: '🇷🇺 RU', en: '🇬🇧 EN', es: '🇪🇸 ES', de: '🇩🇪 DE', fr: '🇫🇷 FR', pt: '🇵🇹 PT',
+};
+
+// Regional doctor names — same as useRegion.tsx regionDoctorNames
+const REGIONAL_NAMES: Record<Locale, { male: string[]; female: string[] }> = {
+  ru: {
+    male: ['Алексей Петров', 'Дмитрий Сидоров', 'Михаил Козлов', 'Андрей Новиков', 'Сергей Морозов'],
+    female: ['Елена Иванова', 'Ольга Смирнова', 'Наталья Волкова', 'Анна Соколова', 'Мария Лебедева'],
+  },
+  en: {
+    male: ['Dr. James Wilson', 'Dr. Robert Smith', 'Dr. Michael Brown', 'Dr. David Johnson', 'Dr. William Davis'],
+    female: ['Dr. Sarah Miller', 'Dr. Emily Anderson', 'Dr. Jessica Taylor', 'Dr. Amanda White', 'Dr. Rachel Green'],
+  },
+  es: {
+    male: ['Dr. Carlos García', 'Dr. Antonio López', 'Dr. José Martínez', 'Dr. Manuel Rodríguez', 'Dr. Francisco Hernández'],
+    female: ['Dra. María Sánchez', 'Dra. Carmen Fernández', 'Dra. Isabel González', 'Dra. Ana Díaz', 'Dra. Laura Pérez'],
+  },
+  de: {
+    male: ['Dr. Thomas Müller', 'Dr. Klaus Schmidt', 'Dr. Hans Weber', 'Dr. Michael Fischer', 'Dr. Stefan Wagner'],
+    female: ['Dr. Sabine Becker', 'Dr. Andrea Schneider', 'Dr. Monika Hoffmann', 'Dr. Claudia Schäfer', 'Dr. Petra Koch'],
+  },
+  fr: {
+    male: ['Dr. Pierre Dupont', 'Dr. Jean-Luc Martin', 'Dr. François Bernard', 'Dr. Michel Dubois', 'Dr. Philippe Moreau'],
+    female: ['Dr. Marie Laurent', 'Dr. Sophie Thomas', 'Dr. Isabelle Robert', 'Dr. Claire Richard', 'Dr. Nathalie Petit'],
+  },
+  pt: {
+    male: ['Dr. Manuel Santos', 'Dr. António Silva', 'Dr. José Costa', 'Dr. Ricardo Ferreira', 'Dr. Pedro Oliveira'],
+    female: ['Dra. Maria Sousa', 'Dra. Teresa Rodrigues', 'Dra. Catarina Pereira', 'Dra. Inês Martins', 'Dra. Sofia Lopes'],
+  },
+};
+
+const localeToRegion: Record<Locale, RegionCode> = {
+  ru: 'ru', en: 'en', es: 'es', de: 'de', fr: 'fr', pt: 'pt',
+};
+
+// Detect female by original RU name
+const isFemaleByName = (name: string): boolean => {
+  const firstName = name.split(' ')[0];
+  return firstName.endsWith('а') || firstName.endsWith('я');
 };
 
 interface Doctor {
@@ -70,6 +110,21 @@ export const AdminDoctors = () => {
 
   useEffect(() => { fetchData(); }, []);
 
+  // Get auto-generated regional name for a doctor at a given locale
+  const getAutoName = (doctor: Doctor, locale: Locale, doctorIndex: number): string => {
+    const female = isFemaleByName(doctor.name);
+    const names = female ? REGIONAL_NAMES[locale].female : REGIONAL_NAMES[locale].male;
+    return names[doctorIndex % names.length];
+  };
+
+  // Get auto-generated regional photo for a doctor at a given locale
+  const getAutoPhoto = (doctor: Doctor, locale: Locale, doctorIndex: number): string => {
+    const female = isFemaleByName(doctor.name);
+    const region = localeToRegion[locale];
+    const displayName = getAutoName(doctor, locale, doctorIndex);
+    return getRegionalDoctorPhoto(region, female, doctorIndex, displayName);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const payload = { ...formData, specialization_id: formData.specialization_id || null };
@@ -114,14 +169,16 @@ export const AdminDoctors = () => {
 
   const openLocDialog = async (doctor: Doctor) => {
     setLocDialogDoctor(doctor);
-    const { data } = await (supabase.from('doctor_localizations') as any)
+    const { data } = await supabase.from('doctor_localizations')
       .select('*')
       .eq('doctor_id', doctor.id);
 
     const locMap: Record<string, DoctorLocalization> = {};
     for (const locale of LOCALES) {
-      const existing = data?.find((d: any) => d.locale === locale);
-      locMap[locale] = existing || { doctor_id: doctor.id, locale, name_override: null, photo_url: null };
+      const existing = data?.find((d) => d.locale === locale);
+      locMap[locale] = existing
+        ? { id: existing.id, doctor_id: existing.doctor_id, locale: existing.locale, name_override: existing.name_override, photo_url: existing.photo_url }
+        : { doctor_id: doctor.id, locale, name_override: null, photo_url: null };
     }
     setLocalizations(locMap);
   };
@@ -147,7 +204,7 @@ export const AdminDoctors = () => {
     }
 
     const { data: urlData } = supabase.storage.from('doctor-photos').getPublicUrl(path);
-    const photoUrl = urlData.publicUrl + '?t=' + Date.now(); // cache bust
+    const photoUrl = urlData.publicUrl + '?t=' + Date.now();
 
     setLocalizations(prev => ({
       ...prev,
@@ -174,13 +231,11 @@ export const AdminDoctors = () => {
       const hasData = loc.name_override || loc.photo_url;
 
       if (loc.id) {
-        // Update existing
-        await (supabase.from('doctor_localizations') as any)
+        await supabase.from('doctor_localizations')
           .update({ name_override: loc.name_override, photo_url: loc.photo_url })
           .eq('id', loc.id);
       } else if (hasData) {
-        // Insert new only if has data
-        await (supabase.from('doctor_localizations') as any)
+        await supabase.from('doctor_localizations')
           .insert({ doctor_id: locDialogDoctor.id, locale, name_override: loc.name_override, photo_url: loc.photo_url });
       }
     }
@@ -193,6 +248,9 @@ export const AdminDoctors = () => {
   if (loading) {
     return <div className="text-center py-8 text-muted-foreground">Загрузка...</div>;
   }
+
+  // Get doctor index for photo/name generation (stable by sorted order)
+  const getDoctorIndex = (doctorId: string): number => doctors.findIndex(d => d.id === doctorId);
 
   return (
     <div className="space-y-4">
@@ -210,7 +268,7 @@ export const AdminDoctors = () => {
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <Label>ФИО</Label>
+                <Label>ФИО (базовое, RU)</Label>
                 <Input value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
               </div>
               <div>
@@ -249,37 +307,42 @@ export const AdminDoctors = () => {
       </div>
 
       <div className="space-y-2">
-        {doctors.map((doc) => (
-          <Card key={doc.id} className="p-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
-                <User className="w-5 h-5 text-muted-foreground" />
+        {doctors.map((doc) => {
+          const idx = getDoctorIndex(doc.id);
+          const ruPhoto = getAutoPhoto(doc, 'ru', idx);
+          return (
+            <Card key={doc.id} className="p-3 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl overflow-hidden bg-secondary flex-shrink-0">
+                  <img src={ruPhoto} alt="" className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <p className="font-medium text-sm text-foreground">{doc.name}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {getSpecName(doc.specialization_id)} · {doc.price} ₽
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-medium text-sm text-foreground">{doc.name}</p>
-                <p className="text-xs text-muted-foreground">
-                  {getSpecName(doc.specialization_id)} · {doc.price} ₽
-                </p>
+              <div className="flex items-center gap-1">
+                {doc.is_online && <span className="w-2 h-2 rounded-full bg-health-activity" />}
+                <Button size="icon" variant="ghost" onClick={() => openLocDialog(doc)} title="Локализации">
+                  <Globe className="w-4 h-4" />
+                </Button>
+                <Button size="icon" variant="ghost" onClick={() => openEditDialog(doc)}>
+                  <Pencil className="w-4 h-4" />
+                </Button>
+                <Button size="icon" variant="ghost" onClick={() => handleDelete(doc.id)}>
+                  <Trash2 className="w-4 h-4 text-destructive" />
+                </Button>
               </div>
-            </div>
-            <div className="flex items-center gap-1">
-              {doc.is_online && <span className="w-2 h-2 rounded-full bg-health-activity" />}
-              <Button size="icon" variant="ghost" onClick={() => openLocDialog(doc)} title="Локализации">
-                <Globe className="w-4 h-4" />
-              </Button>
-              <Button size="icon" variant="ghost" onClick={() => openEditDialog(doc)}>
-                <Pencil className="w-4 h-4" />
-              </Button>
-              <Button size="icon" variant="ghost" onClick={() => handleDelete(doc.id)}>
-                <Trash2 className="w-4 h-4 text-destructive" />
-              </Button>
-            </div>
-          </Card>
-        ))}
+            </Card>
+          );
+        })}
       </div>
 
+      {/* Localization Dialog */}
       <Dialog open={!!locDialogDoctor} onOpenChange={(open) => !open && setLocDialogDoctor(null)}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-sm">
               <Globe className="w-4 h-4" />
@@ -287,42 +350,43 @@ export const AdminDoctors = () => {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+          <div className="space-y-1 max-h-[65vh] overflow-y-auto pr-1">
             {LOCALES.map(locale => {
               const loc = localizations[locale];
-              if (!loc) return null;
+              if (!loc || !locDialogDoctor) return null;
+              const idx = getDoctorIndex(locDialogDoctor.id);
+              const autoName = getAutoName(locDialogDoctor, locale, idx);
+              const autoPhoto = getAutoPhoto(locDialogDoctor, locale, idx);
+              const displayPhoto = loc.photo_url || autoPhoto;
 
               return (
-                <div key={locale} className="flex items-start gap-2 py-2 border-b border-border/40 last:border-0">
+                <div key={locale} className="flex items-center gap-2 py-1.5 border-b border-border/40 last:border-0">
                   {/* Locale tag */}
-                  <span className="text-xs font-medium text-muted-foreground w-12 pt-1.5 flex-shrink-0">
+                  <span className="text-xs font-medium text-muted-foreground w-12 flex-shrink-0">
                     {LOCALE_LABELS[locale]}
                   </span>
 
-                  {/* Photo */}
-                  <div className="flex-shrink-0">
-                    {loc.photo_url ? (
-                      <div className="relative w-9 h-9 rounded-lg overflow-hidden group">
-                        <img src={loc.photo_url} alt="" className="w-full h-full object-cover" />
-                        <button
-                          onClick={() => removePhoto(locale)}
-                          className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"
-                        >
-                          <X className="w-3 h-3 text-white" />
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        onClick={() => fileInputRefs.current[locale]?.click()}
-                        disabled={uploadingLocale === locale}
-                        className="w-9 h-9 rounded-lg border border-dashed border-border/60 flex items-center justify-center hover:border-primary/50 hover:bg-muted/30 transition-colors"
-                      >
-                        {uploadingLocale === locale ? (
-                          <div className="w-3 h-3 border border-primary border-t-transparent rounded-full animate-spin" />
-                        ) : (
-                          <Upload className="w-3 h-3 text-muted-foreground" />
-                        )}
-                      </button>
+                  {/* Photo — always visible (auto or custom) */}
+                  <div className="flex-shrink-0 relative group">
+                    <div className="w-9 h-9 rounded-lg overflow-hidden">
+                      <img src={displayPhoto} alt="" className="w-full h-full object-cover" />
+                    </div>
+                    {/* Upload overlay */}
+                    <button
+                      onClick={() => loc.photo_url ? removePhoto(locale) : fileInputRefs.current[locale]?.click()}
+                      disabled={uploadingLocale === locale}
+                      className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity rounded-lg"
+                    >
+                      {uploadingLocale === locale ? (
+                        <div className="w-3 h-3 border border-white border-t-transparent rounded-full animate-spin" />
+                      ) : loc.photo_url ? (
+                        <X className="w-3 h-3 text-white" />
+                      ) : (
+                        <Upload className="w-3 h-3 text-white" />
+                      )}
+                    </button>
+                    {loc.photo_url && (
+                      <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-primary border border-background" title="Кастомное фото" />
                     )}
                     <input
                       type="file"
@@ -337,21 +401,24 @@ export const AdminDoctors = () => {
                     />
                   </div>
 
-                  {/* Name override */}
+                  {/* Name override — placeholder shows auto-generated name */}
                   <Input
-                    placeholder={locDialogDoctor?.name || 'Имя'}
+                    placeholder={autoName}
                     value={loc.name_override || ''}
                     onChange={(e) => updateLocField(locale, 'name_override', e.target.value)}
-                    className="h-9 text-xs flex-1"
+                    className="h-8 text-xs flex-1"
                   />
                 </div>
               );
             })}
           </div>
 
-          <Button onClick={saveLocalizations} disabled={locSaving} size="sm" className="w-full">
-            {locSaving ? 'Сохранение...' : 'Сохранить локализации'}
-          </Button>
+          <div className="flex items-center justify-between pt-2">
+            <p className="text-[10px] text-muted-foreground">Пустые поля = авто-имена</p>
+            <Button onClick={saveLocalizations} disabled={locSaving} size="sm">
+              {locSaving ? 'Сохранение...' : 'Сохранить'}
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
