@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const LandingMinimalist = () => {
@@ -13,8 +13,8 @@ const LandingMinimalist = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col px-6 py-12">
       <header className="flex items-center justify-end max-w-sm mx-auto w-full mb-8">
-        <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="text-muted-foreground">
-          {t('landing.signIn')}
+        <Button variant="ghost" size="icon" onClick={() => navigate('/auth')} className="text-muted-foreground/50 hover:text-muted-foreground rounded-full">
+          <LogIn className="h-4 w-4" />
         </Button>
       </header>
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-sm mx-auto text-center space-y-8 flex-1 flex flex-col items-center justify-center">

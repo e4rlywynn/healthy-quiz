@@ -6,7 +6,7 @@ import { trackEvent } from '@/lib/analytics';
 import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
 import { 
   ArrowRight, Shield, Clock, Target, Users, Sparkles,
-  CheckCircle2, Star, Activity, Heart, Brain
+  CheckCircle2, Star, Activity, Heart, Brain, LogIn
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/AppLogo';
@@ -45,8 +45,8 @@ const LandingPage = () => {
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5">
       <header className="px-6 py-4 flex items-center justify-between">
         <AppLogo size="md" />
-        <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="text-muted-foreground">
-          {t('landing.signIn')}
+        <Button variant="ghost" size="icon" onClick={() => navigate('/auth')} className="text-muted-foreground/50 hover:text-muted-foreground rounded-full">
+          <LogIn className="h-4 w-4" />
         </Button>
       </header>
 

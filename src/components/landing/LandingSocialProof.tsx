@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, Star, CheckCircle2, Sparkles, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
 
@@ -19,8 +19,8 @@ const LandingSocialProof = () => {
   return (
     <div className="min-h-screen bg-background">
       <header className="px-6 py-4 flex items-center justify-end max-w-md mx-auto">
-        <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="text-muted-foreground">
-          {t('landing.signIn')}
+        <Button variant="ghost" size="icon" onClick={() => navigate('/auth')} className="text-muted-foreground/50 hover:text-muted-foreground rounded-full">
+          <LogIn className="h-4 w-4" />
         </Button>
       </header>
       <div className="px-6 pb-8 max-w-md mx-auto space-y-8">

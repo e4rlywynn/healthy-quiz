@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ArrowRight, Play, Star, Users, Shield } from 'lucide-react';
+import { ArrowRight, Play, Star, Users, Shield, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const LandingVideoFocus = () => {
@@ -17,8 +17,8 @@ const LandingVideoFocus = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-primary/5">
       <header className="px-6 py-4 flex items-center justify-end max-w-md mx-auto">
-        <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="text-muted-foreground">
-          {t('landing.signIn')}
+        <Button variant="ghost" size="icon" onClick={() => navigate('/auth')} className="text-muted-foreground/50 hover:text-muted-foreground rounded-full">
+          <LogIn className="h-4 w-4" />
         </Button>
       </header>
       <div className="px-6 pb-8 max-w-md mx-auto space-y-8">
