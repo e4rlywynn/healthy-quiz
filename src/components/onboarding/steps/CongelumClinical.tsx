@@ -10,6 +10,7 @@ import { Avatar, AvatarImage } from '@/components/ui/avatar';
 import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
 import { useRegion } from '@/hooks/useRegion';
 import congelumBoxTube from '@/assets/products/congelum-box-tube.png';
+import CongelumPersonalBadge from './CongelumPersonalBadge';
 
 interface Props { onContinue?: () => void; }
 
@@ -33,36 +34,36 @@ export default function CongelumClinical({ onContinue }: Props) {
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto -mx-5 px-5 pb-24">
-      {/* Header with clinical badge */}
-      <motion.div className="text-center mb-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 mb-3">
-          <Microscope className="w-4 h-4 text-blue-500" />
-          <span className="text-xs font-semibold text-blue-600">{t('congelum.clinical.badge', 'Клинически доказано')}</span>
+      <CongelumPersonalBadge />
+
+      <motion.div className="text-center mb-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-3">
+          <Microscope className="w-4 h-4 text-primary" />
+          <span className="text-xs font-semibold text-primary">{t('congelum.clinical.badge', 'Клинически доказано')}</span>
         </div>
         <h1 className="text-2xl font-bold text-foreground">{t('congelum.clinical.title', 'Эффективность, подтверждённая наукой')}</h1>
         <p className="text-sm text-muted-foreground mt-1">{t('congelum.clinical.subtitle', 'Результаты 7,600+ участников клинических испытаний')}</p>
       </motion.div>
 
-      {/* Product image */}
-      <motion.div className="rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-950 border border-border p-5 mb-4 flex justify-center" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
-        <img src={congelumBoxTube} alt="Congelum" className="h-40 object-contain" />
+      <motion.div className="rounded-2xl bg-gradient-to-br from-muted/50 to-accent/20 border border-border p-5 mb-5 flex justify-center" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
+        <img src={congelumBoxTube} alt="Congelum" className="h-36 object-contain drop-shadow-lg" />
       </motion.div>
 
-      {/* Pain reduction chart */}
-      <motion.div className="bg-card rounded-2xl border border-border p-5 mb-4" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+      {/* Chart */}
+      <motion.div className="bg-card rounded-2xl border border-border p-5 mb-5" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
         <h3 className="text-sm font-bold text-foreground mb-1 flex items-center gap-2">
-          <Beaker className="w-4 h-4 text-blue-500" />
+          <Beaker className="w-4 h-4 text-primary" />
           {t('congelum.clinical.chartTitle', 'Congelum vs Плацебо: уровень боли')}
         </h3>
         <p className="text-xs text-muted-foreground mb-3">{t('congelum.clinical.chartSubtitle', 'Двойное слепое рандомизированное исследование, n=2,847')}</p>
         
         <div className="flex items-center gap-4 mb-2">
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-0.5 bg-blue-500 rounded" />
+            <div className="w-3 h-0.5 rounded bg-primary" />
             <span className="text-[10px] text-muted-foreground">Congelum</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-0.5 bg-muted-foreground/30 rounded" />
+            <div className="w-3 h-0.5 rounded bg-muted-foreground/30" />
             <span className="text-[10px] text-muted-foreground">{t('congelum.clinical.placebo', 'Плацебо')}</span>
           </div>
         </div>
@@ -72,24 +73,24 @@ export default function CongelumClinical({ onContinue }: Props) {
             <AreaChart data={chartData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="clinicalGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="hsl(217, 91%, 60%)" stopOpacity={0.2} />
-                  <stop offset="100%" stopColor="hsl(217, 91%, 60%)" stopOpacity={0} />
+                  <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.2} />
+                  <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} tickFormatter={(v) => v === 0 ? t('congelum.clinical.start', 'Старт') : `${v}д`} />
               <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} tickFormatter={(v) => `${v}%`} domain={[0, 100]} />
               <Area type="monotone" dataKey="placebo" stroke="hsl(var(--muted-foreground))" strokeWidth={1.5} strokeDasharray="4 4" fill="none" />
-              <Area type="monotone" dataKey="congelum" stroke="hsl(217, 91%, 60%)" strokeWidth={2.5} fill="url(#clinicalGrad)" dot={{ fill: 'hsl(217, 91%, 60%)', r: 3 }} />
+              <Area type="monotone" dataKey="congelum" stroke="hsl(var(--primary))" strokeWidth={2.5} fill="url(#clinicalGrad)" dot={{ fill: 'hsl(var(--primary))', r: 3 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
       </motion.div>
 
       {/* Key metrics */}
-      <motion.div className="grid grid-cols-3 gap-2 mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-        <div className="bg-blue-500/10 rounded-xl border border-blue-500/20 p-3 text-center">
-          <TrendingDown className="w-4 h-4 text-blue-500 mx-auto mb-1" />
-          <p className="text-lg font-bold text-blue-600">-91%</p>
+      <motion.div className="grid grid-cols-3 gap-2 mb-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
+        <div className="bg-primary/10 rounded-xl border border-primary/20 p-3 text-center">
+          <TrendingDown className="w-4 h-4 text-primary mx-auto mb-1" />
+          <p className="text-lg font-bold text-primary">-91%</p>
           <p className="text-[9px] text-muted-foreground leading-tight">{t('congelum.clinical.painReduction', 'снижение боли')}</p>
         </div>
         <div className="bg-emerald-500/10 rounded-xl border border-emerald-500/20 p-3 text-center">
@@ -104,10 +105,10 @@ export default function CongelumClinical({ onContinue }: Props) {
         </div>
       </motion.div>
 
-      {/* Clinical studies */}
-      <motion.div className="mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
-        <h3 className="font-bold text-foreground mb-3 flex items-center gap-2">
-          <FlaskConical className="w-4 h-4 text-purple-500" />
+      {/* Studies */}
+      <motion.div className="mb-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
+        <h3 className="font-bold text-foreground mb-3 flex items-center gap-2 text-sm">
+          <FlaskConical className="w-4 h-4 text-primary" />
           {t('congelum.clinical.studiesTitle', 'Клинические исследования')}
         </h3>
         <div className="space-y-2.5">
@@ -124,45 +125,45 @@ export default function CongelumClinical({ onContinue }: Props) {
         </div>
       </motion.div>
 
-      {/* Doctor endorsement */}
-      <motion.div className="rounded-2xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 p-4 mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
+      {/* Doctor */}
+      <motion.div className="rounded-2xl bg-primary/5 border border-primary/20 p-4 mb-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
         <div className="flex items-center gap-3 mb-2">
-          <img src={doctor.image} alt="" className="w-12 h-12 rounded-xl object-cover border-2 border-primary/20" />
+          <img src={doctor.image} alt="" className="w-11 h-11 rounded-xl object-cover border-2 border-primary/20" />
           <div>
             <p className="text-sm font-bold text-foreground">{doctor.name}</p>
             <p className="text-xs text-muted-foreground">{doctor.title}</p>
           </div>
         </div>
-        <p className="text-sm text-foreground italic">«{t('congelum.clinical.doctorQuote', 'Как врач с 15-летним стажем, я вижу результаты Congelum ежедневно. Это единственный препарат, который я рекомендую без колебаний.')}»</p>
+        <p className="text-sm text-foreground italic leading-relaxed">«{t('congelum.clinical.doctorQuote', 'Как врач с 15-летним стажем, я вижу результаты Congelum ежедневно. Это единственный препарат, который я рекомендую без колебаний.')}»</p>
       </motion.div>
 
       {/* Testimonial */}
-      <motion.div className="rounded-2xl bg-card border border-border p-4 mb-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
+      <motion.div className="rounded-2xl bg-card border border-border p-4 mb-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
         <Quote className="w-4 h-4 text-primary/20 mb-2" />
         <p className="text-sm text-foreground italic mb-2">"{t('congelum.clinical.testimonial', 'После 2 недель применения боль уменьшилась на 80%. Врач подтвердил улучшение на снимках.')}"</p>
         <div className="flex items-center gap-2">
-          <Avatar className="w-7 h-7"><AvatarImage src={getTestimonialAvatar(i18n.language, 0)} /></Avatar>
+          <Avatar className="w-7 h-7 border border-border"><AvatarImage src={getTestimonialAvatar(i18n.language, 0)} /></Avatar>
           <span className="text-xs font-medium text-muted-foreground">{t('congelum.clinical.testimonialAuthor', 'Андрей, 48 лет')}</span>
           <div className="flex gap-0.5 ml-auto">{[...Array(5)].map((_, j) => <Star key={j} className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />)}</div>
         </div>
       </motion.div>
 
       {/* Certifications */}
-      <motion.div className="flex flex-wrap gap-2 justify-center mb-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
+      <motion.div className="flex flex-wrap gap-2 justify-center mb-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
         {[
           { icon: Shield, text: 'ISO 9001:2015' },
           { icon: Award, text: 'GMP Certified' },
           { icon: BadgeCheck, text: 'FDA Registered' },
         ].map((badge, i) => (
-          <div key={i} className="px-3 py-1.5 rounded-lg bg-muted/50 border border-border text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-            <badge.icon className="w-3.5 h-3.5 text-blue-500" />
+          <div key={i} className="px-3 py-1.5 rounded-full bg-muted/50 border border-border text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+            <badge.icon className="w-3.5 h-3.5 text-primary" />
             {badge.text}
           </div>
         ))}
       </motion.div>
 
       <motion.div className="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-        <Button onClick={onContinue} className="w-full h-14 text-lg font-bold rounded-2xl shadow-xl">
+        <Button onClick={onContinue} className="w-full h-14 text-lg font-bold rounded-2xl shadow-lg">
           <span className="flex items-center gap-2">{t('congelum.clinical.cta', 'Попробовать Congelum')} <ArrowRight className="w-5 h-5" /></span>
         </Button>
       </motion.div>
