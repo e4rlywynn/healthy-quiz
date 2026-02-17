@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { AuthProvider } from "@/hooks/useAuth";
+import { HomeLayoutProvider } from "@/hooks/useHomeLayout";
 import Index from "./pages/Index";
 
 // Lazy-loaded pages for faster initial load
@@ -42,38 +43,40 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <AuthProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/onboarding" element={<Onboarding />} />
-                <Route path="/quiz" element={<OnboardingSimplified />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/admin" element={<Admin />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/settings" element={<Settings />} />
-                <Route path="/subscription" element={<Subscription />} />
-                <Route path="/terms" element={<Terms />} />
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="/help" element={<Help />} />
-                <Route path="/notifications" element={<Notifications />} />
-                <Route path="/medicine" element={<Medicine />} />
-                <Route path="/consultations" element={<Consultations />} />
-                <Route path="/activity" element={<ActivityTracker />} />
-                <Route path="/wellbeing" element={<Wellbeing />} />
-                <Route path="/exercises" element={<Exercises />} />
-                <Route path="/community" element={<Community />} />
-                <Route path="/paywall" element={<Paywall />} />
-                <Route path="/my-plan" element={<MyPlan />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </BrowserRouter>
-        </TooltipProvider>
+        <HomeLayoutProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/onboarding" element={<Onboarding />} />
+                  <Route path="/quiz" element={<OnboardingSimplified />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/settings" element={<Settings />} />
+                  <Route path="/subscription" element={<Subscription />} />
+                  <Route path="/terms" element={<Terms />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/help" element={<Help />} />
+                  <Route path="/notifications" element={<Notifications />} />
+                  <Route path="/medicine" element={<Medicine />} />
+                  <Route path="/consultations" element={<Consultations />} />
+                  <Route path="/activity" element={<ActivityTracker />} />
+                  <Route path="/wellbeing" element={<Wellbeing />} />
+                  <Route path="/exercises" element={<Exercises />} />
+                  <Route path="/community" element={<Community />} />
+                  <Route path="/paywall" element={<Paywall />} />
+                  <Route path="/my-plan" element={<MyPlan />} />
+                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </BrowserRouter>
+          </TooltipProvider>
+        </HomeLayoutProvider>
       </AuthProvider>
     </ThemeProvider>
   </QueryClientProvider>
