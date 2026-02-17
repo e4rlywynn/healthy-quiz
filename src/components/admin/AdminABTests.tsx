@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { RefreshCw, BarChart3, Settings2, TrendingUp, ArrowRight, Percent, Eye, X, Maximize2 } from 'lucide-react';
+import { RefreshCw, BarChart3, Settings2, TrendingUp, ArrowRight, Percent, Eye, X, Maximize2, Users, UserPlus, Phone, Crown, CreditCard, XCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 /* Lazy-load actual page components for fullscreen preview */
@@ -138,10 +138,19 @@ interface VariantStats {
   rate: string;
 }
 
+interface FunnelItem {
+  label: string;
+  value: number;
+  icon: React.ElementType;
+  color: string;
+  rate: string;
+}
+
 export const AdminABTests = () => {
   const [previewOpen, setPreviewOpen] = useState<{ page: string; key: string; name: string } | null>(null);
   const [tests, setTests] = useState<TestData[]>([]);
   const [stats, setStats] = useState<Record<string, VariantStats[]>>({});
+  const [funnel, setFunnel] = useState<FunnelItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [editPercents, setEditPercents] = useState<Record<string, Record<string, number>>>({});
@@ -180,6 +189,26 @@ export const AdminABTests = () => {
   }, []);
 
   const fetchStats = async (testsData: TestData[]) => {
+    // Fetch general funnel
+    const eventTypes = ['page_visit', 'registration', 'phone_entered', 'paywall_view', 'paywall_subscribe', 'paywall_dismiss'] as const;
+    const counts: Record<string, number> = {};
+    for (const type of eventTypes) {
+      const { count } = await (supabase.from('analytics_events') as any)
+        .select('id', { count: 'exact', head: true })
+        .eq('event_type', type);
+      counts[type] = count ?? 0;
+    }
+    const pv = counts.page_visit || 1;
+    setFunnel([
+      { label: 'Посетители', value: counts.page_visit, icon: Users, color: 'text-blue-600', rate: '100%' },
+      { label: 'Регистрации', value: counts.registration, icon: UserPlus, color: 'text-green-600', rate: `${Math.round((counts.registration / pv) * 100)}%` },
+      { label: 'Номер введён', value: counts.phone_entered, icon: Phone, color: 'text-orange-600', rate: `${Math.round((counts.phone_entered / pv) * 100)}%` },
+      { label: 'Пейволл', value: counts.paywall_view, icon: Crown, color: 'text-yellow-600', rate: `${Math.round((counts.paywall_view / pv) * 100)}%` },
+      { label: 'Подписки', value: counts.paywall_subscribe, icon: CreditCard, color: 'text-emerald-600', rate: `${Math.round((counts.paywall_subscribe / pv) * 100)}%` },
+      { label: 'Отказы', value: counts.paywall_dismiss, icon: XCircle, color: 'text-red-600', rate: `${Math.round((counts.paywall_dismiss / pv) * 100)}%` },
+    ]);
+
+    // Fetch per-variant stats
     const newStats: Record<string, VariantStats[]> = {};
     for (const t of testsData) {
       const variantStats: VariantStats[] = [];
@@ -247,10 +276,30 @@ export const AdminABTests = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-          <Settings2 className="w-5 h-5" /> Сплит-тесты
+          <Settings2 className="w-5 h-5" /> Сплит-тесты & Аналитика
         </h2>
         <Button variant="ghost" size="sm" onClick={fetchTests}><RefreshCw className="w-4 h-4" /></Button>
       </div>
+
+      {/* General Funnel Summary */}
+      {funnel.length > 0 && (
+        <Card className="p-4">
+          <p className="text-sm font-medium text-muted-foreground flex items-center gap-1 mb-3">
+            <BarChart3 className="w-4 h-4" /> Общая воронка
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {funnel.map((f) => (
+              <div key={f.label} className="flex items-center gap-2 rounded-lg bg-muted/40 px-3 py-2">
+                <f.icon className={`w-4 h-4 ${f.color} flex-shrink-0`} />
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-foreground leading-none">{f.value}</p>
+                  <p className="text-[10px] text-muted-foreground truncate">{f.label} · {f.rate}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
 
       {tests.map((test) => (
         <Card key={test.id} className="p-4 space-y-4">
@@ -278,69 +327,87 @@ export const AdminABTests = () => {
             </div>
           </div>
 
-          <div className="space-y-3">
-            <p className="text-sm font-medium text-muted-foreground flex items-center gap-1"><Percent className="w-4 h-4" /> Распределение трафика</p>
-            {test.variants.map((v) => (
-              <div key={v.id} className="flex items-center gap-3">
-                <span className="text-sm text-foreground w-32 truncate">{v.variant_name}</span>
-                <Input type="number" min={0} max={100} value={editPercents[test.id]?.[v.id] ?? v.traffic_percent} onChange={(e) => setEditPercents(prev => ({ ...prev, [test.id]: { ...prev[test.id], [v.id]: parseInt(e.target.value) || 0 } }))} className="w-20 h-8 text-sm text-center" />
-                <span className="text-xs text-muted-foreground">%</span>
-                <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
-                  <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${editPercents[test.id]?.[v.id] ?? v.traffic_percent}%` }} />
+          {(() => {
+            const sorted = [...(stats[test.id] || [])].sort((a, b) => {
+              const rA = parseFloat(a.rate) || 0;
+              const rB = parseFloat(b.rate) || 0;
+              return rB - rA;
+            });
+            const rankMap = new Map<string, number>();
+            sorted.forEach((s, i) => rankMap.set(s.variant_key, i));
+            const getRankBg = (key: string) => {
+              const r = rankMap.get(key) ?? 99;
+              if (r === 0) return 'border-l-4 border-l-green-500 bg-green-500/5';
+              if (r === 1) return 'border-l-4 border-l-lime-500 bg-lime-500/5';
+              if (r === 2) return 'border-l-4 border-l-yellow-500 bg-yellow-500/5';
+              if (r === 3) return 'border-l-4 border-l-orange-500 bg-orange-500/5';
+              return 'border-l-4 border-l-red-500 bg-red-500/5';
+            };
+            const getRankBadge = (key: string) => {
+              const r = rankMap.get(key) ?? 99;
+              if (r === 0) return 'bg-green-500 text-white';
+              if (r === 1) return 'bg-lime-500 text-white';
+              if (r === 2) return 'bg-yellow-500 text-black';
+              if (r === 3) return 'bg-orange-500 text-white';
+              return 'bg-red-500 text-white';
+            };
+            const maxImp = Math.max(...(stats[test.id]?.map(s => s.impressions) || [1]));
+
+            return (
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+                  <Percent className="w-4 h-4" /> Трафик & конверсии
+                </p>
+                {test.variants.map((v) => {
+                  const vs = stats[test.id]?.find(s => s.variant_key === v.variant_key);
+                  const hasStats = vs && vs.impressions > 0;
+                  return (
+                    <div key={v.id} className={`rounded-xl px-3 py-2.5 space-y-2 transition-all ${hasStats ? getRankBg(v.variant_key) : 'border-l-4 border-l-muted bg-muted/30'}`}>
+                      {/* Row 1: Name + CR badge */}
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-foreground truncate max-w-[140px]">{v.variant_name}</span>
+                        {vs && (
+                          <Badge className={`text-[10px] border-0 px-2 ${hasStats ? getRankBadge(v.variant_key) : 'bg-muted text-muted-foreground'}`}>
+                            <TrendingUp className="w-3 h-3 mr-0.5" />{vs.rate}
+                          </Badge>
+                        )}
+                      </div>
+                      {/* Row 2: Traffic input + stats */}
+                      <div className="flex items-center gap-2">
+                        <Input
+                          type="number" min={0} max={100}
+                          value={editPercents[test.id]?.[v.id] ?? v.traffic_percent}
+                          onChange={(e) => setEditPercents(prev => ({ ...prev, [test.id]: { ...prev[test.id], [v.id]: parseInt(e.target.value) || 0 } }))}
+                          className="w-16 h-7 text-xs text-center flex-shrink-0"
+                        />
+                        <span className="text-[10px] text-muted-foreground flex-shrink-0">%</span>
+                        <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
+                          <div className="h-full bg-primary/60 rounded-full transition-all" style={{ width: `${editPercents[test.id]?.[v.id] ?? v.traffic_percent}%` }} />
+                        </div>
+                        {vs && (
+                          <div className="flex items-center gap-1.5 flex-shrink-0 text-[10px] text-muted-foreground">
+                            <span>{vs.impressions}<Eye className="w-3 h-3 inline ml-0.5" /></span>
+                            <ArrowRight className="w-2.5 h-2.5" />
+                            <span className="text-foreground font-medium">{vs.conversions}</span>
+                          </div>
+                        )}
+                      </div>
+                      {/* Impressions bar */}
+                      {vs && vs.impressions > 0 && (
+                        <div className="h-1 bg-muted/60 rounded-full overflow-hidden">
+                          <div className="h-full bg-gradient-to-r from-primary to-primary/40 rounded-full transition-all" style={{ width: `${(vs.impressions / maxImp) * 100}%` }} />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-xs text-muted-foreground">Σ {Object.values(editPercents[test.id] || {}).reduce((s, v) => s + v, 0)}%</span>
+                  <Button size="sm" onClick={() => savePercents(test.id)} disabled={saving}>Сохранить</Button>
                 </div>
               </div>
-            ))}
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">Сумма: {Object.values(editPercents[test.id] || {}).reduce((s, v) => s + v, 0)}%</span>
-              <Button size="sm" onClick={() => savePercents(test.id)} disabled={saving}>Сохранить</Button>
-            </div>
-          </div>
-
-          <div className="space-y-3 pt-2 border-t border-border">
-            <p className="text-sm font-medium text-muted-foreground flex items-center gap-1"><BarChart3 className="w-4 h-4" /> Статистика конверсий</p>
-          {(() => {
-              const sorted = [...(stats[test.id] || [])].sort((a, b) => {
-                const rA = parseFloat(a.rate) || 0;
-                const rB = parseFloat(b.rate) || 0;
-                return rB - rA;
-              });
-              const rankMap = new Map<string, number>();
-              sorted.forEach((s, i) => rankMap.set(s.variant_key, i));
-              const rankColor = (key: string) => {
-                const r = rankMap.get(key) ?? 99;
-                if (r === 0) return 'border-l-4 border-l-green-500 bg-green-500/10';
-                if (r === 1) return 'border-l-4 border-l-lime-500 bg-lime-500/10';
-                if (r === 2) return 'border-l-4 border-l-yellow-500 bg-yellow-500/10';
-                if (r === 3) return 'border-l-4 border-l-orange-500 bg-orange-500/10';
-                return 'border-l-4 border-l-red-500 bg-red-500/10';
-              };
-              const rankBadge = (key: string) => {
-                const r = rankMap.get(key) ?? 99;
-                if (r === 0) return 'bg-green-500 text-white';
-                if (r === 1) return 'bg-lime-500 text-white';
-                if (r === 2) return 'bg-yellow-500 text-black';
-                if (r === 3) return 'bg-orange-500 text-white';
-                return 'bg-red-500 text-white';
-              };
-              const maxImp = Math.max(...(stats[test.id]?.map(s => s.impressions) || [1]));
-              return stats[test.id]?.map((vs) => (
-                <div key={vs.variant_key} className={`space-y-1 rounded-lg px-3 py-2 transition-all ${rankColor(vs.variant_key)}`}>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-foreground">{test.variants.find(v => v.variant_key === vs.variant_key)?.variant_name || vs.variant_key}</span>
-                    <div className="flex items-center gap-3">
-                      <span className="text-muted-foreground">{vs.impressions} показов</span>
-                      <ArrowRight className="w-3 h-3 text-muted-foreground" />
-                      <span className="text-foreground font-medium">{vs.conversions} конверсий</span>
-                      <Badge className={`text-[10px] border-0 ${rankBadge(vs.variant_key)}`}><TrendingUp className="w-3 h-3 mr-1" />{vs.rate}</Badge>
-                    </div>
-                  </div>
-                  <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-primary to-primary/60 rounded-full transition-all" style={{ width: `${maxImp > 0 ? (vs.impressions / maxImp) * 100 : 0}%` }} />
-                  </div>
-                </div>
-              ));
-            })()}
-          </div>
+            );
+          })()}
         </Card>
       ))
       }
