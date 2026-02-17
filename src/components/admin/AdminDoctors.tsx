@@ -111,18 +111,21 @@ export const AdminDoctors = () => {
   useEffect(() => { fetchData(); }, []);
 
   // Get auto-generated regional name for a doctor at a given locale
+  // For RU: use the actual DB name (it's already Russian)
   const getAutoName = (doctor: Doctor, locale: Locale, doctorIndex: number): string => {
+    if (locale === 'ru') return doctor.name;
     const female = isFemaleByName(doctor.name);
     const names = female ? REGIONAL_NAMES[locale].female : REGIONAL_NAMES[locale].male;
     return names[doctorIndex % names.length];
   };
 
   // Get auto-generated regional photo for a doctor at a given locale
-  // Use original DB name for hashing to ensure unique photo per doctor
+  // Use raw index (not hash) to maximize photo spread across doctors
   const getAutoPhoto = (doctor: Doctor, locale: Locale, doctorIndex: number): string => {
     const female = isFemaleByName(doctor.name);
     const region = localeToRegion[locale];
-    return getRegionalDoctorPhoto(region, female, doctorIndex, doctor.name);
+    // Pass undefined for doctorName so getRegionalDoctorPhoto uses index directly
+    return getRegionalDoctorPhoto(region, female, doctorIndex);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
