@@ -410,7 +410,16 @@ const Consultations = () => {
 
   const getSpecName = (specId: string | null) => {
     const spec = specializations.find(s => s.id === specId);
-    return spec?.name || '';
+    if (!spec) return '';
+    return t(`consultations.specs.${spec.name}`, spec.name);
+  };
+
+  const getSpecDescription = (spec: Specialization) => {
+    return t(`consultations.specDesc.${spec.description}`, spec.description || '');
+  };
+
+  const getSpecDisplayName = (spec: Specialization) => {
+    return t(`consultations.specs.${spec.name}`, spec.name);
   };
 
   if (loading) {
@@ -600,7 +609,7 @@ const Consultations = () => {
   // Specialization doctors list
   if (selectedSpec) {
     return (
-      <PageLayout title={selectedSpec.name}>
+      <PageLayout title={getSpecDisplayName(selectedSpec)}>
         <div className="space-y-6">
           <Button variant="ghost" onClick={() => setSelectedSpec(null)} className="mb-2">
             <ArrowLeft className="w-4 h-4 mr-2" />
@@ -610,8 +619,8 @@ const Consultations = () => {
           <div className="flex items-center gap-3 mb-4">
             <span className="text-3xl">{selectedSpec.icon}</span>
             <div>
-              <h2 className="text-xl font-bold text-foreground">{selectedSpec.name}</h2>
-              <p className="text-sm text-muted-foreground">{selectedSpec.description}</p>
+              <h2 className="text-xl font-bold text-foreground">{getSpecDisplayName(selectedSpec)}</h2>
+              <p className="text-sm text-muted-foreground">{getSpecDescription(selectedSpec)}</p>
             </div>
           </div>
 
@@ -718,7 +727,7 @@ const Consultations = () => {
                 >
                   {/* Left side - Text */}
                   <div className="flex flex-col items-start text-left">
-                    <span className="text-sm font-medium">{spec.name}</span>
+                    <span className="text-sm font-medium">{getSpecDisplayName(spec)}</span>
                     {doctorCount > 0 && (
                       <span className="text-xs text-muted-foreground">{doctorCount} {t('consultations.doctorsCount')}</span>
                     )}
