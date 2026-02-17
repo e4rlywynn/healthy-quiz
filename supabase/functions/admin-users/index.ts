@@ -15,7 +15,6 @@ Deno.serve(async (req) => {
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
 
-    // Verify caller is admin
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -30,7 +29,6 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
-    // Check admin role
     const { data: roleData } = await supabaseAdmin
       .from("user_roles")
       .select("role")
@@ -51,34 +49,36 @@ Deno.serve(async (req) => {
       const perPage = parseInt(url.searchParams.get("perPage") || "50");
       const search = url.searchParams.get("search") || "";
 
-      const { data: authUsers, error: listError } = await supabaseAdmin.auth.admin.listUsers({
-        page,
-        perPage,
-      });
-
+      const { data: authUsers, error: listError } = await supabaseAdmin.auth.admin.listUsers({ page, perPage });
       if (listError) throw listError;
 
-      // Get profiles, subscriptions, roles
       const userIds = authUsers.users.map((u) => u.id);
 
-      const [profilesRes, subsRes, rolesRes] = await Promise.all([
+      const [profilesRes, subsRes, rolesRes, ticketsRes] = await Promise.all([
         supabaseAdmin.from("profiles").select("*").in("user_id", userIds),
         supabaseAdmin.from("subscriptions").select("*").in("user_id", userIds),
         supabaseAdmin.from("user_roles").select("*").in("user_id", userIds),
+        supabaseAdmin.from("tickets").select("id, user_id, doctor_id, status, created_at, updated_at").in("user_id", userIds).eq("status", "open"),
       ]);
 
       const profilesMap = new Map((profilesRes.data || []).map((p) => [p.user_id, p]));
-      const subsMap = new Map<string, any[]>();
+      const subsMap = new Map();
       for (const s of subsRes.data || []) {
         if (!subsMap.has(s.user_id)) subsMap.set(s.user_id, []);
-        subsMap.get(s.user_id)!.push(s);
+        subsMap.get(s.user_id).push(s);
       }
       const rolesMap = new Map((rolesRes.data || []).map((r) => [r.user_id, r.role]));
+      const ticketsMap = new Map();
+      for (const t of ticketsRes.data || []) {
+        if (!ticketsMap.has(t.user_id)) ticketsMap.set(t.user_id, []);
+        ticketsMap.get(t.user_id).push(t);
+      }
 
       let users = authUsers.users.map((u) => {
         const profile = profilesMap.get(u.id);
         const subs = subsMap.get(u.id) || [];
         const activeSub = subs.find((s) => s.status === "active" && new Date(s.expires_at) > new Date());
+        const openTickets = ticketsMap.get(u.id) || [];
         return {
           id: u.id,
           email: u.email,
@@ -90,10 +90,10 @@ Deno.serve(async (req) => {
           role: rolesMap.get(u.id) || "member",
           has_premium: !!activeSub,
           subscription: activeSub || null,
+          open_tickets: openTickets,
         };
       });
 
-      // Search filter (server-side)
       if (search) {
         const q = search.toLowerCase();
         users = users.filter(
@@ -110,6 +110,44 @@ Deno.serve(async (req) => {
       );
     }
 
+    // GET TICKET MESSAGES
+    if (req.method === "GET" && action === "ticket-messages") {
+      const ticketId = url.searchParams.get("ticketId");
+      if (!ticketId) throw new Error("ticketId required");
+
+      const { data: messages } = await supabaseAdmin
+        .from("ticket_messages")
+        .select("*")
+        .eq("ticket_id", ticketId)
+        .order("created_at", { ascending: true });
+
+      return new Response(JSON.stringify({ messages: messages || [] }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
+    // SEND REPLY AS DOCTOR
+    if (req.method === "POST" && action === "reply") {
+      const { ticketId, content } = await req.json();
+      if (!ticketId || !content) throw new Error("ticketId and content required");
+
+      const { error } = await supabaseAdmin
+        .from("ticket_messages")
+        .insert({ ticket_id: ticketId, sender_role: "doctor", content });
+
+      if (error) throw error;
+
+      // Update ticket updated_at
+      await supabaseAdmin.from("tickets").update({ updated_at: new Date().toISOString() }).eq("id", ticketId);
+
+      return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
+    // CLOSE TICKET
+    if (req.method === "POST" && action === "close-ticket") {
+      const { ticketId } = await req.json();
+      await supabaseAdmin.from("tickets").update({ status: "closed" }).eq("id", ticketId);
+      return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
     // MANAGE SUBSCRIPTION
     if (req.method === "POST" && action === "subscription") {
       const { userId, operation, plan, days } = await req.json();
@@ -117,34 +155,17 @@ Deno.serve(async (req) => {
       if (operation === "activate") {
         const expiresAt = new Date();
         expiresAt.setDate(expiresAt.getDate() + (days || 30));
-
-        // Deactivate existing
-        await supabaseAdmin
-          .from("subscriptions")
-          .update({ status: "cancelled" })
-          .eq("user_id", userId)
-          .eq("status", "active");
-
-        // Create new
+        await supabaseAdmin.from("subscriptions").update({ status: "cancelled" }).eq("user_id", userId).eq("status", "active");
         const { error } = await supabaseAdmin.from("subscriptions").insert({
-          user_id: userId,
-          plan: plan || "monthly",
-          status: "active",
-          started_at: new Date().toISOString(),
-          expires_at: expiresAt.toISOString(),
+          user_id: userId, plan: plan || "monthly", status: "active",
+          started_at: new Date().toISOString(), expires_at: expiresAt.toISOString(),
         });
-
         if (error) throw error;
         return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }
 
       if (operation === "deactivate") {
-        const { error } = await supabaseAdmin
-          .from("subscriptions")
-          .update({ status: "cancelled" })
-          .eq("user_id", userId)
-          .eq("status", "active");
-
+        const { error } = await supabaseAdmin.from("subscriptions").update({ status: "cancelled" }).eq("user_id", userId).eq("status", "active");
         if (error) throw error;
         return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }
@@ -155,18 +176,12 @@ Deno.serve(async (req) => {
     // UPDATE USER
     if (req.method === "POST" && action === "update") {
       const { userId, displayName, email } = await req.json();
-
       if (displayName !== undefined) {
-        await supabaseAdmin
-          .from("profiles")
-          .update({ display_name: displayName })
-          .eq("user_id", userId);
+        await supabaseAdmin.from("profiles").update({ display_name: displayName }).eq("user_id", userId);
       }
-
       if (email) {
         await supabaseAdmin.auth.admin.updateUserById(userId, { email });
       }
-
       return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
