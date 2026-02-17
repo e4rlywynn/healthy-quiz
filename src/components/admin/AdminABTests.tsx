@@ -509,82 +509,63 @@ export const AdminABTests = () => {
           </div>
 
           {(() => {
-            const sorted = [...(stats[test.id] || [])].sort((a, b) => {
-              const rA = parseFloat(a.rate) || 0;
-              const rB = parseFloat(b.rate) || 0;
-              return rB - rA;
-            });
+            const sorted = [...(stats[test.id] || [])].sort((a, b) => (parseFloat(b.rate) || 0) - (parseFloat(a.rate) || 0));
             const rankMap = new Map<string, number>();
             sorted.forEach((s, i) => rankMap.set(s.variant_key, i));
-            const getRankBg = (key: string) => {
+            const getRankDot = (key: string) => {
               const r = rankMap.get(key) ?? 99;
-              if (r === 0) return 'border-l-4 border-l-green-500 bg-green-500/5';
-              if (r === 1) return 'border-l-4 border-l-lime-500 bg-lime-500/5';
-              if (r === 2) return 'border-l-4 border-l-yellow-500 bg-yellow-500/5';
-              if (r === 3) return 'border-l-4 border-l-orange-500 bg-orange-500/5';
-              return 'border-l-4 border-l-red-500 bg-red-500/5';
+              if (r === 0) return 'bg-green-500';
+              if (r === 1) return 'bg-lime-500';
+              if (r === 2) return 'bg-yellow-500';
+              if (r === 3) return 'bg-orange-500';
+              return 'bg-red-400';
             };
-            const getRankBadge = (key: string) => {
-              const r = rankMap.get(key) ?? 99;
-              if (r === 0) return 'bg-green-500 text-white';
-              if (r === 1) return 'bg-lime-500 text-white';
-              if (r === 2) return 'bg-yellow-500 text-black';
-              if (r === 3) return 'bg-orange-500 text-white';
-              return 'bg-red-500 text-white';
-            };
-            const maxImp = Math.max(...(stats[test.id]?.map(s => s.impressions) || [1]));
 
             return (
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                  <Percent className="w-4 h-4" /> Трафик & конверсии
-                </p>
+              <div className="space-y-1.5">
+                {/* Table header */}
+                <div className="grid grid-cols-[1fr_56px_60px_44px_44px] gap-1 px-2 text-[10px] text-muted-foreground/70 uppercase tracking-wider">
+                  <span>Вариант</span>
+                  <span className="text-center">Трафик</span>
+                  <span className="text-center">CR%</span>
+                  <span className="text-right">Показы</span>
+                  <span className="text-right">Конв.</span>
+                </div>
+                {/* Rows */}
                 {test.variants.map((v) => {
                   const vs = stats[test.id]?.find(s => s.variant_key === v.variant_key);
-                  const hasStats = vs && vs.impressions > 0;
                   return (
-                    <div key={v.id} className={`rounded-xl px-3 py-2.5 space-y-2 transition-all ${hasStats ? getRankBg(v.variant_key) : 'border-l-4 border-l-muted bg-muted/30'}`}>
-                      {/* Row 1: Name + CR badge */}
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium text-foreground truncate max-w-[140px]">{v.variant_name}</span>
-                        {vs && (
-                          <Badge className={`text-[10px] border-0 px-2 ${hasStats ? getRankBadge(v.variant_key) : 'bg-muted text-muted-foreground'}`}>
-                            <TrendingUp className="w-3 h-3 mr-0.5" />{vs.rate}
-                          </Badge>
-                        )}
+                    <div key={v.id} className="grid grid-cols-[1fr_56px_60px_44px_44px] gap-1 items-center px-2 py-1.5 rounded-lg hover:bg-muted/40 transition-colors group">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${vs && vs.impressions > 0 ? getRankDot(v.variant_key) : 'bg-muted-foreground/30'}`} />
+                        <span className="text-xs text-foreground truncate">{v.variant_name}</span>
                       </div>
-                      {/* Row 2: Traffic input + stats */}
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center justify-center">
                         <Input
                           type="number" min={0} max={100}
                           value={editPercents[test.id]?.[v.id] ?? v.traffic_percent}
                           onChange={(e) => setEditPercents(prev => ({ ...prev, [test.id]: { ...prev[test.id], [v.id]: parseInt(e.target.value) || 0 } }))}
-                          className="w-16 h-7 text-xs text-center flex-shrink-0"
+                          className="w-12 h-6 text-[11px] text-center px-1 border-transparent bg-transparent focus:bg-background focus:border-border transition-colors"
                         />
-                        <span className="text-[10px] text-muted-foreground flex-shrink-0">%</span>
-                        <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
-                          <div className="h-full bg-primary/60 rounded-full transition-all" style={{ width: `${editPercents[test.id]?.[v.id] ?? v.traffic_percent}%` }} />
-                        </div>
-                        {vs && (
-                          <div className="flex items-center gap-1.5 flex-shrink-0 text-[10px] text-muted-foreground">
-                            <span>{vs.impressions}<Eye className="w-3 h-3 inline ml-0.5" /></span>
-                            <ArrowRight className="w-2.5 h-2.5" />
-                            <span className="text-foreground font-medium">{vs.conversions}</span>
-                          </div>
-                        )}
                       </div>
-                      {/* Impressions bar */}
-                      {vs && vs.impressions > 0 && (
-                        <div className="h-1 bg-muted/60 rounded-full overflow-hidden">
-                          <div className="h-full bg-gradient-to-r from-primary to-primary/40 rounded-full transition-all" style={{ width: `${(vs.impressions / maxImp) * 100}%` }} />
-                        </div>
-                      )}
+                      <div className="flex justify-center">
+                        <span className={`text-xs font-semibold tabular-nums ${vs && vs.impressions > 0 ? 'text-foreground' : 'text-muted-foreground/40'}`}>
+                          {vs?.rate || '—'}
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-muted-foreground tabular-nums text-right">{vs?.impressions ?? '—'}</span>
+                      <span className="text-[11px] text-foreground font-medium tabular-nums text-right">{vs?.conversions ?? '—'}</span>
                     </div>
                   );
                 })}
-                <div className="flex items-center justify-between pt-1">
-                  <span className="text-xs text-muted-foreground">Σ {Object.values(editPercents[test.id] || {}).reduce((s, v) => s + v, 0)}%</span>
-                  <Button size="sm" onClick={() => savePercents(test.id)} disabled={saving}>Сохранить</Button>
+                {/* Footer */}
+                <div className="flex items-center justify-between pt-1 px-2 border-t border-border/40">
+                  <span className="text-[11px] text-muted-foreground tabular-nums">
+                    Σ {Object.values(editPercents[test.id] || {}).reduce((s, v) => s + v, 0)}%
+                  </span>
+                  <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => savePercents(test.id)} disabled={saving}>
+                    Сохранить
+                  </Button>
                 </div>
               </div>
             );
