@@ -3,14 +3,26 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import {
   Search, RefreshCw, Crown, Ban, Trash2, Pencil, Users,
-  ChevronLeft, ChevronRight, Shield, User as UserIcon
+  ChevronLeft, ChevronRight, Shield, User as UserIcon,
+  MessageCircle, Send, Stethoscope, X
 } from 'lucide-react';
+
+interface TicketInfo {
+  id: string;
+  doctor_id: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
 
 interface AppUser {
   id: string;
@@ -28,6 +40,21 @@ interface AppUser {
     status: string;
     expires_at: string;
   } | null;
+  open_tickets: TicketInfo[];
+}
+
+interface TicketMessage {
+  id: string;
+  ticket_id: string;
+  sender_role: string;
+  content: string;
+  created_at: string;
+}
+
+interface DoctorInfo {
+  id: string;
+  name: string;
+  specialization_id: string | null;
 }
 
 type SortField = 'created_at' | 'email' | 'display_name';
@@ -36,6 +63,8 @@ type FilterPremium = 'all' | 'premium' | 'free';
 
 export const AdminUsers = () => {
   const [users, setUsers] = useState<AppUser[]>([]);
+  const [doctors, setDoctors] = useState<DoctorInfo[]>([]);
+  const [specializations, setSpecializations] = useState<{ id: string; name: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -54,6 +83,13 @@ export const AdminUsers = () => {
   const [subDays, setSubDays] = useState('30');
   const [actionLoading, setActionLoading] = useState(false);
 
+  // Ticket chat
+  const [chatUser, setChatUser] = useState<AppUser | null>(null);
+  const [ticketMessages, setTicketMessages] = useState<Record<string, TicketMessage[]>>({});
+  const [replyText, setReplyText] = useState('');
+  const [activeTicketId, setActiveTicketId] = useState<string | null>(null);
+  const [sendingReply, setSendingReply] = useState(false);
+
   const perPage = 50;
 
   const fetchUsers = useCallback(async () => {
@@ -69,13 +105,6 @@ export const AdminUsers = () => {
         search,
       });
 
-      const res = await supabase.functions.invoke('admin-users', {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-        body: undefined,
-      });
-
-      // Use fetch directly for GET with query params
       const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-users?${params}`;
       const response = await fetch(url, {
         headers: {
@@ -96,7 +125,17 @@ export const AdminUsers = () => {
     setLoading(false);
   }, [page, search]);
 
+  const fetchDoctors = async () => {
+    const [docsRes, specsRes] = await Promise.all([
+      supabase.from('doctors').select('id, name, specialization_id'),
+      supabase.from('specializations').select('id, name'),
+    ]);
+    if (docsRes.data) setDoctors(docsRes.data);
+    if (specsRes.data) setSpecializations(specsRes.data);
+  };
+
   useEffect(() => { fetchUsers(); }, [fetchUsers]);
+  useEffect(() => { fetchDoctors(); }, []);
 
   const callAction = async (action: string, body: any) => {
     setActionLoading(true);
@@ -117,43 +156,117 @@ export const AdminUsers = () => {
 
       const result = await response.json();
       if (result.error) throw new Error(result.error);
-
-      toast({ title: 'Готово' });
-      fetchUsers();
+      return result;
     } catch (e: any) {
       toast({ title: 'Ошибка', description: e.message, variant: 'destructive' });
+    } finally {
+      setActionLoading(false);
     }
-    setActionLoading(false);
   };
 
   const handleEdit = () => {
     if (!editUser) return;
-    callAction('update', { userId: editUser.id, displayName: editName, email: editEmail });
+    callAction('update', { userId: editUser.id, displayName: editName, email: editEmail }).then(() => {
+      toast({ title: 'Готово' });
+      fetchUsers();
+    });
     setEditUser(null);
   };
 
   const handleDelete = () => {
     if (!deleteUser) return;
-    callAction('delete', { userId: deleteUser.id });
+    callAction('delete', { userId: deleteUser.id }).then(() => {
+      toast({ title: 'Готово' });
+      fetchUsers();
+    });
     setDeleteUser(null);
   };
 
   const handleActivateSub = () => {
     if (!subUser) return;
-    callAction('subscription', {
-      userId: subUser.id,
-      operation: 'activate',
-      plan: subPlan,
-      days: parseInt(subDays),
+    callAction('subscription', { userId: subUser.id, operation: 'activate', plan: subPlan, days: parseInt(subDays) }).then(() => {
+      toast({ title: 'Готово' });
+      fetchUsers();
     });
     setSubUser(null);
   };
 
   const handleDeactivateSub = (user: AppUser) => {
-    callAction('subscription', { userId: user.id, operation: 'deactivate' });
+    callAction('subscription', { userId: user.id, operation: 'deactivate' }).then(() => {
+      toast({ title: 'Готово' });
+      fetchUsers();
+    });
   };
 
-  // Sort & filter
+  // Open ticket chat for a user
+  const openTicketChat = async (user: AppUser) => {
+    setChatUser(user);
+    if (user.open_tickets.length > 0) {
+      setActiveTicketId(user.open_tickets[0].id);
+      // Load messages for all tickets
+      const msgMap: Record<string, TicketMessage[]> = {};
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return;
+
+      for (const ticket of user.open_tickets) {
+        const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-users?action=ticket-messages&ticketId=${ticket.id}`;
+        const response = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          },
+        });
+        const result = await response.json();
+        msgMap[ticket.id] = result.messages || [];
+      }
+      setTicketMessages(msgMap);
+    }
+  };
+
+  const handleSendReply = async () => {
+    if (!activeTicketId || !replyText.trim()) return;
+    setSendingReply(true);
+    const result = await callAction('reply', { ticketId: activeTicketId, content: replyText.trim() });
+    if (result?.success) {
+      setReplyText('');
+      // Reload messages
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-users?action=ticket-messages&ticketId=${activeTicketId}`;
+        const response = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          },
+        });
+        const res = await response.json();
+        setTicketMessages(prev => ({ ...prev, [activeTicketId]: res.messages || [] }));
+      }
+      toast({ title: 'Ответ отправлен' });
+    }
+    setSendingReply(false);
+  };
+
+  const handleCloseTicket = async (ticketId: string) => {
+    await callAction('close-ticket', { ticketId });
+    toast({ title: 'Тикет закрыт' });
+    fetchUsers();
+    setChatUser(null);
+  };
+
+  const getDoctorName = (doctorId: string) => {
+    const doc = doctors.find(d => d.id === doctorId);
+    return doc?.name || 'Врач';
+  };
+
+  const getDoctorSpec = (doctorId: string) => {
+    const doc = doctors.find(d => d.id === doctorId);
+    if (!doc?.specialization_id) return '';
+    const spec = specializations.find(s => s.id === doc.specialization_id);
+    return spec?.name || '';
+  };
+
+  // Sort & filter — users with open tickets float to top
   const sorted = [...users]
     .filter((u) => {
       if (filterPremium === 'premium') return u.has_premium;
@@ -161,6 +274,11 @@ export const AdminUsers = () => {
       return true;
     })
     .sort((a, b) => {
+      // Users with tickets always first
+      const aHas = a.open_tickets.length > 0 ? 1 : 0;
+      const bHas = b.open_tickets.length > 0 ? 1 : 0;
+      if (aHas !== bHas) return bHas - aHas;
+
       const valA = a[sortField] || '';
       const valB = b[sortField] || '';
       const cmp = String(valA).localeCompare(String(valB));
@@ -170,6 +288,10 @@ export const AdminUsers = () => {
   const formatDate = (d: string | null) => {
     if (!d) return '—';
     return new Date(d).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' });
+  };
+
+  const formatTime = (d: string) => {
+    return new Date(d).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   };
 
   return (
@@ -235,7 +357,7 @@ export const AdminUsers = () => {
       ) : (
         <div className="space-y-2">
           {sorted.map((user) => (
-            <Card key={user.id} className="p-3">
+            <Card key={user.id} className={`p-3 ${user.open_tickets.length > 0 ? 'border-primary/40 bg-primary/5' : ''}`}>
               <div className="flex items-start gap-3">
                 {/* Avatar */}
                 <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center flex-shrink-0">
@@ -264,6 +386,15 @@ export const AdminUsers = () => {
                     ) : (
                       <Badge variant="outline" className="text-[10px] h-4 px-1.5">Free</Badge>
                     )}
+                    {user.open_tickets.length > 0 && (
+                      <Badge
+                        className="text-[10px] h-4 px-1.5 bg-primary/20 text-primary border-primary/30 cursor-pointer"
+                        onClick={() => openTicketChat(user)}
+                      >
+                        <MessageCircle className="w-3 h-3 mr-0.5" />
+                        {user.open_tickets.length} обращ.
+                      </Badge>
+                    )}
                   </div>
                   <p className="text-xs text-muted-foreground truncate">{user.email || user.phone || user.id.slice(0, 8)}</p>
                   <div className="flex items-center gap-3 mt-1 text-[10px] text-muted-foreground">
@@ -273,10 +404,31 @@ export const AdminUsers = () => {
                       <span>До: {formatDate(user.subscription.expires_at)}</span>
                     )}
                   </div>
+                  {/* Ticket doctor info */}
+                  {user.open_tickets.length > 0 && (
+                    <div className="flex flex-wrap gap-1 mt-1">
+                      {user.open_tickets.map(t => (
+                        <span key={t.id} className="text-[10px] text-primary">
+                          → {getDoctorName(t.doctor_id)} ({getDoctorSpec(t.doctor_id)})
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Actions */}
                 <div className="flex items-center gap-1 flex-shrink-0">
+                  {user.open_tickets.length > 0 && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 text-primary"
+                      title="Ответить на обращение"
+                      onClick={() => openTicketChat(user)}
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                    </Button>
+                  )}
                   {user.has_premium ? (
                     <Button
                       variant="ghost"
@@ -336,6 +488,72 @@ export const AdminUsers = () => {
         </div>
       )}
 
+      {/* Ticket Chat Dialog */}
+      <Dialog open={!!chatUser} onOpenChange={(o) => { if (!o) { setChatUser(null); setTicketMessages({}); setReplyText(''); } }}>
+        <DialogContent className="max-w-lg max-h-[90vh] flex flex-col">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <MessageCircle className="w-5 h-5 text-primary" />
+              Обращения: {chatUser?.display_name || chatUser?.email}
+            </DialogTitle>
+            <DialogDescription>
+              Ответы отправляются от имени врача, к которому обратился пользователь
+            </DialogDescription>
+          </DialogHeader>
+
+          {chatUser && chatUser.open_tickets.length > 0 && (
+            <div className="flex-1 overflow-hidden flex flex-col">
+              {/* Tabs for multiple doctors */}
+              {chatUser.open_tickets.length > 1 ? (
+                <Tabs
+                  value={activeTicketId || chatUser.open_tickets[0].id}
+                  onValueChange={(v) => { setActiveTicketId(v); setReplyText(''); }}
+                  className="flex-1 flex flex-col overflow-hidden"
+                >
+                  <TabsList className="w-full">
+                    {chatUser.open_tickets.map(t => (
+                      <TabsTrigger key={t.id} value={t.id} className="text-xs flex-1">
+                        <Stethoscope className="w-3 h-3 mr-1" />
+                        {getDoctorName(t.doctor_id)}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                  {chatUser.open_tickets.map(t => (
+                    <TabsContent key={t.id} value={t.id} className="flex-1 overflow-hidden flex flex-col mt-2">
+                      <TicketChatView
+                        ticket={t}
+                        messages={ticketMessages[t.id] || []}
+                        doctorName={getDoctorName(t.doctor_id)}
+                        doctorSpec={getDoctorSpec(t.doctor_id)}
+                        replyText={replyText}
+                        setReplyText={setReplyText}
+                        onSend={handleSendReply}
+                        onClose={() => handleCloseTicket(t.id)}
+                        sending={sendingReply}
+                        formatTime={formatTime}
+                      />
+                    </TabsContent>
+                  ))}
+                </Tabs>
+              ) : (
+                <TicketChatView
+                  ticket={chatUser.open_tickets[0]}
+                  messages={ticketMessages[chatUser.open_tickets[0].id] || []}
+                  doctorName={getDoctorName(chatUser.open_tickets[0].doctor_id)}
+                  doctorSpec={getDoctorSpec(chatUser.open_tickets[0].doctor_id)}
+                  replyText={replyText}
+                  setReplyText={setReplyText}
+                  onSend={handleSendReply}
+                  onClose={() => handleCloseTicket(chatUser.open_tickets[0].id)}
+                  sending={sendingReply}
+                  formatTime={formatTime}
+                />
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
       {/* Edit Dialog */}
       <Dialog open={!!editUser} onOpenChange={(o) => !o && setEditUser(null)}>
         <DialogContent>
@@ -389,9 +607,7 @@ export const AdminUsers = () => {
             <div>
               <label className="text-sm text-muted-foreground">План</label>
               <Select value={subPlan} onValueChange={setSubPlan}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
+                <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="monthly">Месячный</SelectItem>
                   <SelectItem value="yearly">Годовой</SelectItem>
@@ -413,3 +629,91 @@ export const AdminUsers = () => {
     </div>
   );
 };
+
+// Ticket chat sub-component
+const TicketChatView = ({
+  ticket, messages, doctorName, doctorSpec,
+  replyText, setReplyText, onSend, onClose, sending, formatTime,
+}: {
+  ticket: TicketInfo;
+  messages: TicketMessage[];
+  doctorName: string;
+  doctorSpec: string;
+  replyText: string;
+  setReplyText: (v: string) => void;
+  onSend: () => void;
+  onClose: () => void;
+  sending: boolean;
+  formatTime: (d: string) => string;
+}) => (
+  <div className="flex flex-col gap-2 overflow-hidden">
+    {/* Doctor info bar */}
+    <div className="flex items-center justify-between bg-muted/50 rounded-lg px-3 py-2">
+      <div className="flex items-center gap-2">
+        <Stethoscope className="w-4 h-4 text-primary" />
+        <div>
+          <p className="text-sm font-medium text-foreground">{doctorName}</p>
+          <p className="text-[10px] text-muted-foreground">{doctorSpec}</p>
+        </div>
+      </div>
+      <Button variant="outline" size="sm" className="text-xs h-7" onClick={onClose}>
+        <X className="w-3 h-3 mr-1" /> Закрыть тикет
+      </Button>
+    </div>
+
+    {/* Messages */}
+    <ScrollArea className="flex-1 max-h-[300px]">
+      <div className="space-y-2 p-1">
+        {messages.map((msg) => (
+          <div
+            key={msg.id}
+            className={`flex ${msg.sender_role === 'doctor' ? 'justify-end' : 'justify-start'}`}
+          >
+            <div
+              className={`max-w-[80%] rounded-xl px-3 py-2 ${
+                msg.sender_role === 'doctor'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-muted text-foreground'
+              }`}
+            >
+              <p className="text-sm">{msg.content}</p>
+              <p className={`text-[10px] mt-1 ${
+                msg.sender_role === 'doctor' ? 'text-primary-foreground/60' : 'text-muted-foreground'
+              }`}>
+                {msg.sender_role === 'doctor' ? `${doctorName} · ` : 'Пользователь · '}
+                {formatTime(msg.created_at)}
+              </p>
+            </div>
+          </div>
+        ))}
+        {messages.length === 0 && (
+          <p className="text-center text-sm text-muted-foreground py-4">Нет сообщений</p>
+        )}
+      </div>
+    </ScrollArea>
+
+    {/* Reply input */}
+    <div className="flex gap-2">
+      <Textarea
+        placeholder={`Ответить от имени ${doctorName}...`}
+        value={replyText}
+        onChange={(e) => setReplyText(e.target.value)}
+        className="min-h-[60px] flex-1 text-sm"
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            onSend();
+          }
+        }}
+      />
+      <Button
+        size="icon"
+        className="h-[60px] w-10"
+        onClick={onSend}
+        disabled={!replyText.trim() || sending}
+      >
+        <Send className="w-4 h-4" />
+      </Button>
+    </div>
+  </div>
+);

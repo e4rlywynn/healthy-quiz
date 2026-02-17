@@ -320,47 +320,87 @@ const Consultations = () => {
 
     if (!questionText.trim()) return;
 
-    const doctorIndex = doctors.findIndex(d => d.id === doctorId);
-    const displayName = getRegionalDoctorName(doctors[doctorIndex]?.name || '', doctorIndex);
+    try {
+      // Check if there's already an open ticket with this doctor
+      const { data: existingTicket } = await supabase
+        .from('tickets')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('doctor_id', doctorId)
+        .eq('status', 'open')
+        .maybeSingle();
 
-    // Save question locally
-    const newQuestion = {
-      id: crypto.randomUUID(),
-      doctor_name: displayName,
-      question: questionText.trim(),
-      created_at: new Date().toISOString(),
-      answer: null,
-    };
-    
-    const stored = JSON.parse(localStorage.getItem('my_questions') || '[]');
-    stored.unshift(newQuestion);
-    localStorage.setItem('my_questions', JSON.stringify(stored));
-    setMyQuestions(stored);
+      let ticketId: string;
 
-    // Also create appointment record for tracking
-    const scheduledAt = new Date();
-    scheduledAt.setDate(scheduledAt.getDate() + 1);
-    scheduledAt.setHours(10, 0, 0, 0);
+      if (existingTicket) {
+        ticketId = existingTicket.id;
+      } else {
+        const { data: newTicket, error: ticketError } = await supabase
+          .from('tickets')
+          .insert({ user_id: user.id, doctor_id: doctorId, status: 'open' })
+          .select('id')
+          .single();
 
-    await supabase.from('appointments').insert([{
-      user_id: user.id,
-      doctor_id: doctorId,
-      scheduled_at: scheduledAt.toISOString(),
-      type: 'chat',
-      status: 'scheduled',
-      notes: questionText.trim(),
-    }]);
+        if (ticketError || !newTicket) throw ticketError;
+        ticketId = newTicket.id;
+      }
 
-    setQuestionText('');
-    toast({ title: t('consultations.booked'), description: t('consultations.bookedDescription') });
-    setSelectedDoctor(null);
+      // Add message to ticket
+      const { error: msgError } = await supabase
+        .from('ticket_messages')
+        .insert({ ticket_id: ticketId, sender_role: 'user', content: questionText.trim() });
+
+      if (msgError) throw msgError;
+
+      setQuestionText('');
+      toast({ title: t('consultations.booked'), description: t('consultations.bookedDescription') });
+      setSelectedDoctor(null);
+    } catch (e: any) {
+      console.error(e);
+      toast({ title: t('consultations.error'), description: e.message, variant: 'destructive' });
+    }
   };
 
-  // Load saved questions
+  // Load user tickets from DB
+  const loadMyTickets = async () => {
+    if (!user) return;
+    const { data: tickets } = await supabase
+      .from('tickets')
+      .select('id, doctor_id, status, created_at, updated_at')
+      .eq('user_id', user.id)
+      .order('updated_at', { ascending: false });
+
+    if (!tickets) return;
+
+    const ticketList: typeof myQuestions = [];
+    for (const ticket of tickets) {
+      const doctor = doctors.find(d => d.id === ticket.doctor_id);
+      const doctorIndex = doctors.indexOf(doctor!);
+      const displayName = doctor ? getRegionalDoctorName(doctor.name, doctorIndex) : 'Врач';
+
+      const { data: messages } = await supabase
+        .from('ticket_messages')
+        .select('content, sender_role, created_at')
+        .eq('ticket_id', ticket.id)
+        .order('created_at', { ascending: true });
+
+      const userMsg = messages?.find(m => m.sender_role === 'user');
+      const doctorMsg = messages?.filter(m => m.sender_role === 'doctor').pop();
+
+      ticketList.push({
+        id: ticket.id,
+        doctor_name: displayName,
+        question: userMsg?.content || '',
+        created_at: ticket.created_at,
+        answer: doctorMsg?.content || null,
+      });
+    }
+    setMyQuestions(ticketList);
+  };
+
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem('my_questions') || '[]');
-    setMyQuestions(stored);
-  }, []);
+    if (user && doctors.length > 0) loadMyTickets();
+  }, [user, doctors]);
 
   const filteredDoctors = selectedSpec
     ? doctors.filter(d => d.specialization_id === selectedSpec.id)
