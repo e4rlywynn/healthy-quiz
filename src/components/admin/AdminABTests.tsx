@@ -11,8 +11,11 @@ import { useToast } from '@/hooks/use-toast';
 /* Lazy-load actual page components for fullscreen preview */
 const LandingPage = lazy(() => import('@/components/landing/LandingPage'));
 const LandingMinimalist = lazy(() => import('@/components/landing/LandingMinimalist'));
-const LandingVideoFocus = lazy(() => import('@/components/landing/LandingVideoFocus'));
 const LandingSocialProof = lazy(() => import('@/components/landing/LandingSocialProof'));
+const LandingStorytelling = lazy(() => import('@/components/landing/LandingStorytelling'));
+const LandingGamification = lazy(() => import('@/components/landing/LandingGamification'));
+const LandingAuthority = lazy(() => import('@/components/landing/LandingAuthority'));
+const LandingUrgency = lazy(() => import('@/components/landing/LandingUrgency'));
 const PaywallOriginal = lazy(() => import('@/pages/Paywall'));
 const PaywallAggressive = lazy(() => import('@/components/paywall/PaywallAggressive'));
 const PaywallSoft = lazy(() => import('@/components/paywall/PaywallSoft'));
@@ -26,8 +29,11 @@ const variantComponents: Record<string, Record<string, React.LazyExoticComponent
   landing: {
     original: LandingPage,
     minimalist: LandingMinimalist,
-    video_focus: LandingVideoFocus,
     social_proof: LandingSocialProof,
+    storytelling: LandingStorytelling,
+    gamification: LandingGamification,
+    authority: LandingAuthority,
+    urgency: LandingUrgency,
   },
   paywall: {
     original: PaywallOriginal,
@@ -120,15 +126,6 @@ const VariantPreview = ({ page, variantKey }: { page: string; variantKey: string
           <div className="w-8 h-2.5 bg-primary/30 rounded mt-1" />
         </div>
       ),
-      video_focus: (
-        <div className="w-full h-full bg-gradient-to-b from-background to-primary/5 rounded flex flex-col items-center justify-center gap-0.5 p-1">
-          <div className="w-12 h-6 rounded bg-primary/15 border border-primary/20 flex items-center justify-center">
-            <div className="w-3 h-3 rounded-full bg-primary/40 flex items-center justify-center"><div className="w-0 h-0 border-l-[3px] border-l-primary/60 border-y-[2px] border-y-transparent ml-0.5" /></div>
-          </div>
-          <div className="w-9 h-1 bg-foreground/15 rounded mt-0.5" />
-          <div className="flex gap-1 mt-0.5">{[1,2,3].map(i=><div key={i} className="w-3 h-3 rounded bg-card border border-border/50" />)}</div>
-        </div>
-      ),
       social_proof: (
         <div className="w-full h-full bg-background rounded flex flex-col items-center gap-0.5 p-1 pt-1.5">
           <div className="w-8 h-1.5 bg-primary/15 rounded-full" />
@@ -140,6 +137,37 @@ const VariantPreview = ({ page, variantKey }: { page: string; variantKey: string
               <div className="w-2 h-1 bg-amber-400/30 rounded" />
             </div>
           ))}
+        </div>
+      ),
+      storytelling: (
+        <div className="w-full h-full bg-gradient-to-b from-background to-primary/5 rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="text-[6px]">😣→💪</div>
+          <div className="w-0.5 h-3 bg-gradient-to-b from-destructive/30 to-primary/30" />
+          <div className="w-8 h-2 bg-primary/30 rounded" />
+        </div>
+      ),
+      gamification: (
+        <div className="w-full h-full bg-background rounded flex flex-col items-center justify-center gap-0.5 p-1 border border-border/50">
+          <div className="flex gap-1">{[1,2].map(i=><div key={i} className="w-1.5 h-1.5 rounded-full bg-primary/40" />)}</div>
+          <div className="w-10 h-1 bg-foreground/15 rounded" />
+          {[1,2,3].map(i=><div key={i} className="w-full h-2 bg-card border border-border/30 rounded" />)}
+          <div className="text-[6px]">🎮</div>
+        </div>
+      ),
+      authority: (
+        <div className="w-full h-full bg-gradient-to-b from-background to-primary/5 rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="w-5 h-5 rounded-full bg-primary/15 border-2 border-primary/30" />
+          <div className="w-6 h-1 bg-primary/20 rounded-full text-[4px] text-center">⭐</div>
+          <div className="w-8 h-2 bg-card border border-border/30 rounded" />
+          <div className="w-8 h-2 bg-primary/30 rounded" />
+        </div>
+      ),
+      urgency: (
+        <div className="w-full h-full bg-background rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="w-10 h-2.5 bg-destructive/10 border border-destructive/20 rounded flex items-center justify-center text-[5px] font-mono text-destructive">14:59</div>
+          <div className="w-8 h-1 bg-foreground/15 rounded" />
+          <div className="w-9 h-2 bg-amber-500/15 border border-amber-500/20 rounded" />
+          <div className="w-8 h-2.5 bg-primary/40 rounded animate-pulse" />
         </div>
       ),
     },
