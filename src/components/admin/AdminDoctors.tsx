@@ -119,13 +119,23 @@ export const AdminDoctors = () => {
     return names[doctorIndex % names.length];
   };
 
+  // Compute gender-specific index for each doctor to avoid photo collisions
+  const getGenderIndex = (doctor: Doctor): number => {
+    const female = isFemaleByName(doctor.name);
+    let genderIdx = 0;
+    for (const d of doctors) {
+      if (d.id === doctor.id) break;
+      if (isFemaleByName(d.name) === female) genderIdx++;
+    }
+    return genderIdx;
+  };
+
   // Get auto-generated regional photo for a doctor at a given locale
-  // Use raw index (not hash) to maximize photo spread across doctors
-  const getAutoPhoto = (doctor: Doctor, locale: Locale, doctorIndex: number): string => {
+  const getAutoPhoto = (doctor: Doctor, locale: Locale): string => {
     const female = isFemaleByName(doctor.name);
     const region = localeToRegion[locale];
-    // Pass undefined for doctorName so getRegionalDoctorPhoto uses index directly
-    return getRegionalDoctorPhoto(region, female, doctorIndex);
+    const genderIdx = getGenderIndex(doctor);
+    return getRegionalDoctorPhoto(region, female, genderIdx);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -311,8 +321,7 @@ export const AdminDoctors = () => {
 
       <div className="space-y-2">
         {doctors.map((doc) => {
-          const idx = getDoctorIndex(doc.id);
-          const ruPhoto = getAutoPhoto(doc, 'ru', idx);
+          const ruPhoto = getAutoPhoto(doc, 'ru');
           return (
             <Card key={doc.id} className="p-3 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -359,7 +368,7 @@ export const AdminDoctors = () => {
               if (!loc || !locDialogDoctor) return null;
               const idx = getDoctorIndex(locDialogDoctor.id);
               const autoName = getAutoName(locDialogDoctor, locale, idx);
-              const autoPhoto = getAutoPhoto(locDialogDoctor, locale, idx);
+              const autoPhoto = getAutoPhoto(locDialogDoctor, locale);
               const displayPhoto = loc.photo_url || autoPhoto;
 
               return (
