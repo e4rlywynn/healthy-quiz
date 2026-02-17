@@ -45,7 +45,68 @@
     "testimonial4Name": "Victor D., 58 ans",
     "testimonial4Location": "Toulouse",
     "testimonial4Text": "L'arthrite était insupportable, mes mains ne répondaient plus. En 2 semaines, le gel a restauré la mobilité de mes doigts. Je peux à nouveau jardiner et jouer avec mes petits-enfants.",
-    "verifiedBuyer": "Acheteur vérifié"
+    "verifiedBuyer": "Acheteur vérifié",
+    "signIn": "Se connecter",
+    "freeBadge": "Analyse de santé gratuite",
+    "heroTitle": "Éliminez les douleurs articulaires",
+    "heroHighlight": "en 30 jours",
+    "heroSubtitle": "Passez un court test et obtenez un programme de récupération personnalisé créé par un expert spécialement pour vous",
+    "featuresList": {
+      "painReduction": "Réduction de 67% des douleurs articulaires",
+      "mobilityImprovement": "Amélioration de 84% de la mobilité",
+      "noPainkillers": "Plus d'antidouleurs",
+      "sleepWithoutPain": "Dormir sans douleur"
+    },
+    "benefitsTitle": "Pourquoi ça marche?",
+    "benefitsList": {
+      "personalPlan": { "title": "Plan personnalisé", "description": "Un expert analyse vos symptômes et objectifs" },
+      "result30Days": { "title": "Résultats en 30 jours", "description": "Améliorations visibles dès la première semaine" },
+      "scientificApproach": { "title": "Approche scientifique", "description": "Méthodes approuvées par les médecins" },
+      "clients47k": { "title": "47 000+ clients", "description": "Ont déjà amélioré leur santé" }
+    },
+    "howItWorksTitle": "Comment ça marche?",
+    "howItWorks": {
+      "step1": { "title": "Passez le test", "description": "Répondez à 5 questions sur votre santé" },
+      "step2": { "title": "Recevez votre plan", "description": "Un expert créera un programme personnel" },
+      "step3": { "title": "Suivez les recommandations", "description": "Voyez les résultats en une semaine" }
+    },
+    "bottomCtaTitle": "Commencez gratuitement maintenant",
+    "bottomCtaSubtitle": "Rejoignez 47 000+ personnes qui ont déjà changé leur vie",
+    "ctaButton": "Passer le test gratuit",
+    "ctaDuration": "⏱️ Seulement 2 minutes • 100% gratuit",
+    "ctaVideoHint": "Vidéo de recommandation juste après le test",
+    "ctaVideoHintEmoji": "🎬 Vidéo de recommandation juste après le test",
+    "trustText": "🔒 Vos données sont protégées et ne sont pas partagées avec des tiers",
+    "minimalist": {
+      "title": "Santé sans douleur",
+      "subtitle": "Programme personnel de récupération articulaire. Test gratuit de 2 minutes.",
+      "feature1": "Approche scientifique",
+      "feature2": "Résultats en 30 jours",
+      "feature3": "Sans médicaments",
+      "cta": "Commencer le test",
+      "free": "100% gratuit • Sans inscription"
+    },
+    "videoFocus": {
+      "videoCaption": "Voir une histoire de récupération",
+      "title": "\"J'ai oublié les douleurs articulaires en 3 semaines\"",
+      "subtitle": "Découvrez votre plan de récupération personnel — passez le test gratuit",
+      "statClients": "clients",
+      "statRating": "note",
+      "statResult": "résultat",
+      "cta": "Passer le test gratuit",
+      "ctaHint": "⏱️ 2 minutes • 🎬 Vidéo de recommandation après le test"
+    },
+    "socialProof": {
+      "badge": "47 000+ clients satisfaits",
+      "title": "Rejoignez ceux qui déjà",
+      "titleHighlight": "vivent sans douleur",
+      "cta": "Obtenez votre plan",
+      "ctaHint": "Test gratuit de 2 minutes",
+      "result1": "-67% douleur",
+      "result2": "+84% mobilité",
+      "result3": "Sans pilules",
+      "result4": "Dormir sans douleur"
+    }
   },
   "nav": {
     "profile": "Profil",
@@ -1180,6 +1241,63 @@
       "placeholder": "+33 (234) 567-890",
       "callInfo": "Nous vous appellerons dans les 15 minutes pour discuter des détails",
       "privacyNote": "Nous ne partageons pas vos données avec des tiers"
+    }
+  },
+  "congelum": {
+    "scientific": {
+      "badge": "Cliniquement prouvé",
+      "title": "Approche scientifique de la santé articulaire",
+      "subtitle": "Résultats d'une étude en double aveugle contrôlée par placebo",
+      "chartTitle": "Congelum vs Placebo",
+      "chartSubtitle": "Niveau de douleur (échelle VAS), n=340",
+      "chartStart": "Début",
+      "chartDaySuffix": "j",
+      "painReduction": "réduction de la douleur",
+      "significance": "signification statistique",
+      "ingredientsTitle": "Ingrédients actifs",
+      "ingredients": {
+        "glucosamine": "Restauration du tissu cartilagineux",
+        "chondroitin": "Protection articulaire",
+        "msm": "Effet anti-inflammatoire",
+        "menthol": "Refroidissement instantané"
+      },
+      "cta": "Obtenir Congelum"
+    },
+    "emotional": {
+      "title": "Imaginez la vie sans douleur",
+      "subtitle": "Chaque jour est une chance de bouger librement, de profiter des moments avec vos proches et de se sentir jeune",
+      "productQuote": "Retrouvez votre liberté de mouvement",
+      "walk": "Promenades sans douleur",
+      "morning": "Matins faciles",
+      "outdoor": "Loisirs actifs",
+      "joy": "Joie du mouvement",
+      "storiesTitle": "Histoires de nos clients",
+      "story1": { "name": "Marie K.", "age": 62, "text": "Je peux à nouveau jouer avec mes petits-enfants au parc. Chaque pas faisait mal — maintenant je vis pleinement." },
+      "story2": { "name": "André V.", "age": 55, "text": "J'ai repris mes courses matinales en 3 semaines. Je ne pensais pas que c'était possible sans chirurgie." },
+      "story3": { "name": "Hélène D.", "age": 48, "text": "Je dors enfin toute la nuit sans douleur. Je me réveille en souriant — c'est inestimable." },
+      "stat": "50 000+",
+      "statLabel": "personnes ont retrouvé la joie du mouvement",
+      "cta": "Commencer sans douleur",
+      "ageYears": "ans"
+    },
+    "premium": {
+      "badge": "Formule Premium",
+      "subtitle": "Gel articulaire professionnel",
+      "recommends": "Recommande",
+      "instant": "Effet dès la première utilisation",
+      "instantSub": "Refroidissement instantané et soulagement de la douleur",
+      "restoration": "Restauration du cartilage",
+      "restorationSub": "Glucosamine + chondroïtine premium",
+      "natural": "Composition 100% naturelle",
+      "naturalSub": "Sans parabènes, stéroïdes ni colorants",
+      "certified": "Certificats internationaux",
+      "certifiedSub": "GMP, ISO 9001, FDA Registered",
+      "clients": "clients",
+      "satisfied": "satisfaits",
+      "daysResult": "jours pour le résultat",
+      "guaranteeTitle": "Garantie de résultat",
+      "guaranteeDesc": "Remboursement 100% si ça ne vous convient pas",
+      "cta": "Commander Congelum"
     }
   },
   "auth": {

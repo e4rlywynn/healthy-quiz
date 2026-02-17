@@ -45,7 +45,68 @@
     "testimonial4Name": "Víctor D., 58 años",
     "testimonial4Location": "Sevilla",
     "testimonial4Text": "La artritis era insoportable, mis manos no respondían. En 2 semanas el gel devolvió la movilidad a mis dedos. Puedo trabajar en el jardín y jugar con mis nietos.",
-    "verifiedBuyer": "Comprador verificado"
+    "verifiedBuyer": "Comprador verificado",
+    "signIn": "Iniciar sesión",
+    "freeBadge": "Análisis de salud gratuito",
+    "heroTitle": "Elimina el dolor articular",
+    "heroHighlight": "en 30 días",
+    "heroSubtitle": "Realiza un breve test y obtén un programa de recuperación personalizado creado por un experto especialmente para ti",
+    "featuresList": {
+      "painReduction": "Reducción del dolor articular en un 67%",
+      "mobilityImprovement": "Mejora de movilidad del 84%",
+      "noPainkillers": "Sin más analgésicos",
+      "sleepWithoutPain": "Dormir sin dolor"
+    },
+    "benefitsTitle": "¿Por qué funciona?",
+    "benefitsList": {
+      "personalPlan": { "title": "Plan personalizado", "description": "Un experto analiza tus síntomas y objetivos" },
+      "result30Days": { "title": "Resultados en 30 días", "description": "Mejoras visibles desde la primera semana" },
+      "scientificApproach": { "title": "Enfoque científico", "description": "Métodos aprobados por médicos" },
+      "clients47k": { "title": "47,000+ clientes", "description": "Ya han mejorado su salud" }
+    },
+    "howItWorksTitle": "¿Cómo funciona?",
+    "howItWorks": {
+      "step1": { "title": "Haz el test", "description": "Responde 5 preguntas sobre tu salud" },
+      "step2": { "title": "Recibe tu plan", "description": "Un experto creará un programa personal" },
+      "step3": { "title": "Sigue las recomendaciones", "description": "Verás resultados en una semana" }
+    },
+    "bottomCtaTitle": "Comienza gratis ahora mismo",
+    "bottomCtaSubtitle": "Únete a más de 47,000 personas que ya han cambiado su vida",
+    "ctaButton": "Realizar el test gratuito",
+    "ctaDuration": "⏱️ Solo toma 2 minutos • 100% gratis",
+    "ctaVideoHint": "Video con recomendación justo después del test",
+    "ctaVideoHintEmoji": "🎬 Video con recomendación justo después del test",
+    "trustText": "🔒 Tus datos están protegidos y no se comparten con terceros",
+    "minimalist": {
+      "title": "Salud sin dolor",
+      "subtitle": "Programa personal de recuperación articular. Test gratuito de 2 minutos.",
+      "feature1": "Enfoque científico",
+      "feature2": "Resultados en 30 días",
+      "feature3": "Sin medicamentos",
+      "cta": "Iniciar test",
+      "free": "100% gratis • Sin registro"
+    },
+    "videoFocus": {
+      "videoCaption": "Ver historia de recuperación",
+      "title": "\"Olvidé el dolor articular en 3 semanas\"",
+      "subtitle": "Descubre tu plan personal de recuperación — realiza el test gratuito",
+      "statClients": "clientes",
+      "statRating": "calificación",
+      "statResult": "resultado",
+      "cta": "Realizar el test gratuito",
+      "ctaHint": "⏱️ 2 minutos • 🎬 Video recomendación después del test"
+    },
+    "socialProof": {
+      "badge": "47,000+ clientes satisfechos",
+      "title": "Únete a quienes ya",
+      "titleHighlight": "viven sin dolor",
+      "cta": "Obtén tu plan",
+      "ctaHint": "Test gratuito de 2 minutos",
+      "result1": "-67% dolor",
+      "result2": "+84% movilidad",
+      "result3": "Sin pastillas",
+      "result4": "Dormir sin dolor"
+    }
   },
   "nav": {
     "profile": "Perfil",
@@ -1180,6 +1241,63 @@
       "placeholder": "+34 (234) 567-890",
       "callInfo": "Te llamaremos en 15 minutos para discutir los detalles",
       "privacyNote": "No compartimos tus datos con terceros"
+    }
+  },
+  "congelum": {
+    "scientific": {
+      "badge": "Clínicamente probado",
+      "title": "Enfoque científico para la salud articular",
+      "subtitle": "Resultados de un estudio doble ciego controlado con placebo",
+      "chartTitle": "Congelum vs Placebo",
+      "chartSubtitle": "Nivel de dolor (escala VAS), n=340",
+      "chartStart": "Inicio",
+      "chartDaySuffix": "d",
+      "painReduction": "reducción del dolor",
+      "significance": "significancia estadística",
+      "ingredientsTitle": "Ingredientes activos",
+      "ingredients": {
+        "glucosamine": "Restauración del tejido cartilaginoso",
+        "chondroitin": "Protección articular",
+        "msm": "Efecto antiinflamatorio",
+        "menthol": "Enfriamiento instantáneo"
+      },
+      "cta": "Obtener Congelum"
+    },
+    "emotional": {
+      "title": "Imagina la vida sin dolor",
+      "subtitle": "Cada día es una oportunidad para moverte libremente, disfrutar momentos con tus seres queridos y sentirte joven",
+      "productQuote": "Recupera tu libertad de movimiento",
+      "walk": "Paseos sin dolor",
+      "morning": "Mañanas fáciles",
+      "outdoor": "Recreación activa",
+      "joy": "Alegría del movimiento",
+      "storiesTitle": "Historias de nuestros clientes",
+      "story1": { "name": "María K.", "age": 62, "text": "Puedo jugar con mis nietos en el parque otra vez. Cada paso solía doler — ahora vivo una vida plena." },
+      "story2": { "name": "Andrés V.", "age": 55, "text": "Volví a correr por las mañanas en 3 semanas. No creía que fuera posible sin cirugía." },
+      "story3": { "name": "Elena D.", "age": 48, "text": "Por fin duermo toda la noche sin dolor. Me despierto sonriendo — eso no tiene precio." },
+      "stat": "50,000+",
+      "statLabel": "personas han recuperado la alegría del movimiento",
+      "cta": "Empezar sin dolor",
+      "ageYears": "años"
+    },
+    "premium": {
+      "badge": "Fórmula Premium",
+      "subtitle": "Gel articular profesional",
+      "recommends": "Recomienda",
+      "instant": "Efecto desde el primer uso",
+      "instantSub": "Enfriamiento instantáneo y alivio del dolor",
+      "restoration": "Restauración del cartílago",
+      "restorationSub": "Glucosamina + condroitina premium",
+      "natural": "Composición 100% natural",
+      "naturalSub": "Sin parabenos, esteroides ni colorantes",
+      "certified": "Certificados internacionales",
+      "certifiedSub": "GMP, ISO 9001, FDA Registered",
+      "clients": "clientes",
+      "satisfied": "satisfechos",
+      "daysResult": "días para resultado",
+      "guaranteeTitle": "Garantía de resultado",
+      "guaranteeDesc": "100% reembolso si no te conviene",
+      "cta": "Pedir Congelum"
     }
   },
   "auth": {
