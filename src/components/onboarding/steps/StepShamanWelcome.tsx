@@ -38,7 +38,7 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
   };
 
   return (
-    <div className="flex-1 flex flex-col justify-center -mx-5">
+    <div className="flex-1 flex flex-col justify-center -mx-5 pt-10">
       {/* Hero Section with Video or Avatar */}
       <motion.div
         initial={{ opacity: 0 }}
