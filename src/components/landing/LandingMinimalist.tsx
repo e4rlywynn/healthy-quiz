@@ -11,8 +11,13 @@ const LandingMinimalist = () => {
   const features = ['feature1', 'feature2', 'feature3'] as const;
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-6 py-12">
-      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-sm mx-auto text-center space-y-8">
+    <div className="min-h-screen bg-background flex flex-col px-6 py-12">
+      <header className="flex items-center justify-end max-w-sm mx-auto w-full mb-8">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="text-muted-foreground">
+          {t('landing.signIn')}
+        </Button>
+      </header>
+      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-sm mx-auto text-center space-y-8 flex-1 flex flex-col items-center justify-center">
         <div className="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
           <span className="text-4xl">🩺</span>
         </div>
