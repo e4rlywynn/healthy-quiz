@@ -224,8 +224,8 @@ const MyPlan = () => {
       tasks.push({
         id: 'consultation',
         time: '15:00',
-        title: 'Записаться к врачу',
-        description: 'Ортопед/Ревматолог по теме препарата',
+        title: 'Написать врачу',
+        description: 'Ортопед/Ревматолог',
         icon: <Stethoscope className="w-5 h-5" />,
         type: 'consultation',
         isCompleted: completedTasks.has('consultation'),
