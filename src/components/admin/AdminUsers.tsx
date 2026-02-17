@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -13,7 +14,7 @@ import { toast } from '@/hooks/use-toast';
 import {
   Search, RefreshCw, Crown, Ban, Trash2, Pencil, Users,
   ChevronLeft, ChevronRight, Shield, User as UserIcon,
-  MessageCircle, Send, Stethoscope, X
+  MessageCircle, Send, Stethoscope, X, History, ChevronDown
 } from 'lucide-react';
 
 interface TicketInfo {
@@ -41,6 +42,7 @@ interface AppUser {
     expires_at: string;
   } | null;
   open_tickets: TicketInfo[];
+  closed_tickets: TicketInfo[];
 }
 
 interface TicketMessage {
@@ -94,6 +96,12 @@ export const AdminUsers = () => {
   const [replyText, setReplyText] = useState('');
   const [activeTicketId, setActiveTicketId] = useState<string | null>(null);
   const [sendingReply, setSendingReply] = useState(false);
+
+  // Closed tickets history
+  const [historyUser, setHistoryUser] = useState<AppUser | null>(null);
+  const [historyMessages, setHistoryMessages] = useState<Record<string, TicketMessage[]>>({});
+  const [activeHistoryTicketId, setActiveHistoryTicketId] = useState<string | null>(null);
+  const [loadingHistory, setLoadingHistory] = useState(false);
 
   const perPage = 20;
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
@@ -287,6 +295,32 @@ export const AdminUsers = () => {
     return doc?.name || 'Врач';
   };
 
+  // Open closed tickets history
+  const openHistoryDialog = async (user: AppUser) => {
+    setHistoryUser(user);
+    setLoadingHistory(true);
+    if (user.closed_tickets.length > 0) {
+      setActiveHistoryTicketId(user.closed_tickets[0].id);
+      const msgMap: Record<string, TicketMessage[]> = {};
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { setLoadingHistory(false); return; }
+
+      for (const ticket of user.closed_tickets) {
+        const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-users?action=ticket-messages&ticketId=${ticket.id}`;
+        const response = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          },
+        });
+        const result = await response.json();
+        msgMap[ticket.id] = result.messages || [];
+      }
+      setHistoryMessages(msgMap);
+    }
+    setLoadingHistory(false);
+  };
+
   const getDoctorSpec = (doctorId: string) => {
     const doc = doctors.find(d => d.id === doctorId);
     if (!doc?.specialization_id) return '';
@@ -423,6 +457,16 @@ export const AdminUsers = () => {
                         {user.open_tickets.length} обращ.
                       </Badge>
                     )}
+                    {user.closed_tickets.length > 0 && (
+                      <Badge
+                        variant="outline"
+                        className="text-[10px] h-4 px-1.5 cursor-pointer text-muted-foreground"
+                        onClick={() => openHistoryDialog(user)}
+                      >
+                        <History className="w-3 h-3 mr-0.5" />
+                        {user.closed_tickets.length} архив
+                      </Badge>
+                    )}
                   </div>
                   <p className="text-xs text-muted-foreground truncate">{user.email || user.phone || user.id.slice(0, 8)}</p>
                   <div className="flex items-center gap-3 mt-1 text-[10px] text-muted-foreground">
@@ -455,6 +499,17 @@ export const AdminUsers = () => {
                       onClick={() => openTicketChat(user)}
                     >
                       <MessageCircle className="w-4 h-4" />
+                    </Button>
+                  )}
+                  {user.closed_tickets.length > 0 && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 text-muted-foreground"
+                      title="История обращений"
+                      onClick={() => openHistoryDialog(user)}
+                    >
+                      <History className="w-4 h-4" />
                     </Button>
                   )}
                   {user.has_premium ? (
@@ -654,6 +709,69 @@ export const AdminUsers = () => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Closed Tickets History Dialog */}
+      <Dialog open={!!historyUser} onOpenChange={(o) => { if (!o) { setHistoryUser(null); setHistoryMessages({}); setActiveHistoryTicketId(null); } }}>
+        <DialogContent className="max-w-lg max-h-[90vh] flex flex-col">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <History className="w-5 h-5 text-muted-foreground" />
+              История обращений: {historyUser?.display_name || historyUser?.email}
+            </DialogTitle>
+            <DialogDescription>
+              Архив закрытых обращений пользователя ({historyUser?.closed_tickets.length || 0})
+            </DialogDescription>
+          </DialogHeader>
+
+          {loadingHistory ? (
+            <div className="flex items-center justify-center py-8">
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" />
+            </div>
+          ) : historyUser && historyUser.closed_tickets.length > 0 ? (
+            <div className="flex-1 overflow-hidden flex flex-col">
+              {historyUser.closed_tickets.length > 1 ? (
+                <Tabs
+                  value={activeHistoryTicketId || historyUser.closed_tickets[0].id}
+                  onValueChange={setActiveHistoryTicketId}
+                  className="flex-1 flex flex-col overflow-hidden"
+                >
+                  <TabsList className="w-full flex-wrap h-auto gap-1 py-1">
+                    {historyUser.closed_tickets.map((t, i) => (
+                      <TabsTrigger key={t.id} value={t.id} className="text-xs">
+                        <Stethoscope className="w-3 h-3 mr-1" />
+                        {getDoctorName(t.doctor_id)} · {formatDate(t.updated_at)}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                  {historyUser.closed_tickets.map(t => (
+                    <TabsContent key={t.id} value={t.id} className="flex-1 overflow-hidden flex flex-col mt-2">
+                      <ClosedTicketView
+                        ticket={t}
+                        messages={historyMessages[t.id] || []}
+                        doctorName={getDoctorName(t.doctor_id)}
+                        doctorSpec={getDoctorSpec(t.doctor_id)}
+                        formatTime={formatTime}
+                        formatDate={formatDate}
+                      />
+                    </TabsContent>
+                  ))}
+                </Tabs>
+              ) : (
+                <ClosedTicketView
+                  ticket={historyUser.closed_tickets[0]}
+                  messages={historyMessages[historyUser.closed_tickets[0].id] || []}
+                  doctorName={getDoctorName(historyUser.closed_tickets[0].doctor_id)}
+                  doctorSpec={getDoctorSpec(historyUser.closed_tickets[0].doctor_id)}
+                  formatTime={formatTime}
+                  formatDate={formatDate}
+                />
+              )}
+            </div>
+          ) : (
+            <p className="text-center text-sm text-muted-foreground py-8">Нет закрытых обращений</p>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
@@ -743,5 +861,64 @@ const TicketChatView = ({
         <Send className="w-4 h-4" />
       </Button>
     </div>
+  </div>
+);
+
+// Read-only view for closed tickets
+const ClosedTicketView = ({
+  ticket, messages, doctorName, doctorSpec, formatTime, formatDate,
+}: {
+  ticket: TicketInfo;
+  messages: TicketMessage[];
+  doctorName: string;
+  doctorSpec: string;
+  formatTime: (d: string) => string;
+  formatDate: (d: string | null) => string;
+}) => (
+  <div className="flex flex-col gap-2 overflow-hidden">
+    <div className="flex items-center justify-between bg-muted/50 rounded-lg px-3 py-2">
+      <div className="flex items-center gap-2">
+        <Stethoscope className="w-4 h-4 text-muted-foreground" />
+        <div>
+          <p className="text-sm font-medium text-foreground">{doctorName}</p>
+          <p className="text-[10px] text-muted-foreground">{doctorSpec}</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <Badge variant="outline" className="text-[10px] h-5">
+          Закрыт {formatDate(ticket.updated_at)}
+        </Badge>
+      </div>
+    </div>
+
+    <ScrollArea className="flex-1 max-h-[350px]">
+      <div className="space-y-2 p-1">
+        {messages.map((msg) => (
+          <div
+            key={msg.id}
+            className={`flex ${msg.sender_role === 'doctor' ? 'justify-end' : 'justify-start'}`}
+          >
+            <div
+              className={`max-w-[80%] rounded-xl px-3 py-2 ${
+                msg.sender_role === 'doctor'
+                  ? 'bg-primary/80 text-primary-foreground'
+                  : 'bg-muted text-foreground'
+              }`}
+            >
+              <p className="text-sm">{msg.content}</p>
+              <p className={`text-[10px] mt-1 ${
+                msg.sender_role === 'doctor' ? 'text-primary-foreground/60' : 'text-muted-foreground'
+              }`}>
+                {msg.sender_role === 'doctor' ? `${doctorName} · ` : 'Пользователь · '}
+                {formatTime(msg.created_at)}
+              </p>
+            </div>
+          </div>
+        ))}
+        {messages.length === 0 && (
+          <p className="text-center text-sm text-muted-foreground py-4">Нет сообщений</p>
+        )}
+      </div>
+    </ScrollArea>
   </div>
 );
