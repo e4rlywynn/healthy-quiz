@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from 'react-i18next';
 import { trackEvent } from '@/lib/analytics';
 import { useRegion } from '@/hooks/useRegion';
 import { getRegionalPricing, formatPrice } from '@/lib/regionalPricing';
@@ -36,6 +37,7 @@ import { Progress } from "@/components/ui/progress";
 
 const Paywall = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { region } = useRegion();
   const pricing = getRegionalPricing(region);
   const fmt = (v: number) => formatPrice(v, pricing.currencySymbol, pricing.currency);
@@ -66,69 +68,69 @@ const Paywall = () => {
 
   const testimonials = [
     {
-      name: "Анна М.",
-      avatar: "АМ",
+      name: t('paywall.original.testimonial1Name', 'Анна М.'),
+      avatar: t('paywall.original.testimonial1Avatar', 'АМ'),
       rating: 5,
-      text: "За 2 месяца сбросила 8 кг! Трекер активности и консультации диетолога — это то, что мне было нужно.",
-      result: "-8 кг за 2 месяца"
+      text: t('paywall.original.testimonial1Text', 'За 2 месяца сбросила 8 кг! Трекер активности и консультации диетолога — это то, что мне было нужно.'),
+      result: t('paywall.original.testimonial1Result', '-8 кг за 2 месяца')
     },
     {
-      name: "Дмитрий К.",
-      avatar: "ДК",
+      name: t('paywall.original.testimonial2Name', 'Дмитрий К.'),
+      avatar: t('paywall.original.testimonial2Avatar', 'ДК'),
       rating: 5,
-      text: "Наконец-то не пропускаю приём лекарств. Напоминания работают идеально, врач доволен моими анализами!",
-      result: "100% соблюдение курса"
+      text: t('paywall.original.testimonial2Text', 'Наконец-то не пропускаю приём лекарств. Напоминания работают идеально, врач доволен моими анализами!'),
+      result: t('paywall.original.testimonial2Result', '100% соблюдение курса')
     },
     {
-      name: "Елена С.",
-      avatar: "ЕС",
+      name: t('paywall.original.testimonial3Name', 'Елена С.'),
+      avatar: t('paywall.original.testimonial3Avatar', 'ЕС'),
       rating: 5,
-      text: "Консультация с кардиологом за 15 минут вместо 3-х часов в поликлинике. Это бесценно!",
-      result: "Экономия 3+ часов"
+      text: t('paywall.original.testimonial3Text', 'Консультация с кардиологом за 15 минут вместо 3-х часов в поликлинике. Это бесценно!'),
+      result: t('paywall.original.testimonial3Result', 'Экономия 3+ часов')
     }
   ];
 
   const painPoints = [
-    { icon: AlertCircle, text: "Забываете принимать лекарства вовремя?", color: "text-red-500" },
-    { icon: Clock, text: "Нет времени на походы к врачам?", color: "text-orange-500" },
-    { icon: TrendingUp, text: "Хотите улучшить своё здоровье, но не знаете как?", color: "text-yellow-500" },
+    { icon: AlertCircle, text: t('paywall.original.pain1', 'Забываете принимать лекарства вовремя?'), color: "text-red-500" },
+    { icon: Clock, text: t('paywall.original.pain2', 'Нет времени на походы к врачам?'), color: "text-orange-500" },
+    { icon: TrendingUp, text: t('paywall.original.pain3', 'Хотите улучшить своё здоровье, но не знаете как?'), color: "text-yellow-500" },
   ];
 
   const guarantees = [
-    { icon: Shield, text: "7 дней бесплатно", description: "Попробуйте все функции без оплаты" },
-    { icon: Lock, text: "Отмена в любой момент", description: "Без скрытых платежей и обязательств" },
-    { icon: BadgeCheck, text: "Гарантия возврата", description: "100% возврат в течение 30 дней" },
+    { icon: Shield, text: t('paywall.original.guarantee1', '7 дней бесплатно'), description: t('paywall.original.guarantee1Desc', 'Попробуйте все функции без оплаты') },
+    { icon: Lock, text: t('paywall.original.guarantee2', 'Отмена в любой момент'), description: t('paywall.original.guarantee2Desc', 'Без скрытых платежей и обязательств') },
+    { icon: BadgeCheck, text: t('paywall.original.guarantee3', 'Гарантия возврата'), description: t('paywall.original.guarantee3Desc', '100% возврат в течение 30 дней') },
   ];
 
   const comparisonItems = [
-    { feature: "Контроль приёма лекарств", free: "Базовый", premium: "Умные напоминания + аналитика" },
-    { feature: "Консультации врачей", free: false, premium: "Безлимитные онлайн-консультации" },
-    { feature: "Трекер активности", free: "Только шаги", premium: "Полная аналитика + цели" },
-    { feature: "Персональные рекомендации", free: false, premium: "ИИ-советы на основе ваших данных" },
-    { feature: "Программы упражнений", free: "3 базовых", premium: "100+ персональных планов" },
-    { feature: "Сообщество поддержки", free: "Просмотр", premium: "Полный доступ + эксперты" },
+    { feature: t('paywall.original.compare1Feature', 'Контроль приёма лекарств'), free: t('paywall.original.compare1Free', 'Базовый'), premium: t('paywall.original.compare1Premium', 'Умные напоминания + аналитика') },
+    { feature: t('paywall.original.compare2Feature', 'Консультации врачей'), free: false, premium: t('paywall.original.compare2Premium', 'Безлимитные онлайн-консультации') },
+    { feature: t('paywall.original.compare3Feature', 'Трекер активности'), free: t('paywall.original.compare3Free', 'Только шаги'), premium: t('paywall.original.compare3Premium', 'Полная аналитика + цели') },
+    { feature: t('paywall.original.compare4Feature', 'Персональные рекомендации'), free: false, premium: t('paywall.original.compare4Premium', 'ИИ-советы на основе ваших данных') },
+    { feature: t('paywall.original.compare5Feature', 'Программы упражнений'), free: t('paywall.original.compare5Free', '3 базовых'), premium: t('paywall.original.compare5Premium', '100+ персональных планов') },
+    { feature: t('paywall.original.compare6Feature', 'Сообщество поддержки'), free: t('paywall.original.compare6Free', 'Просмотр'), premium: t('paywall.original.compare6Premium', 'Полный доступ + эксперты') },
   ];
 
   const stats = [
-    { value: "50K+", label: "Активных пользователей" },
-    { value: "4.9", label: "Рейтинг в App Store", icon: Star },
-    { value: "92%", label: "Достигают целей" },
+    { value: "50K+", label: t('paywall.original.statUsers', 'Активных пользователей') },
+    { value: "4.9", label: t('paywall.original.statRating', 'Рейтинг в App Store'), icon: Star },
+    { value: "92%", label: t('paywall.original.statGoals', 'Достигают целей') },
   ];
 
   const plans = {
     monthly: {
       price: pricing.monthly.price,
       originalPrice: pricing.monthly.originalPrice,
-      period: "в месяц",
+      period: t('paywall.original.perMonth', 'в месяц'),
       perDay: pricing.monthly.perDay,
       savings: null
     },
     yearly: {
       price: pricing.yearly.price,
       originalPrice: pricing.yearly.originalPrice,
-      period: "в год",
+      period: t('paywall.original.perYear', 'в год'),
       perDay: pricing.yearly.perDay,
-      savings: `Экономия ${fmt(pricing.yearly.savings)}`,
+      savings: `${t('paywall.original.savings', 'Экономия')} ${fmt(pricing.yearly.savings)}`,
       popular: true
     }
   };
@@ -159,26 +161,26 @@ const Paywall = () => {
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center animate-float">
                 <Gift className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-foreground">Подождите! 🎁</h3>
+              <h3 className="text-xl font-bold text-foreground">{t('paywall.original.exitWait', 'Подождите!')} 🎁</h3>
               <p className="text-muted-foreground mt-2">
-                Специально для вас — дополнительная скидка <span className="text-primary font-bold">{pricing.discount.percent}%</span> на первый месяц!
+                {t('paywall.original.exitOffer', 'Специально для вас — дополнительная скидка')} <span className="text-primary font-bold">{pricing.discount.percent}%</span> {t('paywall.original.exitOnFirst', 'на первый месяц!')}
               </p>
             </div>
             <div className="bg-primary/10 rounded-xl p-4 text-center">
-              <p className="text-sm text-muted-foreground line-through">{fmt(pricing.monthly.price)}/мес</p>
-              <p className="text-3xl font-bold text-primary">{fmt(pricing.discount.monthlyPrice)}<span className="text-base font-normal text-muted-foreground">/мес</span></p>
+              <p className="text-sm text-muted-foreground line-through">{fmt(pricing.monthly.price)}/{t('paywall.original.monthShort', 'мес')}</p>
+              <p className="text-3xl font-bold text-primary">{fmt(pricing.discount.monthlyPrice)}<span className="text-base font-normal text-muted-foreground">/{t('paywall.original.monthShort', 'мес')}</span></p>
             </div>
             <Button 
               onClick={handleSubscribe} 
               className="w-full h-12 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
             >
-              Получить скидку {pricing.discount.percent}%
+              {t('paywall.original.getDiscount', 'Получить скидку')} {pricing.discount.percent}%
             </Button>
             <button 
               onClick={() => { trackEvent('paywall_dismiss'); navigate("/"); }}
               className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
             >
-              Нет, спасибо
+              {t('paywall.original.noThanks', 'Нет, спасибо')}
             </button>
           </Card>
         </div>
@@ -190,7 +192,7 @@ const Paywall = () => {
              style={{ backgroundSize: '200% 100%' }} />
         <div className="max-w-lg mx-auto flex items-center justify-center gap-2 text-sm relative z-10">
           <Timer className="w-4 h-4 animate-pulse" />
-          <span className="font-medium">Скидка 50% истекает через:</span>
+          <span className="font-medium">{t('paywall.original.discountExpires', 'Скидка 50% истекает через:')}</span>
           <span className="font-mono font-bold animate-countdown">
             {String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
           </span>
@@ -205,10 +207,10 @@ const Paywall = () => {
           </button>
           <div className="flex items-center gap-2">
             <Crown className="w-5 h-5 text-yellow-500 animate-float" />
-            <span className="font-semibold text-foreground">Премиум</span>
+            <span className="font-semibold text-foreground">{t('paywall.original.premium', 'Премиум')}</span>
           </div>
           <Badge variant="secondary" className="bg-green-500/10 text-green-600 border-0 animate-pulse">
-            7 дней FREE
+            {t('paywall.original.freeDays', '7 дней FREE')}
           </Badge>
         </div>
       </div>
@@ -220,10 +222,10 @@ const Paywall = () => {
             <Crown className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-3xl font-bold text-foreground leading-tight">
-            Ваше здоровье в <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500">одном приложении</span>
+            {t('paywall.original.heroTitle', 'Ваше здоровье в')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500">{t('paywall.original.heroHighlight', 'одном приложении')}</span>
           </h1>
           <p className="text-muted-foreground leading-relaxed">
-            Присоединяйтесь к <span className="text-primary font-semibold">50,000+</span> пользователям, которые уже улучшили своё здоровье
+            {t('paywall.original.heroSubtitle', 'Присоединяйтесь к')} <span className="text-primary font-semibold">50,000+</span> {t('paywall.original.heroSubtitle2', 'пользователям, которые уже улучшили своё здоровье')}
           </p>
           
           {/* Social Proof Stats */}
@@ -251,7 +253,7 @@ const Paywall = () => {
         >
           <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
             <AlertCircle className="w-5 h-5 text-red-500 animate-pulse" />
-            Знакомо?
+            {t('paywall.original.familiar', 'Знакомо?')}
           </h3>
           <div className="space-y-3">
             {painPoints.map((point, i) => (
@@ -268,7 +270,7 @@ const Paywall = () => {
           <div className="mt-4 p-3 rounded-lg bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900/50 animate-fade-in" style={getDelay(5, 100)}>
             <p className="text-sm text-green-700 dark:text-green-400 font-medium flex items-center gap-2">
               <Check className="w-4 h-4" />
-              С Премиумом эти проблемы останутся в прошлом!
+              {t('paywall.original.painSolved', 'С Премиумом эти проблемы останутся в прошлом!')}
             </p>
           </div>
         </Card>
@@ -281,10 +283,15 @@ const Paywall = () => {
           >
             <div className="flex items-center gap-2 mb-3">
               <X className="w-5 h-5 text-red-500" />
-              <span className="font-semibold text-red-600 dark:text-red-400">Без Премиума</span>
+              <span className="font-semibold text-red-600 dark:text-red-400">{t('paywall.original.withoutPremium', 'Без Премиума')}</span>
             </div>
             <ul className="space-y-2 text-xs text-muted-foreground">
-              {["Пропущенные лекарства", "Очереди к врачам", "Нет понимания прогресса", "Хаотичные тренировки"].map((item, i) => (
+              {[
+                t('paywall.original.without1', 'Пропущенные лекарства'),
+                t('paywall.original.without2', 'Очереди к врачам'),
+                t('paywall.original.without3', 'Нет понимания прогресса'),
+                t('paywall.original.without4', 'Хаотичные тренировки')
+              ].map((item, i) => (
                 <li key={i} className="flex items-start gap-2 transition-all duration-300 hover:translate-x-1">
                   <X className="w-3 h-3 mt-0.5 text-red-400" />
                   {item}
@@ -299,10 +306,15 @@ const Paywall = () => {
           >
             <div className="flex items-center gap-2 mb-3">
               <Check className="w-5 h-5 text-green-500" />
-              <span className="font-semibold text-green-600 dark:text-green-400">С Премиумом</span>
+              <span className="font-semibold text-green-600 dark:text-green-400">{t('paywall.original.withPremium', 'С Премиумом')}</span>
             </div>
             <ul className="space-y-2 text-xs text-muted-foreground">
-              {["100% соблюдение курса", "Врач за 15 минут", "Детальная аналитика", "Персональный план"].map((item, i) => (
+              {[
+                t('paywall.original.with1', '100% соблюдение курса'),
+                t('paywall.original.with2', 'Врач за 15 минут'),
+                t('paywall.original.with3', 'Детальная аналитика'),
+                t('paywall.original.with4', 'Персональный план')
+              ].map((item, i) => (
                 <li key={i} className="flex items-start gap-2 transition-all duration-300 hover:translate-x-1">
                   <Check className="w-3 h-3 mt-0.5 text-green-500" />
                   {item}
@@ -319,7 +331,7 @@ const Paywall = () => {
             style={getDelay(4, 200)}
           >
             <Sparkles className="w-5 h-5 text-yellow-500 animate-pulse" />
-            Всё для вашего здоровья
+            {t('paywall.original.allForHealth', 'Всё для вашего здоровья')}
           </h2>
           
           {/* Feature Cards with Benefits */}
@@ -330,46 +342,46 @@ const Paywall = () => {
               style={getDelay(5, 200)}
             >
               <Badge className="absolute top-2 right-2 bg-primary text-primary-foreground animate-pulse">
-                Хит продаж
+                {t('paywall.original.bestSeller', 'Хит продаж')}
               </Badge>
               <div className="flex items-start gap-3 mb-3">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center transition-transform duration-300 hover:scale-110 hover:rotate-3">
                   <Stethoscope className="w-6 h-6 text-primary" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-bold text-foreground">Онлайн-консультации 24/7</h3>
-                  <p className="text-sm text-muted-foreground">Специалист ответит в течение 15 минут</p>
+                  <h3 className="font-bold text-foreground">{t('paywall.original.consultTitle', 'Онлайн-консультации 24/7')}</h3>
+                  <p className="text-sm text-muted-foreground">{t('paywall.original.consultDesc', 'Специалист ответит в течение 15 минут')}</p>
                 </div>
               </div>
               <div className="bg-card/60 rounded-xl p-3 space-y-2 transition-all duration-300 hover:bg-card/80">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm transition-transform duration-300 hover:scale-110">
-                    ДК
+                    {t('paywall.original.doctorAvatar', 'ДК')}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-foreground text-sm">Др. Ковалёв А.С.</span>
-                      <Badge className="bg-green-500/20 text-green-600 border-0 text-[10px] animate-pulse">Онлайн</Badge>
+                      <span className="font-medium text-foreground text-sm">{t('paywall.original.doctorName', 'Др. Ковалёв А.С.')}</span>
+                      <Badge className="bg-green-500/20 text-green-600 border-0 text-[10px] animate-pulse">{t('paywall.original.online', 'Онлайн')}</Badge>
                     </div>
-                    <p className="text-xs text-muted-foreground">Кардиолог • 15 лет опыта</p>
+                    <p className="text-xs text-muted-foreground">{t('paywall.original.doctorSpec', 'Кардиолог • 15 лет опыта')}</p>
                   </div>
                   <Button size="sm" className="bg-primary transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                    Написать врачу
+                    {t('paywall.original.writeDoctor', 'Написать врачу')}
                   </Button>
                 </div>
               </div>
               <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1 transition-colors duration-300 hover:text-foreground">
                   <Clock className="w-3 h-3" />
-                  Ответ за 15 мин
+                  {t('paywall.original.response15', 'Ответ за 15 мин')}
                 </span>
                 <span className="flex items-center gap-1 transition-colors duration-300 hover:text-foreground">
                   <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
-                  4.9 рейтинг
+                  {t('paywall.original.rating49', '4.9 рейтинг')}
                 </span>
                 <span className="flex items-center gap-1 transition-colors duration-300 hover:text-foreground">
                   <Users className="w-3 h-3" />
-                  200+ врачей
+                  {t('paywall.original.doctors200', '200+ врачей')}
                 </span>
               </div>
             </Card>
@@ -384,29 +396,29 @@ const Paywall = () => {
                   <Pill className="w-6 h-6 text-health-medicine" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-bold text-foreground">Умный контроль лекарств</h3>
-                  <p className="text-sm text-muted-foreground">Никогда не пропустите приём</p>
+                  <h3 className="font-bold text-foreground">{t('paywall.original.medTitle', 'Умный контроль лекарств')}</h3>
+                  <p className="text-sm text-muted-foreground">{t('paywall.original.medDesc', 'Никогда не пропустите приём')}</p>
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between p-2 rounded-lg bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900/50 transition-all duration-300 hover:scale-[1.02]">
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-green-500" />
-                    <span className="text-sm font-medium text-foreground">Витамин D3</span>
+                    <span className="text-sm font-medium text-foreground">{t('paywall.original.vitaminD', 'Витамин D3')}</span>
                   </div>
                   <span className="text-xs text-green-600">08:00 ✓</span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded-lg bg-yellow-50 dark:bg-yellow-950/30 border border-yellow-200 dark:border-yellow-900/50 transition-all duration-300 hover:scale-[1.02] animate-pulse">
                   <div className="flex items-center gap-2">
                     <Bell className="w-4 h-4 text-yellow-500" />
-                    <span className="text-sm font-medium text-foreground">Омега-3</span>
+                    <span className="text-sm font-medium text-foreground">{t('paywall.original.omega3', 'Омега-3')}</span>
                   </div>
-                  <span className="text-xs text-yellow-600">Сейчас!</span>
+                  <span className="text-xs text-yellow-600">{t('paywall.original.now', 'Сейчас!')}</span>
                 </div>
               </div>
               <div className="mt-3 flex items-center gap-2 text-xs">
                 <Zap className="w-4 h-4 text-yellow-500 animate-pulse" />
-                <span className="text-muted-foreground">ИИ напоминает о приёме с учётом вашего расписания</span>
+                <span className="text-muted-foreground">{t('paywall.original.aiReminder', 'ИИ напоминает о приёме с учётом вашего расписания')}</span>
               </div>
             </Card>
 
@@ -417,15 +429,15 @@ const Paywall = () => {
                 style={getDelay(7, 200)}
               >
                 <Activity className="w-6 h-6 text-health-activity mb-2 transition-transform duration-300 hover:scale-110" />
-                <h3 className="font-semibold text-foreground text-sm">Трекер активности</h3>
+                <h3 className="font-semibold text-foreground text-sm">{t('paywall.original.activityTracker', 'Трекер активности')}</h3>
                 <div className="mt-2 space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="text-muted-foreground">Шаги</span>
+                    <span className="text-muted-foreground">{t('paywall.original.steps', 'Шаги')}</span>
                     <span className="font-medium text-health-activity">8,542</span>
                   </div>
                   <Progress value={85} className="h-1.5 transition-all duration-1000" />
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-2">Цели, графики, аналитика</p>
+                <p className="text-[10px] text-muted-foreground mt-2">{t('paywall.original.goalsCharts', 'Цели, графики, аналитика')}</p>
               </Card>
               
               <Card 
@@ -433,12 +445,12 @@ const Paywall = () => {
                 style={getDelay(8, 200)}
               >
                 <Dumbbell className="w-6 h-6 text-health-exercise mb-2 transition-transform duration-300 hover:scale-110 hover:rotate-12" />
-                <h3 className="font-semibold text-foreground text-sm">100+ тренировок</h3>
+                <h3 className="font-semibold text-foreground text-sm">{t('paywall.original.workouts100', '100+ тренировок')}</h3>
                 <div className="mt-2 flex items-center gap-1">
                   <span className="text-2xl font-bold text-health-exercise">7</span>
-                  <span className="text-xs text-muted-foreground">дней подряд 🔥</span>
+                  <span className="text-xs text-muted-foreground">{t('paywall.original.daysInRow', 'дней подряд')} 🔥</span>
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-1">Персональные программы</p>
+                <p className="text-[10px] text-muted-foreground mt-1">{t('paywall.original.personalPrograms', 'Персональные программы')}</p>
               </Card>
             </div>
           </div>
@@ -451,11 +463,11 @@ const Paywall = () => {
             style={getDelay(9, 200)}
           >
             <Quote className="w-5 h-5 text-primary" />
-            Что говорят пользователи
+            {t('paywall.original.testimonialTitle', 'Что говорят пользователи')}
           </h2>
           
           <div className="space-y-3">
-            {testimonials.map((t, i) => (
+            {testimonials.map((tItem, i) => (
               <Card 
                 key={i} 
                 className={`p-4 border border-border/50 transition-all duration-500 hover:shadow-lg hover:scale-[1.01] hover:border-primary/30 ${isVisible ? 'animate-slide-in-bottom' : 'opacity-0'}`}
@@ -463,20 +475,20 @@ const Paywall = () => {
               >
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center text-primary-foreground font-bold text-sm transition-transform duration-300 hover:scale-110">
-                    {t.avatar}
+                    {tItem.avatar}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-medium text-foreground text-sm">{t.name}</span>
+                      <span className="font-medium text-foreground text-sm">{tItem.name}</span>
                       <div className="flex">
-                        {[...Array(t.rating)].map((_, j) => (
+                        {[...Array(tItem.rating)].map((_, j) => (
                           <Star key={j} className="w-3 h-3 text-yellow-500 fill-yellow-500 transition-transform duration-200 hover:scale-125" />
                         ))}
                       </div>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1">{t.text}</p>
+                    <p className="text-sm text-muted-foreground mt-1">{tItem.text}</p>
                     <Badge className="mt-2 bg-green-500/10 text-green-600 border-0 text-xs">
-                      {t.result}
+                      {tItem.result}
                     </Badge>
                   </div>
                 </div>
@@ -490,15 +502,15 @@ const Paywall = () => {
           className={`space-y-3 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}
           style={getDelay(13, 200)}
         >
-          <h2 className="text-xl font-bold text-foreground">Сравнение планов</h2>
+          <h2 className="text-xl font-bold text-foreground">{t('paywall.original.comparePlans', 'Сравнение планов')}</h2>
           
           <Card className="overflow-hidden">
             <div className="grid grid-cols-3 gap-0 text-center text-sm font-medium bg-muted/50 p-2">
-              <div className="text-muted-foreground">Функция</div>
-              <div className="text-muted-foreground">Бесплатно</div>
+              <div className="text-muted-foreground">{t('paywall.original.feature', 'Функция')}</div>
+              <div className="text-muted-foreground">{t('paywall.original.free', 'Бесплатно')}</div>
               <div className="text-primary flex items-center justify-center gap-1">
                 <Crown className="w-3 h-3" />
-                Премиум
+                {t('paywall.original.premium', 'Премиум')}
               </div>
             </div>
             <div className="divide-y divide-border">
@@ -530,8 +542,8 @@ const Paywall = () => {
           style={getDelay(14, 200)}
         >
           <div className="text-center">
-            <h2 className="text-xl font-bold text-foreground">Выберите свой план</h2>
-            <p className="text-sm text-muted-foreground mt-1">7 дней бесплатно, отмена в любой момент</p>
+            <h2 className="text-xl font-bold text-foreground">{t('paywall.original.choosePlan', 'Выберите свой план')}</h2>
+            <p className="text-sm text-muted-foreground mt-1">{t('paywall.original.trialInfo', '7 дней бесплатно, отмена в любой момент')}</p>
           </div>
           
           <div className="grid grid-cols-1 gap-3">
@@ -545,11 +557,11 @@ const Paywall = () => {
               }`}
             >
               <Badge className="absolute -top-2.5 left-4 bg-gradient-to-r from-yellow-500 to-orange-500 text-white border-0 animate-pulse">
-                🔥 Самый выгодный
+                🔥 {t('paywall.original.bestValue', 'Самый выгодный')}
               </Badge>
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-sm text-muted-foreground">Годовой план</span>
+                  <span className="text-sm text-muted-foreground">{t('paywall.original.yearlyPlan', 'Годовой план')}</span>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-3xl font-bold text-foreground">{fmt(plans.yearly.price)}</span>
                     <span className="text-sm text-muted-foreground line-through">{fmt(plans.yearly.originalPrice)}</span>
@@ -580,7 +592,7 @@ const Paywall = () => {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-sm text-muted-foreground">Ежемесячно</span>
+                  <span className="text-sm text-muted-foreground">{t('paywall.original.monthlyPlan', 'Ежемесячно')}</span>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-2xl font-bold text-foreground">{fmt(plans.monthly.price)}</span>
                     <span className="text-sm text-muted-foreground line-through">{fmt(plans.monthly.originalPrice)}</span>
@@ -624,26 +636,25 @@ const Paywall = () => {
             <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer" 
                   style={{ backgroundSize: '200% 100%' }} />
             <span className="flex items-center gap-2 relative z-10">
-              Начать бесплатно
+              {t('paywall.original.startFree', 'Начать бесплатно')}
               <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </Button>
           
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <Lock className="w-3 h-3" />
-            <span>Безопасная оплата • Отмена в любое время</span>
+            <span>{t('paywall.original.securePayment', 'Безопасная оплата • Отмена в любое время')}</span>
           </div>
           
           <button 
             onClick={handleClose}
             className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
           >
-            Продолжить бесплатно с ограничениями
+            {t('paywall.original.continueFree', 'Продолжить бесплатно с ограничениями')}
           </button>
           
           <p className="text-[10px] text-center text-muted-foreground">
-            Нажимая "Начать бесплатно", вы соглашаетесь с <span className="underline cursor-pointer hover:text-foreground transition-colors">Условиями</span> и <span className="underline cursor-pointer hover:text-foreground transition-colors">Политикой конфиденциальности</span>. 
-            После 7-дневного бесплатного периода взимается плата согласно выбранному плану.
+            {t('paywall.original.termsText', 'Нажимая "Начать бесплатно", вы соглашаетесь с Условиями и Политикой конфиденциальности. После 7-дневного бесплатного периода взимается плата согласно выбранному плану.')}
           </p>
         </div>
       </div>
