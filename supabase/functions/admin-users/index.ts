@@ -54,11 +54,12 @@ Deno.serve(async (req) => {
 
       const userIds = authUsers.users.map((u) => u.id);
 
-      const [profilesRes, subsRes, rolesRes, ticketsRes] = await Promise.all([
+      const [profilesRes, subsRes, rolesRes, ticketsRes, closedTicketsRes] = await Promise.all([
         supabaseAdmin.from("profiles").select("*").in("user_id", userIds),
         supabaseAdmin.from("subscriptions").select("*").in("user_id", userIds),
         supabaseAdmin.from("user_roles").select("*").in("user_id", userIds),
         supabaseAdmin.from("tickets").select("id, user_id, doctor_id, status, created_at, updated_at").in("user_id", userIds).eq("status", "open"),
+        supabaseAdmin.from("tickets").select("id, user_id, doctor_id, status, created_at, updated_at").in("user_id", userIds).eq("status", "closed").order("updated_at", { ascending: false }),
       ]);
 
       const profilesMap = new Map((profilesRes.data || []).map((p) => [p.user_id, p]));
@@ -72,6 +73,11 @@ Deno.serve(async (req) => {
       for (const t of ticketsRes.data || []) {
         if (!ticketsMap.has(t.user_id)) ticketsMap.set(t.user_id, []);
         ticketsMap.get(t.user_id).push(t);
+      }
+      const closedTicketsMap = new Map();
+      for (const t of closedTicketsRes.data || []) {
+        if (!closedTicketsMap.has(t.user_id)) closedTicketsMap.set(t.user_id, []);
+        closedTicketsMap.get(t.user_id).push(t);
       }
 
       let users = authUsers.users.map((u) => {
@@ -91,6 +97,7 @@ Deno.serve(async (req) => {
           has_premium: !!activeSub,
           subscription: activeSub || null,
           open_tickets: openTickets,
+          closed_tickets: closedTicketsMap.get(u.id) || [],
         };
       });
 
