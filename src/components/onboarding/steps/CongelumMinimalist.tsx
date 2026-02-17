@@ -28,7 +28,7 @@ export default function CongelumMinimalist({ onContinue }: Props) {
   return (
     <div className="flex-1 flex flex-col overflow-y-auto -mx-5 px-5 pb-24 items-center justify-start">
       <div className="w-full max-w-sm">
-        <CongelumPersonalBadge />
+        <CongelumPersonalBadge variant="minimalist" />
       </div>
 
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-sm space-y-5">
