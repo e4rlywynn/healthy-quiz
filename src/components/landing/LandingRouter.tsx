@@ -1,8 +1,11 @@
 import { useABTest } from '@/hooks/useABTest';
 import LandingPage from '@/components/landing/LandingPage';
 import LandingMinimalist from '@/components/landing/LandingMinimalist';
-import LandingVideoFocus from '@/components/landing/LandingVideoFocus';
 import LandingSocialProof from '@/components/landing/LandingSocialProof';
+import LandingStorytelling from '@/components/landing/LandingStorytelling';
+import LandingGamification from '@/components/landing/LandingGamification';
+import LandingAuthority from '@/components/landing/LandingAuthority';
+import LandingUrgency from '@/components/landing/LandingUrgency';
 
 const LandingRouter = () => {
   const { variant, loading } = useABTest('landing');
@@ -17,8 +20,11 @@ const LandingRouter = () => {
 
   switch (variant) {
     case 'minimalist': return <LandingMinimalist />;
-    case 'video_focus': return <LandingVideoFocus />;
     case 'social_proof': return <LandingSocialProof />;
+    case 'storytelling': return <LandingStorytelling />;
+    case 'gamification': return <LandingGamification />;
+    case 'authority': return <LandingAuthority />;
+    case 'urgency': return <LandingUrgency />;
     default: return <LandingPage />;
   }
 };
