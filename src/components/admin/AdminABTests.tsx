@@ -17,6 +17,10 @@ const PaywallOriginal = lazy(() => import('@/pages/Paywall'));
 const PaywallAggressive = lazy(() => import('@/components/paywall/PaywallAggressive'));
 const PaywallSoft = lazy(() => import('@/components/paywall/PaywallSoft'));
 const PaywallStorytelling = lazy(() => import('@/components/paywall/PaywallStorytelling'));
+const CongelumOriginal = lazy(() => import('@/components/onboarding/steps/StepProductRecommendation'));
+const CongelumScientific = lazy(() => import('@/components/onboarding/steps/CongelumScientific'));
+const CongelumEmotional = lazy(() => import('@/components/onboarding/steps/CongelumEmotional'));
+const CongelumPremium = lazy(() => import('@/components/onboarding/steps/CongelumPremium'));
 
 const variantComponents: Record<string, Record<string, React.LazyExoticComponent<React.ComponentType>>> = {
   landing: {
@@ -30,6 +34,12 @@ const variantComponents: Record<string, Record<string, React.LazyExoticComponent
     aggressive: PaywallAggressive,
     soft: PaywallSoft,
     storytelling: PaywallStorytelling,
+  },
+  congelum: {
+    original: CongelumOriginal,
+    scientific: CongelumScientific,
+    emotional: CongelumEmotional,
+    premium: CongelumPremium,
   },
 };
 
@@ -176,6 +186,43 @@ const VariantPreview = ({ page, variantKey }: { page: string; variantKey: string
         </div>
       ),
     },
+    congelum: {
+      original: (
+        <div className="w-full h-full bg-gradient-to-br from-primary/10 to-accent/10 rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="w-8 h-5 rounded bg-primary/15 border border-primary/20" />
+          <div className="w-10 h-1 bg-foreground/15 rounded" />
+          <div className="flex gap-0.5">{[1,2].map(i=><div key={i} className="w-4 h-2.5 rounded bg-card border border-border/50" />)}</div>
+          <div className="w-8 h-2 bg-primary/40 rounded mt-0.5" />
+        </div>
+      ),
+      scientific: (
+        <div className="w-full h-full bg-gradient-to-b from-background to-primary/5 rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="w-4 h-4 rounded-full bg-primary/15 flex items-center justify-center text-[6px]">🔬</div>
+          <div className="w-10 h-3 rounded bg-primary/10 border border-primary/15" />
+          <div className="flex gap-0.5 mt-0.5">{[1,2,3,4].map(i=><div key={i} className="w-2 h-2 rounded bg-muted" />)}</div>
+        </div>
+      ),
+      emotional: (
+        <div className="w-full h-full bg-gradient-to-b from-accent/10 to-background rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="text-[8px]">🌅</div>
+          <div className="w-9 h-1 bg-foreground/15 rounded" />
+          {[1,2,3].map(i=>(
+            <div key={i} className="w-full flex items-center gap-0.5 px-0.5">
+              <div className="w-1 h-1 text-[4px]">❝</div>
+              <div className="flex-1 h-0.5 bg-foreground/8 rounded" />
+            </div>
+          ))}
+        </div>
+      ),
+      premium: (
+        <div className="w-full h-full bg-gradient-to-b from-background to-muted/30 rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="text-[8px]">👑</div>
+          <div className="w-8 h-5 rounded bg-muted border border-border/50" />
+          <div className="flex gap-0.5 mt-0.5">{[1,2,3].map(i=><div key={i} className="w-3 h-2 rounded bg-card border border-border/30" />)}</div>
+          <div className="w-8 h-2 bg-gradient-to-r from-amber-500/30 to-amber-600/30 rounded mt-0.5" />
+        </div>
+      ),
+    },
   };
 
   const preview = previews[page]?.[variantKey];
@@ -259,7 +306,7 @@ export const AdminABTests = () => {
 
     for (const t of testsData) {
       const variantStats: VariantStats[] = [];
-      const conversionEvent = t.page === 'paywall' ? 'paywall_subscribe' : 'registration';
+      const conversionEvent = t.page === 'paywall' ? 'paywall_subscribe' : t.page === 'congelum' ? 'phone_entered' : 'registration';
 
       for (const v of t.variants) {
         // Count impressions (page_visit with matching variant)
@@ -319,7 +366,12 @@ export const AdminABTests = () => {
     }
   };
 
-  const pageLabel = (page: string) => page === 'landing' ? '🏠 Лендинг' : '💎 Пейволл';
+  const pageLabel = (page: string) => {
+    if (page === 'landing') return '🏠 Лендинг';
+    if (page === 'paywall') return '💎 Пейволл';
+    if (page === 'congelum') return '💊 Congelum';
+    return page;
+  };
 
   if (loading) {
     return (
