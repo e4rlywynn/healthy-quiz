@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -33,7 +33,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRegion } from "@/hooks/useRegion";
 import { useHomeLayout } from "@/hooks/useHomeLayout";
 import { getRegionalPricing, formatPrice } from "@/lib/regionalPricing";
-import { supabase } from "@/integrations/supabase/client";
+import { useSubscription } from "@/hooks/useSubscription";
 import LandingRouter from "@/components/landing/LandingRouter";
 
 /* ── Classic Layout (original) ── */
@@ -215,14 +215,7 @@ function BentoHome({ hasSubscription }: { hasSubscription: boolean | null }) {
 const Index = () => {
   const { user, loading } = useAuth();
   const { layout } = useHomeLayout();
-  const [hasSubscription, setHasSubscription] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    if (!user) return;
-    supabase.rpc('has_active_subscription', { _user_id: user.id }).then(({ data }) => {
-      setHasSubscription(!!data);
-    });
-  }, [user]);
+  const { hasSubscription } = useSubscription();
 
   if (loading) {
     return (
