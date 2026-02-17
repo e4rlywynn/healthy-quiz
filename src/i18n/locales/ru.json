@@ -201,8 +201,8 @@
     "addSteps": "Добавьте минимум 1000 шагов",
     "logWellbeing": "Отметить самочувствие",
     "fillDiary": "Заполните дневник здоровья",
-    "bookConsultation": "Записаться к врачу",
-    "bookConsultationDesc": "Запишитесь на консультацию к своему врачу",
+    "bookConsultation": "Написать врачу",
+    "bookConsultationDesc": "Задайте вопрос вашему врачу",
     "taskCompleted": "Задание выполнено! 🎉",
     "allCompleted": "Все задания выполнены! 🏆",
     "greatJob": "Отличная работа! Вы на пути к здоровью!"

@@ -133,7 +133,7 @@ export const ONETIME_TASKS: PlanTask[] = [
   {
     id: 'consultation',
     time: '15:00',
-    title: 'Записаться к врачу',
+    title: 'Написать врачу',
     description: 'Ортопед/Ревматолог',
     type: 'consultation',
     icon: '🩺',

@@ -262,13 +262,22 @@ const Consultations = () => {
     return names[index % names.length];
   };
 
+  // Only show these specializations for now
+  const allowedSpecs = ['терапевт', 'кардиолог', 'офтальмолог', 'диетолог', 'ортопед', 'эндокринолог',
+    'therapist', 'cardiologist', 'ophthalmologist', 'nutritionist', 'orthopedist', 'endocrinologist'];
+
   const fetchData = async () => {
     const [specsRes, docsRes] = await Promise.all([
       supabase.from('specializations').select('*').order('name'),
       supabase.from('doctors').select('*').order('name')
     ]);
 
-    if (specsRes.data) setSpecializations(specsRes.data);
+    if (specsRes.data) {
+      const filtered = specsRes.data.filter(s => 
+        allowedSpecs.some(a => s.name.toLowerCase().includes(a))
+      );
+      setSpecializations(filtered);
+    }
     if (docsRes.data) setDoctors(docsRes.data);
     setLoading(false);
   };

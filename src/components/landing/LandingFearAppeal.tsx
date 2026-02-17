@@ -83,7 +83,7 @@ const LandingFearAppeal = () => {
           <img src={doctor.image} alt="" className="w-10 h-10 rounded-lg object-cover" />
           <div className="flex-1">
             <p className="text-sm font-bold text-foreground">{doctor.name}</p>
-            <p className="text-xs text-muted-foreground">{t('landing.fearAppeal.expertHint', 'Проведёт бесплатный видео-анализ вашего случая')}</p>
+            <p className="text-xs text-muted-foreground">{t('landing.fearAppeal.expertHint', 'Проведёт бесплатный экспертный анализ вашего случая')}</p>
           </div>
         </motion.div>
 
