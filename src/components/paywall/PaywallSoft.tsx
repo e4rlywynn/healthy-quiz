@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { trackEvent } from '@/lib/analytics';
 import { useRegion } from '@/hooks/useRegion';
 import { getRegionalPricing, formatPrice } from '@/lib/regionalPricing';
@@ -10,6 +11,7 @@ import { motion } from 'framer-motion';
 
 const PaywallSoft = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { region } = useRegion();
   const pricing = getRegionalPricing(region);
   const fmt = (v: number) => formatPrice(v, pricing.currencySymbol, pricing.currency);
@@ -25,11 +27,11 @@ const PaywallSoft = () => {
   };
 
   const benefits = [
-    'Консультации врачей без ожидания',
-    'Умные напоминания о лекарствах',
-    'Персональные программы тренировок',
-    'Детальная аналитика здоровья',
-    'Поддержка сообщества экспертов',
+    t('paywall.soft.benefit1', 'Консультации врачей без ожидания'),
+    t('paywall.soft.benefit2', 'Умные напоминания о лекарствах'),
+    t('paywall.soft.benefit3', 'Персональные программы тренировок'),
+    t('paywall.soft.benefit4', 'Детальная аналитика здоровья'),
+    t('paywall.soft.benefit5', 'Поддержка сообщества экспертов'),
   ];
 
   return (
@@ -52,10 +54,10 @@ const PaywallSoft = () => {
             <Heart className="w-10 h-10 text-primary" />
           </div>
           <h1 className="text-2xl font-bold text-foreground leading-tight">
-            Ваше здоровье заслуживает внимания
+            {t('paywall.soft.title', 'Ваше здоровье заслуживает внимания')}
           </h1>
           <p className="text-muted-foreground leading-relaxed">
-            Попробуйте Премиум бесплатно в течение 7 дней. Без обязательств — отмените в любой момент.
+            {t('paywall.soft.subtitle', 'Попробуйте Премиум бесплатно в течение 7 дней. Без обязательств — отмените в любой момент.')}
           </p>
         </motion.div>
 
@@ -92,10 +94,10 @@ const PaywallSoft = () => {
                 <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
               ))}
             </div>
-            <p className="text-xs text-muted-foreground mb-3">4.9 из 5 • 50 000+ пользователей</p>
-            <p className="text-sm text-muted-foreground">от</p>
+            <p className="text-xs text-muted-foreground mb-3">{t('paywall.soft.ratingInfo', '4.9 из 5 • 50 000+ пользователей')}</p>
+            <p className="text-sm text-muted-foreground">{t('paywall.soft.from', 'от')}</p>
             <p className="text-3xl font-bold text-foreground">{pricing.yearly.perDay}</p>
-            <p className="text-sm text-muted-foreground mt-1">при годовой подписке</p>
+            <p className="text-sm text-muted-foreground mt-1">{t('paywall.soft.yearlyNote', 'при годовой подписке')}</p>
           </Card>
         </motion.div>
 
@@ -110,20 +112,20 @@ const PaywallSoft = () => {
             onClick={handleSubscribe}
             className="w-full h-14 text-base font-semibold rounded-2xl group"
           >
-            Попробовать 7 дней бесплатно
+            {t('paywall.soft.cta', 'Попробовать 7 дней бесплатно')}
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>
 
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <Shield className="w-3 h-3" />
-            Гарантия возврата 30 дней • Отмена в любой момент
+            {t('paywall.soft.guaranteeCancel', 'Гарантия возврата 30 дней • Отмена в любой момент')}
           </div>
 
           <button
             onClick={() => { trackEvent('paywall_dismiss', { ab_variant: 'soft' }); navigate('/'); }}
             className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors text-center"
           >
-            Может быть позже
+            {t('paywall.soft.later', 'Может быть позже')}
           </button>
         </motion.div>
       </div>
