@@ -1,12 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
-import { 
-  Users, UserPlus, Eye, Phone, Crown, CreditCard, XCircle, RefreshCw,
-  TrendingUp, ArrowRight, BarChart3, Calendar
-} from 'lucide-react';
+import { RefreshCw, TrendingUp, BarChart3, Calendar } from 'lucide-react';
 
 interface RetentionData {
   cohort: string;
@@ -22,89 +19,116 @@ interface QuizStep {
   dropRate: string;
 }
 
+interface CachedData {
+  retention: RetentionData[];
+  quizSteps: QuizStep[];
+  fetchedAt: number;
+}
+
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+
 export const AdminStatistics = () => {
   const [loading, setLoading] = useState(true);
   const [retention, setRetention] = useState<RetentionData[]>([]);
   const [quizSteps, setQuizSteps] = useState<QuizStep[]>([]);
-  const [period, setPeriod] = useState<'week' | 'month' | 'all'>('all');
+  const cacheRef = useRef<CachedData | null>(null);
 
-  const fetchAll = async () => {
+  const fetchAll = async (force = false) => {
+    // Use cache if fresh
+    if (!force && cacheRef.current && Date.now() - cacheRef.current.fetchedAt < CACHE_TTL) {
+      setRetention(cacheRef.current.retention);
+      setQuizSteps(cacheRef.current.quizSteps);
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     try {
-      await Promise.all([fetchRetention(), fetchQuizHeatmap()]);
+      const [retData, quizData] = await Promise.all([fetchRetention(), fetchQuizHeatmap()]);
+      setRetention(retData);
+      setQuizSteps(quizData);
+      cacheRef.current = { retention: retData, quizSteps: quizData, fetchedAt: Date.now() };
     } catch (e) { console.error(e); }
     setLoading(false);
   };
 
-  const fetchRetention = async () => {
-    // Get registrations grouped by date
+  const fetchRetention = async (): Promise<RetentionData[]> => {
     const { data: regs } = await (supabase.from('analytics_events') as any)
       .select('created_at, user_id')
       .eq('event_type', 'registration')
       .order('created_at', { ascending: true });
 
-    if (!regs || regs.length === 0) {
-      setRetention([]);
-      return;
-    }
+    if (!regs || regs.length === 0) return [];
 
     // Group by week cohorts
-    const cohortMap = new Map<string, { users: Set<string>; dates: Map<string, Set<string>> }>();
-    
+    const cohortMap = new Map<string, { users: Set<string>; startDate: Date }>();
+
     for (const reg of regs) {
       const regDate = new Date(reg.created_at);
       const weekStart = new Date(regDate);
       weekStart.setDate(weekStart.getDate() - weekStart.getDay());
       const cohortKey = weekStart.toISOString().split('T')[0];
-      
+
       if (!cohortMap.has(cohortKey)) {
-        cohortMap.set(cohortKey, { users: new Set(), dates: new Map() });
+        cohortMap.set(cohortKey, { users: new Set(), startDate: weekStart });
       }
       if (reg.user_id) {
         cohortMap.get(cohortKey)!.users.add(reg.user_id);
       }
     }
 
-    // Get all page_visit events per user
+    const sortedCohorts = Array.from(cohortMap.entries()).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 6);
+
+    // Collect all user IDs from cohorts to filter visits
+    const allUserIds = new Set<string>();
+    for (const [, cohort] of sortedCohorts) {
+      cohort.users.forEach(uid => allUserIds.add(uid));
+    }
+
+    if (allUserIds.size === 0) return [];
+
+    // Fetch visits only for cohort users (limited)
+    const userIdArray = Array.from(allUserIds);
     const { data: visits } = await (supabase.from('analytics_events') as any)
       .select('created_at, user_id')
       .eq('event_type', 'page_visit')
-      .not('user_id', 'is', null);
+      .in('user_id', userIdArray)
+      .limit(5000);
 
-    // Calculate retention for each cohort
     const retentionData: RetentionData[] = [];
-    const sortedCohorts = Array.from(cohortMap.entries()).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 6);
 
     for (const [cohortKey, cohort] of sortedCohorts) {
       const cohortDate = new Date(cohortKey);
       const d0 = cohort.users.size;
-      
-      let d1 = 0, d7 = 0, d30 = 0;
-      
+
+      const d1Users = new Set<string>();
+      const d7Users = new Set<string>();
+      const d30Users = new Set<string>();
+
       if (visits) {
         for (const visit of visits) {
           if (!cohort.users.has(visit.user_id)) continue;
-          const visitDate = new Date(visit.created_at);
-          const daysDiff = Math.floor((visitDate.getTime() - cohortDate.getTime()) / (1000 * 60 * 60 * 24));
-          if (daysDiff === 1) d1++;
-          if (daysDiff === 7) d7++;
-          if (daysDiff === 30) d30++;
+          const daysDiff = Math.floor((new Date(visit.created_at).getTime() - cohortDate.getTime()) / (1000 * 60 * 60 * 24));
+          // Ranges: D1 = day 1-2, D7 = day 3-7, D30 = day 8-30
+          if (daysDiff >= 1 && daysDiff <= 2) d1Users.add(visit.user_id);
+          if (daysDiff >= 3 && daysDiff <= 7) d7Users.add(visit.user_id);
+          if (daysDiff >= 8 && daysDiff <= 30) d30Users.add(visit.user_id);
         }
       }
 
       retentionData.push({
         cohort: cohortKey,
         d0,
-        d1: d0 > 0 ? Math.round((d1 / d0) * 100) : 0,
-        d7: d0 > 0 ? Math.round((d7 / d0) * 100) : 0,
-        d30: d0 > 0 ? Math.round((d30 / d0) * 100) : 0,
+        d1: d0 > 0 ? Math.round((d1Users.size / d0) * 100) : 0,
+        d7: d0 > 0 ? Math.round((d7Users.size / d0) * 100) : 0,
+        d30: d0 > 0 ? Math.round((d30Users.size / d0) * 100) : 0,
       });
     }
 
-    setRetention(retentionData);
+    return retentionData;
   };
 
-  const fetchQuizHeatmap = async () => {
+  const fetchQuizHeatmap = async (): Promise<QuizStep[]> => {
     const stepNames = [
       'welcome', 'gender', 'age_range', 'body_type', 'goals', 'joint_goals',
       'symptoms', 'problem_areas', 'pain_time', 'movement_limitations',
@@ -136,10 +160,10 @@ export const AdminStatistics = () => {
       prevViews = views;
     }
 
-    setQuizSteps(stepData);
+    return stepData;
   };
 
-  useEffect(() => { fetchAll(); }, [period]);
+  useEffect(() => { fetchAll(); }, []);
 
   const retentionColor = (val: number) => {
     if (val >= 50) return 'bg-green-500/30 text-green-700';
@@ -172,7 +196,7 @@ export const AdminStatistics = () => {
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <BarChart3 className="w-5 h-5" /> Аналитика
         </h2>
-        <Button variant="ghost" size="sm" onClick={fetchAll}><RefreshCw className="w-4 h-4" /></Button>
+        <Button variant="ghost" size="sm" onClick={() => fetchAll(true)}><RefreshCw className="w-4 h-4" /></Button>
       </div>
 
       {/* Cohort Retention */}
@@ -231,7 +255,7 @@ export const AdminStatistics = () => {
           <p className="text-sm text-muted-foreground text-center py-4">Нет данных по шагам квиза</p>
         ) : (
           <div className="space-y-1">
-            {quizSteps.filter(s => s.views > 0).map((step, i) => {
+            {quizSteps.filter(s => s.views > 0).map((step) => {
               const maxViews = quizSteps[0]?.views || 1;
               const barWidth = (step.views / maxViews) * 100;
               return (
