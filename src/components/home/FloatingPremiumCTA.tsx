@@ -30,13 +30,13 @@ export function FloatingPremiumCTA() {
         <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
           <Crown className="w-5 h-5 text-white" />
         </div>
-        <div className="flex-1 text-left min-w-0">
-          <span className="text-white font-bold text-sm block leading-tight">
-            {t("paywall.premiumBannerTitle", "Разблокируйте Premium")}
-          </span>
-          <div className="flex items-center gap-2 mt-0.5">
-            <span className="text-white/50 text-xs line-through">
-              {fmt(pricing.monthly.originalPrice)}
+          <div className="flex-1 text-left min-w-0">
+            <span className="text-white font-bold text-sm block leading-tight">
+              {t("paywall.premiumBannerTitle", "Unlock Premium")}
+            </span>
+            <div className="flex items-center gap-2 mt-0.5">
+              <span className="text-white/50 text-xs line-through">
+                {fmt(pricing.monthly.originalPrice)}
             </span>
             <span className="text-white font-semibold text-xs">
               {fmt(pricing.monthly.price)}{t("paywall.perMonth", "/мес")}
