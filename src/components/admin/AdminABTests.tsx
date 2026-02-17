@@ -98,19 +98,181 @@ const VariantFullPreview = ({
   );
 };
 
-/* ── Simple dot preview for any variant ── */
+/* ── Wireframe preview thumbnails per variant ── */
+const variantMeta: Record<string, Record<string, { icon: string; accent: string; layout: 'hero' | 'list' | 'cards' | 'split' | 'minimal' | 'timer' | 'grid' | 'story' | 'badge' | 'compare' | 'science' }>> = {
+  landing: {
+    original: { icon: '🏠', accent: '210,60%,55%', layout: 'hero' },
+    minimalist: { icon: '◻️', accent: '0,0%,40%', layout: 'minimal' },
+    social_proof: { icon: '⭐', accent: '45,90%,55%', layout: 'cards' },
+    storytelling: { icon: '📖', accent: '280,50%,55%', layout: 'story' },
+    urgency: { icon: '⏰', accent: '0,75%,55%', layout: 'timer' },
+    benefit_list: { icon: '✅', accent: '140,60%,45%', layout: 'list' },
+    before_after: { icon: '↔️', accent: '30,80%,55%', layout: 'split' },
+    quiz_teaser: { icon: '❓', accent: '260,60%,60%', layout: 'cards' },
+    trust_signals: { icon: '🛡️', accent: '210,70%,50%', layout: 'badge' },
+    fear_appeal: { icon: '⚠️', accent: '0,80%,50%', layout: 'story' },
+    comparison: { icon: '⚖️', accent: '200,50%,50%', layout: 'compare' },
+  },
+  paywall: {
+    original: { icon: '💎', accent: '260,60%,60%', layout: 'hero' },
+    aggressive: { icon: '🔥', accent: '15,85%,55%', layout: 'timer' },
+    soft: { icon: '🌿', accent: '150,50%,55%', layout: 'minimal' },
+    storytelling: { icon: '💬', accent: '280,45%,55%', layout: 'story' },
+    countdown: { icon: '⏳', accent: '0,70%,55%', layout: 'timer' },
+    social_proof: { icon: '👥', accent: '45,80%,55%', layout: 'cards' },
+    minimalist: { icon: '▫️', accent: '0,0%,35%', layout: 'minimal' },
+    guarantee: { icon: '✓', accent: '140,65%,45%', layout: 'badge' },
+    comparison: { icon: '📊', accent: '210,55%,50%', layout: 'compare' },
+    trial: { icon: '🎁', accent: '270,60%,60%', layout: 'hero' },
+    premium: { icon: '👑', accent: '45,90%,45%', layout: 'hero' },
+  },
+  congelum: {
+    original: { icon: '💊', accent: '160,55%,45%', layout: 'hero' },
+    scientific: { icon: '🔬', accent: '210,65%,50%', layout: 'science' },
+    emotional: { icon: '❤️', accent: '340,70%,55%', layout: 'story' },
+    premium: { icon: '✨', accent: '45,85%,45%', layout: 'hero' },
+    before_after: { icon: '📸', accent: '30,75%,55%', layout: 'split' },
+    doctor_endorsed: { icon: '🩺', accent: '170,55%,45%', layout: 'badge' },
+    ingredients: { icon: '🧬', accent: '140,50%,50%', layout: 'list' },
+    bundle: { icon: '📦', accent: '25,80%,55%', layout: 'grid' },
+    testimonial_wall: { icon: '💬', accent: '45,70%,55%', layout: 'cards' },
+    clinical: { icon: '📈', accent: '200,60%,50%', layout: 'science' },
+    minimalist: { icon: '○', accent: '0,0%,40%', layout: 'minimal' },
+  },
+};
+
 const VariantPreview = ({ page, variantKey }: { page: string; variantKey: string }) => {
-  // Generate a simple unique wireframe based on key hash
-  const hash = variantKey.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const hue = (hash * 37) % 360;
+  const meta = variantMeta[page]?.[variantKey] || { icon: '?', accent: '0,0%,60%', layout: 'hero' as const };
+  const bg = `hsl(${meta.accent})`;
+  const bgLight = `hsla(${meta.accent}, 0.15)`;
+  const bgMid = `hsla(${meta.accent}, 0.3)`;
+
+  const layouts: Record<string, React.ReactNode> = {
+    hero: (
+      <div className="flex flex-col items-center gap-[3px] w-full">
+        <div className="w-full h-[18px] rounded-sm" style={{ background: bgLight }} />
+        <div className="w-10 h-[4px] rounded-full bg-foreground/20" />
+        <div className="w-8 h-[3px] rounded-full bg-foreground/10" />
+        <div className="w-10 h-[6px] rounded-sm" style={{ background: bg }} />
+      </div>
+    ),
+    minimal: (
+      <div className="flex flex-col items-center gap-[4px] w-full justify-center">
+        <div className="w-8 h-[3px] rounded-full bg-foreground/15" />
+        <div className="w-6 h-[3px] rounded-full bg-foreground/10" />
+        <div className="w-8 h-[5px] rounded-sm border" style={{ borderColor: bg }} />
+      </div>
+    ),
+    list: (
+      <div className="flex flex-col gap-[3px] w-full">
+        {[0,1,2,3].map(i => (
+          <div key={i} className="flex items-center gap-1">
+            <div className="w-[5px] h-[5px] rounded-full flex-shrink-0" style={{ background: bg }} />
+            <div className="h-[3px] rounded-full bg-foreground/12 flex-1" />
+          </div>
+        ))}
+        <div className="w-full h-[5px] rounded-sm mt-auto" style={{ background: bg }} />
+      </div>
+    ),
+    cards: (
+      <div className="flex flex-col gap-[3px] w-full">
+        <div className="w-full h-[5px] rounded-full bg-foreground/15" />
+        <div className="grid grid-cols-2 gap-[2px]">
+          {[0,1,2,3].map(i => (
+            <div key={i} className="h-[10px] rounded-sm" style={{ background: i === 0 ? bgLight : 'hsla(0,0%,50%,0.08)' }} />
+          ))}
+        </div>
+      </div>
+    ),
+    split: (
+      <div className="flex gap-[2px] w-full h-full items-stretch">
+        <div className="flex-1 rounded-sm flex flex-col items-center justify-center gap-[2px]" style={{ background: 'hsla(0,70%,55%,0.12)' }}>
+          <div className="w-4 h-[8px] rounded-sm bg-foreground/10" />
+          <div className="text-[5px] text-foreground/30">До</div>
+        </div>
+        <div className="flex-1 rounded-sm flex flex-col items-center justify-center gap-[2px]" style={{ background: 'hsla(140,60%,45%,0.12)' }}>
+          <div className="w-4 h-[8px] rounded-sm" style={{ background: bgMid }} />
+          <div className="text-[5px] text-foreground/30">После</div>
+        </div>
+      </div>
+    ),
+    timer: (
+      <div className="flex flex-col items-center gap-[3px] w-full">
+        <div className="w-full h-[10px] rounded-sm flex items-center justify-center" style={{ background: bgLight }}>
+          <span className="text-[6px] font-bold" style={{ color: bg }}>00:00</span>
+        </div>
+        <div className="w-10 h-[4px] rounded-full bg-foreground/15" />
+        <div className="w-full h-[6px] rounded-sm animate-pulse" style={{ background: bg }} />
+      </div>
+    ),
+    grid: (
+      <div className="flex flex-col gap-[3px] w-full">
+        <div className="grid grid-cols-3 gap-[2px]">
+          {[0,1,2].map(i => (
+            <div key={i} className="h-[12px] rounded-sm" style={{ background: i === 0 ? bgMid : bgLight }} />
+          ))}
+        </div>
+        <div className="w-full h-[5px] rounded-sm" style={{ background: bg }} />
+        <div className="w-8 h-[3px] rounded-full bg-foreground/10 mx-auto" />
+      </div>
+    ),
+    story: (
+      <div className="flex flex-col gap-[3px] w-full">
+        <div className="flex items-center gap-1">
+          <div className="w-[8px] h-[8px] rounded-full" style={{ background: bgMid }} />
+          <div className="flex-1 h-[3px] rounded-full bg-foreground/12" />
+        </div>
+        <div className="w-full h-[3px] rounded-full bg-foreground/10" />
+        <div className="w-10 h-[3px] rounded-full bg-foreground/8" />
+        <div className="w-full h-[8px] rounded-sm" style={{ background: bgLight }} />
+        <div className="w-8 h-[5px] rounded-sm mx-auto" style={{ background: bg }} />
+      </div>
+    ),
+    badge: (
+      <div className="flex flex-col items-center gap-[3px] w-full">
+        <div className="w-[14px] h-[14px] rounded-full border-2 flex items-center justify-center" style={{ borderColor: bg }}>
+          <span className="text-[6px]">✓</span>
+        </div>
+        <div className="w-10 h-[3px] rounded-full bg-foreground/15" />
+        <div className="w-8 h-[3px] rounded-full bg-foreground/10" />
+        <div className="w-10 h-[5px] rounded-sm" style={{ background: bg }} />
+      </div>
+    ),
+    compare: (
+      <div className="flex flex-col gap-[2px] w-full">
+        <div className="grid grid-cols-2 gap-[2px]">
+          <div className="h-[4px] rounded-sm bg-foreground/15" />
+          <div className="h-[4px] rounded-sm" style={{ background: bgMid }} />
+        </div>
+        {[0,1,2].map(i => (
+          <div key={i} className="grid grid-cols-2 gap-[2px]">
+            <div className="h-[3px] rounded-full bg-foreground/8" />
+            <div className="h-[3px] rounded-full" style={{ background: bgLight }} />
+          </div>
+        ))}
+        <div className="w-full h-[5px] rounded-sm mt-auto" style={{ background: bg }} />
+      </div>
+    ),
+    science: (
+      <div className="flex flex-col gap-[3px] w-full">
+        <div className="w-full h-[14px] rounded-sm relative overflow-hidden" style={{ background: bgLight }}>
+          <svg className="w-full h-full" viewBox="0 0 50 14" preserveAspectRatio="none">
+            <polyline points="0,12 10,10 20,7 30,4 40,3 50,1" fill="none" stroke={bg} strokeWidth="1.5" />
+          </svg>
+        </div>
+        <div className="w-8 h-[3px] rounded-full bg-foreground/12" />
+        <div className="w-10 h-[5px] rounded-sm" style={{ background: bg }} />
+      </div>
+    ),
+  };
 
   return (
     <div className="w-16 h-20 rounded-lg border border-border overflow-hidden flex-shrink-0 shadow-sm">
-      <div className="w-full h-full bg-background rounded flex flex-col items-center justify-center gap-0.5 p-1">
-        <div className="w-4 h-4 rounded-full" style={{ background: `hsl(${hue}, 40%, 80%)` }} />
-        <div className="w-10 h-1 bg-foreground/15 rounded" />
-        <div className="w-8 h-1 bg-foreground/10 rounded" />
-        <div className="w-8 h-2 rounded" style={{ background: `hsl(${hue}, 50%, 70%)` }} />
+      <div className="w-full h-full bg-background rounded flex flex-col p-1.5 gap-0 relative">
+        <span className="text-[8px] absolute top-0.5 right-0.5 leading-none">{meta.icon}</span>
+        <div className="flex-1 flex flex-col justify-center">
+          {layouts[meta.layout]}
+        </div>
       </div>
     </div>
   );
