@@ -17,7 +17,8 @@ export type AnalyticsEvent =
   | 'phone_entered'        // Номер телефона введён
   | 'paywall_view'         // Просмотр пейволла
   | 'paywall_subscribe'    // Подписка после пейволла
-  | 'paywall_dismiss';     // Отказ от пейволла
+  | 'paywall_dismiss'      // Отказ от пейволла
+  | 'quiz_step_view';      // Просмотр шага квиза
 
 export const trackEvent = async (
   eventType: AnalyticsEvent,

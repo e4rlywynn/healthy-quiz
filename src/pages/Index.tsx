@@ -27,6 +27,7 @@ import { HeroMotivation } from "@/components/home/HeroMotivation";
 import { TodayPlanCarousel } from "@/components/home/TodayPlanCarousel";
 import { LargeFeatureCards } from "@/components/home/LargeFeatureCards";
 import { BentoGrid } from "@/components/home/BentoGrid";
+import GamificationCard from "@/components/home/GamificationCard";
 import { useDailyProgress } from "@/hooks/useDailyProgress";
 import { useAuth } from "@/hooks/useAuth";
 import { useRegion } from "@/hooks/useRegion";
@@ -91,7 +92,10 @@ function ClassicHome({ hasSubscription }: { hasSubscription: boolean | null }) {
       )}
 
       <div className="px-6 pt-4 pb-2">
-        <div className="max-w-lg mx-auto"><DailyTasks /></div>
+        <div className="max-w-lg mx-auto space-y-4">
+          <GamificationCard />
+          <DailyTasks />
+        </div>
       </div>
 
       <div className="px-6 pb-4">
@@ -152,6 +156,7 @@ function DashboardHome({ hasSubscription }: { hasSubscription: boolean | null })
   return (
     <div className="max-w-lg mx-auto px-5 pt-5 space-y-6 pb-20">
       <GreetingHeader />
+      <GamificationCard />
       <DailyRingProgress />
       <DailyTasks />
       <div className="grid grid-cols-2 gap-3">
