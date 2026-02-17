@@ -9,7 +9,7 @@ import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
 
 const rows = [
   { feature: 'Персональный план восстановления', us: true, them: false },
-  { feature: 'Видео-анализ от эксперта', us: true, them: false },
+  { feature: 'Онлайн-консультации с экспертами', us: true, them: false },
   { feature: 'Онлайн-консультации врачей', us: true, them: false },
   { feature: 'Контроль лекарств и напоминания', us: true, them: false },
   { feature: 'Упражнения с видео-инструкциями', us: true, them: 'partial' },
@@ -80,7 +80,7 @@ const LandingComparison = () => {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }} className="bg-primary/5 rounded-xl border border-primary/20 p-4 space-y-2">
           <h3 className="text-sm font-bold text-foreground">{t('landing.comparison.advantagesTitle', 'Наши преимущества:')}</h3>
           {[
-            { icon: Video, text: t('landing.comparison.adv1', 'Персональный видео-анализ от эксперта — не шаблонные рекомендации') },
+            { icon: Video, text: t('landing.comparison.adv1', 'Персональные рекомендации от эксперта — не шаблонные советы') },
             { icon: Shield, text: t('landing.comparison.adv2', 'Научно обоснованный подход без побочных эффектов') },
             { icon: Users, text: t('landing.comparison.adv3', 'Сообщество 47 000+ людей с аналогичными проблемами') },
           ].map((a, i) => (
@@ -104,7 +104,7 @@ const LandingComparison = () => {
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>
           <p className="text-xs text-muted-foreground text-center mt-2 flex items-center justify-center gap-1">
-            <Clock className="w-3 h-3" /> {t('landing.comparison.ctaHint', '2 минуты • Бесплатно • Персональный видео-анализ')}
+            <Clock className="w-3 h-3" /> {t('landing.comparison.ctaHint', '2 минуты • Бесплатно • Персональный анализ')}
           </p>
         </motion.div>
       </div>

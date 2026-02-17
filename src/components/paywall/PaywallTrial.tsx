@@ -32,7 +32,7 @@ const PaywallTrial = () => {
           <h3 className="text-sm font-bold text-foreground text-center">{t('paywall.trial.timeline', 'Как работает триал:')}</h3>
           {[
             { day: t('paywall.trial.day0', 'Сегодня'), desc: t('paywall.trial.day0Desc', 'Полный доступ ко всем функциям. Оплата не списывается.'), active: true },
-            { day: t('paywall.trial.day3', 'День 3'), desc: t('paywall.trial.day3Desc', 'Вы увидите первый персональный план и видео от эксперта.'), active: false },
+            { day: t('paywall.trial.day3', 'День 3'), desc: t('paywall.trial.day3Desc', 'Отслеживайте свой прогресс, получайте онлайн-консультации от ведущих специалистов.'), active: false },
             { day: t('paywall.trial.day7', 'День 7'), desc: t('paywall.trial.day7Desc', 'Решите, продолжать ли. Отмена — в 1 клик из настроек.'), active: false },
           ].map((item, i) => (
             <div key={i} className="flex items-start gap-3">
@@ -49,7 +49,7 @@ const PaywallTrial = () => {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="space-y-2 w-full text-left">
           {[
             t('paywall.trial.feat1', 'Персональный план восстановления суставов'),
-            t('paywall.trial.feat2', 'Видео-анализ от эксперта с 15+ лет опыта'),
+            t('paywall.trial.feat2', 'Чаты с экспертами с 15+ лет опыта'),
             t('paywall.trial.feat3', 'Консультации со специалистами'),
             t('paywall.trial.feat4', 'Контроль лекарств и аналитика'),
           ].map((text, i) => (

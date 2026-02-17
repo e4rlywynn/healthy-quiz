@@ -72,7 +72,7 @@ export default function CongelumBeforeAfter({ onContinue }: Props) {
         </div>
         <div className="bg-emerald-500/10 rounded-xl border border-emerald-500/20 p-3 text-center">
           <TrendingUp className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
-          <p className="text-lg font-bold text-emerald-600">+533%</p>
+          <p className="text-lg font-bold text-emerald-600">+71%</p>
           <p className="text-[9px] text-muted-foreground">{t('congelum.beforeAfter.mobilityStat', 'подвижность')}</p>
         </div>
         <div className="bg-amber-500/10 rounded-xl border border-amber-500/20 p-3 text-center">

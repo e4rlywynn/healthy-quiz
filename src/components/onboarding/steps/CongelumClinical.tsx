@@ -95,7 +95,7 @@ export default function CongelumClinical({ onContinue }: Props) {
         </div>
         <div className="bg-emerald-500/10 rounded-xl border border-emerald-500/20 p-3 text-center">
           <TrendingUp className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
-          <p className="text-lg font-bold text-emerald-600">+533%</p>
+          <p className="text-lg font-bold text-emerald-600">+71%</p>
           <p className="text-[9px] text-muted-foreground leading-tight">{t('congelum.clinical.mobilityIncrease', 'подвижность')}</p>
         </div>
         <div className="bg-purple-500/10 rounded-xl border border-purple-500/20 p-3 text-center">

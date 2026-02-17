@@ -48,7 +48,7 @@ const PaywallCountdown = () => {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="space-y-2 w-full">
           {[
             t('paywall.countdown.feat1', 'Персональный план упражнений и питания'),
-            t('paywall.countdown.feat2', 'Видео-консультации с экспертами'),
+            t('paywall.countdown.feat2', 'Онлайн-консультации с экспертами'),
             t('paywall.countdown.feat3', 'Контроль лекарств и напоминания'),
             t('paywall.countdown.feat4', 'Аналитика прогресса и здоровья'),
             t('paywall.countdown.feat5', 'Доступ к сообществу поддержки'),

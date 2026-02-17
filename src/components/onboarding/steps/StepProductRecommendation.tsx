@@ -378,7 +378,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
               <span className="text-xs font-medium text-emerald-600">{t('quiz.productRecommendation.mobilityIncrease')}</span>
             </div>
             <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold text-emerald-500">+533%</span>
+              <span className="text-2xl font-bold text-emerald-500">+71%</span>
               <span className="text-xs text-muted-foreground">{t('quiz.productRecommendation.in30Days')}</span>
             </div>
           </motion.div>
@@ -528,27 +528,7 @@ export default function StepProductRecommendation({ onContinue }: StepProductRec
         </p>
       </motion.div>
 
-      {/* Free gift banner */}
-      <motion.div 
-        className="rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 p-4 mb-4"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.3 }}
-      >
-        <div className="flex items-start gap-3">
-          <div className="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
-            <Gift className="w-6 h-6 text-amber-500" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-foreground mb-1">
-              {t('quiz.productRecommendation.freeGift.title')}
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {t('quiz.productRecommendation.freeGift.description')}
-            </p>
-          </div>
-        </div>
-      </motion.div>
+      {/* Free gift banner removed - no book available yet */}
 
       {/* Certificates & trust badges */}
       <motion.div 

@@ -49,7 +49,7 @@ const PaywallGuarantee = () => {
         <h3 className="text-sm font-bold text-foreground">{t('paywall.guarantee.includesTitle', 'Что входит в подписку:')}</h3>
         {[
           t('paywall.guarantee.feat1', 'Персональный план восстановления суставов'),
-          t('paywall.guarantee.feat2', 'Видео-анализ от эксперта с 15+ лет опыта'),
+          t('paywall.guarantee.feat2', 'Чаты с экспертами с 15+ лет опыта'),
           t('paywall.guarantee.feat3', 'Онлайн-консультации со специалистами'),
           t('paywall.guarantee.feat4', 'Контроль лекарств и аналитика прогресса'),
           t('paywall.guarantee.feat5', 'Сообщество 47K+ единомышленников'),

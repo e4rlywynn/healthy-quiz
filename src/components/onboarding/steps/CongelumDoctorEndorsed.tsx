@@ -63,7 +63,7 @@ export default function CongelumDoctorEndorsed({ onContinue }: Props) {
           </div>
           <motion.div className="mt-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
             <Quote className="w-5 h-5 text-white/20 mb-1" />
-            <p className="text-primary-foreground text-sm italic leading-relaxed">"{t('congelum.doctorEndorsed.mainQuote', 'За 15 лет практики я перепробовал десятки средств для суставов. Congelum — единственное, которое я назначаю всем своим пациентам.')}"</p>
+            <p className="text-primary-foreground text-sm italic leading-relaxed">"{t('congelum.doctorEndorsed.mainQuote', 'За 15 лет практики я перепробовал десятки средств для суставов. В 98% случаев Congelum помогает людям с такими же симптомами как у вас.')}"</p>
           </motion.div>
         </div>
       </motion.div>

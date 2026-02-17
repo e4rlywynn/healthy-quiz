@@ -338,7 +338,7 @@ const Paywall = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-foreground">Онлайн-консультации 24/7</h3>
-                  <p className="text-sm text-muted-foreground">Врачи всех специальностей за 15 минут</p>
+                  <p className="text-sm text-muted-foreground">Специалист ответит в течение 15 минут</p>
                 </div>
               </div>
               <div className="bg-card/60 rounded-xl p-3 space-y-2 transition-all duration-300 hover:bg-card/80">
@@ -354,7 +354,7 @@ const Paywall = () => {
                     <p className="text-xs text-muted-foreground">Кардиолог • 15 лет опыта</p>
                   </div>
                   <Button size="sm" className="bg-primary transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                    Записаться
+                    Написать врачу
                   </Button>
                 </div>
               </div>
