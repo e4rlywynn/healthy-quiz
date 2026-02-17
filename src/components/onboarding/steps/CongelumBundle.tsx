@@ -155,7 +155,7 @@ export default function CongelumBundle({ onContinue }: Props) {
         <Quote className="w-4 h-4 text-primary/20 mb-2" />
         <p className="text-sm text-foreground italic mb-2">"{t('congelum.bundle.testimonial', 'Взяла набор 3+2, потому что хотела пройти полный курс. Лучшее решение — боль ушла полностью к 8-й неделе!')}"</p>
         <div className="flex items-center gap-2">
-          <Avatar className="w-7 h-7 border border-border"><AvatarImage src={getTestimonialAvatar(i18n.language, 3)} /></Avatar>
+          <Avatar className="w-7 h-7 border border-border"><AvatarImage src={getTestimonialAvatar(i18n.language, 2)} /></Avatar>
           <span className="text-xs font-medium text-muted-foreground">{t('congelum.bundle.testimonialAuthor', 'Мария, 61 год')}</span>
           <div className="flex gap-0.5 ml-auto">{[...Array(5)].map((_, j) => <Star key={j} className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />)}</div>
         </div>
