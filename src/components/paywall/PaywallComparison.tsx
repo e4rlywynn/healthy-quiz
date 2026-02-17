@@ -1,51 +1,83 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { trackEvent } from '@/lib/analytics';
 import { useRegion } from '@/hooks/useRegion';
-import { getRegionalPricing, formatPrice } from '@/lib/regionalPricing';
-import { ArrowRight, Check, X, Crown } from 'lucide-react';
+import { getRegionalPricing } from '@/lib/regionalPricing';
+import { ArrowRight, Check, X, Crown, Shield, Star, Video, Activity, Heart, Brain, Users, Pill } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 
-const features = ['Персональный план', 'Консультации', 'Контроль лекарств', 'Аналитика', 'Сообщество'];
+const features = [
+  { name: 'Персональный план восстановления', free: false, premium: true },
+  { name: 'Видео-анализ от эксперта', free: false, premium: true },
+  { name: 'Базовые упражнения (5 шт)', free: true, premium: true, premiumNote: '50+ упражнений' },
+  { name: 'Консультации со специалистами', free: false, premium: true },
+  { name: 'Контроль лекарств', free: false, premium: true },
+  { name: 'Аналитика прогресса', free: 'limited', premium: true },
+  { name: 'Рекомендации по питанию', free: false, premium: true },
+  { name: 'Сообщество поддержки', free: 'limited', premium: true },
+];
 
 const PaywallComparison = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { region } = useRegion();
   const pricing = getRegionalPricing(region);
 
   useEffect(() => { trackEvent('paywall_view', { ab_variant: 'comparison' }); localStorage.setItem('paywall_visited', 'true'); }, []);
 
   return (
-    <div className="min-h-screen bg-background px-6 py-8 max-w-md mx-auto space-y-6">
+    <div className="min-h-screen bg-background px-6 py-8 max-w-md mx-auto space-y-5">
       <div className="flex justify-end"><button onClick={() => { trackEvent('paywall_dismiss', { ab_variant: 'comparison' }); navigate('/'); }} className="p-2"><X className="w-5 h-5 text-muted-foreground" /></button></div>
+
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
         <Crown className="w-10 h-10 text-primary mx-auto mb-2" />
-        <h1 className="text-2xl font-bold text-foreground">Бесплатно vs Премиум</h1>
+        <h1 className="text-2xl font-bold text-foreground">{t('paywall.comparison.title', 'Бесплатно vs Премиум')}</h1>
+        <p className="text-sm text-muted-foreground mt-1">{t('paywall.comparison.subtitle', 'Получите максимум от программы восстановления')}</p>
       </motion.div>
 
       <div className="rounded-2xl border border-border overflow-hidden">
-        <div className="grid grid-cols-3 bg-muted/50 p-3 text-center text-xs font-medium text-muted-foreground">
-          <span></span><span>Бесплатно</span><span className="text-primary font-bold">Премиум</span>
+        <div className="grid grid-cols-[1fr_70px_70px] bg-muted/50 p-3 text-center text-xs font-medium text-muted-foreground">
+          <span></span><span>{t('paywall.comparison.free', 'Бесплатно')}</span><span className="text-primary font-bold">{t('paywall.comparison.premium', 'Премиум')}</span>
         </div>
         {features.map((f, i) => (
-          <div key={i} className="grid grid-cols-3 p-3 border-t border-border items-center">
-            <span className="text-sm text-foreground">{f}</span>
-            <div className="flex justify-center">{i < 1 ? <Check className="w-4 h-4 text-muted-foreground/40" /> : <X className="w-4 h-4 text-muted-foreground/20" />}</div>
+          <motion.div key={i} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }} className="grid grid-cols-[1fr_70px_70px] p-3 border-t border-border items-center">
+            <span className="text-xs text-foreground">{t(`paywall.comparison.feat${i + 1}`, f.name)}</span>
+            <div className="flex justify-center">
+              {f.free === true ? <Check className="w-4 h-4 text-muted-foreground/40" /> : f.free === 'limited' ? <span className="text-[10px] text-muted-foreground">~</span> : <X className="w-4 h-4 text-muted-foreground/20" />}
+            </div>
             <div className="flex justify-center"><Check className="w-4 h-4 text-primary" /></div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
+      {/* Stats */}
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="grid grid-cols-3 gap-2">
+        {[
+          { value: '94%', label: t('paywall.comparison.stat1', 'довольны') },
+          { value: '47K+', label: t('paywall.comparison.stat2', 'пользователей') },
+          { value: '4.9★', label: t('paywall.comparison.stat3', 'рейтинг') },
+        ].map((s, i) => (
+          <div key={i} className="bg-primary/5 rounded-lg border border-primary/20 p-2 text-center">
+            <p className="text-sm font-bold text-primary">{s.value}</p>
+            <p className="text-[10px] text-muted-foreground">{s.label}</p>
+          </div>
+        ))}
+      </motion.div>
+
       <div className="text-center">
         <p className="text-3xl font-bold text-foreground">{pricing.yearly.perDay}</p>
-        <p className="text-sm text-muted-foreground">в день при годовой подписке</p>
+        <p className="text-sm text-muted-foreground">{t('paywall.comparison.priceNote', 'в день при годовой подписке • 7 дней бесплатно')}</p>
       </div>
 
       <Button onClick={() => { trackEvent('paywall_subscribe', { ab_variant: 'comparison' }); navigate('/subscription'); }} className="w-full h-14 text-lg font-bold rounded-2xl group">
-        Перейти на Премиум <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+        {t('paywall.comparison.cta', 'Перейти на Премиум')} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
       </Button>
-      <button onClick={() => { trackEvent('paywall_dismiss', { ab_variant: 'comparison' }); navigate('/'); }} className="w-full text-sm text-muted-foreground text-center">Остаться на бесплатном</button>
+      <div className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1"><Shield className="w-3 h-3" /> {t('paywall.guarantee30', '30 дней гарантия')}</span>
+      </div>
+      <button onClick={() => { trackEvent('paywall_dismiss', { ab_variant: 'comparison' }); navigate('/'); }} className="w-full text-sm text-muted-foreground text-center">{t('paywall.comparison.stayFree', 'Остаться на бесплатном')}</button>
     </div>
   );
 };
