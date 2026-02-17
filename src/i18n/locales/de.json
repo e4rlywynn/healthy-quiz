@@ -45,7 +45,68 @@
     "testimonial4Name": "Viktor D., 58",
     "testimonial4Location": "Köln",
     "testimonial4Text": "Arthritis war unerträglich, meine Hände gehorchten nicht. In 2 Wochen stellte das Gel die Fingerbeweglichkeit wieder her. Ich kann wieder im Garten arbeiten und mit meinen Enkeln spielen.",
-    "verifiedBuyer": "Verifizierter Käufer"
+    "verifiedBuyer": "Verifizierter Käufer",
+    "signIn": "Anmelden",
+    "freeBadge": "Kostenlose Gesundheitsanalyse",
+    "heroTitle": "Gelenkschmerzen loswerden",
+    "heroHighlight": "in 30 Tagen",
+    "heroSubtitle": "Machen Sie einen kurzen Test und erhalten Sie ein personalisiertes Genesungsprogramm, das von einem Experten speziell für Sie erstellt wurde",
+    "featuresList": {
+      "painReduction": "67% Reduktion der Gelenkschmerzen",
+      "mobilityImprovement": "84% Verbesserung der Mobilität",
+      "noPainkillers": "Keine Schmerzmittel mehr",
+      "sleepWithoutPain": "Schlafen ohne Schmerzen"
+    },
+    "benefitsTitle": "Warum funktioniert es?",
+    "benefitsList": {
+      "personalPlan": { "title": "Personalisierter Plan", "description": "Ein Experte analysiert Ihre Symptome und Ziele" },
+      "result30Days": { "title": "Ergebnisse in 30 Tagen", "description": "Sichtbare Verbesserungen ab der ersten Woche" },
+      "scientificApproach": { "title": "Wissenschaftlicher Ansatz", "description": "Von Ärzten genehmigte Methoden" },
+      "clients47k": { "title": "47.000+ Kunden", "description": "Haben bereits ihre Gesundheit verbessert" }
+    },
+    "howItWorksTitle": "Wie funktioniert es?",
+    "howItWorks": {
+      "step1": { "title": "Machen Sie den Test", "description": "Beantworten Sie 5 Fragen zu Ihrer Gesundheit" },
+      "step2": { "title": "Erhalten Sie Ihren Plan", "description": "Ein Experte erstellt ein persönliches Programm" },
+      "step3": { "title": "Folgen Sie den Empfehlungen", "description": "Sehen Sie Ergebnisse in einer Woche" }
+    },
+    "bottomCtaTitle": "Starten Sie jetzt kostenlos",
+    "bottomCtaSubtitle": "Schließen Sie sich 47.000+ Menschen an, die bereits ihr Leben verändert haben",
+    "ctaButton": "Kostenlosen Test starten",
+    "ctaDuration": "⏱️ Dauert nur 2 Minuten • 100% kostenlos",
+    "ctaVideoHint": "Video-Empfehlung direkt nach dem Test",
+    "ctaVideoHintEmoji": "🎬 Video-Empfehlung direkt nach dem Test",
+    "trustText": "🔒 Ihre Daten sind geschützt und werden nicht an Dritte weitergegeben",
+    "minimalist": {
+      "title": "Gesundheit ohne Schmerzen",
+      "subtitle": "Persönliches Gelenk-Genesungsprogramm. Kostenloser 2-Minuten-Test.",
+      "feature1": "Wissenschaftlicher Ansatz",
+      "feature2": "Ergebnisse in 30 Tagen",
+      "feature3": "Ohne Medikamente",
+      "cta": "Test starten",
+      "free": "100% kostenlos • Ohne Registrierung"
+    },
+    "videoFocus": {
+      "videoCaption": "Genesungsgeschichte ansehen",
+      "title": "\"Ich habe Gelenkschmerzen in 3 Wochen vergessen\"",
+      "subtitle": "Erfahren Sie Ihren persönlichen Genesungsplan — machen Sie den kostenlosen Test",
+      "statClients": "Kunden",
+      "statRating": "Bewertung",
+      "statResult": "Ergebnis",
+      "cta": "Kostenlosen Test machen",
+      "ctaHint": "⏱️ 2 Minuten • 🎬 Video-Empfehlung nach dem Test"
+    },
+    "socialProof": {
+      "badge": "47.000+ zufriedene Kunden",
+      "title": "Schließen Sie sich denen an, die bereits",
+      "titleHighlight": "schmerzfrei leben",
+      "cta": "Ihren Plan erhalten",
+      "ctaHint": "Kostenloser 2-Minuten-Test",
+      "result1": "-67% Schmerzen",
+      "result2": "+84% Mobilität",
+      "result3": "Keine Tabletten",
+      "result4": "Schlafen ohne Schmerzen"
+    }
   },
   "nav": {
     "profile": "Profil",
@@ -1180,6 +1241,63 @@
       "placeholder": "+49 (234) 567-890",
       "callInfo": "Wir rufen innerhalb von 15 Minuten an, um Details zu besprechen",
       "privacyNote": "Wir teilen Ihre Daten nicht mit Dritten"
+    }
+  },
+  "congelum": {
+    "scientific": {
+      "badge": "Klinisch bewiesen",
+      "title": "Wissenschaftlicher Ansatz für Gelenkgesundheit",
+      "subtitle": "Ergebnisse einer doppelblinden placebokontrollierten Studie",
+      "chartTitle": "Congelum vs Placebo",
+      "chartSubtitle": "Schmerzniveau (VAS-Skala), n=340",
+      "chartStart": "Start",
+      "chartDaySuffix": "T",
+      "painReduction": "Schmerzreduktion",
+      "significance": "statistische Signifikanz",
+      "ingredientsTitle": "Wirkstoffe",
+      "ingredients": {
+        "glucosamine": "Wiederherstellung des Knorpelgewebes",
+        "chondroitin": "Gelenkschutz",
+        "msm": "Entzündungshemmende Wirkung",
+        "menthol": "Sofortige Kühlung"
+      },
+      "cta": "Congelum erhalten"
+    },
+    "emotional": {
+      "title": "Stellen Sie sich ein Leben ohne Schmerzen vor",
+      "subtitle": "Jeder Tag ist eine Chance, sich frei zu bewegen, Momente mit Ihren Liebsten zu genießen und sich jung zu fühlen",
+      "productQuote": "Gewinnen Sie Ihre Bewegungsfreiheit zurück",
+      "walk": "Schmerzfreie Spaziergänge",
+      "morning": "Leichte Morgen",
+      "outdoor": "Aktive Erholung",
+      "joy": "Freude an Bewegung",
+      "storiesTitle": "Geschichten unserer Kunden",
+      "story1": { "name": "Maria K.", "age": 62, "text": "Ich kann wieder mit meinen Enkeln im Park spielen. Jeder Schritt tat weh — jetzt lebe ich ein erfülltes Leben." },
+      "story2": { "name": "Andreas V.", "age": 55, "text": "Ich bin in 3 Wochen wieder zum Morgenlauf zurückgekehrt. Ich hätte nicht geglaubt, dass es ohne Operation möglich ist." },
+      "story3": { "name": "Elena D.", "age": 48, "text": "Endlich schlafe ich die ganze Nacht ohne Schmerzen. Ich wache lächelnd auf — das ist unbezahlbar." },
+      "stat": "50.000+",
+      "statLabel": "Menschen haben die Freude an Bewegung zurückgewonnen",
+      "cta": "Schmerzfrei starten",
+      "ageYears": "Jahre"
+    },
+    "premium": {
+      "badge": "Premium-Formel",
+      "subtitle": "Professionelles Gelenkgel",
+      "recommends": "Empfiehlt",
+      "instant": "Wirkung ab der ersten Anwendung",
+      "instantSub": "Sofortige Kühlung und Schmerzlinderung",
+      "restoration": "Knorpelregeneration",
+      "restorationSub": "Premium Glucosamin + Chondroitin",
+      "natural": "100% natürliche Zusammensetzung",
+      "naturalSub": "Ohne Parabene, Steroide oder Farbstoffe",
+      "certified": "Internationale Zertifikate",
+      "certifiedSub": "GMP, ISO 9001, FDA Registered",
+      "clients": "Kunden",
+      "satisfied": "zufrieden",
+      "daysResult": "Tage bis zum Ergebnis",
+      "guaranteeTitle": "Ergebnisgarantie",
+      "guaranteeDesc": "100% Rückerstattung bei Nichtgefallen",
+      "cta": "Congelum bestellen"
     }
   },
   "auth": {
