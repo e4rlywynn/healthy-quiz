@@ -18,7 +18,12 @@ const LandingSocialProof = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="px-6 py-8 max-w-md mx-auto space-y-8">
+      <header className="px-6 py-4 flex items-center justify-end max-w-md mx-auto">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="text-muted-foreground">
+          {t('landing.signIn')}
+        </Button>
+      </header>
+      <div className="px-6 pb-8 max-w-md mx-auto space-y-8">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="text-center">
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
             <Sparkles className="w-4 h-4" />

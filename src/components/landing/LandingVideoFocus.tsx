@@ -16,7 +16,12 @@ const LandingVideoFocus = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-primary/5">
-      <div className="px-6 py-8 max-w-md mx-auto space-y-8">
+      <header className="px-6 py-4 flex items-center justify-end max-w-md mx-auto">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="text-muted-foreground">
+          {t('landing.signIn')}
+        </Button>
+      </header>
+      <div className="px-6 pb-8 max-w-md mx-auto space-y-8">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="relative aspect-video rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20 overflow-hidden flex items-center justify-center cursor-pointer group" onClick={() => navigate('/quiz')}>
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           <div className="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center z-10 group-hover:scale-110 transition-transform shadow-lg shadow-primary/30">
