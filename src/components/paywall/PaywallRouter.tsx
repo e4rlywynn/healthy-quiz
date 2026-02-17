@@ -1,4 +1,8 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useABTest } from '@/hooks/useABTest';
+import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
 import Paywall from '@/pages/Paywall';
 import PaywallAggressive from '@/components/paywall/PaywallAggressive';
 import PaywallSoft from '@/components/paywall/PaywallSoft';
@@ -13,8 +17,19 @@ import PaywallPremium from '@/components/paywall/PaywallPremium';
 
 const PaywallRouter = () => {
   const { variant, loading } = useABTest('paywall');
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [checking, setChecking] = useState(true);
 
-  if (loading) {
+  useEffect(() => {
+    if (!user) { setChecking(false); return; }
+    supabase.rpc('has_active_subscription', { _user_id: user.id }).then(({ data }) => {
+      if (data) { navigate('/', { replace: true }); }
+      else { setChecking(false); }
+    });
+  }, [user, navigate]);
+
+  if (loading || checking) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />

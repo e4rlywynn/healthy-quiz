@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Phone, Pill, Activity, Heart, Dumbbell, Users, Stethoscope, ArrowRight, X } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -90,6 +92,7 @@ const NEW_USER_KEY = 'is_new_user';
 export function OnboardingTour() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [isActive, setIsActive] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
 
@@ -138,11 +141,16 @@ export function OnboardingTour() {
     }
   }, [currentStepIndex]);
 
-  const navigateToPaywall = useCallback(() => {
+  const navigateToPaywall = useCallback(async () => {
+    // Skip paywall for premium users
+    if (user) {
+      const { data } = await supabase.rpc('has_active_subscription', { _user_id: user.id });
+      if (data) return;
+    }
     setTimeout(() => {
       navigate('/paywall');
     }, 5000);
-  }, [navigate]);
+  }, [navigate, user]);
 
   const completeTour = useCallback(() => {
     localStorage.setItem(TOUR_STORAGE_KEY, 'true');
