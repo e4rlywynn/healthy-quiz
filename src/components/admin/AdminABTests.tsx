@@ -1,11 +1,93 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { RefreshCw, BarChart3, Settings2, TrendingUp, ArrowRight, Percent, Eye } from 'lucide-react';
+import { RefreshCw, BarChart3, Settings2, TrendingUp, ArrowRight, Percent, Eye, X, Maximize2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+
+/* Lazy-load actual page components for fullscreen preview */
+const LandingPage = lazy(() => import('@/components/landing/LandingPage'));
+const LandingMinimalist = lazy(() => import('@/components/landing/LandingMinimalist'));
+const LandingVideoFocus = lazy(() => import('@/components/landing/LandingVideoFocus'));
+const LandingSocialProof = lazy(() => import('@/components/landing/LandingSocialProof'));
+const PaywallOriginal = lazy(() => import('@/pages/Paywall'));
+const PaywallAggressive = lazy(() => import('@/components/paywall/PaywallAggressive'));
+const PaywallSoft = lazy(() => import('@/components/paywall/PaywallSoft'));
+const PaywallStorytelling = lazy(() => import('@/components/paywall/PaywallStorytelling'));
+
+const variantComponents: Record<string, Record<string, React.LazyExoticComponent<React.ComponentType>>> = {
+  landing: {
+    original: LandingPage,
+    minimalist: LandingMinimalist,
+    video_focus: LandingVideoFocus,
+    social_proof: LandingSocialProof,
+  },
+  paywall: {
+    original: PaywallOriginal,
+    aggressive: PaywallAggressive,
+    soft: PaywallSoft,
+    storytelling: PaywallStorytelling,
+  },
+};
+
+/* ── Fullscreen preview modal ── */
+const VariantFullPreview = ({
+  page,
+  variantKey,
+  variantName,
+  open,
+  onClose,
+}: {
+  page: string;
+  variantKey: string;
+  variantName: string;
+  open: boolean;
+  onClose: () => void;
+}) => {
+  const Component = variantComponents[page]?.[variantKey];
+
+  return (
+    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
+      <DialogContent className="max-w-full w-full h-[95vh] p-0 overflow-hidden flex flex-col gap-0 [&>button]:hidden">
+        {/* Top bar */}
+        <div className="flex items-center justify-between px-4 py-2 bg-muted/80 border-b border-border flex-shrink-0">
+          <div className="flex items-center gap-2">
+            <Badge variant="outline" className="text-xs">{page === 'landing' ? 'Лендинг' : 'Пейволл'}</Badge>
+            <span className="text-sm font-medium text-foreground">{variantName}</span>
+            <Badge variant="secondary" className="text-[10px]">{variantKey}</Badge>
+          </div>
+          <Button variant="ghost" size="icon" onClick={onClose} className="h-8 w-8">
+            <X className="w-4 h-4" />
+          </Button>
+        </div>
+
+        {/* Preview in mobile-like frame */}
+        <div className="flex-1 overflow-auto bg-muted/30 flex justify-center p-4">
+          <div className="w-[390px] bg-background rounded-2xl border border-border shadow-2xl overflow-hidden overflow-y-auto relative" style={{ maxHeight: 'calc(95vh - 56px)' }}>
+            {Component ? (
+              <Suspense fallback={
+                <div className="flex items-center justify-center h-64">
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" />
+                </div>
+              }>
+                <div className="pointer-events-none">
+                  <Component />
+                </div>
+              </Suspense>
+            ) : (
+              <div className="flex items-center justify-center h-64 text-muted-foreground text-sm">
+                Компонент не найден
+              </div>
+            )}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
 
 /* ── Miniature preview wireframes for each variant ── */
 const VariantPreview = ({ page, variantKey }: { page: string; variantKey: string }) => {
@@ -129,6 +211,7 @@ interface VariantStats {
 }
 
 export const AdminABTests = () => {
+  const [previewOpen, setPreviewOpen] = useState<{ page: string; key: string; name: string } | null>(null);
   const [tests, setTests] = useState<TestData[]>([]);
   const [stats, setStats] = useState<Record<string, VariantStats[]>>({});
   const [loading, setLoading] = useState(true);
@@ -269,14 +352,23 @@ export const AdminABTests = () => {
           {/* Variant Previews */}
           <div className="space-y-2">
             <p className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-              <Eye className="w-4 h-4" /> Превью вариантов
+              <Eye className="w-4 h-4" /> Превью вариантов <span className="text-[10px] text-muted-foreground/60 ml-1">— нажмите для полного просмотра</span>
             </p>
             <div className="flex gap-3 overflow-x-auto pb-2">
               {test.variants.map((v) => (
-                <div key={v.id} className="flex flex-col items-center gap-1.5 min-w-[72px]">
-                  <VariantPreview page={test.page} variantKey={v.variant_key} />
-                  <span className="text-[10px] text-muted-foreground text-center leading-tight max-w-[72px] truncate">{v.variant_name}</span>
-                </div>
+                <button
+                  key={v.id}
+                  className="flex flex-col items-center gap-1.5 min-w-[72px] group cursor-pointer"
+                  onClick={() => setPreviewOpen({ page: test.page, key: v.variant_key, name: v.variant_name })}
+                >
+                  <div className="relative">
+                    <VariantPreview page={test.page} variantKey={v.variant_key} />
+                    <div className="absolute inset-0 rounded-lg bg-black/0 group-hover:bg-black/30 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
+                      <Maximize2 className="w-4 h-4 text-white drop-shadow" />
+                    </div>
+                  </div>
+                  <span className="text-[10px] text-muted-foreground text-center leading-tight max-w-[72px] truncate group-hover:text-foreground transition-colors">{v.variant_name}</span>
+                </button>
               ))}
             </div>
           </div>
@@ -354,6 +446,16 @@ export const AdminABTests = () => {
           </div>
         </Card>
       ))}
+      {/* Fullscreen preview modal */}
+      {previewOpen && (
+        <VariantFullPreview
+          page={previewOpen.page}
+          variantKey={previewOpen.key}
+          variantName={previewOpen.name}
+          open={true}
+          onClose={() => setPreviewOpen(null)}
+        />
+      )}
     </div>
   );
 };
