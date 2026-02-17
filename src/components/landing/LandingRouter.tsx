@@ -3,9 +3,13 @@ import LandingPage from '@/components/landing/LandingPage';
 import LandingMinimalist from '@/components/landing/LandingMinimalist';
 import LandingSocialProof from '@/components/landing/LandingSocialProof';
 import LandingStorytelling from '@/components/landing/LandingStorytelling';
-import LandingGamification from '@/components/landing/LandingGamification';
-import LandingAuthority from '@/components/landing/LandingAuthority';
 import LandingUrgency from '@/components/landing/LandingUrgency';
+import LandingBenefitList from '@/components/landing/LandingBenefitList';
+import LandingBeforeAfter from '@/components/landing/LandingBeforeAfter';
+import LandingQuizTeaser from '@/components/landing/LandingQuizTeaser';
+import LandingTrustSignals from '@/components/landing/LandingTrustSignals';
+import LandingFearAppeal from '@/components/landing/LandingFearAppeal';
+import LandingComparison from '@/components/landing/LandingComparison';
 
 const LandingRouter = () => {
   const { variant, loading } = useABTest('landing');
@@ -22,9 +26,13 @@ const LandingRouter = () => {
     case 'minimalist': return <LandingMinimalist />;
     case 'social_proof': return <LandingSocialProof />;
     case 'storytelling': return <LandingStorytelling />;
-    case 'gamification': return <LandingGamification />;
-    case 'authority': return <LandingAuthority />;
     case 'urgency': return <LandingUrgency />;
+    case 'benefit_list': return <LandingBenefitList />;
+    case 'before_after': return <LandingBeforeAfter />;
+    case 'quiz_teaser': return <LandingQuizTeaser />;
+    case 'trust_signals': return <LandingTrustSignals />;
+    case 'fear_appeal': return <LandingFearAppeal />;
+    case 'comparison': return <LandingComparison />;
     default: return <LandingPage />;
   }
 };
