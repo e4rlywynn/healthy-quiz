@@ -93,7 +93,7 @@ const LandingComparison = () => {
 
         {/* Mini testimonial */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }} className="flex items-center gap-3 px-1">
-          <img src={getTestimonialAvatar(i18n.language, 3)} alt="" className="w-8 h-8 rounded-full object-cover" />
+          <img src={getTestimonialAvatar(i18n.language, 0)} alt="" className="w-8 h-8 rounded-full object-cover" />
           <p className="text-xs text-muted-foreground italic flex-1">"{t('landing.comparison.testimonial', 'Перепробовала 5 приложений — только здесь получила реальный персональный подход и результат')}"</p>
           <div className="flex gap-0.5">{[...Array(5)].map((_, j) => <Star key={j} className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />)}</div>
         </motion.div>
