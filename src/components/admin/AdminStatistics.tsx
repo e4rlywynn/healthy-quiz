@@ -105,7 +105,6 @@ export const AdminStatistics = () => {
   };
 
   const fetchQuizHeatmap = async () => {
-    // Get quiz step events
     const stepNames = [
       'welcome', 'gender', 'age_range', 'body_type', 'goals', 'joint_goals',
       'symptoms', 'problem_areas', 'pain_time', 'movement_limitations',
@@ -116,21 +115,24 @@ export const AdminStatistics = () => {
       'product_recommendation', 'email', 'phone', 'password',
     ];
 
+    const results = await Promise.all(
+      stepNames.map(step =>
+        (supabase.from('analytics_events') as any)
+          .select('id', { count: 'exact', head: true })
+          .eq('event_type', 'quiz_step_view')
+          .contains('metadata', { step })
+      )
+    );
+
     const stepData: QuizStep[] = [];
     let prevViews = 0;
 
-    for (const step of stepNames) {
-      const { count } = await (supabase.from('analytics_events') as any)
-        .select('id', { count: 'exact', head: true })
-        .eq('event_type', 'quiz_step_view')
-        .contains('metadata', { step });
-
-      const views = count ?? 0;
+    for (let i = 0; i < stepNames.length; i++) {
+      const views = results[i].count ?? 0;
       const dropRate = prevViews > 0 && views < prevViews
         ? `−${Math.round(((prevViews - views) / prevViews) * 100)}%`
         : '—';
-
-      stepData.push({ step, views, dropRate });
+      stepData.push({ step: stepNames[i], views, dropRate });
       prevViews = views;
     }
 
