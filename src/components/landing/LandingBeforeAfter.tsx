@@ -61,7 +61,7 @@ const LandingBeforeAfter = () => {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="grid grid-cols-3 gap-2">
           {[
             { value: '-91%', label: t('landing.beforeAfter.statPain', 'снижение боли') },
-            { value: '+533%', label: t('landing.beforeAfter.statMobility', 'мобильность') },
+            { value: '+71%', label: t('landing.beforeAfter.statMobility', 'мобильность') },
             { value: '94%', label: t('landing.beforeAfter.statSatisfied', 'довольны') },
           ].map((s, i) => (
             <div key={i} className="bg-primary/10 rounded-xl border border-primary/20 p-3 text-center">
@@ -90,7 +90,7 @@ const LandingBeforeAfter = () => {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }} className="space-y-2">
           <h3 className="text-sm font-bold text-foreground">{t('landing.beforeAfter.whatYouGet', 'Что вы получите:')}</h3>
           {[
-            t('landing.beforeAfter.get1', 'Персональный видео-анализ от эксперта с 15+ лет опыта'),
+            t('landing.beforeAfter.get1', 'Персональные рекомендации от эксперта с 15+ лет опыта'),
             t('landing.beforeAfter.get2', 'Индивидуальный план упражнений и питания'),
             t('landing.beforeAfter.get3', 'Ежедневные задания с отслеживанием прогресса'),
             t('landing.beforeAfter.get4', 'Консультации с врачами-специалистами'),

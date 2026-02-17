@@ -9,7 +9,7 @@ import { getTestimonialAvatar } from '@/lib/testimonialAvatars';
 
 const steps = [
   { icon: ClipboardList, titleKey: 'Ответьте на вопросы о здоровье', descKey: 'Пол, возраст, проблемные зоны, симптомы, образ жизни' },
-  { icon: BarChart3, titleKey: 'Получите экспертный анализ', descKey: 'Персональный видео-разбор вашей ситуации от специалиста' },
+  { icon: BarChart3, titleKey: 'Получите экспертный анализ', descKey: 'Персональные рекомендации от специалиста по вашей ситуации' },
   { icon: UserCheck, titleKey: 'Следуйте персональному плану', descKey: 'Упражнения, питание, контроль прогресса — всё в одном приложении' },
 ];
 
@@ -36,7 +36,7 @@ const LandingQuizTeaser = () => {
           <p className="text-muted-foreground">{t('landing.quizTeaser.desc', 'Узнайте состояние ваших суставов и получите персональные рекомендации от эксперта')}</p>
           <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {t('landing.quizTeaser.time', '2 минуты')}</span>
-            <span className="flex items-center gap-1"><Video className="w-4 h-4" /> {t('landing.quizTeaser.video', 'Видео-анализ')}</span>
+            <span className="flex items-center gap-1"><Video className="w-4 h-4" /> {t('landing.quizTeaser.video', 'Экспертный анализ')}</span>
           </div>
         </motion.div>
 
@@ -97,7 +97,7 @@ const LandingQuizTeaser = () => {
         {/* Mini testimonial */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }} className="flex items-center gap-3 px-1">
           <img src={getTestimonialAvatar(i18n.language, 2)} alt="" className="w-8 h-8 rounded-full object-cover" />
-          <p className="text-xs text-muted-foreground italic flex-1">"{t('landing.quizTeaser.miniTestimonial', 'Тест занял 2 минуты, а видео-анализ открыл глаза на проблему')}"</p>
+          <p className="text-xs text-muted-foreground italic flex-1">"{t('landing.quizTeaser.miniTestimonial', 'Тест занял 2 минуты, а экспертный анализ открыл глаза на проблему')}"</p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}>

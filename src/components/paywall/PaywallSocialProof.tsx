@@ -76,7 +76,7 @@ const PaywallSocialProof = () => {
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="space-y-2">
         {[
           t('paywall.socialProof.feat1', 'Персональный план восстановления'),
-          t('paywall.socialProof.feat2', 'Видео-консультации со специалистами'),
+          t('paywall.socialProof.feat2', 'Онлайн-консультации со специалистами'),
           t('paywall.socialProof.feat3', 'Контроль прогресса и лекарств'),
         ].map((text, i) => (
           <div key={i} className="flex items-center gap-2">

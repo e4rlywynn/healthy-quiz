@@ -103,7 +103,7 @@ const LandingBenefitList = () => {
             {t('landing.benefitList.cta', 'Получить персональный план')}
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>
-          <p className="text-xs text-muted-foreground text-center mt-3">{t('landing.benefitList.ctaHint', 'Бесплатно • 2 минуты • Видео-анализ от эксперта')}</p>
+          <p className="text-xs text-muted-foreground text-center mt-3">{t('landing.benefitList.ctaHint', 'Бесплатно • 2 минуты • Экспертный анализ')}</p>
         </motion.div>
 
         {/* Online now */}

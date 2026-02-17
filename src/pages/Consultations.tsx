@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -250,6 +251,9 @@ const Consultations = () => {
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [hasSubscription, setHasSubscription] = useState(false);
+  const [questionText, setQuestionText] = useState('');
+  const [showMyQuestions, setShowMyQuestions] = useState(false);
+  const [myQuestions, setMyQuestions] = useState<{id: string; doctor_name: string; question: string; created_at: string; answer: string | null}[]>([]);
 
   // Generate regional doctor names for display
   const getRegionalDoctorName = (originalName: string, index: number): string => {
@@ -294,7 +298,7 @@ const Consultations = () => {
     checkSubscription();
   }, [user]);
 
-  const handleBookAppointment = async (doctorId: string) => {
+  const handleSendQuestion = async (doctorId: string) => {
     if (!user) {
       toast({ title: t('consultations.error'), description: t('consultations.loginRequired'), variant: 'destructive' });
       return;
@@ -305,25 +309,49 @@ const Consultations = () => {
       return;
     }
 
+    if (!questionText.trim()) return;
+
+    const doctorIndex = doctors.findIndex(d => d.id === doctorId);
+    const displayName = getRegionalDoctorName(doctors[doctorIndex]?.name || '', doctorIndex);
+
+    // Save question locally
+    const newQuestion = {
+      id: crypto.randomUUID(),
+      doctor_name: displayName,
+      question: questionText.trim(),
+      created_at: new Date().toISOString(),
+      answer: null,
+    };
+    
+    const stored = JSON.parse(localStorage.getItem('my_questions') || '[]');
+    stored.unshift(newQuestion);
+    localStorage.setItem('my_questions', JSON.stringify(stored));
+    setMyQuestions(stored);
+
+    // Also create appointment record for tracking
     const scheduledAt = new Date();
     scheduledAt.setDate(scheduledAt.getDate() + 1);
     scheduledAt.setHours(10, 0, 0, 0);
 
-    const { error } = await supabase.from('appointments').insert([{
+    await supabase.from('appointments').insert([{
       user_id: user.id,
       doctor_id: doctorId,
       scheduled_at: scheduledAt.toISOString(),
-      type: 'video',
-      status: 'scheduled'
+      type: 'chat',
+      status: 'scheduled',
+      notes: questionText.trim(),
     }]);
 
-    if (error) {
-      toast({ title: t('consultations.error'), description: error.message, variant: 'destructive' });
-    } else {
-      toast({ title: t('consultations.booked'), description: t('consultations.bookedDescription') });
-      setSelectedDoctor(null);
-    }
+    setQuestionText('');
+    toast({ title: t('consultations.booked'), description: t('consultations.bookedDescription') });
+    setSelectedDoctor(null);
   };
+
+  // Load saved questions
+  useEffect(() => {
+    const stored = JSON.parse(localStorage.getItem('my_questions') || '[]');
+    setMyQuestions(stored);
+  }, []);
 
   const filteredDoctors = selectedSpec
     ? doctors.filter(d => d.specialization_id === selectedSpec.id)
@@ -346,7 +374,47 @@ const Consultations = () => {
     );
   }
 
-  // Get doctor index for photo
+  // My Questions view
+  if (showMyQuestions) {
+    return (
+      <PageLayout title={t('consultations.myQuestions')}>
+        <div className="space-y-4">
+          <Button variant="ghost" onClick={() => setShowMyQuestions(false)} className="mb-2">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            {t('common.back')}
+          </Button>
+
+          {myQuestions.length === 0 ? (
+            <Card className="p-6 text-center">
+              <MessageCircle className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
+              <p className="text-muted-foreground">{t('consultations.noQuestions')}</p>
+            </Card>
+          ) : (
+            myQuestions.map((q) => (
+              <Card key={q.id} className="p-4 space-y-3">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-xs text-muted-foreground">{new Date(q.created_at).toLocaleDateString()}</p>
+                    <p className="text-xs text-primary font-medium">{q.doctor_name}</p>
+                  </div>
+                </div>
+                <p className="text-sm text-foreground font-medium">{q.question}</p>
+                {q.answer ? (
+                  <div className="bg-primary/5 rounded-lg p-3 border border-primary/10">
+                    <p className="text-xs text-primary font-medium mb-1">{t('consultations.doctor')}</p>
+                    <p className="text-sm text-foreground">{q.answer}</p>
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground italic">{t('consultations.questionSent')}</p>
+                )}
+              </Card>
+            ))
+          )}
+        </div>
+      </PageLayout>
+    );
+  }
+
   const getDoctorIndex = (doctorId: string): number => {
     return doctors.findIndex(d => d.id === doctorId);
   };
@@ -414,14 +482,24 @@ const Consultations = () => {
               <p className="text-sm text-muted-foreground mb-6">{selectedDoctor.bio}</p>
             )}
 
-            <Button 
-              className="w-full" 
-              size="lg"
-              onClick={() => handleBookAppointment(selectedDoctor.id)}
-            >
-              <Calendar className="w-4 h-4 mr-2" />
-              {t('consultations.bookAppointment')}
-            </Button>
+            {/* Message form instead of booking */}
+            <div className="space-y-3">
+              <Textarea
+                placeholder={t('consultations.yourQuestion')}
+                value={questionText}
+                onChange={(e) => setQuestionText(e.target.value)}
+                className="min-h-[80px]"
+              />
+              <Button 
+                className="w-full" 
+                size="lg"
+                onClick={() => handleSendQuestion(selectedDoctor.id)}
+                disabled={!questionText.trim()}
+              >
+                <MessageCircle className="w-4 h-4 mr-2" />
+                {t('consultations.sendQuestion')}
+              </Button>
+            </div>
           </Card>
 
           {/* Reviews Section */}
@@ -566,18 +644,10 @@ const Consultations = () => {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-3 gap-3">
-          <Button variant="outline" className="flex-col h-auto py-4 gap-2">
-            <Video className="w-5 h-5 text-health-doctor" />
-            <span className="text-xs">{t('consultations.videoCall')}</span>
-          </Button>
-          <Button variant="outline" className="flex-col h-auto py-4 gap-2">
+        <div className="grid grid-cols-1 gap-3">
+          <Button variant="outline" className="flex-row h-auto py-4 gap-3 justify-start px-4" onClick={() => setShowMyQuestions(true)}>
             <MessageCircle className="w-5 h-5 text-health-community" />
-            <span className="text-xs">{t('consultations.chat')}</span>
-          </Button>
-          <Button variant="outline" className="flex-col h-auto py-4 gap-2">
-            <Phone className="w-5 h-5 text-health-activity" />
-            <span className="text-xs">{t('consultations.call')}</span>
+            <span className="text-sm font-medium">{t('consultations.chat')}</span>
           </Button>
         </div>
 

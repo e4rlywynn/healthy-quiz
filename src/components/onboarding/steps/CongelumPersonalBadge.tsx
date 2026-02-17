@@ -23,7 +23,7 @@ const variantConfig: Record<BadgeVariant, {
     border: 'border-primary/20',
     iconBg: 'bg-primary',
     label: '🎯 Персональная рекомендация',
-    text: 'На основе вашего профиля и симптомов, мы подобрали оптимальное решение',
+    text: 'Персональные рекомендации от эксперта с учётом ваших ответов',
   },
   scientific: {
     icon: FlaskConical,

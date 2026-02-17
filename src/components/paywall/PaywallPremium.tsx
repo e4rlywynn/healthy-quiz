@@ -40,9 +40,9 @@ const PaywallPremium = () => {
       {/* Premium features */}
       <div className="space-y-2.5">
         {[
-          { icon: Video, text: t('paywall.premium.feat1', 'Персональное видео от эксперта с разбором вашей ситуации') },
+          { icon: Video, text: t('paywall.premium.feat1', 'Персональные рекомендации от эксперта с разбором вашей ситуации') },
           { icon: Brain, text: t('paywall.premium.feat2', 'Индивидуальный план восстановления, адаптированный под вас') },
-          { icon: Activity, text: t('paywall.premium.feat3', '50+ видео-упражнений с пошаговыми инструкциями') },
+          { icon: Activity, text: t('paywall.premium.feat3', '50+ упражнений с пошаговыми инструкциями') },
           { icon: Gem, text: t('paywall.premium.feat4', 'VIP-консультации со специалистами без очереди') },
           { icon: Sparkles, text: t('paywall.premium.feat5', 'Аналитика здоровья с рекомендациями по питанию') },
           { icon: Users, text: t('paywall.premium.feat6', 'Приоритетная поддержка и закрытое сообщество') },

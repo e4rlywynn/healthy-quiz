@@ -23,7 +23,7 @@ const PaywallMinimalist = () => {
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="max-w-sm mx-auto flex-1 flex flex-col items-center justify-center text-center space-y-6">
         <Sparkles className="w-14 h-14 text-primary" />
         <h1 className="text-3xl font-bold text-foreground">{t('paywall.minimalist.title', 'Раскройте полный потенциал')}</h1>
-        <p className="text-muted-foreground">{t('paywall.minimalist.subtitle', 'Персональный план восстановления суставов, видео-консультации и контроль прогресса — всё в одном месте.')}</p>
+        <p className="text-muted-foreground">{t('paywall.minimalist.subtitle', 'Персональный план восстановления суставов, онлайн-консультации и контроль прогресса — всё в одном месте.')}</p>
 
         <div className="space-y-2 text-left w-full">
           {[
