@@ -57,7 +57,7 @@ const Admin = () => {
           </div>
         </Card>
 
-        <Tabs defaultValue="users" className="w-full">
+        <Tabs defaultValue="abtests" className="w-full">
           {/* Row 1: Statistics */}
           <div className="mb-1">
             <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1 px-1">Статистика</p>
