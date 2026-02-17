@@ -28,7 +28,7 @@ const PaywallMinimalist = () => {
         <div className="space-y-2 text-left w-full">
           {[
             t('paywall.minimalist.feat1', 'Индивидуальный план упражнений и питания'),
-            t('paywall.minimalist.feat2', 'Персональные видео от экспертов с 15+ лет опыта'),
+            t('paywall.minimalist.feat2', 'Персональная консультация от экспертов с 15+ лет опыта'),
             t('paywall.minimalist.feat3', 'Контроль лекарств с напоминаниями'),
             t('paywall.minimalist.feat4', 'Аналитика здоровья и отслеживание прогресса'),
             t('paywall.minimalist.feat5', 'Сообщество 47K+ единомышленников'),
