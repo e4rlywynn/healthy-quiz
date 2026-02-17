@@ -1416,5 +1416,26 @@
       "managerDescription": "Se comunicará contigo para aclarar detalles y realizar una consulta personal",
       "privacy": "No compartimos datos con terceros"
     }
+  },
+  "gamificationCard": {
+    "level": "Nivel {{level}}",
+    "days": "días",
+    "unlockFirst": "¡Desbloquea tu primer logro!"
+  },
+  "achievementsPage": {
+    "title": "Logros",
+    "totalXp": "{{xp}} XP en total",
+    "daysInRow": "días seguidos",
+    "record": "récord",
+    "totalDays": "{{days}} días en total",
+    "unlockedOf": "{{unlocked}} de {{total}} desbloqueados",
+    "categories": {
+      "streaks": "🔥 Rachas",
+      "activity": "🏃 Actividad",
+      "health": "💊 Salud",
+      "exercise": "🎯 Entrenamientos",
+      "social": "👥 Comunidad",
+      "general": "⭐ General"
+    }
   }
 }

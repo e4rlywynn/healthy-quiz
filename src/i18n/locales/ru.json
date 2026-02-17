@@ -1412,5 +1412,26 @@
       "managerDescription": "Свяжется с вами для уточнения деталей и проведения личной консультации",
       "privacy": "Мы не передаём данные третьим лицам"
     }
+  },
+  "gamificationCard": {
+    "level": "Уровень {{level}}",
+    "days": "дн.",
+    "unlockFirst": "Разблокируйте первое достижение!"
+  },
+  "achievementsPage": {
+    "title": "Достижения",
+    "totalXp": "{{xp}} XP всего",
+    "daysInRow": "дней подряд",
+    "record": "рекорд",
+    "totalDays": "{{days}} всего дней",
+    "unlockedOf": "{{unlocked}} из {{total}} разблокировано",
+    "categories": {
+      "streaks": "🔥 Серии",
+      "activity": "🏃 Активность",
+      "health": "💊 Здоровье",
+      "exercise": "🎯 Тренировки",
+      "social": "👥 Сообщество",
+      "general": "⭐ Общие"
+    }
   }
 }

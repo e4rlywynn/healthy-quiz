@@ -139,7 +139,9 @@ const SimplifiedQuiz = () => {
 
   const handleRegistration = async () => {
     setIsRegistering(true);
-    trackEvent('phone_entered', { phone: data.phone });
+    const landingVariant = sessionStorage.getItem('ab_variant_landing') || 'original';
+    const congelumVariant = sessionStorage.getItem('ab_variant_congelum') || 'original';
+    trackEvent('phone_entered', { phone: data.phone, ab_variant: congelumVariant, page: 'congelum' });
     
     try {
       const phoneDigits = data.phone.replace(/\D/g, '');
@@ -201,7 +203,8 @@ const SimplifiedQuiz = () => {
         localStorage.removeItem('onboardingData');
       }
 
-      trackEvent('registration');
+      const regLandingVariant = sessionStorage.getItem('ab_variant_landing') || 'original';
+      trackEvent('registration', { ab_variant: regLandingVariant, page: 'landing' });
 
       toast({
         title: t('auth.registrationSuccess'),
