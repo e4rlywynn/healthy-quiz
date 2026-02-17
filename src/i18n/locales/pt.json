@@ -1412,5 +1412,26 @@
       "managerDescription": "Entrará em contato para esclarecer detalhes e realizar uma consulta pessoal",
       "privacy": "Não compartilhamos dados com terceiros"
     }
+  },
+  "gamificationCard": {
+    "level": "Nível {{level}}",
+    "days": "dias",
+    "unlockFirst": "Desbloqueie sua primeira conquista!"
+  },
+  "achievementsPage": {
+    "title": "Conquistas",
+    "totalXp": "{{xp}} XP no total",
+    "daysInRow": "dias consecutivos",
+    "record": "recorde",
+    "totalDays": "{{days}} dias no total",
+    "unlockedOf": "{{unlocked}} de {{total}} desbloqueados",
+    "categories": {
+      "streaks": "🔥 Sequências",
+      "activity": "🏃 Atividade",
+      "health": "💊 Saúde",
+      "exercise": "🎯 Treinos",
+      "social": "👥 Comunidade",
+      "general": "⭐ Geral"
+    }
   }
 }

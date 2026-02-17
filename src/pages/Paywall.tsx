@@ -138,7 +138,8 @@ const Paywall = () => {
   };
 
   const handleSubscribe = () => {
-    trackEvent('paywall_subscribe');
+    const paywallVariant = sessionStorage.getItem('ab_variant_paywall') || 'original';
+    trackEvent('paywall_subscribe', { ab_variant: paywallVariant, page: 'paywall' });
     navigate("/subscription");
   };
 

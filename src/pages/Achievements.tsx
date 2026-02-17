@@ -5,24 +5,26 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Flame, Star, Trophy, Lock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const Achievements = () => {
   const { achievements, userAchievements, streak, xp, levelProgress, currentLevelXp, xpForNextLevel, loading } = useGamification();
+  const { t } = useTranslation();
 
   const isUnlocked = (achId: string) => userAchievements.some(ua => ua.achievement_id === achId);
 
   const categories = [
-    { key: 'streaks', label: '🔥 Серии', color: 'from-orange-500/20 to-amber-500/20' },
-    { key: 'activity', label: '🏃 Активность', color: 'from-blue-500/20 to-cyan-500/20' },
-    { key: 'health', label: '💊 Здоровье', color: 'from-emerald-500/20 to-green-500/20' },
-    { key: 'exercise', label: '🎯 Тренировки', color: 'from-violet-500/20 to-purple-500/20' },
-    { key: 'social', label: '👥 Сообщество', color: 'from-pink-500/20 to-rose-500/20' },
-    { key: 'general', label: '⭐ Общие', color: 'from-slate-500/20 to-gray-500/20' },
+    { key: 'streaks', color: 'from-orange-500/20 to-amber-500/20' },
+    { key: 'activity', color: 'from-blue-500/20 to-cyan-500/20' },
+    { key: 'health', color: 'from-emerald-500/20 to-green-500/20' },
+    { key: 'exercise', color: 'from-violet-500/20 to-purple-500/20' },
+    { key: 'social', color: 'from-pink-500/20 to-rose-500/20' },
+    { key: 'general', color: 'from-slate-500/20 to-gray-500/20' },
   ];
 
   if (loading) {
     return (
-      <PageLayout title="Достижения">
+      <PageLayout title={t('achievementsPage.title')}>
         <div className="flex items-center justify-center h-64">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
         </div>
@@ -31,7 +33,7 @@ const Achievements = () => {
   }
 
   return (
-    <PageLayout title="Достижения">
+    <PageLayout title={t('achievementsPage.title')}>
       <div className="space-y-5">
         {/* Stats header */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
@@ -41,8 +43,8 @@ const Achievements = () => {
                 <Star className="w-7 h-7 text-white" />
               </div>
               <div className="flex-1">
-                <p className="text-2xl font-bold text-foreground">Уровень {xp.level}</p>
-                <p className="text-sm text-muted-foreground">{xp.total_xp} XP всего</p>
+                <p className="text-2xl font-bold text-foreground">{t('gamificationCard.level', { level: xp.level })}</p>
+                <p className="text-sm text-muted-foreground">{t('achievementsPage.totalXp', { xp: xp.total_xp })}</p>
               </div>
             </div>
             <div className="space-y-1.5">
@@ -65,13 +67,13 @@ const Achievements = () => {
                 </div>
                 <div>
                   <p className="text-3xl font-bold text-foreground">{streak.current_streak}</p>
-                  <p className="text-xs text-muted-foreground">дней подряд</p>
+                  <p className="text-xs text-muted-foreground">{t('achievementsPage.daysInRow')}</p>
                 </div>
               </div>
               <div className="text-right">
                 <p className="text-sm font-semibold text-foreground">{streak.longest_streak} 🏆</p>
-                <p className="text-[10px] text-muted-foreground">рекорд</p>
-                <p className="text-xs text-muted-foreground mt-1">{streak.total_active_days} всего дней</p>
+                <p className="text-[10px] text-muted-foreground">{t('achievementsPage.record')}</p>
+                <p className="text-xs text-muted-foreground mt-1">{t('achievementsPage.totalDays', { days: streak.total_active_days })}</p>
               </div>
             </div>
           </Card>
@@ -80,7 +82,7 @@ const Achievements = () => {
         {/* Achievement count */}
         <div className="flex items-center gap-2">
           <Trophy className="w-5 h-5 text-primary" />
-          <span className="font-semibold text-foreground">{userAchievements.length} из {achievements.length} разблокировано</span>
+          <span className="font-semibold text-foreground">{t('achievementsPage.unlockedOf', { unlocked: userAchievements.length, total: achievements.length })}</span>
         </div>
 
         {/* Achievements by category */}
@@ -89,7 +91,7 @@ const Achievements = () => {
           if (catAchs.length === 0) return null;
           return (
             <motion.div key={cat.key} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <p className="text-sm font-semibold text-foreground mb-2">{cat.label}</p>
+              <p className="text-sm font-semibold text-foreground mb-2">{t(`achievementsPage.categories.${cat.key}`)}</p>
               <div className="space-y-2">
                 {catAchs.map(ach => {
                   const unlocked = isUnlocked(ach.id);

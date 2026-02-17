@@ -1416,5 +1416,26 @@
       "managerDescription": "Wird Sie kontaktieren, um Details zu besprechen und eine persönliche Beratung durchzuführen",
       "privacy": "Wir geben keine Daten an Dritte weiter"
     }
+  },
+  "gamificationCard": {
+    "level": "Stufe {{level}}",
+    "days": "Tage",
+    "unlockFirst": "Schalte deine erste Errungenschaft frei!"
+  },
+  "achievementsPage": {
+    "title": "Errungenschaften",
+    "totalXp": "{{xp}} XP insgesamt",
+    "daysInRow": "Tage in Folge",
+    "record": "Rekord",
+    "totalDays": "{{days}} Tage insgesamt",
+    "unlockedOf": "{{unlocked}} von {{total}} freigeschaltet",
+    "categories": {
+      "streaks": "🔥 Serien",
+      "activity": "🏃 Aktivität",
+      "health": "💊 Gesundheit",
+      "exercise": "🎯 Training",
+      "social": "👥 Gemeinschaft",
+      "general": "⭐ Allgemein"
+    }
   }
 }

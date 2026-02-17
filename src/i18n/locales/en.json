@@ -1412,5 +1412,26 @@
       "managerDescription": "Will contact you to discuss details and provide a personal consultation",
       "privacy": "We don't share your data with third parties"
     }
+  },
+  "gamificationCard": {
+    "level": "Level {{level}}",
+    "days": "days",
+    "unlockFirst": "Unlock your first achievement!"
+  },
+  "achievementsPage": {
+    "title": "Achievements",
+    "totalXp": "{{xp}} XP total",
+    "daysInRow": "days in a row",
+    "record": "record",
+    "totalDays": "{{days}} total days",
+    "unlockedOf": "{{unlocked}} of {{total}} unlocked",
+    "categories": {
+      "streaks": "🔥 Streaks",
+      "activity": "🏃 Activity",
+      "health": "💊 Health",
+      "exercise": "🎯 Workouts",
+      "social": "👥 Community",
+      "general": "⭐ General"
+    }
   }
 }

@@ -1416,5 +1416,26 @@
       "managerDescription": "Vous contactera pour clarifier les détails et effectuer une consultation personnelle",
       "privacy": "Nous ne partageons pas vos données avec des tiers"
     }
+  },
+  "gamificationCard": {
+    "level": "Niveau {{level}}",
+    "days": "jours",
+    "unlockFirst": "Débloquez votre premier succès !"
+  },
+  "achievementsPage": {
+    "title": "Succès",
+    "totalXp": "{{xp}} XP au total",
+    "daysInRow": "jours consécutifs",
+    "record": "record",
+    "totalDays": "{{days}} jours au total",
+    "unlockedOf": "{{unlocked}} sur {{total}} débloqués",
+    "categories": {
+      "streaks": "🔥 Séries",
+      "activity": "🏃 Activité",
+      "health": "💊 Santé",
+      "exercise": "🎯 Entraînements",
+      "social": "👥 Communauté",
+      "general": "⭐ Général"
+    }
   }
 }

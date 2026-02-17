@@ -5,10 +5,12 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function GamificationCard() {
   const { streak, xp, levelProgress, currentLevelXp, xpForNextLevel, achievements, userAchievements, recordDailyActivity, loading } = useGamification();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   // Record daily activity on mount
   useEffect(() => {
@@ -37,7 +39,7 @@ export default function GamificationCard() {
             <Star className="w-4 h-4 text-white" />
           </div>
           <div>
-            <p className="text-sm font-bold text-foreground">Уровень {xp.level}</p>
+            <p className="text-sm font-bold text-foreground">{t('gamificationCard.level', { level: xp.level })}</p>
             <p className="text-[10px] text-muted-foreground">{currentLevelXp}/{xpForNextLevel} XP</p>
           </div>
         </div>
@@ -56,7 +58,7 @@ export default function GamificationCard() {
         <div className="flex items-center gap-1.5 bg-orange-500/10 rounded-xl px-3 py-1.5">
           <Flame className="w-4 h-4 text-orange-500" />
           <span className="text-sm font-bold text-orange-600">{streak.current_streak}</span>
-          <span className="text-[10px] text-orange-500/70">дн.</span>
+          <span className="text-[10px] text-orange-500/70">{t('gamificationCard.days')}</span>
         </div>
         <div className="flex items-center gap-1 flex-1 overflow-hidden">
           {recentAchievements.map(a => (
@@ -65,7 +67,7 @@ export default function GamificationCard() {
             </Badge>
           ))}
           {recentAchievements.length === 0 && (
-            <span className="text-[10px] text-muted-foreground">Разблокируйте первое достижение!</span>
+            <span className="text-[10px] text-muted-foreground">{t('gamificationCard.unlockFirst')}</span>
           )}
         </div>
       </div>
