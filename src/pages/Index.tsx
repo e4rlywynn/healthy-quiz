@@ -1,14 +1,11 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { Header } from "@/components/Header";
 import { DailyTasks } from "@/components/DailyTasks";
 import { PersonalizedRecommendations } from "@/components/PersonalizedRecommendations";
 import { OnboardingTour } from "@/components/OnboardingTour";
 import { DailyTasksTour } from "@/components/DailyTasksTour";
-import { HeroMotivation } from "@/components/home/HeroMotivation";
-import { TodayPlanCarousel } from "@/components/home/TodayPlanCarousel";
-import { LargeFeatureCards } from "@/components/home/LargeFeatureCards";
+import { GreetingHeader } from "@/components/home/GreetingHeader";
+import { BentoGrid } from "@/components/home/BentoGrid";
 import { FloatingPremiumCTA } from "@/components/home/FloatingPremiumCTA";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -43,21 +40,18 @@ const Index = () => {
       <OnboardingTour />
       <DailyTasksTour />
 
-      <div className="max-w-lg mx-auto px-5 pt-4 space-y-6">
-        {/* Hero Motivation */}
-        <HeroMotivation />
+      <div className="max-w-lg mx-auto px-5 pt-5 space-y-6">
+        {/* Greeting */}
+        <GreetingHeader />
 
         {/* Daily Tasks */}
         <DailyTasks />
 
-        {/* Today Plan Carousel */}
-        <TodayPlanCarousel />
+        {/* Bento Grid */}
+        <BentoGrid />
 
         {/* Personalized Recommendations */}
         <PersonalizedRecommendations />
-
-        {/* Large Feature Cards */}
-        <LargeFeatureCards />
       </div>
 
       {/* Floating Premium CTA */}
