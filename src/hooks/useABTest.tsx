@@ -9,7 +9,7 @@ interface ABVariant {
   is_active: boolean;
 }
 
-export const useABTest = (page: 'landing' | 'paywall') => {
+export const useABTest = (page: 'landing' | 'paywall' | 'congelum') => {
   const [variant, setVariant] = useState<string>('original');
   const [loading, setLoading] = useState(true);
 
