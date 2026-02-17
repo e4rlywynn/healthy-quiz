@@ -118,11 +118,11 @@ export const AdminDoctors = () => {
   };
 
   // Get auto-generated regional photo for a doctor at a given locale
+  // Use original DB name for hashing to ensure unique photo per doctor
   const getAutoPhoto = (doctor: Doctor, locale: Locale, doctorIndex: number): string => {
     const female = isFemaleByName(doctor.name);
     const region = localeToRegion[locale];
-    const displayName = getAutoName(doctor, locale, doctorIndex);
-    return getRegionalDoctorPhoto(region, female, doctorIndex, displayName);
+    return getRegionalDoctorPhoto(region, female, doctorIndex, doctor.name);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
