@@ -4,8 +4,107 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
-import { RefreshCw, BarChart3, Settings2, TrendingUp, ArrowRight, Percent } from 'lucide-react';
+import { RefreshCw, BarChart3, Settings2, TrendingUp, ArrowRight, Percent, Eye } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+
+/* ── Miniature preview wireframes for each variant ── */
+const VariantPreview = ({ page, variantKey }: { page: string; variantKey: string }) => {
+  const previews: Record<string, Record<string, React.ReactNode>> = {
+    landing: {
+      original: (
+        <div className="w-full h-full bg-gradient-to-br from-primary/10 to-accent/10 rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="w-4 h-4 rounded-full bg-primary/30" />
+          <div className="w-10 h-1 bg-foreground/20 rounded" />
+          <div className="w-8 h-1 bg-foreground/10 rounded" />
+          <div className="flex gap-0.5 mt-0.5">{[1,2,3,4].map(i=><div key={i} className="w-1 h-1 rounded-full bg-primary/40" />)}</div>
+          <div className="w-8 h-2 bg-primary/40 rounded mt-0.5" />
+        </div>
+      ),
+      minimalist: (
+        <div className="w-full h-full bg-background rounded flex flex-col items-center justify-center gap-1 p-1 border border-border/50">
+          <div className="w-5 h-5 rounded-full bg-primary/15 flex items-center justify-center text-[6px]">🩺</div>
+          <div className="w-10 h-1.5 bg-foreground/15 rounded" />
+          <div className="w-7 h-1 bg-foreground/10 rounded" />
+          <div className="w-8 h-2.5 bg-primary/30 rounded mt-1" />
+        </div>
+      ),
+      video_focus: (
+        <div className="w-full h-full bg-gradient-to-b from-background to-primary/5 rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="w-12 h-6 rounded bg-primary/15 border border-primary/20 flex items-center justify-center">
+            <div className="w-3 h-3 rounded-full bg-primary/40 flex items-center justify-center"><div className="w-0 h-0 border-l-[3px] border-l-primary/60 border-y-[2px] border-y-transparent ml-0.5" /></div>
+          </div>
+          <div className="w-9 h-1 bg-foreground/15 rounded mt-0.5" />
+          <div className="flex gap-1 mt-0.5">{[1,2,3].map(i=><div key={i} className="w-3 h-3 rounded bg-card border border-border/50" />)}</div>
+        </div>
+      ),
+      social_proof: (
+        <div className="w-full h-full bg-background rounded flex flex-col items-center gap-0.5 p-1 pt-1.5">
+          <div className="w-8 h-1.5 bg-primary/15 rounded-full" />
+          <div className="w-10 h-1 bg-foreground/15 rounded" />
+          {[1,2,3].map(i=>(
+            <div key={i} className="w-full flex items-center gap-0.5 px-0.5">
+              <div className="w-2 h-2 rounded-full bg-primary/20 flex-shrink-0" />
+              <div className="flex-1 h-1 bg-foreground/8 rounded" />
+              <div className="w-2 h-1 bg-amber-400/30 rounded" />
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    paywall: {
+      original: (
+        <div className="w-full h-full bg-gradient-to-b from-background to-primary/5 rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="w-3 h-3 rounded-full bg-gradient-to-br from-yellow-400/40 to-orange-500/40" />
+          <div className="w-9 h-1 bg-foreground/15 rounded" />
+          <div className="flex gap-0.5">{[1,2].map(i=><div key={i} className="w-5 h-3 rounded bg-card border border-border/50" />)}</div>
+          <div className="w-8 h-2 bg-primary/40 rounded mt-0.5" />
+        </div>
+      ),
+      aggressive: (
+        <div className="w-full h-full bg-gradient-to-b from-red-950/20 to-background rounded flex flex-col items-center justify-center gap-0.5 p-1">
+          <div className="w-full h-1.5 bg-gradient-to-r from-red-500/40 to-orange-500/40 rounded-t" />
+          <div className="w-3 h-3 rounded-full bg-gradient-to-br from-red-500/40 to-orange-500/40 mt-0.5" />
+          <div className="w-8 h-1 bg-foreground/15 rounded" />
+          <div className="w-9 h-2.5 bg-gradient-to-r from-red-500/40 to-orange-500/40 rounded mt-0.5" />
+        </div>
+      ),
+      soft: (
+        <div className="w-full h-full bg-gradient-to-b from-primary/3 to-background rounded flex flex-col items-center justify-center gap-1 p-1">
+          <div className="w-5 h-5 rounded-full bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-[6px]">💗</div>
+          <div className="w-9 h-1 bg-foreground/10 rounded" />
+          {[1,2,3].map(i=><div key={i} className="w-full h-1.5 bg-card border border-border/30 rounded px-0.5 flex items-center gap-0.5"><div className="w-1 h-1 rounded-full bg-primary/30" /><div className="flex-1 h-0.5 bg-foreground/8 rounded" /></div>)}
+          <div className="w-8 h-2 bg-primary/30 rounded mt-0.5" />
+        </div>
+      ),
+      storytelling: (
+        <div className="w-full h-full bg-background rounded flex flex-col items-center gap-0.5 p-1 pt-1.5">
+          <div className="w-full bg-primary/5 rounded p-1 border border-primary/15">
+            <div className="w-2 h-2 text-primary/30 text-[6px]">❝</div>
+            <div className="w-8 h-0.5 bg-foreground/10 rounded mt-0.5" />
+          </div>
+          <div className="flex flex-col gap-0.5 items-start w-full pl-1 mt-0.5">
+            {[1,2,3].map(i=>(
+              <div key={i} className="flex items-center gap-0.5">
+                <div className="w-1.5 h-1.5 rounded-full border border-primary/40 flex-shrink-0" />
+                <div className="w-6 h-0.5 bg-foreground/10 rounded" />
+              </div>
+            ))}
+          </div>
+          <div className="w-8 h-2 bg-primary/30 rounded mt-auto" />
+        </div>
+      ),
+    },
+  };
+
+  const preview = previews[page]?.[variantKey];
+  if (!preview) return null;
+
+  return (
+    <div className="w-16 h-20 rounded-lg border border-border overflow-hidden flex-shrink-0 shadow-sm">
+      {preview}
+    </div>
+  );
+};
 
 interface Variant {
   id: string;
@@ -167,6 +266,21 @@ export const AdminABTests = () => {
             </Badge>
           </div>
 
+          {/* Variant Previews */}
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+              <Eye className="w-4 h-4" /> Превью вариантов
+            </p>
+            <div className="flex gap-3 overflow-x-auto pb-2">
+              {test.variants.map((v) => (
+                <div key={v.id} className="flex flex-col items-center gap-1.5 min-w-[72px]">
+                  <VariantPreview page={test.page} variantKey={v.variant_key} />
+                  <span className="text-[10px] text-muted-foreground text-center leading-tight max-w-[72px] truncate">{v.variant_name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Traffic Split */}
           <div className="space-y-3">
             <p className="text-sm font-medium text-muted-foreground flex items-center gap-1">
@@ -174,7 +288,8 @@ export const AdminABTests = () => {
             </p>
             {test.variants.map((v) => (
               <div key={v.id} className="flex items-center gap-3">
-                <span className="text-sm text-foreground w-40 truncate">{v.variant_name}</span>
+                <VariantPreview page={test.page} variantKey={v.variant_key} />
+                <span className="text-sm text-foreground w-32 truncate">{v.variant_name}</span>
                 <Input
                   type="number"
                   min={0}
