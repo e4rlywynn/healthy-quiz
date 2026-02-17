@@ -524,9 +524,9 @@ export const AdminABTests = () => {
             return (
               <div className="space-y-1.5">
                 {/* Table header */}
-                <div className="grid grid-cols-[1fr_56px_60px_44px_44px] gap-1 px-2 text-[10px] text-muted-foreground/70 uppercase tracking-wider">
+                <div className="grid grid-cols-[1fr_64px_60px_44px_44px] gap-1 px-2 text-[10px] text-muted-foreground/70 uppercase tracking-wider">
                   <span>Вариант</span>
-                  <span className="text-center">Трафик</span>
+                  <span className="text-center">Трафик %</span>
                   <span className="text-center">CR%</span>
                   <span className="text-right">Показы</span>
                   <span className="text-right">Конв.</span>
@@ -535,18 +535,21 @@ export const AdminABTests = () => {
                 {test.variants.map((v) => {
                   const vs = stats[test.id]?.find(s => s.variant_key === v.variant_key);
                   return (
-                    <div key={v.id} className="grid grid-cols-[1fr_56px_60px_44px_44px] gap-1 items-center px-2 py-1.5 rounded-lg hover:bg-muted/40 transition-colors group">
+                    <div key={v.id} className="grid grid-cols-[1fr_64px_60px_44px_44px] gap-1 items-center px-2 py-1.5 rounded-lg hover:bg-muted/40 transition-colors group">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${vs && vs.impressions > 0 ? getRankDot(v.variant_key) : 'bg-muted-foreground/30'}`} />
                         <span className="text-xs text-foreground truncate">{v.variant_name}</span>
                       </div>
                       <div className="flex items-center justify-center">
-                        <Input
-                          type="number" min={0} max={100}
-                          value={editPercents[test.id]?.[v.id] ?? v.traffic_percent}
-                          onChange={(e) => setEditPercents(prev => ({ ...prev, [test.id]: { ...prev[test.id], [v.id]: parseInt(e.target.value) || 0 } }))}
-                          className="w-12 h-6 text-[11px] text-center px-1 border-transparent bg-transparent focus:bg-background focus:border-border transition-colors"
-                        />
+                        <div className="relative flex items-center">
+                          <Input
+                            type="number" min={0} max={100}
+                            value={editPercents[test.id]?.[v.id] ?? v.traffic_percent}
+                            onChange={(e) => setEditPercents(prev => ({ ...prev, [test.id]: { ...prev[test.id], [v.id]: parseInt(e.target.value) || 0 } }))}
+                            className="w-14 h-7 text-[11px] text-center pr-5 pl-1.5 rounded-md border border-border/60 bg-muted/30 focus:bg-background focus:border-primary/50 transition-colors"
+                          />
+                          <span className="absolute right-1.5 text-[10px] text-muted-foreground pointer-events-none">%</span>
+                        </div>
                       </div>
                       <div className="flex justify-center">
                         <span className={`text-xs font-semibold tabular-nums ${vs && vs.impressions > 0 ? 'text-foreground' : 'text-muted-foreground/40'}`}>
