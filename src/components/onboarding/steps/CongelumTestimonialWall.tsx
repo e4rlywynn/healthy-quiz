@@ -27,7 +27,7 @@ export default function CongelumTestimonialWall({ onContinue }: Props) {
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto -mx-5 px-5 pb-24">
-      <CongelumPersonalBadge />
+      <CongelumPersonalBadge variant="testimonial" />
 
       <motion.div className="text-center mb-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="text-2xl font-bold text-foreground">{t('congelum.testimonialWall.title', 'Истории реальных людей')}</h1>

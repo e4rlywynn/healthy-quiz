@@ -24,7 +24,7 @@ export default function CongelumPremium({ onContinue }: Props) {
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto -mx-5 px-5 pb-24">
-      <CongelumPersonalBadge />
+      <CongelumPersonalBadge variant="premium" />
 
       <motion.div className="text-center mb-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <motion.div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/15 to-yellow-500/15 border border-amber-500/30 mb-3" initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={{ type: 'spring', delay: 0.2 }}>

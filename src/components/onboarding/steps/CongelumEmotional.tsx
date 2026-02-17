@@ -30,7 +30,7 @@ export default function CongelumEmotional({ onContinue }: Props) {
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto -mx-5 px-5 pb-24">
-      <CongelumPersonalBadge />
+      <CongelumPersonalBadge variant="emotional" />
 
       <motion.div className="text-center mb-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <motion.div className="text-4xl mb-3" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', delay: 0.2 }}>🌅</motion.div>

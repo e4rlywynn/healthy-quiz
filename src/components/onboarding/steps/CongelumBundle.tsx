@@ -46,7 +46,7 @@ export default function CongelumBundle({ onContinue }: Props) {
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto -mx-5 px-5 pb-24">
-      <CongelumPersonalBadge />
+      <CongelumPersonalBadge variant="bundle" />
 
       <motion.div className="text-center mb-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <Gift className="w-8 h-8 text-primary mx-auto mb-2" />
