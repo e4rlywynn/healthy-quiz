@@ -46,7 +46,7 @@ export const getConsultationAvatar = (locale: string, index: number): string => 
 
 // Unique reviewer names per locale - completely different from landing/paywall names
 export const consultationReviewerNames: Record<string, string[]> = {
-  ru: ['Дмитрий К.', 'Наталья С.', 'Валентина П.', 'Геннадий М.'],
+  ru: ['Наталья С.', 'Дмитрий К.', 'Валентина П.', 'Геннадий М.'],
   en: ['Robert M.', 'Jennifer L.', 'Marcus W.', 'Patricia H.'],
   es: ['Fernando R.', 'Lucía G.', 'Ramón D.', 'Valentina S.'],
   de: ['Matthias K.', 'Franziska B.', 'Werner H.', 'Brigitte S.'],
