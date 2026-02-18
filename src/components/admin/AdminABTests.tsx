@@ -391,7 +391,7 @@ export const AdminABTests = () => {
           promise: (supabase.from('analytics_events') as any)
             .select('id', { count: 'exact', head: true })
             .eq('event_type', conversionEvent)
-            .contains('metadata', { ab_variant: v.variant_key })
+            .contains('metadata', { ab_variant: v.variant_key, page: t.page })
             .then((r: any) => r.count ?? 0),
         });
       }
