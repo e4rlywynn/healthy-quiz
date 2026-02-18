@@ -9,7 +9,7 @@ interface ABVariant {
   is_active: boolean;
 }
 
-export const useABTest = (page: 'landing' | 'paywall' | 'congelum') => {
+export const useABTest = (page: 'landing' | 'paywall' | 'congelum', options?: { skipTracking?: boolean }) => {
   const [variant, setVariant] = useState<string>('original');
   const [loading, setLoading] = useState(true);
 
@@ -54,12 +54,14 @@ export const useABTest = (page: 'landing' | 'paywall' | 'congelum') => {
         setVariant(selected);
         sessionStorage.setItem(storageKey, selected);
 
-        // Track impression
-        trackEvent('page_visit', {
-          page,
-          ab_variant: selected,
-          ab_test_id: tests.id,
-        });
+        // Track impression (unless caller handles it)
+        if (!options?.skipTracking) {
+          trackEvent('page_visit', {
+            page,
+            ab_variant: selected,
+            ab_test_id: tests.id,
+          });
+        }
       } catch (e) {
         console.warn('AB test error:', e);
       } finally {
