@@ -109,7 +109,7 @@ const SimplifiedQuiz = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [data, setData] = useState<OnboardingData>(initialData);
   const [isRegistering, setIsRegistering] = useState(false);
-  const { variant: congelumVariant } = useABTest('congelum');
+  const { variant: congelumVariant, loading: congelumLoading } = useABTest('congelum', { skipTracking: true });
 
   // Track quiz step views
   useEffect(() => {
@@ -117,7 +117,15 @@ const SimplifiedQuiz = () => {
     if (STEPS[currentStep] === 'phone') {
       trackEvent('phone_form_view');
     }
-  }, [currentStep]);
+    // Track congelum A/B impression only when user actually reaches this step
+    if (STEPS[currentStep] === 'productRecommendation' && congelumVariant) {
+      trackEvent('page_visit', {
+        page: 'congelum',
+        ab_variant: congelumVariant,
+        ab_test_id: 'cb0d9ef6-59f7-4550-86fc-851aaf507023',
+      });
+    }
+  }, [currentStep, congelumVariant]);
 
   // Progress excluding welcome and loading screens
   const progressSteps = STEPS.filter(s => !['welcome', 'loadingAnalysis'].includes(s));
