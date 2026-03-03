@@ -21,7 +21,7 @@ const Auth = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
-  const { signIn, signUp, user } = useAuth();
+  const { signIn, signUp, user, sendLead } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -130,6 +130,7 @@ const Auth = () => {
               setError(signUpError.message);
             }
           } else {
+            sendLead(emailFromPhone).catch((err) => console.error("[send-lead] error", err));
             toast({
               title: t('authPage.welcomeNew', 'Добро пожаловать!'),
               description: t('authPage.accountCreated', 'Ваш аккаунт создан!')
