@@ -32,10 +32,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (onboardingRaw) {
       try {
         const parsed = JSON.parse(onboardingRaw);
-        comment = JSON.stringify(parsed, null, 2);
         if (typeof parsed?.phone === "string" && parsed.phone.trim()) {
           phone = parsed.phone;
         }
+        // Filter out empty/null/default values so CRM only sees actual answers
+        const filtered: Record<string, unknown> = {};
+        for (const [key, value] of Object.entries(parsed)) {
+          if (value === null || value === undefined || value === "") continue;
+          if (Array.isArray(value) && value.length === 0) continue;
+          if (key === "skipName" || key === "password") continue;
+          filtered[key] = value;
+        }
+        comment = JSON.stringify(filtered, null, 2);
       } catch {
         // Do not block lead sending if localStorage payload is malformed
         comment = onboardingRaw;
