@@ -155,7 +155,7 @@ const TOTAL_STEPS = STEPS.length;
 
 const OnboardingQuiz = () => {
   const navigate = useNavigate();
-  const { signUp } = useAuth();
+  const { signUp, sendLead } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
@@ -346,6 +346,9 @@ const OnboardingQuiz = () => {
         });
         localStorage.removeItem('onboardingData');
       }
+
+      // Send lead only after successful registration
+      sendLead(generatedEmail).catch((err) => console.error("[send-lead] fire-and-forget error", err));
 
       toast({
         title: t('auth.registrationSuccess'),

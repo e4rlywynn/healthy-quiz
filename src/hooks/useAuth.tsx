@@ -13,6 +13,7 @@ interface AuthContextType {
   signUp: (email: string, password: string, displayName?: string) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
+  sendLead: (identifier: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -173,9 +174,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signUp = async (email: string, password: string, displayName?: string) => {
     const redirectUrl = `${window.location.origin}/`;
 
-    // Fire-and-forget: never block signup, never swallow errors silently
-    sendLead(email).catch((err) => console.error("[send-lead] fire-and-forget error", err));
-    console.log("2", email);
     const { error } = await supabase.auth.signUp({
       email,
       password,
@@ -215,6 +213,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         signUp,
         signIn,
         signOut,
+        sendLead,
       }}
     >
       {children}
