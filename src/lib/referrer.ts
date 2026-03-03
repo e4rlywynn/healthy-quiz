@@ -1,18 +1,32 @@
 const STORAGE_KEY = 'initial_referrer';
 
+const OWN_ORIGINS = [
+  'healthy-quiz.lovable.app',
+  'id-preview--4377b2eb-cc64-431a-b60d-281545c6eeb9.lovable.app',
+];
+
+function isOwnDomain(url: string): boolean {
+  try {
+    const host = new URL(url).hostname;
+    return OWN_ORIGINS.some((o) => host === o || host.endsWith('.' + o));
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Call once on app startup. Persists the first referrer and never overwrites.
+ * Captures referrer. Overwrites stored value whenever an external source is detected.
+ * Internal navigation (same domain) never overwrites.
  */
 export function captureReferrer() {
-  if (localStorage.getItem(STORAGE_KEY)) return;
-
-  // 1. Prefer explicit ?ref= query param (survives referrer-policy truncation)
   const url = new URL(window.location.href);
   const refParam = url.searchParams.get('ref');
+  const incoming = refParam || document.referrer;
 
-  // 2. Fallback to document.referrer, then current URL
-  const ref = refParam || document.referrer || window.location.href;
-  localStorage.setItem(STORAGE_KEY, ref);
+  // Only store if the source is external (not our own domain)
+  if (incoming && !isOwnDomain(incoming)) {
+    localStorage.setItem(STORAGE_KEY, incoming);
+  }
 }
 
 export function getStoredReferrer(): string {
