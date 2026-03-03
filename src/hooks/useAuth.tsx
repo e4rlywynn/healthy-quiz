@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useState, useRef, ReactNode } from 'react';
-import { User, Session } from '@supabase/supabase-js';
-import { supabase } from '@/integrations/supabase/client';
+import { createContext, useContext, useEffect, useState, useRef, ReactNode } from "react";
+import { User, Session } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
 
-type AppRole = 'admin' | 'member';
+type AppRole = "admin" | "member";
 
 interface AuthContextType {
   user: User | null;
@@ -26,14 +26,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const sendLead = async (identifier: string) => {
     let phone = identifier;
-    let comment = '';
+    let comment = "";
 
-    const onboardingRaw = localStorage.getItem('onboardingData');
+    const onboardingRaw = localStorage.getItem("onboardingData");
     if (onboardingRaw) {
       try {
         const parsed = JSON.parse(onboardingRaw);
         comment = JSON.stringify(parsed, null, 2);
-        if (typeof parsed?.phone === 'string' && parsed.phone.trim()) {
+        if (typeof parsed?.phone === "string" && parsed.phone.trim()) {
           phone = parsed.phone;
         }
       } catch {
@@ -42,8 +42,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       }
     }
 
-    if (phone.endsWith('@phone.local')) {
-      phone = phone.replace('@phone.local', '');
+    if (phone.endsWith("@phone.local")) {
+      phone = phone.replace("@phone.local", "");
     }
 
     const payload = {
@@ -52,78 +52,76 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       referrer: referrerRef.current,
     };
 
-    console.info('[send-lead] signup trigger', { hasPhone: Boolean(phone), hasComment: Boolean(comment) });
+    console.info("[send-lead] signup trigger", { hasPhone: Boolean(phone), hasComment: Boolean(comment) });
 
     try {
-      const { error } = await supabase.functions.invoke('send-lead', {
+      const { error } = await supabase.functions.invoke("send-lead", {
         body: payload,
       });
 
       if (!error) return;
-      console.warn('[send-lead] invoke failed, trying fetch fallback', error.message);
+      console.warn("[send-lead] invoke failed, trying fetch fallback", error.message);
     } catch (invokeError) {
-      console.warn('[send-lead] invoke threw, trying fetch fallback', invokeError);
+      console.warn("[send-lead] invoke threw, trying fetch fallback", invokeError);
     }
 
     try {
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
 
       await fetch(`${supabaseUrl}/functions/v1/send-lead`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'apikey': anonKey,
+          "Content-Type": "application/json",
+          apikey: anonKey,
           ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
         },
         body: JSON.stringify(payload),
       });
     } catch (err) {
-      console.error('Failed to send lead:', err);
+      console.error("Failed to send lead:", err);
     }
   };
 
   const fetchUserRole = async (userId: string) => {
-    const { data, error } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userId)
-      .maybeSingle();
+    const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", userId).maybeSingle();
 
     if (data && !error) {
       setRole(data.role as AppRole);
     } else {
-      setRole('member');
+      setRole("member");
     }
   };
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        
-        if (session?.user) {
-          setTimeout(() => {
-            fetchUserRole(session.user.id);
-          }, 0);
-        } else {
-          setRole(null);
-        }
-        
-        setLoading(false);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      setSession(session);
+      setUser(session?.user ?? null);
+
+      if (session?.user) {
+        setTimeout(() => {
+          fetchUserRole(session.user.id);
+        }, 0);
+      } else {
+        setRole(null);
       }
-    );
+
+      setLoading(false);
+    });
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
-      
+
       if (session?.user) {
         fetchUserRole(session.user.id);
       }
-      
+
       setLoading(false);
     });
 
@@ -134,28 +132,28 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const redirectUrl = `${window.location.origin}/`;
 
     // Fire-and-forget: never block signup, never swallow errors silently
-    sendLead(email).catch((err) => console.error('[send-lead] fire-and-forget error', err));
-
+    sendLead(email).catch((err) => console.error("[send-lead] fire-and-forget error", err));
+    console.log(email);
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         emailRedirectTo: redirectUrl,
         data: {
-          display_name: displayName || email.split('@')[0]
-        }
-      }
+          display_name: displayName || email.split("@")[0],
+        },
+      },
     });
-    
+
     return { error: error as Error | null };
   };
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({
       email,
-      password
+      password,
     });
-    
+
     return { error: error as Error | null };
   };
 
@@ -165,16 +163,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{
-      user,
-      session,
-      loading,
-      role,
-      isAdmin: role === 'admin',
-      signUp,
-      signIn,
-      signOut
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        session,
+        loading,
+        role,
+        isAdmin: role === "admin",
+        signUp,
+        signIn,
+        signOut,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
@@ -183,7 +183,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
 };
