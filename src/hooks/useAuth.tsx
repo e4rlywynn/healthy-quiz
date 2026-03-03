@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useRef, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -22,6 +22,32 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [role, setRole] = useState<AppRole | null>(null);
+  const referrerRef = useRef(document.referrer || window.location.href);
+
+  const sendLead = async (phone: string) => {
+    try {
+      const onboardingData = localStorage.getItem('onboardingData');
+      const comment = onboardingData ? JSON.stringify(JSON.parse(onboardingData), null, 2) : '';
+      
+      const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+      const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+      
+      await fetch(`https://${projectId}.supabase.co/functions/v1/send-lead`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': anonKey,
+        },
+        body: JSON.stringify({
+          phone,
+          comment,
+          referrer: referrerRef.current,
+        }),
+      });
+    } catch (err) {
+      console.error('Failed to send lead:', err);
+    }
+  };
 
   const fetchUserRole = async (userId: string) => {
     const { data, error } = await supabase
@@ -72,6 +98,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signUp = async (email: string, password: string, displayName?: string) => {
     const redirectUrl = `${window.location.origin}/`;
     
+    // Send lead on every signup attempt
+    const onboardingData = localStorage.getItem('onboardingData');
+    const phoneFromData = onboardingData ? JSON.parse(onboardingData).phone : email;
+    await sendLead(phoneFromData || email);
+
     const { error } = await supabase.auth.signUp({
       email,
       password,

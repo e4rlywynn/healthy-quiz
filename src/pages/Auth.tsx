@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { trackEvent } from '@/lib/analytics';
 import { useNavigate } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
@@ -20,36 +20,10 @@ const Auth = () => {
   const [phone, setPhone] = useState(`+${mask.code} `);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const referrerRef = useRef(document.referrer || window.location.href);
   
   const { signIn, signUp, user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  const sendLead = async (phoneNumber: string) => {
-    try {
-      const onboardingData = localStorage.getItem('onboardingData');
-      const comment = onboardingData ? JSON.stringify(JSON.parse(onboardingData), null, 2) : '';
-      
-      const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
-      const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      
-      await fetch(`https://${projectId}.supabase.co/functions/v1/send-lead`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': anonKey,
-        },
-        body: JSON.stringify({
-          phone: phoneNumber,
-          comment,
-          referrer: referrerRef.current,
-        }),
-      });
-    } catch (err) {
-      console.error('Failed to send lead:', err);
-    }
-  };
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatPhoneByRegion(e.target.value, region);
@@ -146,8 +120,6 @@ const Auth = () => {
       
       if (signInError) {
         if (signInError.message.includes('Invalid login credentials')) {
-          // New user — send lead before signup
-          await sendLead(phone);
           
           const { error: signUpError } = await signUp(emailFromPhone, password);
           
