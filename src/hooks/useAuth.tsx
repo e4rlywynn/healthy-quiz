@@ -133,7 +133,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     // Fire-and-forget: never block signup, never swallow errors silently
     sendLead(email).catch((err) => console.error("[send-lead] fire-and-forget error", err));
-    console.log(email);
+    console.log("2", email);
     const { error } = await supabase.auth.signUp({
       email,
       password,
