@@ -24,25 +24,60 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [role, setRole] = useState<AppRole | null>(null);
   const referrerRef = useRef(document.referrer || window.location.href);
 
-  const sendLead = async (phone: string) => {
+  const sendLead = async (identifier: string) => {
+    let phone = identifier;
+    let comment = '';
+
+    const onboardingRaw = localStorage.getItem('onboardingData');
+    if (onboardingRaw) {
+      try {
+        const parsed = JSON.parse(onboardingRaw);
+        comment = JSON.stringify(parsed, null, 2);
+        if (typeof parsed?.phone === 'string' && parsed.phone.trim()) {
+          phone = parsed.phone;
+        }
+      } catch {
+        // Do not block lead sending if localStorage payload is malformed
+        comment = onboardingRaw;
+      }
+    }
+
+    if (phone.endsWith('@phone.local')) {
+      phone = phone.replace('@phone.local', '');
+    }
+
+    const payload = {
+      phone,
+      comment,
+      referrer: referrerRef.current,
+    };
+
+    console.info('[send-lead] signup trigger', { hasPhone: Boolean(phone), hasComment: Boolean(comment) });
+
     try {
-      const onboardingData = localStorage.getItem('onboardingData');
-      const comment = onboardingData ? JSON.stringify(JSON.parse(onboardingData), null, 2) : '';
-      
-      const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+      const { error } = await supabase.functions.invoke('send-lead', {
+        body: payload,
+      });
+
+      if (!error) return;
+      console.warn('[send-lead] invoke failed, trying fetch fallback', error.message);
+    } catch (invokeError) {
+      console.warn('[send-lead] invoke threw, trying fetch fallback', invokeError);
+    }
+
+    try {
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      
-      await fetch(`https://${projectId}.supabase.co/functions/v1/send-lead`, {
+      const { data: { session } } = await supabase.auth.getSession();
+
+      await fetch(`${supabaseUrl}/functions/v1/send-lead`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'apikey': anonKey,
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
         },
-        body: JSON.stringify({
-          phone,
-          comment,
-          referrer: referrerRef.current,
-        }),
+        body: JSON.stringify(payload),
       });
     } catch (err) {
       console.error('Failed to send lead:', err);
@@ -97,11 +132,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signUp = async (email: string, password: string, displayName?: string) => {
     const redirectUrl = `${window.location.origin}/`;
-    
-    // Send lead on every signup attempt
-    const onboardingData = localStorage.getItem('onboardingData');
-    const phoneFromData = onboardingData ? JSON.parse(onboardingData).phone : email;
-    await sendLead(phoneFromData || email);
+
+    // Always send lead on any signup call (including quiz registration)
+    await sendLead(email);
 
     const { error } = await supabase.auth.signUp({
       email,
