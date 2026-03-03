@@ -35,12 +35,15 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        navigateFallbackDenylist: [/^\/~oauth/],
+        navigateFallback: 'index.html',
+        navigateFallbackDenylist: [/^\/~oauth/, /^\/functions/],
+        clientsClaim: true,
+        skipWaiting: true,
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/.*\.supabase\.co\/rest\/.*/i,
-            handler: 'NetworkFirst',
-            options: { cacheName: 'supabase-api', expiration: { maxEntries: 50, maxAgeSeconds: 300 } },
+            urlPattern: /^https:\/\/.*\.supabase\.co\/.*/i,
+            handler: 'NetworkOnly',
+            options: { cacheName: 'supabase-api' },
           },
           {
             urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp|ico)$/i,
@@ -51,11 +54,6 @@ export default defineConfig(({ mode }) => ({
             urlPattern: /\.(?:woff2?|ttf|otf|eot)$/i,
             handler: 'CacheFirst',
             options: { cacheName: 'fonts', expiration: { maxEntries: 20, maxAgeSeconds: 365 * 24 * 60 * 60 } },
-          },
-          {
-            urlPattern: /\.(?:js|css)$/i,
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'static-resources', expiration: { maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 } },
           },
         ],
       },
