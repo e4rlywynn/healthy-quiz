@@ -2,6 +2,8 @@ import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { User, Shield } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { saveQuizAnswer } from '@/lib/quizAnswers';
+import { useEffect } from 'react';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepUserNameProps {
@@ -9,8 +11,17 @@ interface StepUserNameProps {
   updateData: (updates: Partial<OnboardingData>) => void;
 }
 
+const QUESTION_EN = 'What is your name?';
+
 const StepUserName = ({ data, updateData }: StepUserNameProps) => {
   const { t } = useTranslation();
+
+  // Save name to quiz answers whenever it changes (debounced via effect)
+  useEffect(() => {
+    if (data.name?.trim()) {
+      saveQuizAnswer(QUESTION_EN, data.name.trim());
+    }
+  }, [data.name]);
 
   const handleSkipName = (checked: boolean) => {
     if (checked) {

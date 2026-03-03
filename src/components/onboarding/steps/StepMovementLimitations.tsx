@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 import { Check, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { saveQuizAnswer } from '@/lib/quizAnswers';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepMovementLimitationsProps {
@@ -10,13 +11,20 @@ interface StepMovementLimitationsProps {
 }
 
 const LIMITATIONS = [
-  { id: 'overweight_sedentary', icon: '🪑', translationKey: 'overweight_sedentary' },
-  { id: 'heavy_work', icon: '🏋️', translationKey: 'heavy_work' },
-  { id: 'injuries_arthritis', icon: '🩹', translationKey: 'injuries_arthritis' },
+  { id: 'overweight_sedentary', icon: '🪑', translationKey: 'overweight_sedentary', answerEn: 'Overweight or sedentary lifestyle' },
+  { id: 'heavy_work', icon: '🏋️', translationKey: 'heavy_work', answerEn: 'Constant strain or heavy physical work' },
+  { id: 'injuries_arthritis', icon: '🩹', translationKey: 'injuries_arthritis', answerEn: 'Injuries, arthritis, or age-related changes' },
 ];
+
+const QUESTION_EN = 'What limits your movement the most?';
 
 const StepMovementLimitations = ({ data, updateData }: StepMovementLimitationsProps) => {
   const { t } = useTranslation();
+
+  const handleSelect = (limitation: typeof LIMITATIONS[number]) => {
+    saveQuizAnswer(QUESTION_EN, limitation.answerEn);
+    updateData({ movementLimitation: limitation.id });
+  };
 
   return (
     <div className="flex-1 flex flex-col">
@@ -49,7 +57,7 @@ const StepMovementLimitations = ({ data, updateData }: StepMovementLimitationsPr
                 transition={{ delay: 0.15 + index * 0.08, type: "spring", stiffness: 300, damping: 25 }}
                 whileHover={{ scale: 1.02, x: 4 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => updateData({ movementLimitation: limitation.id })}
+                onClick={() => handleSelect(limitation)}
                 className={cn(
                   'quiz-option w-full group',
                   isSelected && 'quiz-option-selected'

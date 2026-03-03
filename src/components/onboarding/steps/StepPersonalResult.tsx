@@ -2,6 +2,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { MessageSquare, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { saveQuizAnswer } from '@/lib/quizAnswers';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepPersonalResultProps {
@@ -11,8 +12,17 @@ interface StepPersonalResultProps {
   onSkip: () => void;
 }
 
+const QUESTION_EN = 'What result do you want to achieve in 30 days?';
+
 const StepPersonalResult = ({ data, updateData, onContinue, onSkip }: StepPersonalResultProps) => {
   const { t } = useTranslation();
+
+  const handleContinue = () => {
+    if (data.personalResult?.trim()) {
+      saveQuizAnswer(QUESTION_EN, data.personalResult.trim());
+    }
+    onContinue();
+  };
 
   return (
     <div className="flex-1 flex flex-col">
@@ -58,7 +68,7 @@ const StepPersonalResult = ({ data, updateData, onContinue, onSkip }: StepPerson
             {t('quizSimplified.personalResult.skip')}
           </Button>
           <Button
-            onClick={onContinue}
+            onClick={handleContinue}
             className="flex-1 btn-premium h-12"
           >
             {t('quizSimplified.personalResult.continue')}
