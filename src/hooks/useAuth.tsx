@@ -24,6 +24,33 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [role, setRole] = useState<AppRole | null>(null);
   const referrerRef = useRef(document.referrer || window.location.href);
 
+  // Maps for converting quiz keys to human-readable Russian text
+  const answerLabels: Record<string, Record<string, string>> = {
+    jointGoal: {
+      reduce_pain: "Уменьшить ежедневную боль",
+      restore_mobility: "Восстановить подвижность",
+      reduce_stiffness: "Устранить скованность",
+    },
+    movementLimitation: {
+      overweight_sedentary: "Лишний вес или малоподвижный образ жизни",
+      heavy_work: "Постоянные нагрузки или тяжёлая физическая работа",
+      injuries_arthritis: "Травмы, артроз/артрит или возрастные изменения",
+    },
+    painTime: {
+      morning: "Утром — когда только встаю с кровати",
+      evening: "Вечером — после нагрузки или усилий",
+      during_movement: "При движении — ходьба, лестница, наклоны",
+    },
+  };
+
+  const questionLabels: Record<string, string> = {
+    jointGoal: "Какой цели вы хотите достичь в первую очередь?",
+    movementLimitation: "Что больше всего ограничивает вас в движении?",
+    painTime: "Когда вы сильнее всего ощущаете дискомфорт или боль?",
+    personalResult: "Какого результата вы хотите достичь за 30 дней?",
+    name: "Как к вам обращаться?",
+  };
+
   const sendLead = async (identifier: string) => {
     let phone = identifier;
     let comment = "";
@@ -35,17 +62,24 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         if (typeof parsed?.phone === "string" && parsed.phone.trim()) {
           phone = parsed.phone;
         }
-        // Filter out empty/null/default values so CRM only sees actual answers
-        const filtered: Record<string, unknown> = {};
-        for (const [key, value] of Object.entries(parsed)) {
-          if (value === null || value === undefined || value === "") continue;
-          if (Array.isArray(value) && value.length === 0) continue;
-          if (key === "skipName" || key === "password") continue;
-          filtered[key] = value;
+
+        // Build Q&A array from quiz answers
+        const quizAnswers: Array<{ question: string; answer: string }> = [];
+        const quizFields = ["jointGoal", "movementLimitation", "painTime", "personalResult", "name"];
+
+        for (const field of quizFields) {
+          const value = parsed[field];
+          if (!value || (typeof value === "string" && !value.trim())) continue;
+
+          const question = questionLabels[field] || field;
+          const labels = answerLabels[field];
+          const answer = labels?.[value] || String(value);
+
+          quizAnswers.push({ question, answer });
         }
-        comment = JSON.stringify(filtered, null, 2);
+
+        comment = JSON.stringify(quizAnswers);
       } catch {
-        // Do not block lead sending if localStorage payload is malformed
         comment = onboardingRaw;
       }
     }
