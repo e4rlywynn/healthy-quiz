@@ -5,7 +5,13 @@ const STORAGE_KEY = 'initial_referrer';
  */
 export function captureReferrer() {
   if (localStorage.getItem(STORAGE_KEY)) return;
-  const ref = document.referrer || window.location.href;
+
+  // 1. Prefer explicit ?ref= query param (survives referrer-policy truncation)
+  const url = new URL(window.location.href);
+  const refParam = url.searchParams.get('ref');
+
+  // 2. Fallback to document.referrer, then current URL
+  const ref = refParam || document.referrer || window.location.href;
   localStorage.setItem(STORAGE_KEY, ref);
 }
 
