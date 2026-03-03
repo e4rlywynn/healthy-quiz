@@ -280,6 +280,12 @@ const OnboardingQuiz = () => {
       }, 0);
       const generatedPassword = `ph${phoneDigits.slice(-4)}${hash}x`;
       
+      // Save onboarding data BEFORE signUp so sendLead can read it
+      localStorage.setItem('onboardingData', JSON.stringify({
+        ...data,
+        email: generatedEmail
+      }));
+
       const { error } = await signUp(generatedEmail, generatedPassword);
       
       if (error) {
@@ -300,11 +306,6 @@ const OnboardingQuiz = () => {
         return;
       }
 
-      // Save onboarding data to localStorage for the auth callback to pick up
-      localStorage.setItem('onboardingData', JSON.stringify({
-        ...data,
-        email: generatedEmail // Save generated email for database
-      }));
       localStorage.setItem('is_new_user', 'true');
       
       // Try to save to database immediately if user is created

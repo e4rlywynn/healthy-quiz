@@ -188,6 +188,12 @@ const SimplifiedQuiz = () => {
       }, 0);
       const generatedPassword = `ph${phoneDigits.slice(-4)}${hash}x`;
       
+      // Save onboarding data BEFORE signUp so sendLead can read it
+      localStorage.setItem('onboardingData', JSON.stringify({
+        ...data,
+        email: generatedEmail
+      }));
+
       const { error } = await signUp(generatedEmail, generatedPassword);
       
       if (error) {
@@ -208,10 +214,6 @@ const SimplifiedQuiz = () => {
         return;
       }
 
-      localStorage.setItem('onboardingData', JSON.stringify({
-        ...data,
-        email: generatedEmail
-      }));
       localStorage.setItem('is_new_user', 'true');
       
       // Map jointGoal to goals and symptoms for PersonalizedRecommendations
