@@ -6,6 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
+import { clearQuizAnswers } from '@/lib/quizAnswers';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
@@ -239,6 +240,7 @@ const SimplifiedQuiz = () => {
           symptoms: mapped.symptoms,
         });
         localStorage.removeItem('onboardingData');
+        clearQuizAnswers();
       }
 
       // Send lead only after successful registration

@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 import { Check, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { saveQuizAnswer } from '@/lib/quizAnswers';
 import type { OnboardingData } from '../OnboardingQuiz';
 
 interface StepPainTimeProps {
@@ -9,15 +10,21 @@ interface StepPainTimeProps {
   updateData: (updates: Partial<OnboardingData>) => void;
 }
 
-// Only 3 options per TZ: p1=morning, p2=evening, p3=during_movement
 const PAIN_TIMES = [
-  { id: 'morning', icon: '🌅', translationKey: 'morning' },
-  { id: 'evening', icon: '🌙', translationKey: 'evening' },
-  { id: 'during_movement', icon: '🚶‍♂️', translationKey: 'during_movement' },
+  { id: 'morning', icon: '🌅', translationKey: 'morning', answerEn: 'Morning — when I first get out of bed' },
+  { id: 'evening', icon: '🌙', translationKey: 'evening', answerEn: 'Evening — after exertion or effort' },
+  { id: 'during_movement', icon: '🚶‍♂️', translationKey: 'during_movement', answerEn: 'During movement — walking, stairs, bending' },
 ];
+
+const QUESTION_EN = 'When do you feel the most discomfort or pain?';
 
 const StepPainTime = ({ data, updateData }: StepPainTimeProps) => {
   const { t } = useTranslation();
+
+  const handleSelect = (time: typeof PAIN_TIMES[number]) => {
+    saveQuizAnswer(QUESTION_EN, time.answerEn);
+    updateData({ painTime: time.id });
+  };
 
   return (
     <div className="flex-1 flex flex-col">
@@ -50,7 +57,7 @@ const StepPainTime = ({ data, updateData }: StepPainTimeProps) => {
                 transition={{ delay: 0.15 + index * 0.08, type: "spring", stiffness: 300, damping: 25 }}
                 whileHover={{ scale: 1.02, x: 4 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => updateData({ painTime: time.id })}
+                onClick={() => handleSelect(time)}
                 className={cn(
                   'quiz-option w-full group',
                   isSelected && 'quiz-option-selected'

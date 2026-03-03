@@ -4,6 +4,7 @@ import { Sparkles, Check, Volume2, VolumeX, ChevronRight, Shield, Star, Users } 
 import { motion } from 'framer-motion';
 import { useState, useRef } from 'react';
 import { cn } from '@/lib/utils';
+import { saveQuizAnswer } from '@/lib/quizAnswers';
 
 interface StepShamanWelcomeProps {
   onStart: (jointGoal: string) => void;
@@ -11,10 +12,12 @@ interface StepShamanWelcomeProps {
 }
 
 const JOINT_GOALS = [
-  { id: 'reduce_pain', icon: '🎯', translationKey: 'reduce_pain' },
-  { id: 'restore_mobility', icon: '🚶', translationKey: 'restore_mobility' },
-  { id: 'reduce_stiffness', icon: '💪', translationKey: 'reduce_stiffness' },
+  { id: 'reduce_pain', icon: '🎯', translationKey: 'reduce_pain', answerEn: 'Reduce daily pain' },
+  { id: 'restore_mobility', icon: '🚶', translationKey: 'restore_mobility', answerEn: 'Restore mobility' },
+  { id: 'reduce_stiffness', icon: '💪', translationKey: 'reduce_stiffness', answerEn: 'Reduce stiffness' },
 ];
+
+const QUESTION_EN = 'What is your primary goal?';
 
 const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
   const { t } = useTranslation();
@@ -32,6 +35,10 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
 
   const handleGoalSelect = (goalId: string) => {
     setSelectedGoal(goalId);
+    const goal = JOINT_GOALS.find((g) => g.id === goalId);
+    if (goal) {
+      saveQuizAnswer(QUESTION_EN, goal.answerEn);
+    }
     setTimeout(() => {
       onStart(goalId);
     }, 300);
@@ -120,7 +127,7 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
           </p>
         </motion.div>
 
-        {/* Goal Options - Enhanced clickable design */}
+        {/* Goal Options */}
         <div className="space-y-3 flex-1">
           {JOINT_GOALS.map((goal, index) => {
             const isSelected = selectedGoal === goal.id;
@@ -138,15 +145,12 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
                   isSelected && 'quiz-option-selected'
                 )}
               >
-                {/* Icon container */}
                 <div className={cn(
                   'quiz-option-icon',
                   isSelected && 'quiz-option-icon-selected'
                 )}>
                   <span className="text-2xl">{goal.icon}</span>
                 </div>
-                
-                {/* Text content */}
                 <div className="flex-1 min-w-0 text-left">
                   <h3 className="font-semibold text-foreground text-base mb-0.5">
                     {t(`quiz.jointGoals.${goal.translationKey}.label`)}
@@ -155,8 +159,6 @@ const StepShamanWelcome = ({ onStart, videoSrc }: StepShamanWelcomeProps) => {
                     {t(`quiz.jointGoals.${goal.translationKey}.description`)}
                   </p>
                 </div>
-                
-                {/* Action indicator */}
                 <div className={cn(
                   'flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300',
                   isSelected 
