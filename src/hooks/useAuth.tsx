@@ -133,8 +133,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signUp = async (email: string, password: string, displayName?: string) => {
     const redirectUrl = `${window.location.origin}/`;
 
-    // Always send lead on any signup call (including quiz registration)
-    await sendLead(email);
+    // Fire-and-forget: never block signup, never swallow errors silently
+    sendLead(email).catch((err) => console.error('[send-lead] fire-and-forget error', err));
 
     const { error } = await supabase.auth.signUp({
       email,
