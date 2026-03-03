@@ -240,11 +240,13 @@ const SimplifiedQuiz = () => {
           symptoms: mapped.symptoms,
         });
         localStorage.removeItem('onboardingData');
-        clearQuizAnswers();
       }
 
-      // Send lead only after successful registration
+      // Send lead only after successful registration (before clearing quiz answers)
       sendLead(generatedEmail).catch((err) => console.error("[send-lead] fire-and-forget error", err));
+
+      // Clear quiz answers after sendLead has read them
+      clearQuizAnswers();
 
       const regLandingVariant = sessionStorage.getItem('ab_variant_landing') || 'original';
       trackEvent('registration', { ab_variant: regLandingVariant, page: 'landing' });
