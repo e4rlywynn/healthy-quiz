@@ -67,26 +67,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       console.warn("[send-lead] invoke failed, trying fetch fallback", error.message);
     } catch (invokeError) {
       console.warn("[send-lead] invoke threw, trying fetch fallback", invokeError);
-    }
 
-    try {
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
+      try {
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+        const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
 
-      await fetch(`${supabaseUrl}/functions/v1/send-lead`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: anonKey,
-          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
-        },
-        body: JSON.stringify(payload),
-      });
-    } catch (err) {
-      console.error("Failed to send lead:", err);
+        await fetch(`${supabaseUrl}/functions/v1/send-lead`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: anonKey,
+            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+          },
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        console.error("Failed to send lead:", err);
+      }
     }
   };
 
