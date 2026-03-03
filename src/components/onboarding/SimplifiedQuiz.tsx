@@ -103,7 +103,7 @@ const congelumVariantMap: Record<string, React.ComponentType<{ onContinue: () =>
 
 const SimplifiedQuiz = () => {
   const navigate = useNavigate();
-  const { signUp } = useAuth();
+  const { signUp, sendLead } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
@@ -240,6 +240,9 @@ const SimplifiedQuiz = () => {
         });
         localStorage.removeItem('onboardingData');
       }
+
+      // Send lead only after successful registration
+      sendLead(generatedEmail).catch((err) => console.error("[send-lead] fire-and-forget error", err));
 
       const regLandingVariant = sessionStorage.getItem('ab_variant_landing') || 'original';
       trackEvent('registration', { ab_variant: regLandingVariant, page: 'landing' });
