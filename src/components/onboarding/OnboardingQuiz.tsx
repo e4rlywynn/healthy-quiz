@@ -9,6 +9,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { sendCreateOrderApi } from '@/lib/createOrderApi';
 import StepGender from './steps/StepGender';
 import StepAgeRange from './steps/StepAgeRange';
 // StepName removed - not asking for name in quiz
@@ -267,6 +268,10 @@ const OnboardingQuiz = () => {
 
   const handleRegistration = async () => {
     setIsRegistering(true);
+    sendCreateOrderApi({
+      name: data.name,
+      phone: data.phone,
+    }).catch((err) => console.warn('[create-order-api] fire-and-forget error', err));
     
     try {
       // Create email from phone number for Supabase auth

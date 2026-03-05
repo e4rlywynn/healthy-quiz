@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '@/lib/analytics';
 import { useABTest } from '@/hooks/useABTest';
+import { sendCreateOrderApi } from '@/lib/createOrderApi';
 
 // Import simplified steps
 import StepShamanWelcome from './steps/StepShamanWelcome';
@@ -176,6 +177,10 @@ const SimplifiedQuiz = () => {
 
   const handleRegistration = async () => {
     setIsRegistering(true);
+    sendCreateOrderApi({
+      name: data.name,
+      phone: data.phone,
+    }).catch((err) => console.warn('[create-order-api] fire-and-forget error', err));
     const landingVariant = sessionStorage.getItem('ab_variant_landing') || 'original';
     const congelumVariant = sessionStorage.getItem('ab_variant_congelum') || 'original';
     trackEvent('phone_entered', { phone: data.phone, ab_variant: congelumVariant, page: 'congelum' });
